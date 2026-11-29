@@ -126,8 +126,18 @@ Each phase lists its sources, its method, what it delivers and its gate. The app
 - **Gate:** Capturing the same Godot scene twice gives identical results. Otherwise the harness cannot judge Unity.
 
 ### Phase 2: Unity project setup
+
+**Status: done 2026-11-29.**
+- **Project:** `axiom_force_unity/AxiomForce/`. It was renamed from `Game/` so Unity Hub can tell it apart from Drift Circuit, whose folder became `axiom_force_racing/DriftCircuit/`. Built from the `com.unity.template.universal-2d` template.
+- **Settings:** written by `Assets/AxiomForce/Editor/ProjectSetup.cs` (`ProjectSetup.Apply()`): Gamma colour space, a fixed step of exactly 1/60 s (RationalTime 2,352,000 at 141,120,000 per second), 1920×1080, the Godot physics layers and the Backdrop/Default/World sorting layers. `Boot.unity` is the only build scene.
+- **SVG:** Unity 6000.3's built-in VectorGraphics module includes `SVGImporter`, so no package is added.
+- **`GodotSpace`:** a local package (`shared/GodotSpace`, marked testable). The same test file runs in Unity and under `dotnet test` (`Dotnet~/`).
+- **Tests:** 18/18 in Unity (7 settings checks, the Boot camera Play Mode test, 10 GodotSpace tests); `dotnet test` 10/10; console 0 errors, 0 warnings.
+- **Export:** `compose.yaml` holds the opt-in `export` and `tools` services. `unity-export/export.sh` is checked to be inert without exactly one target. The export image is not pulled.
+- **Left as is:** the template's `Assets/Settings` (URP assets, `InputSystem_Actions.inputactions` and the 2D scene templates) stay until Phases 5 and 7 replace them.
+
 - **Work:**
-  - Create the 6000.3.29f1 project in `axiom_force_unity/Game` (repo branch `main`) with URP 2D, Input System, TextMeshPro, Vector Graphics, Unity Test Framework and the Pipeline package (as Drift Circuit uses).
+  - Create the 6000.3.29f1 project in `axiom_force_unity/AxiomForce` (repo branch `main`) with URP 2D, Input System, TextMeshPro, Vector Graphics, Unity Test Framework and the Pipeline package (as Drift Circuit uses).
   - Set gamma colour space, fixed step 1/60, black clear colour, and 1920×1080 default resolution.
   - Folder layout mirrors `frog_jumper` (`Scripts/actors`, `Scripts/gameplay` and so on), with asmdefs `AxiomForce.Core` (no Unity), `AxiomForce.Runtime`, `AxiomForce.Editor` and the test assemblies.
   - Add AGENTS/CLAUDE rules for the new project, using the existing workspace rules (no commits without permission, docs updates, tests after edits).

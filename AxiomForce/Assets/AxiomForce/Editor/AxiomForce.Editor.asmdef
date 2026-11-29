@@ -1,0 +1,21 @@
+{
+  "name": "AxiomForce.Editor",
+  "rootNamespace": "AxiomForce.Editor",
+  "references": [
+    "AxiomForce.Runtime",
+    "AxiomForce.Core",
+    "AxiomForce.GodotSpace",
+    "Unity.RenderPipelines.Universal.Runtime"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

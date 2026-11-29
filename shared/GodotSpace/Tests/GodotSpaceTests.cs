@@ -1,4 +1,9 @@
+// Compiled twice from this one file: by Unity (AxiomForce.GodotSpace.Tests.asmdef, Unity's NUnit 3)
+// and by plain .NET (Dotnet~/GodotSpace.Tests.csproj, NUnit 4). Usings are explicit because Unity
+// has no implicit global usings, and only API common to NUnit 3 and 4 is used.
+using System;
 using AxiomForce.Parity;
+using NUnit.Framework;
 
 /// <summary>
 /// Checks the Godot-to-Unity conversion rules that every ported coordinate depends on.

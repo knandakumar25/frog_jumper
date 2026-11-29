@@ -1,0 +1,8 @@
+{
+  "name": "com.axiomforce.godotspace",
+  "version": "1.0.0",
+  "displayName": "Axiom Force GodotSpace",
+  "description": "Converts Godot 2D coordinates, sizes, rotations, rects and Control layouts to Unity (1 unit = 100 Godot px, Y flipped). Shared by the Unity project and plain .NET tests (Dotnet~).",
+  "unity": "6000.3",
+  "author": { "name": "Axiom Force" }
+}

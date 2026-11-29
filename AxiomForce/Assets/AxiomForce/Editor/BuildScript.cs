@@ -1,0 +1,65 @@
+using System;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.Build.Reporting;
+using UnityEngine;
+
+namespace AxiomForce.Editor
+{
+    /// <summary>
+    /// Player build entry point for the opt-in Docker export (unity-export/export.sh), invoked with
+    /// <c>-executeMethod AxiomForce.Editor.BuildScript.PerformBuild -buildTarget X -buildOutput path</c>.
+    /// Adapted from Drift Circuit's BuildScript. It builds every enabled Build Settings scene for
+    /// the active build target and throws (so the batch-mode Editor exits non-zero) when the build
+    /// fails or there is nothing to build. Exports run only after the owner names a target.
+    /// </summary>
+    public static class BuildScript
+    {
+        /// <summary>Builds the player for the active target to -buildOutput (or a default path under Builds/).</summary>
+        public static void PerformBuild()
+        {
+            BuildTarget target = EditorUserBuildSettings.activeBuildTarget;
+            string output = GetArg("-buildOutput") ?? DefaultOutputFor(target);
+            string directory = Path.GetDirectoryName(output);
+            if (!string.IsNullOrEmpty(directory))
+                Directory.CreateDirectory(directory);
+
+            string[] scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
+            if (scenes.Length == 0)
+                throw new InvalidOperationException("No enabled scenes found in EditorBuildSettings.");
+
+            BuildReport report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+            {
+                scenes = scenes,
+                locationPathName = output,
+                target = target,
+                options = BuildOptions.None,
+            });
+            BuildSummary summary = report.summary;
+            if (summary.result != BuildResult.Succeeded)
+                throw new InvalidOperationException($"Build failed for {target}: {summary.result} ({summary.totalErrors} errors).");
+            Debug.Log($"Build succeeded for {target}: {summary.totalSize} bytes -> {output}");
+        }
+
+        /// <summary>Default output path per target, matching unity-export/export.sh.</summary>
+        private static string DefaultOutputFor(BuildTarget target) => target switch
+        {
+            BuildTarget.StandaloneLinux64 => "Builds/linux/AxiomForce.x86_64",
+            BuildTarget.StandaloneWindows64 => "Builds/windows/AxiomForce.exe",
+            BuildTarget.WebGL => "Builds/web/site",
+            BuildTarget.Android => "Builds/android/AxiomForce.aab",
+            _ => $"Builds/{target}/AxiomForce",
+        };
+
+        /// <summary>Returns the value after command-line argument <paramref name="name"/>, or null.</summary>
+        private static string GetArg(string name)
+        {
+            string[] args = Environment.GetCommandLineArgs();
+            for (int i = 0; i < args.Length - 1; i++)
+                if (string.Equals(args[i], name, StringComparison.Ordinal))
+                    return args[i + 1];
+            return null;
+        }
+    }
+}

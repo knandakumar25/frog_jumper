@@ -1,0 +1,30 @@
+# Opt-in Docker services for the Axiom Force Unity rebuild (Unity conversion, Phase 2).
+# Nothing here starts with a plain `docker compose up`: every service sits behind a profile.
+#   export  one-shot Unity player build; prints usage and exits unless given exactly one target,
+#           and only runs after the owner names that target (see unity-export/README.md)
+#   csharp  standalone .NET tooling (for example the GodotSpace tests) in the SDK container
+# The accounts API and PostgreSQL keep running from the Godot reference's docker-compose.yml
+# (project "axiom-force") until a later phase moves them.
+name: axiom-force-unity
+services:
+  csharp:
+    profiles: ["tools"]
+    image: mcr.microsoft.com/dotnet/sdk:10.0
+    working_dir: /workspace
+    entrypoint: ["dotnet"]
+    command: ["--info"]
+    volumes:
+      - .:/workspace
+  export:
+    profiles: ["export"]
+    shm_size: 8gb
+    image: unityci/editor:${GAMECI_IMAGE_TAG:-ubuntu-6000.3.29f1-linux-il2cpp-4}
+    platform: linux/amd64
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+      - ./unity-license:/root/.local/share/unity3d/Unity
+    entrypoint: ["/bin/sh", "/workspace/unity-export/export.sh"]
+    environment:
+      GITHUB_ACTIONS: ${GITHUB_ACTIONS:-false}
+    command: ["help"]
