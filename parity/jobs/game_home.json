@@ -1,0 +1,63 @@
+{
+  "timeline_steps": [
+    {
+      "pressed": true,
+      "frame": 130,
+      "action": "ui_down"
+    },
+    {
+      "pressed": false,
+      "frame": 132,
+      "action": "ui_down"
+    },
+    {
+      "pressed": true,
+      "frame": 150,
+      "action": "ui_down"
+    },
+    {
+      "pressed": false,
+      "frame": 152,
+      "action": "ui_down"
+    },
+    {
+      "pressed": true,
+      "frame": 170,
+      "action": "ui_down"
+    },
+    {
+      "pressed": false,
+      "frame": 172,
+      "action": "ui_down"
+    },
+    {
+      "pressed": true,
+      "frame": 190,
+      "action": "ui_up"
+    },
+    {
+      "pressed": false,
+      "frame": 192,
+      "action": "ui_up"
+    }
+  ],
+  "masks": [],
+  "scene": "res://scenes/main_menu/game_home.tscn",
+  "group": "menu",
+  "mode": "scene",
+  "screenshots": [
+    0,
+    60,
+    120,
+    140,
+    160,
+    180,
+    200,
+    239
+  ],
+  "timeline": "menu_navigate",
+  "ignore_paths": [],
+  "frames": 240,
+  "seed": 1157,
+  "id": "game_home"
+}

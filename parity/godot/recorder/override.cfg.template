@@ -1,0 +1,14 @@
+; Temporary project-setting overrides for parity recording (Axiom Force Unity conversion, Phase 1).
+; Invoke-GodotCapture.ps1 copies this to frog_jumper/override.cfg only while recording and deletes
+; it afterwards. Godot reads override.cfg on top of project.godot, so project.godot never changes.
+; - The ParityRecorder autoload is added (inert unless --parity-job is passed).
+; - A separate user data folder keeps recordings signed out and away from real settings and saves.
+
+[application]
+
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Axiom Force Parity"
+
+[autoload]
+
+ParityRecorder="*res://tools/parity/ParityRecorder.gd"

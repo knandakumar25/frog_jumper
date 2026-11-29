@@ -2,7 +2,11 @@
 
 This is the Unity rebuild of Axiom Force. It must match the Godot game in `../frog_jumper` exactly: every position, design, timing value and rule. Only the code may differ.
 
-Status (2026-11-29): planning only. No Unity project exists yet.
+Status (2026-11-29): Phase 1 (the parity harness) is done. No Unity project exists yet; it is created in Phase 2.
+
+- Parity harness: [parity/README.md](parity/README.md); rules and results: [docs/PARITY_HARNESS.md](docs/PARITY_HARNESS.md).
+- Draw order and collision layers: [docs/DRAW_ORDER.md](docs/DRAW_ORDER.md).
+- Coordinate converter: `shared/GodotSpace/` (tests: `dotnet test shared/GodotSpace/Tests`).
 
 - Plan: [docs/UNITY_CONVERSION_PLAN.md](docs/UNITY_CONVERSION_PLAN.md) (15 phases, parity rules, and a scene and script appendix).
 - Repository:

@@ -1,0 +1,18 @@
+{
+  "timeline_steps": [],
+  "masks": [],
+  "scene": "res://scenes/gameplay/cyber_laser_grid_2d.tscn",
+  "group": "component",
+  "mode": "stage",
+  "screenshots": [
+    0,
+    30,
+    60,
+    119
+  ],
+  "timeline": "rest",
+  "ignore_paths": [],
+  "frames": 120,
+  "seed": 1157,
+  "id": "cyber_laser_grid_2d"
+}

@@ -111,6 +111,11 @@ Not converted: the Express accounts API (`frog_jumper/backend`), the shared webs
 Each phase lists its sources, its method, what it delivers and its gate. The appendix maps every scene and script to exactly one phase.
 
 ### Phase 1: Fidelity contract and parity harness
+
+**Status: done 2026-11-29, with reduced scope chosen by the owner.**
+- The harness, the 80 jobs, `GodotSpace`, `DRAW_ORDER.md` and the appendix check are built.
+- The goldens are provisional: 1920×1080 only, recorded before the Movie Maker fix. Each later phase re-records its own jobs first.
+- Results are in `docs/PARITY_HARNESS.md`, "Phase 1 result".
 - **Sources:** `project.godot` (display, physics, input, autoload order), `default_bus_layout.tres`, and `scripts/testing/ArrivalSnapshotProbe.cs` and `AegisArrivalSnapshotProbe.cs` (existing snapshot probes to reuse).
 - **Work:**
   - Write `GodotSpace` and the stretch rules.

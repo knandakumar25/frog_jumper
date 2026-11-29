@@ -1,0 +1,13 @@
+{
+  "timeline_steps": [],
+  "masks": [],
+  "screenshot_every": 60,
+  "scene": "res://scenes/gameplay/mumbai_viaduct_grid.tscn",
+  "group": "mission",
+  "mode": "scene",
+  "timeline": "rest",
+  "ignore_paths": [],
+  "frames": 600,
+  "seed": 1157,
+  "id": "mumbai_viaduct_grid_arrival"
+}

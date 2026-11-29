@@ -1,0 +1,65 @@
+{
+  "steps": [
+    {
+      "pressed": true,
+      "frame": 120,
+      "action": "right"
+    },
+    {
+      "pressed": false,
+      "frame": 240,
+      "action": "right"
+    },
+    {
+      "pressed": true,
+      "frame": 150,
+      "action": "jump"
+    },
+    {
+      "pressed": false,
+      "frame": 162,
+      "action": "jump"
+    },
+    {
+      "pressed": true,
+      "frame": 260,
+      "action": "attack"
+    },
+    {
+      "pressed": false,
+      "frame": 262,
+      "action": "attack"
+    },
+    {
+      "pressed": true,
+      "frame": 300,
+      "action": "dash"
+    },
+    {
+      "pressed": false,
+      "frame": 302,
+      "action": "dash"
+    },
+    {
+      "pressed": true,
+      "frame": 320,
+      "action": "left"
+    },
+    {
+      "pressed": false,
+      "frame": 380,
+      "action": "left"
+    },
+    {
+      "pressed": true,
+      "frame": 400,
+      "action": "jump"
+    },
+    {
+      "pressed": false,
+      "frame": 412,
+      "action": "jump"
+    }
+  ],
+  "id": "basic_moves"
+}

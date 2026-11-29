@@ -1,0 +1,13 @@
+{
+  "timeline_steps": [],
+  "masks": [],
+  "screenshot_every": 60,
+  "scene": "res://scenes/gameplay/level6.tscn",
+  "group": "mission",
+  "mode": "scene",
+  "timeline": "rest",
+  "ignore_paths": [],
+  "frames": 600,
+  "seed": 1157,
+  "id": "level6_arrival"
+}

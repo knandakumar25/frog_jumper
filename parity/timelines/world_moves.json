@@ -1,0 +1,45 @@
+{
+  "steps": [
+    {
+      "pressed": true,
+      "frame": 120,
+      "action": "world_right"
+    },
+    {
+      "pressed": false,
+      "frame": 240,
+      "action": "world_right"
+    },
+    {
+      "pressed": true,
+      "frame": 240,
+      "action": "world_down"
+    },
+    {
+      "pressed": false,
+      "frame": 300,
+      "action": "world_down"
+    },
+    {
+      "pressed": true,
+      "frame": 300,
+      "action": "world_left"
+    },
+    {
+      "pressed": false,
+      "frame": 360,
+      "action": "world_left"
+    },
+    {
+      "pressed": true,
+      "frame": 360,
+      "action": "world_up"
+    },
+    {
+      "pressed": false,
+      "frame": 420,
+      "action": "world_up"
+    }
+  ],
+  "id": "world_moves"
+}

@@ -83,3 +83,14 @@ reports/
 .skill-install-staging/
 
 backups/
+
+# --- Unity conversion (axiom_force_unity) ---
+# Parity scratch recordings and heat maps (goldens are handled separately; see parity/README.md)
+parity/runs/
+# .NET build output for shared tools
+shared/**/bin/
+shared/**/obj/
+# Golden recordings are ~1 GB; only parity/goldens/godot.sha256 is committed (see parity/README.md)
+parity/goldens/godot/
+# Local hash manifests of the frog_jumper reference (they list every file, including .env)
+parity/manifests/

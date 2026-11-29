@@ -1,0 +1,18 @@
+{
+  "timeline_steps": [],
+  "masks": [],
+  "scene": "res://scenes/ui/act_ii_end_screen.tscn",
+  "group": "ui-scene",
+  "mode": "scene",
+  "screenshots": [
+    0,
+    30,
+    60,
+    119
+  ],
+  "timeline": "rest",
+  "ignore_paths": [],
+  "frames": 120,
+  "seed": 1157,
+  "id": "act_ii_end_screen"
+}

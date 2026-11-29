@@ -1,0 +1,22 @@
+{
+  "mode": "scene",
+  "group": "cutscene",
+  "frames": 7200,
+  "ignore_paths": [],
+  "masks": [],
+  "timeline": "rest",
+  "screenshot_every_by_size": {
+    "1600x1200": 120,
+    "2400x1080": 120
+  },
+  "id": "foundry_forge_intro",
+  "seed": 1157,
+  "stop_on_scene_change": true,
+  "timeline_steps": [],
+  "frames_by_size": {
+    "1600x1200": 1200,
+    "2400x1080": 1200
+  },
+  "scene": "res://scenes/cutscenes/foundry_forge_intro.tscn",
+  "screenshot_every": 30
+}

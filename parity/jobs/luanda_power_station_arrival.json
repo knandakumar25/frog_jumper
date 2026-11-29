@@ -1,0 +1,13 @@
+{
+  "timeline_steps": [],
+  "masks": [],
+  "screenshot_every": 60,
+  "scene": "res://scenes/gameplay/luanda_power_station.tscn",
+  "group": "mission",
+  "mode": "scene",
+  "timeline": "rest",
+  "ignore_paths": [],
+  "frames": 600,
+  "seed": 1157,
+  "id": "luanda_power_station_arrival"
+}
