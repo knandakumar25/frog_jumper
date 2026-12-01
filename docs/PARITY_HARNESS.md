@@ -7,7 +7,7 @@ Phase 1 of the Unity conversion (`UNITY_CONVERSION_PLAN.md`). This document defi
 | Topic | Rule |
 |---|---|
 | World units | 1 Unity unit = 100 Godot px. Y is flipped. Ported code keeps the Godot numbers and converts through `shared/GodotSpace/GodotSpace.cs` (`Point`, `Size`, `Rect`, `RectCenter`, `RotationDegrees`, `Control`) |
-| Pixels | Sprites at 100 pixels per unit, point filter, no mipmaps, no compression |
+| Pixels | Sprites at 100 pixels per unit, bilinear filter (Godot's default; Nearest draw sites use a point-sampling material, Phase 5), no mipmaps, no compression |
 | Time | 60 physics ticks per second (`Time.fixedDeltaTime = 1/60`), which is Godot's default. Gameplay code runs in `FixedUpdate`; `_Process` visuals run in `Update` |
 | Gravity | 2500 px/s², which is 25 units/s² downward, applied by the ported mover (not Unity physics) |
 | Screen | 1920×1080 base, `expand` stretch: height fixed at 1080 px, and wider or taller windows show more world |

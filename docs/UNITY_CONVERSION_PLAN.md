@@ -58,7 +58,7 @@ Not converted: the Express accounts API (`frog_jumper/backend`), the shared webs
   GodotSpace.ToUnity(new Vector2(x, y)) // => new Vector3(x / 100f, -y / 100f, 0f)
   ```
   Rotations change sign. Sizes divide by 100 and do not flip.
-- **Pixels.** Sprites import at 100 pixels per unit with point filtering, no mipmaps and no compression, so 1 texture pixel = 1 Godot px.
+- **Pixels.** Sprites import at 100 pixels per unit with **bilinear** filtering (Godot's default: `project.godot` sets none), no mipmaps and no compression, so 1 texture pixel = 1 Godot px. Godot's filter belongs to the drawing node, so the sites that set Nearest get a point-sampling material in Phase 5 (corrected 2026-12-01; see `docs/PHASE4_IMPORT_NOTES.md`).
 - **Time.** `Time.fixedDeltaTime = 1/60`. All movement and gameplay timers run in `FixedUpdate`, as Godot's `_PhysicsProcess` does. Visual-only `_Process` code moves to `Update`.
 - **Physics.** Unity's physics never moves the player or enemies. A ported `GodotBody2D` mover reproduces `move_and_slide` (floor snap, floor angle, wall and ceiling contacts, slide order) using `Physics2D` casts. Colliders are used only for detection.
 - **Camera and stretch.** An orthographic camera with size 5.4 shows 1080 px of height. A stretch controller copies the `expand` rule: the height stays at 1080 px and wider screens show more width. UI uses CanvasScaler with a 1920×1080 reference and the same expand behaviour.
@@ -163,18 +163,24 @@ Each phase lists its sources, its method, what it delivers and its gate. The app
 - **Gate (narrowed 2026-12-01):** every NUnit test whose code exists in Core passes (402 of 526). The other 124 are listed in the gates of Phases 6, 7, 13 and 14, and the overall target stays 526 until Phase 14. A source diff against Godot shows only recorded changes (`parity/tools/Test-CoreSourceDiff.ps1`).
 
 ### Phase 4: Asset import
+
+**Status: done 2026-12-01. Audio decision made by the owner (2026-12-01): trim in Phase 5.**
+- 897 files copied byte-identical to `AxiomForce/Assets/AxiomForce/Resources/assets/` (the same relative path; `res://assets/x` is `Resources/assets/x`); 8 SpriteFrames converted; 22 TMP font assets; `GodotRes.Exists/Load` with a generated index. Details, rules and corrections: `docs/PHASE4_IMPORT_NOTES.md`.
+- **Gate:** 0 image or integrity mismatches (`parity/tools/Test-AssetImport.ps1`, `Tests/EditMode/Assets`; Unity 440/440). Audio: identical for all OGG and WAV and for 154 MP3; **66 MP3 clips with an Xing/Info tag are 26 to 75 ms longer in Unity**. The gate was not widened; a test pins the size. Decision and options in the notes ("Audio").
+- **Corrections to this phase's text:** the filter is bilinear, not point; mipmaps stay off; no SVG exists under `assets/` (gohud skins are Phase 7); `art_regeneration.json` covers 323 PNGs on disk (213 entries are `skip`, about 130 are website paths); frame layouts come from the SpriteFrames `.tres` files (the JSON has no pivots); the loader (`GodotRes`) was added here, not in Phase 5; the per-language font fallback chains are built at run time by `global.gd` and move to Phase 6/7.
+
 - **Sources:** `assets/` (characters, environments, environment, world, ui, images, cutscenes, speech, audio, music, fonts, icons, narrative, translations, shaders), `docs/ART_REGENERATION.md`, `docs/art_regeneration.json`, `spritecook-assets.json`, and every `.import` file.
 - **Work:**
   - Copy assets to the same relative paths under `Assets/AxiomForce/`.
   - An import script reads each Godot `.import` file and applies the matching Unity settings:
-    - filter becomes point;
+    - filter stays bilinear, Godot's default (corrected; see Status);
     - mipmaps off;
     - compression becomes none;
     - loop flags carry over;
     - frame size and pivot come from `ART_REGENERATION.md`.
   - Slice sprite sheets into the same frames with the same frame rates.
-  - Import SVGs through Vector Graphics at their Godot import scale.
-  - Create TMP font assets from the same TTFs with the same fallback order (CJK included).
+  - SVGs: none under `assets/`; the gohud skins are imported in Phase 7.
+  - Create dynamic TMP font assets from the same TTFs. The fixed `LocaleSelectorFont` fallback chain is reproduced here; the per-language chains that `global.gd` builds at run time are ported with it (Phase 6/7).
   - Carry `spritecook-assets.json` over unchanged.
   - Keep `assets/ui/input_prompts/` (Kenney, CC0) with its licence README.
   - No new art and no SpriteCook generation: this is a copy, so it needs no credits.
@@ -182,7 +188,7 @@ Each phase lists its sources, its method, what it delivers and its gate. The app
 - **Gate:**
   - An audit script compares every image's size, frame count and pivot with `docs/art_regeneration.json` and finds 0 mismatches.
   - The `ArtRegenerationSpecTests` port passes.
-  - Each audio clip's length matches within 1 ms.
+  - Each audio clip's length matches within 1 ms (met for 245 of 311; the 66 tagged MP3 clips are handled in Phase 5).
 
 ### Phase 5: Godot behaviour layer
 - **Sources:**
@@ -192,6 +198,9 @@ Each phase lists its sources, its method, what it delivers and its gate. The app
 - **Work:**
   - Build these pieces: `GodotTween`, `GodotBody2D`, `GodotArea2D`, `CanvasLayer` sorting, `Line2DMesh`, `Polygon2DMesh`, `CpuParticles2DPort`, `BbcodeToTmp`, audio buses, camera rig, deferred-call queue and signal helpers.
   - Port the two asset shaders.
+  - A sprite material that samples with a point sampler, for the draw sites that set `TextureFilterEnum.Nearest` in Godot (`CodeLevel`, the `*Visual` classes, `WorldHostile`, `PalaceSentry`, `GenePod`, `IsometricMission`, `CampaignArtwork` and others). Textures import bilinear, so the choice is per draw, as in Godot.
+  - Make audio playback start and end where Godot's does for MP3 files with an Xing/Info tag (66 clips; Unity keeps 26 to 75 ms of silence that Godot trims). Owner decision (2026-12-01): skip the leading samples using a per-file table (the MP3 files stay byte-identical) and stop at Godot's length. First work out, from the MP3 headers and `parity/reference/audio_lengths_godot.json`, how much Godot drops at the start (tag frame plus encoder delay) and at the end, since Phase 4 only measured the total.
+  - `OptionalArt` becomes `GodotRes.Exists` and `GodotRes.Load` (`ResourceLoader.Exists` and `GD.Load` on `res://assets` paths).
   - Test each piece against Godot with small test scenes. Examples:
     - a body jumping and sliding along a wall;
     - each tween transition curve sampled every frame;
@@ -216,6 +225,7 @@ Each phase lists its sources, its method, what it delivers and its gate. The app
   - A Unity save loads in Godot and a Godot save loads in Unity, on the same account.
   - The backend's 182 tests still pass.
   - The ported manager GdUnit4 tests pass.
+  - The per-language font fallback chains match Godot's (`global.gd` `update_font_for_locale`: the locale's Noto font, NotoSansArabic, Cairo; Arabic uses Cairo as the fallback font), built on the TMP font assets from Phase 4.
   - `AuthManager` implements `IAuthorizedSender` and sets `AuthGateway.Sender` at start-up (the Phase 3 seam `HttpSaveStore` uses), and the progression node has a name other than `CharacterProgressionManager`, which stays the static class in Core.
   - Deferred Phase 3 tests pass: `MusicGainTests`, `VoiceGainTests` and the `AuthManager.SessionEnded` test (5 cases, restored into `AccountLinksTests`). Copy them from Godot with the two recorded edits (`GodotReference.Root`, `TestCompat`); `Tests/EditMode/GodotReference.cs`, `GlobalUsings.cs` and `TestCompat.cs` already exist.
 
