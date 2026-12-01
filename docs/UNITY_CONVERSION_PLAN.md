@@ -1,8 +1,8 @@
 # Axiom Force: Godot to Unity conversion plan
 
-Status: plan only, written 2026-11-29. No Unity project exists yet.
+Status: written 2026-11-29. Phases 1 to 3 are done; each phase below carries its own status.
 Source of truth: the Godot project in `../frog_jumper`. It stays untouched as the reference until the parity sign-off in Phase 15.
-Target: Unity **6000.3.29f1**, the Editor Drift Circuit already uses on this machine.
+Target: Unity **6000.6.11f1**. The plan was written for 6000.3.29f1 (the Editor Drift Circuit uses, and still uses). On 2026-12-01 the project moved to 6000.6.11f1, the only Editor installed, and the owner chose to keep it.
 Repository: on 2026-11-29, at the owner's request, the git repo (GitHub `knandakumar25/frog_jumper`, remote `origin`, branch `main`) moved from `frog_jumper/` to `axiom_force_unity/`.
 - `frog_jumper/` is now a plain folder with no git. It is the Godot reference copy.
 - Until the first Unity commit, `git status` here lists every Godot file as deleted, and `README.md` as modified because the Unity README replaced the Godot one. Nothing is staged or committed. All Godot history stays in the repo, last at `98648bf`.
@@ -128,16 +128,17 @@ Each phase lists its sources, its method, what it delivers and its gate. The app
 ### Phase 2: Unity project setup
 
 **Status: done 2026-11-29.**
+- **Editor move (2026-12-01):** opening the project in 6000.6.11f1 upgraded its packages (URP 17.3 to 17.6, Test Framework 1.6 to 1.8 and others). The owner kept 6000.6.11f1. Drift Circuit stays on 6000.3.29f1.
 - **Project:** `axiom_force_unity/AxiomForce/`. It was renamed from `Game/` so Unity Hub can tell it apart from Drift Circuit, whose folder became `axiom_force_racing/DriftCircuit/`. Built from the `com.unity.template.universal-2d` template.
 - **Settings:** written by `Assets/AxiomForce/Editor/ProjectSetup.cs` (`ProjectSetup.Apply()`): Gamma colour space, a fixed step of exactly 1/60 s (RationalTime 2,352,000 at 141,120,000 per second), 1920×1080, the Godot physics layers and the Backdrop/Default/World sorting layers. `Boot.unity` is the only build scene.
-- **SVG:** Unity 6000.3's built-in VectorGraphics module includes `SVGImporter`, so no package is added.
+- **SVG:** Unity 6000.3 and 6000.6's built-in VectorGraphics module includes `SVGImporter`, so no package is added.
 - **`GodotSpace`:** a local package (`shared/GodotSpace`, marked testable). The same test file runs in Unity and under `dotnet test` (`Dotnet~/`).
 - **Tests:** 18/18 in Unity (7 settings checks, the Boot camera Play Mode test, 10 GodotSpace tests); `dotnet test` 10/10; console 0 errors, 0 warnings.
 - **Export:** `compose.yaml` holds the opt-in `export` and `tools` services. `unity-export/export.sh` is checked to be inert without exactly one target. The export image is not pulled.
 - **Left as is:** the template's `Assets/Settings` (URP assets, `InputSystem_Actions.inputactions` and the 2D scene templates) stay until Phases 5 and 7 replace them.
 
 - **Work:**
-  - Create the 6000.3.29f1 project in `axiom_force_unity/AxiomForce` (repo branch `main`) with URP 2D, Input System, TextMeshPro, Vector Graphics, Unity Test Framework and the Pipeline package (as Drift Circuit uses).
+  - Create the project (made on 6000.3.29f1, moved to 6000.6.11f1 on 2026-12-01) in `axiom_force_unity/AxiomForce` (repo branch `main`) with URP 2D, Input System, TextMeshPro, Vector Graphics, Unity Test Framework and the Pipeline package (as Drift Circuit uses).
   - Set gamma colour space, fixed step 1/60, black clear colour, and 1920×1080 default resolution.
   - Folder layout mirrors `frog_jumper` (`Scripts/actors`, `Scripts/gameplay` and so on), with asmdefs `AxiomForce.Core` (no Unity), `AxiomForce.Runtime`, `AxiomForce.Editor` and the test assemblies.
   - Add AGENTS/CLAUDE rules for the new project, using the existing workspace rules (no commits without permission, docs updates, tests after edits).
@@ -146,6 +147,12 @@ Each phase lists its sources, its method, what it delivers and its gate. The app
 - **Gate:** The project opens and compiles with no errors, `unity command test run` runs an empty suite, and the export service prints usage with no target.
 
 ### Phase 3: Engine-free core
+
+**Status: done 2026-12-01, with the test gate narrowed (see below).**
+- All 44 files are in `AxiomForce.Core`: 41 identical to Godot, 3 changed by 1 to 3 lines. `parity/tools/Test-CoreSourceDiff.ps1` checks this. Every change, new file and deferral is in `docs/PHASE3_PORT_NOTES.md`.
+- **Gate result:** 402 of the 526 NUnit tests pass as Unity EditMode tests (419/419 in the whole Unity run, console clean). The other 124 need code from Phases 6, 7, 13 and 14, so they move there; the notes list each one.
+- **The 44-file list was incomplete:** `CampaignProgressionState` and the tests also need the engine-free half of `CharacterProgressionManager` (now a static class in Core; Phase 6 keeps it) and `HttpSaveStore` needs a seam for `AuthManager` (`AuthGateway`; Phase 6 registers into it).
+- Built on Unity 6000.6.11f1, the only installed Editor. See "Open decision" in the notes.
 - **Sources:** the 44 files with no Godot dependency, including:
   - `OperativeRoster`, `LevelCatalog`, `SaveStore`, `CampaignSettlement`, `LocaleCatalog`, `LocalizedTemplate`, `AccountLinks`, `BrowserAuthPolicy`;
   - the mission `*Progress` classes;
@@ -153,7 +160,7 @@ Each phase lists its sources, its method, what it delivers and its gate. The app
   - the `world/cities` builders.
 - **Work:** Copy them into `AxiomForce.Core`. Change only what Unity cannot compile, and record each change. Point `tests/AxiomForce.Tests` at the copy and run all 526 NUnit tests as Unity EditMode tests.
 - **Delivers:** a shared rule layer whose behaviour already matches.
-- **Gate:** 526/526 pass. A source diff against Godot shows only recorded changes.
+- **Gate (narrowed 2026-12-01):** every NUnit test whose code exists in Core passes (402 of 526). The other 124 are listed in the gates of Phases 6, 7, 13 and 14, and the overall target stays 526 until Phase 14. A source diff against Godot shows only recorded changes (`parity/tools/Test-CoreSourceDiff.ps1`).
 
 ### Phase 4: Asset import
 - **Sources:** `assets/` (characters, environments, environment, world, ui, images, cutscenes, speech, audio, music, fonts, icons, narrative, translations, shaders), `docs/ART_REGENERATION.md`, `docs/art_regeneration.json`, `spritecook-assets.json`, and every `.import` file.
@@ -209,6 +216,8 @@ Each phase lists its sources, its method, what it delivers and its gate. The app
   - A Unity save loads in Godot and a Godot save loads in Unity, on the same account.
   - The backend's 182 tests still pass.
   - The ported manager GdUnit4 tests pass.
+  - `AuthManager` implements `IAuthorizedSender` and sets `AuthGateway.Sender` at start-up (the Phase 3 seam `HttpSaveStore` uses), and the progression node has a name other than `CharacterProgressionManager`, which stays the static class in Core.
+  - Deferred Phase 3 tests pass: `MusicGainTests`, `VoiceGainTests` and the `AuthManager.SessionEnded` test (5 cases, restored into `AccountLinksTests`). Copy them from Godot with the two recorded edits (`GodotReference.Root`, `TestCompat`); `Tests/EditMode/GodotReference.cs`, `GlobalUsings.cs` and `TestCompat.cs` already exist.
 
 ### Phase 7: Input, localization and touch
 - **Sources:** `input/` (ControllerGlyphCatalog, InputActionDefaults, InputGlyphText, InputPromptBinding, InputPromptService), `ui/InputBootstrap.cs`, `ui/touch/` (TouchActionButton, TouchControls, TouchLayout), the gohud add-on parts those use, the translation CSVs and JSON, and `docs/localization/`.
@@ -222,6 +231,7 @@ Each phase lists its sources, its method, what it delivers and its gate. The app
   - Every localization key resolves to the same text in every language.
   - Glyph screenshots match for each controller family.
   - The touch layout matches on phone and tablet aspect ratios.
+  - Deferred Phase 3 tests pass: `ControllerGlyphCatalogTests`, `InputPromptFamilyTests` and `TouchLayoutTests` (70 tests; two of the files use `Godot` types and need Unity equivalents).
 
 ### Phase 8: Menus and front-end screens
 - **Scenes:** `scenes/main_menu/`: game_home, main_menu, story_intro, level_selection, character_selection, operative_upgrade_screen, leaderboard, loading_screen, deployment_cutscene, falling_character. Also `scenes/gameplay/pause_menu.tscn`.
@@ -288,7 +298,9 @@ Each phase lists its sources, its method, what it delivers and its gate. The app
   - `gameplay/SpeechPaths.cs`;
   - the speech and subtitle data.
 - **Work:** Port each stage's layer positions, parallax, camera moves, tweens, speech clip order and subtitle timings. Keep skip and the hand-back to gameplay.
-- **Gate:** Screenshots every 0.5 s match the goldens, and the speech and subtitle event logs match frame by frame.
+- **Gate:**
+  - Screenshots every 0.5 s match the goldens, and the speech and subtitle event logs match frame by frame.
+  - Deferred Phase 3 tests pass: `ActTransitionTests` and the 13 intro and aftermath fixtures (42 tests).
 
 ### Phase 14: Open world and city operations
 - **Scenes:** `scenes/world/neo_kyoto.tscn`. Also isometric_operative and the six city operation scenes: beirut_broadcast_tower, dubai_salt_plant, honolulu_pumping_station, kyoto_kamo_locks, luanda_power_station, mumbai_viaduct_grid.
@@ -304,6 +316,7 @@ Each phase lists its sources, its method, what it delivers and its gate. The app
   - A world save made in Godot loads in Unity at the same position and quest state.
   - Each quest's recorded run matches.
   - Each city operation matches like a mission.
+  - Deferred Phase 3 test passes: the `NeoKyotoWorld` weather-cycle test (1 test), restored into `WorldExpansionPhase3Tests`. With it, all 526 NUnit tests run in Unity.
 
 ### Phase 15: Platforms, exports and sign-off
 - **Work:**
@@ -312,6 +325,7 @@ Each phase lists its sources, its method, what it delivers and its gate. The app
   - Finish porting the 408 GdUnit4 tests to PlayMode tests.
   - Run a full side-by-side parity review of all 61 scenes and record every remaining difference.
   - The owner then decides whether to retire the Godot project.
+  - Update the export image: `compose.yaml` and `unity-export/README.md` still pin `unityci/editor:ubuntu-6000.3.29f1-linux-il2cpp-4`, which no longer matches the project (6000.6.11f1). First check that a GameCI `6000.6.11f1` tag exists, then change both. Not done before this phase, so no multi-GB image is pulled early.
 - **Gate:** All tests pass (526 core, 408 ported, 182 backend), every scene has passed its parity gate, and the owner approves.
 
 ## 7. Order and dependencies

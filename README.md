@@ -2,9 +2,9 @@
 
 This is the Unity rebuild of Axiom Force. It must match the Godot game in `../frog_jumper` exactly: every position, design, timing value and rule. Only the code may differ.
 
-Status (2026-11-29): Phases 1 (parity harness) and 2 (Unity project setup) are done. No game code is ported yet; Phase 3 starts with the engine-free rules.
+Status (2026-12-01): Phases 1 (parity harness), 2 (Unity project setup) and 3 (engine-free core, 44 files in `AxiomForce.Core`, 402 ported tests passing; see [docs/PHASE3_PORT_NOTES.md](docs/PHASE3_PORT_NOTES.md)) are done. Phase 4 (asset import) is next. The Editor is 6000.6.11f1 (owner decision, 2026-12-01; Drift Circuit stays on 6000.3.29f1).
 
-- **Unity project:** [AxiomForce/](AxiomForce/), Unity 6000.3.29f1 with URP 2D.
+- **Unity project:** [AxiomForce/](AxiomForce/), Unity 6000.6.11f1 with URP 2D.
   - Open it with `unity open AxiomForce`, or from Unity Hub, where it is listed as "AxiomForce".
   - Settings come from `Assets/AxiomForce/Editor/ProjectSetup.cs`.
 - **Tests:**
@@ -24,4 +24,4 @@ Status (2026-11-29): Phases 1 (parity harness) and 2 (Unity project setup) are d
     `git sparse-checkout set --no-cone /README.md /.gitignore /.gitattributes /compose.yaml /AxiomForce/ /shared/ /parity/ /unity-export/ /docs/UNITY_CONVERSION_PLAN.md /docs/PARITY_HARNESS.md /docs/DRAW_ORDER.md`
   - When you add a new top-level path, add it to the sparse patterns first with `git sparse-checkout add <path>`, and check it doesn't clash with a Godot file (`git ls-tree -r --name-only HEAD`).
   - Until the first Unity commit, `git status` lists the Godot files as deleted. Commit nothing without the owner's permission.
-- Engine: Unity 6000.3.29f1, the same Editor as Drift Circuit.
+- Engine: Unity 6000.6.11f1 (Drift Circuit uses 6000.3.29f1).
