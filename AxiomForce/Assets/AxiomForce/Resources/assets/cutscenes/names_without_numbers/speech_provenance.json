@@ -1,0 +1,122 @@
+[
+  {
+    "cue": 1,
+    "request_sha256": "c44051796e1495900e71a8998c41253134cc56c52910e228287e37006c82963c",
+    "audio_sha256": "89f4eb4e2eb277b8801f5d16a04026a65181efd44923d4a8fc1988157340acca",
+    "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.65,
+      "similarity_boost": 0.75,
+      "style": 0.12,
+      "speed": 0.94,
+      "use_speaker_boost": true
+    },
+    "source": "ElevenLabs HTTPS TTS; exact unmodified MP3 cache"
+  },
+  {
+    "cue": 2,
+    "request_sha256": "7741fe5c2e33c37995b9833a982b54fbcbe7c90cedc12498f4d2cb7e89170afd",
+    "audio_sha256": "87b904994a8bef921fbbdb15233671cb05bc05dd2fffc1302236250670402238",
+    "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.65,
+      "similarity_boost": 0.75,
+      "style": 0.12,
+      "speed": 0.94,
+      "use_speaker_boost": true
+    },
+    "source": "ElevenLabs HTTPS TTS; exact unmodified MP3 cache"
+  },
+  {
+    "cue": 3,
+    "request_sha256": "39492c98fb48c3148b7d6e0e72768514d811b63f95f93ba9f942c8912bcc474b",
+    "audio_sha256": "7765be9c0157baae0cae4059da9f6ca32f3d735ea46676174a4bce68df038387",
+    "voice_id": "cjVigY5qzO86Huf0OWal",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.65,
+      "similarity_boost": 0.75,
+      "style": 0.12,
+      "speed": 0.94,
+      "use_speaker_boost": true
+    },
+    "source": "ElevenLabs HTTPS TTS; exact unmodified MP3 cache"
+  },
+  {
+    "cue": 4,
+    "request_sha256": "009570edaf968125391deb3d4faa05c98043a81982d28f5b8433654dbdfd0fb6",
+    "audio_sha256": "3b741b954ca7e21dee4fce25c58e37e232981b931e209e12e57e545d8b0339fc",
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.65,
+      "similarity_boost": 0.75,
+      "style": 0.12,
+      "speed": 0.94,
+      "use_speaker_boost": true
+    },
+    "source": "ElevenLabs HTTPS TTS; exact unmodified MP3 cache"
+  },
+  {
+    "cue": 5,
+    "request_sha256": "0f38650230c02a181b45610f8d0eb3642cd67575a93a6b7d5507fa6989633c1e",
+    "audio_sha256": "8ad46dcfa9b5c8bc41381ccb59e9e2a810d38f80fb8ab232f3fe29a474a75671",
+    "voice_id": "EXAVITQu4vr4xnSDxMaL",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.65,
+      "similarity_boost": 0.75,
+      "style": 0.12,
+      "speed": 0.94,
+      "use_speaker_boost": true
+    },
+    "source": "ElevenLabs HTTPS TTS; exact unmodified MP3 cache"
+  },
+  {
+    "cue": 6,
+    "request_sha256": "d87f0c157e2ac09857141933126b7afbb2a6345b10d6cf6b2923336634e84032",
+    "audio_sha256": "546b2bc2f4f00cee294de45ad2358cdeebd73229ec62018b8420fd1c2b28203e",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.65,
+      "similarity_boost": 0.75,
+      "style": 0.12,
+      "speed": 0.94,
+      "use_speaker_boost": true
+    },
+    "source": "ElevenLabs HTTPS TTS; exact unmodified MP3 cache"
+  },
+  {
+    "cue": 7,
+    "request_sha256": "39bad74c587af10a104784f2b3d4d7029139d846663da542ee7074bbf5649e38",
+    "audio_sha256": "be84d69093f5d8bbe574e2113fb2c1f61b1f64d4493097af3ddcf0e5e37b6334",
+    "voice_id": "nPczCjzI2devNBz1zQrb",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.65,
+      "similarity_boost": 0.75,
+      "style": 0.12,
+      "speed": 0.94,
+      "use_speaker_boost": true
+    },
+    "source": "ElevenLabs HTTPS TTS; exact unmodified MP3 cache"
+  },
+  {
+    "cue": 8,
+    "request_sha256": "bd41b7d6bdc189a33772d462cf5aa305d801d2bb8ca9d622aa8b504357e42340",
+    "audio_sha256": "d100fc2260e2f5d2cada602835f9e6402a311712a81da85aa7bba8479453c98f",
+    "voice_id": "pNInz6obpgDQGcFmaJgB",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.65,
+      "similarity_boost": 0.75,
+      "style": 0.12,
+      "speed": 0.94,
+      "use_speaker_boost": true
+    },
+    "source": "ElevenLabs HTTPS TTS; exact unmodified MP3 cache"
+  }
+]
