@@ -5,6 +5,8 @@
     "AxiomForce.Runtime",
     "AxiomForce.Core",
     "AxiomForce.GodotSpace",
+    "AxiomForce.Editor",
+    "Unity.TextMeshPro",
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner"
   ],

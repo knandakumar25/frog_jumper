@@ -5,7 +5,9 @@
     "AxiomForce.Runtime",
     "AxiomForce.Core",
     "AxiomForce.GodotSpace",
-    "Unity.RenderPipelines.Universal.Runtime"
+    "Unity.RenderPipelines.Universal.Runtime",
+    "Unity.2D.Sprite.Editor",
+    "Unity.TextMeshPro"
   ],
   "includePlatforms": [
     "Editor"
