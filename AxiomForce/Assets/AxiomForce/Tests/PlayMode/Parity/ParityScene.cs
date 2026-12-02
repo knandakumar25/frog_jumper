@@ -48,6 +48,7 @@ namespace AxiomForce.Tests.Parity
         {
             ["p5_smoke"] = () => new SmokeParityScene(),
             ["p5_draw_shapes"] = () => new ShapesParityScene(),
+            ["p5_draw_aa"] = () => new AaParityScene(),
         };
 
         /// <summary>True when a twin exists for <paramref name="jobId"/>.</summary>

@@ -1,0 +1,29 @@
+{
+  "id": "p5_draw_aa",
+  "scene": "res://tools/parity/tests/p5_draw_aa.tscn",
+  "group": "phase5",
+  "mode": "scene",
+  "frames": 4,
+  "screenshots": [
+    0,
+    3
+  ],
+  "seed": 1157,
+  "timeline": "rest",
+  "timeline_steps": [],
+  "masks": [
+    {
+      "x": 0,
+      "w": 2400,
+      "h": 50,
+      "y": 0,
+      "note": "Godot autoload key-hint banner (AXIOM-OS); its Unity twin belongs to Phase 6/7"
+    }
+  ],
+  "ignore_paths": [],
+  "note": "Phase 5b slice 2: anti-aliased lines, arcs and polylines. Known gap: colour rounding of 1 level in feathered pixels (blend rounding between the engines); measured worst 0.2982 percent of pixels at 1920x1080, delta 1.",
+  "frame_limits": {
+    "max_delta": 1,
+    "max_changed_pct": 0.4
+  }
+}

@@ -21,6 +21,7 @@ $jobDir = Join-Path (Split-Path $PSScriptRoot -Parent) 'jobs'
 $tests = @(
     @{ id = 'p5_smoke'; frames = 120; screenshots = @(0, 30, 60, 119); note = 'Phase 5.0: proves the harness (moving, rotating, hiding nodes; filled rectangles).' }
     @{ id = 'p5_draw_shapes'; frames = 4; screenshots = @(0, 3); frame_limits = @{ max_changed_pct = 0.02; max_delta = 255 }; note = 'Phase 5b: static shape primitives (rect, line, circle, arc, polyline, polygon, transform). Known gap: thin (width -1) diagonal lines and the 8-point width -1 arc differ by single pixels (Godot draws GPU lines with the diamond-exit rule, D3D11 draws 1 px quads); measured worst 0.0141 percent at 1600x1200.' }
+    @{ id = 'p5_draw_aa'; frames = 4; screenshots = @(0, 3); frame_limits = @{ max_changed_pct = 0.4; max_delta = 1 }; note = 'Phase 5b slice 2: anti-aliased lines, arcs and polylines. Known gap: colour rounding of 1 level in feathered pixels (blend rounding between the engines); measured worst 0.2982 percent of pixels at 1920x1080, delta 1.' }
 )
 
 foreach ($t in $tests) {

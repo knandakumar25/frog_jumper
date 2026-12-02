@@ -16,9 +16,9 @@
   "masks": [
     {
       "x": 0,
+      "w": 2400,
       "h": 50,
       "y": 0,
-      "w": 2400,
       "note": "Godot autoload key-hint banner (AXIOM-OS); its Unity twin belongs to Phase 6/7"
     }
   ],
