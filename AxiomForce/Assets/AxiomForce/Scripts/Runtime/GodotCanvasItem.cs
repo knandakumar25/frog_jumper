@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using AxiomForce.GodotCompat;
 using AxiomForce.Parity;
 using UnityEngine;
@@ -218,6 +219,19 @@ namespace AxiomForce
             return _material;
         }
 
+        private static readonly Dictionary<string, Texture2D> Registered = new Dictionary<string, Texture2D>();
+
+        /// <summary>
+        /// Registers an already-loaded texture (for example an atlas behind a SpriteFrames asset) under a key the canvas can
+        /// draw with, and returns the key. The key never starts with <c>res://</c>, so it cannot clash with a loaded asset.
+        /// </summary>
+        public static string RegisterTexture(Texture2D texture)
+        {
+            string key = "tex:" + texture.GetEntityId();
+            Registered[key] = texture;
+            return key;
+        }
+
         /// <summary>One shared unlit alpha-blended material per <c>res://</c> texture and filter (textures import bilinear).</summary>
         private static Material TextureMaterial(string resPath, bool nearest)
         {
@@ -231,7 +245,7 @@ namespace AxiomForce
             }
             else shader = Shader.Find("Sprites/Default");
             m = new Material(shader) { name = "GodotCanvasItem " + (nearest ? "nearest " : "") + resPath };
-            m.mainTexture = GodotRes.Load<Texture2D>(resPath);
+            m.mainTexture = Registered.TryGetValue(resPath, out Texture2D? reg) ? reg : GodotRes.Load<Texture2D>(resPath);
             cache[resPath] = m;
             return m;
         }
