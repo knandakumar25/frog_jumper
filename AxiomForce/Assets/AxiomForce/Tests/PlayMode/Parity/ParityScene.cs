@@ -52,6 +52,7 @@ namespace AxiomForce.Tests.Parity
             ["p5_draw_textures"] = () => new TexturesParityScene(),
             ["p5_draw_nodes"] = () => new NodesParityScene(),
             ["p5_draw_animated"] = () => new AnimatedParityScene(),
+            ["p5_draw_texrect"] = () => new TexRectParityScene(),
             ["p5_draw_sprites"] = () => new SpritesParityScene(),
         };
 

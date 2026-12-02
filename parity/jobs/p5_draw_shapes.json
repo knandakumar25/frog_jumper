@@ -13,11 +13,11 @@
   "timeline_steps": [],
   "masks": [
     {
-      "x": 0,
-      "y": 0,
+      "note": "Godot autoload key-hint banner (AXIOM-OS); its Unity twin belongs to Phase 6/7",
       "h": 50,
       "w": 2400,
-      "note": "Godot autoload key-hint banner (AXIOM-OS); its Unity twin belongs to Phase 6/7"
+      "x": 0,
+      "y": 0
     }
   ],
   "ignore_paths": [],
