@@ -14,16 +14,16 @@
   "masks": [
     {
       "y": 0,
+      "note": "Godot autoload key-hint banner (AXIOM-OS); its Unity twin belongs to Phase 6/7",
       "x": 0,
       "h": 50,
-      "w": 2400,
-      "note": "Godot autoload key-hint banner (AXIOM-OS); its Unity twin belongs to Phase 6/7"
+      "w": 2400
     }
   ],
   "ignore_paths": [],
   "note": "Phase 5b slice 9: the two game canvas shaders (dialogue bubble idle and transmitting, scanline vignette overlay) with TIME driven at tick over 60. Scanline and vignette pixels match within 1 level, but 1 level of float rounding is spread across the whole overlay, hence about half the pixels count as changed; the largest differences (delta up to 80) are on sharp sprite edges where the red and blue aberration samples are shifted about 10 px, the known bilinear gap. Measured worst 49.58 percent at 1920x1080, 38.99 at 2400x1080, 34.54 at 1600x1200.",
   "frame_limits": {
-    "max_changed_pct": 52,
-    "max_delta": 80
+    "max_delta": 80,
+    "max_changed_pct": 52
   }
 }

@@ -14,16 +14,16 @@
   "masks": [
     {
       "y": 0,
+      "note": "Godot autoload key-hint banner (AXIOM-OS); its Unity twin belongs to Phase 6/7",
       "x": 0,
       "h": 50,
-      "w": 2400,
-      "note": "Godot autoload key-hint banner (AXIOM-OS); its Unity twin belongs to Phase 6/7"
+      "w": 2400
     }
   ],
   "ignore_paths": [],
   "note": "Phase 5b: static shape primitives (rect, line, circle, arc, polyline, polygon, transform). Known gap: thin (width -1) diagonal lines and the 8-point width -1 arc differ by single pixels (Godot draws GPU lines with the diamond-exit rule, D3D11 draws 1 px quads); measured worst 0.0141 percent at 1600x1200.",
   "frame_limits": {
-    "max_changed_pct": 0.02,
-    "max_delta": 255
+    "max_delta": 255,
+    "max_changed_pct": 0.02
   }
 }

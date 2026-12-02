@@ -14,16 +14,16 @@
   "masks": [
     {
       "y": 0,
+      "note": "Godot autoload key-hint banner (AXIOM-OS); its Unity twin belongs to Phase 6/7",
       "x": 0,
       "h": 50,
-      "w": 2400,
-      "note": "Godot autoload key-hint banner (AXIOM-OS); its Unity twin belongs to Phase 6/7"
+      "w": 2400
     }
   ],
   "ignore_paths": [],
   "note": "Phase 5b slice 8: PointLight2D with the game radial GradientTexture2D (add, sub and mix blend, energy above 1, overlap, rotation and non-uniform scale, offset, hidden light) over opaque, translucent and textured items. Light maths, gradient texture, blend modes, overlap, transform and offset match; the few differing pixels (delta up to 32) are sprite-edge sampling, the known bilinear gap. Measured worst 0.0111 percent of pixels at 1600x1200, 0.0087 percent at 1920x1080.",
   "frame_limits": {
-    "max_changed_pct": 0.05,
-    "max_delta": 40
+    "max_delta": 40,
+    "max_changed_pct": 0.05
   }
 }

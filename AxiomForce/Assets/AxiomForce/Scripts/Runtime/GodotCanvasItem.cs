@@ -279,6 +279,9 @@ namespace AxiomForce
             return key;
         }
 
+        /// <summary>True when a texture key from <see cref="RegisterTexture"/> still refers to a live texture.</summary>
+        public static bool IsRegistered(string key) => Registered.TryGetValue(key, out Texture2D? t) && t != null;
+
         /// <summary>One shared alpha-blended, Godot-lit material per <c>res://</c> texture and filter (textures import bilinear).</summary>
         private static Material TextureMaterial(string resPath, bool nearest)
         {

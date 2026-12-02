@@ -14,16 +14,16 @@
   "masks": [
     {
       "y": 0,
+      "note": "Godot autoload key-hint banner (AXIOM-OS); its Unity twin belongs to Phase 6/7",
       "x": 0,
       "h": 50,
-      "w": 2400,
-      "note": "Godot autoload key-hint banner (AXIOM-OS); its Unity twin belongs to Phase 6/7"
+      "w": 2400
     }
   ],
   "ignore_paths": [],
   "note": "Phase 5b slice 4: Line2D (caps, joints, closed, sharp-limit fallback, round precision) and Polygon2D (convex, concave, offset, rotated, scaled, translucent) nodes. Known gap: colour rounding of 1 level where translucent shapes overlap (blend rounding between the engines); geometry is identical; measured worst 0.3747 percent of pixels at 1920x1080, delta 1.",
   "frame_limits": {
-    "max_changed_pct": 0.5,
-    "max_delta": 1
+    "max_delta": 1,
+    "max_changed_pct": 0.5
   }
 }
