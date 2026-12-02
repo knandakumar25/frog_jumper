@@ -46,12 +46,12 @@ public class GodotSprite2DTests
         Assert.That(dst.width, Is.EqualTo(-64f)); Assert.That(dst.height, Is.EqualTo(-32f));
     }
 
-    /// <summary>The point-sampling shader must load from Resources and compile, or Nearest sites would silently fall back to linear.</summary>
+    /// <summary>The lit canvas shader (point-sampling variant included) must load from Resources and compile, or Nearest sites would silently fall back to linear.</summary>
     [Test]
-    public void NearestShaderLoadsAndIsSupported()
+    public void LitShaderLoadsAndIsSupported()
     {
-        var shader = Resources.Load<Shader>("Shaders/GodotCanvasNearest");
-        Assert.That(shader, Is.Not.Null, "Resources/Shaders/GodotCanvasNearest.shader is missing");
+        var shader = Resources.Load<Shader>("Shaders/GodotCanvasLit");
+        Assert.That(shader, Is.Not.Null, "Resources/Shaders/GodotCanvasLit.shader is missing");
         Assert.That(shader!.isSupported, Is.True, "the shader does not compile for this platform");
     }
 

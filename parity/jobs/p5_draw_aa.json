@@ -13,17 +13,17 @@
   "timeline_steps": [],
   "masks": [
     {
-      "note": "Godot autoload key-hint banner (AXIOM-OS); its Unity twin belongs to Phase 6/7",
+      "y": 0,
+      "x": 0,
       "h": 50,
       "w": 2400,
-      "x": 0,
-      "y": 0
+      "note": "Godot autoload key-hint banner (AXIOM-OS); its Unity twin belongs to Phase 6/7"
     }
   ],
   "ignore_paths": [],
   "note": "Phase 5b slice 2: anti-aliased lines, arcs and polylines. Known gap: colour rounding of 1 level in feathered pixels (blend rounding between the engines); measured worst 0.2982 percent of pixels at 1920x1080, delta 1.",
   "frame_limits": {
-    "max_delta": 1,
-    "max_changed_pct": 0.4
+    "max_changed_pct": 0.4,
+    "max_delta": 1
   }
 }

@@ -49,7 +49,7 @@ namespace AxiomForce
         private static Material? _material;
         private static readonly System.Collections.Generic.Dictionary<string, Material> LinearMaterials = new System.Collections.Generic.Dictionary<string, Material>();
         private static readonly System.Collections.Generic.Dictionary<string, Material> NearestMaterials = new System.Collections.Generic.Dictionary<string, Material>();
-        private static Shader? _nearestShader;
+        private static Shader? _litShader;
         private static readonly int RendererColorId = Shader.PropertyToID("_RendererColor");
 
         private Mesh? _mesh;
@@ -118,8 +118,8 @@ namespace AxiomForce
             if (_hooked) return;
             _hooked = true;
             // A redraw must finish before any camera renders, in either render pipeline.
-            Camera.onPreCull += _ => FlushDirty();
-            UnityEngine.Rendering.RenderPipelineManager.beginCameraRendering += (_, __) => FlushDirty();
+            Camera.onPreCull += c => { FlushDirty(); GodotShaderGlobals.Upload(c); };
+            UnityEngine.Rendering.RenderPipelineManager.beginCameraRendering += (_, c) => { FlushDirty(); GodotShaderGlobals.Upload(c); };
         }
 
         private void OnDisable() => Live.Remove(this);
@@ -183,10 +183,48 @@ namespace AxiomForce
             _mesh.RecalculateBounds();
         }
 
+        private Material? _shaderMaterial;
+
+        /// <summary>
+        /// Godot <c>CanvasItem.material</c> for a <c>ShaderMaterial</c>: a per-item material instance made from the given
+        /// shader (null goes back to the stock lit material). Game code sets uniforms through
+        /// <see cref="GodotShaderGlobals.SetShaderParameter(Material, string, float)"/> on <see cref="ShaderMaterial"/>.
+        /// Every run of the item uses it, with the first textured run's texture as <c>_MainTex</c>; custom-shader items
+        /// are single-texture in the game. Custom shaders are not lit by Godot-style lights.
+        /// </summary>
+        public Shader? CustomShader
+        {
+            set
+            {
+                if (_shaderMaterial != null) DestroyImmediate(_shaderMaterial);
+                _shaderMaterial = value == null ? null : new Material(value) { name = "GodotShaderMaterial " + value.name };
+                _appliedNearest = !EffectiveNearest;   // force a material reassignment on the next style pass
+                _dirty = true;
+            }
+        }
+
+        /// <summary>The per-item material created by <see cref="CustomShader"/>, or null (Godot <c>material</c> as a <c>ShaderMaterial</c>).</summary>
+        public Material? ShaderMaterial => _shaderMaterial;
+
         /// <summary>Picks the flat, linear or point-sampling material for each run.</summary>
         private void AssignMaterials(bool nearest)
         {
             var mats = new Material[_runTextures.Length];
+            if (_shaderMaterial != null)
+            {
+                for (int r = 0; r < mats.Length; r++) mats[r] = _shaderMaterial;
+                var rend = GetComponent<MeshRenderer>();
+                rend.sharedMaterials = mats;
+                _block ??= new MaterialPropertyBlock();
+                rend.GetPropertyBlock(_block);
+                string? first = System.Array.Find(_runTextures, t => t != null);
+                if (first != null)
+                    _block.SetTexture("_MainTex", Registered.TryGetValue(first, out Texture2D? reg) ? reg : GodotRes.Load<Texture2D>(first));
+                rend.SetPropertyBlock(_block);
+                _appliedNearest = nearest;
+                _appliedModulate = new Color(-1f, -1f, -1f, -1f);   // re-send the colour to the new block state
+                return;
+            }
             for (int r = 0; r < mats.Length; r++)
                 mats[r] = _runTextures[r] == null ? SharedMaterial() : TextureMaterial(_runTextures[r]!, nearest);
             GetComponent<MeshRenderer>().sharedMaterials = mats;
@@ -213,9 +251,18 @@ namespace AxiomForce
             r.SetPropertyBlock(_block);
         }
 
+        /// <summary>The lit canvas shader (<c>GodotCanvasLit</c>), loaded from Resources so builds include it; null only if the file is missing.</summary>
+        private static Shader LitShader()
+        {
+            _litShader ??= Resources.Load<Shader>("Shaders/GodotCanvasLit");
+            if (_litShader == null) throw new System.InvalidOperationException("Resources/Shaders/GodotCanvasLit.shader is missing");
+            return _litShader;
+        }
+
+        /// <summary>The shared material for untextured runs (flat colour and vertex colour), lit by Godot-style lights.</summary>
         private static Material SharedMaterial()
         {
-            if (_material == null) _material = new Material(Shader.Find("Sprites/Default")) { name = "GodotCanvasItem" };
+            if (_material == null) _material = new Material(LitShader()) { name = "GodotCanvasItem" };
             return _material;
         }
 
@@ -232,19 +279,13 @@ namespace AxiomForce
             return key;
         }
 
-        /// <summary>One shared unlit alpha-blended material per <c>res://</c> texture and filter (textures import bilinear).</summary>
+        /// <summary>One shared alpha-blended, Godot-lit material per <c>res://</c> texture and filter (textures import bilinear).</summary>
         private static Material TextureMaterial(string resPath, bool nearest)
         {
             var cache = nearest ? NearestMaterials : LinearMaterials;
             if (cache.TryGetValue(resPath, out Material? m) && m != null) return m;
-            Shader shader;
-            if (nearest)
-            {
-                _nearestShader ??= Resources.Load<Shader>("Shaders/GodotCanvasNearest");
-                shader = _nearestShader != null ? _nearestShader : Shader.Find("Sprites/Default");
-            }
-            else shader = Shader.Find("Sprites/Default");
-            m = new Material(shader) { name = "GodotCanvasItem " + (nearest ? "nearest " : "") + resPath };
+            m = new Material(LitShader()) { name = "GodotCanvasItem " + (nearest ? "nearest " : "") + resPath };
+            if (nearest) m.EnableKeyword("_NEAREST");   // the point-sampling variant of the lit shader
             m.mainTexture = Registered.TryGetValue(resPath, out Texture2D? reg) ? reg : GodotRes.Load<Texture2D>(resPath);
             cache[resPath] = m;
             return m;
