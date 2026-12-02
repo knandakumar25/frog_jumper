@@ -1,0 +1,66 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace AxiomForce.Tests.Parity
+{
+    /// <summary>An event the scene wants in <c>events.jsonl</c> (sound, pause, ...): a type plus key/value fields; the runner adds the tick.</summary>
+    public sealed class ParityEvent
+    {
+        /// <summary>Event type, for example <c>audio_start</c>, <c>pause</c> or <c>input</c>.</summary>
+        public string Type = "";
+
+        /// <summary>Fields written after the type; values are bool, int, float or string.</summary>
+        public readonly SortedDictionary<string, object> Fields = new(StringComparer.Ordinal);
+    }
+
+    /// <summary>
+    /// The Unity twin of one Godot parity test scene (<c>parity/godot/tests/&lt;id&gt;.tscn</c>). The runner builds it,
+    /// calls <see cref="Tick"/> once per 1/60 s tick, and reads its tracked nodes and events.
+    /// </summary>
+    /// <remarks>
+    /// The twin must do the same thing as the Godot scene as a function of the tick number, so both engines
+    /// compute the same values. Tracked nodes are the scene's <see cref="IParityTrackable"/> components in
+    /// depth-first order (sibling order = Godot's child order), which is the order Godot's recorder writes them.
+    /// </remarks>
+    public interface IParityScene
+    {
+        /// <summary>The root GameObject; destroyed when the run ends.</summary>
+        GameObject Root { get; }
+
+        /// <summary>The camera whose view is recorded (the twin of the scene's current <c>Camera2D</c>). The runner sets its size and render target.</summary>
+        Camera Camera { get; }
+
+        /// <summary>Runs the scene's per-tick logic for tick <paramref name="tick"/> (Godot's <c>_physics_process</c>); called after the tick's input steps.</summary>
+        void Tick(int tick);
+
+        /// <summary>Delivers one input step (press or release of a Godot input action) before the tick runs.</summary>
+        void Input(string action, bool pressed, float strength);
+
+        /// <summary>Returns and clears the events produced since the last call.</summary>
+        IReadOnlyList<ParityEvent> DrainEvents();
+    }
+
+    /// <summary>Maps a job id to the factory that builds its Unity twin.</summary>
+    public static class ParitySceneRegistry
+    {
+        private static readonly Dictionary<string, Func<IParityScene>> Factories = new()
+        {
+            ["p5_smoke"] = () => new SmokeParityScene(),
+        };
+
+        /// <summary>True when a twin exists for <paramref name="jobId"/>.</summary>
+        public static bool Has(string jobId) => Factories.ContainsKey(jobId);
+
+        /// <summary>The job ids that have a twin, sorted.</summary>
+        public static IReadOnlyList<string> Ids()
+        {
+            var ids = new List<string>(Factories.Keys);
+            ids.Sort(StringComparer.Ordinal);
+            return ids;
+        }
+
+        /// <summary>Builds the twin for <paramref name="jobId"/>.</summary>
+        public static IParityScene Create(string jobId) => Factories[jobId]();
+    }
+}

@@ -1,0 +1,43 @@
+<#
+.SYNOPSIS
+  Phase 5: writes the parity job files for the behaviour-layer test scenes (parity/jobs/p5_*.json).
+
+.DESCRIPTION
+  The 80 jobs written by Write-ParityJobs.ps1 record whole game scenes (Phases 8 to 14). Phase 5
+  proves small pieces (tweens, drawing, physics, ...) with purpose-built scenes that live in
+  parity/godot/tests/ (Godot) and Tests/PlayMode/Parity (Unity twins). This script writes one job
+  per test scene. It only creates or overwrites p5_*.json files; it never touches other jobs.
+
+  Each job names a Godot scene under res://tools/parity/tests/, which Invoke-GodotCapture.ps1 copies
+  into the Godot project while it records. Add a row to $tests when a sub-phase adds a scene.
+
+.EXAMPLE
+  pwsh parity/tools/Write-Phase5Jobs.ps1
+#>
+$ErrorActionPreference = 'Stop'
+$jobDir = Join-Path (Split-Path $PSScriptRoot -Parent) 'jobs'
+
+# One row per test scene: id (also the scene file name), frames to record, screenshot frames.
+$tests = @(
+    @{ id = 'p5_smoke'; frames = 120; screenshots = @(0, 30, 60, 119); note = 'Phase 5.0: proves the harness (moving, rotating, hiding nodes; filled rectangles).' }
+)
+
+foreach ($t in $tests) {
+    $job = [ordered]@{
+        id             = $t.id
+        scene          = "res://tools/parity/tests/$($t.id).tscn"
+        group          = 'phase5'
+        mode           = 'scene'
+        frames         = $t.frames
+        screenshots    = $t.screenshots
+        seed           = 1157
+        timeline       = 'rest'
+        timeline_steps = @()
+        masks          = @(@{ x = 0; y = 0; w = 1920; h = 50; sizes = @('1920x1080'); note = 'Godot autoload key-hint banner (AXIOM-OS); its Unity twin belongs to Phase 6/7' })
+        ignore_paths   = @()
+        note           = $t.note
+    }
+    $path = Join-Path $jobDir "$($t.id).json"
+    $job | ConvertTo-Json -Depth 5 | Set-Content $path -Encoding utf8
+    Write-Host "wrote $path"
+}

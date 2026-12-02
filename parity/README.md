@@ -59,3 +59,7 @@ Python is not on PATH on this machine, so the script runs the tools through `uv 
 - Godot 4.7.2 .NET (console build path in `Invoke-GodotCapture.ps1`).
 - The C# assembly built (`dotnet build AxiomForce.csproj` in `frog_jumper`).
 - `uv`.
+
+## Phase 5 test harness
+
+`Write-Phase5Jobs.ps1` writes the Phase 5 jobs; Unity runs them with the PlayMode `ParityRunTests`. See `docs/PHASE5_NOTES.md`.

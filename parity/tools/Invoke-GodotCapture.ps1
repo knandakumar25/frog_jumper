@@ -9,6 +9,7 @@ trace.jsonl, events.jsonl, frames/*.png and meta.json under
 
 The recorder is copied into the reference project only for the duration of the run:
   frog_jumper/tools/parity/   ParityRecorder.gd, ParityStage.gd, ParityBlank.tscn
+  frog_jumper/tools/parity/tests/   the Phase 5 test scenes from parity/godot/tests (when that folder exists)
   frog_jumper/override.cfg    adds the autoload and a separate user data folder
 Both are removed in a finally block, even when a run fails or is interrupted with Ctrl+C.
 The script refuses to start if either path already exists and was not left by this script
@@ -41,12 +42,19 @@ param(
     # Keep folders that already hold a successful recording (resume an interrupted pass).
     [switch]$SkipExisting,
     [string]$GodotExe = 'C:\Users\karthiknk21\Desktop\Godot_v4.7.2-stable_mono_win64\Godot_v4.7.2-stable_mono_win64_console.exe',
-    [string]$Reference = 'D:\Projects\Axiom Force\frog_jumper'
+    # The Godot reference checkout: the frog_jumper folder next to axiom_force_unity.
+    [string]$Reference = (Join-Path $PSScriptRoot '..\..\..\frog_jumper')
 )
 
 $ErrorActionPreference = 'Stop'
 $parity = Split-Path $PSScriptRoot -Parent
 if (-not $OutRoot) { $OutRoot = Join-Path $parity 'goldens\godot' }
+# Godot changes into the project folder when it starts, so a relative output path would be
+# resolved there and the recording would be written inside the reference project. Make every
+# path absolute, relative to the caller's current folder, before Godot sees it.
+if (-not [IO.Path]::IsPathRooted($OutRoot)) { $OutRoot = Join-Path (Get-Location).Path $OutRoot }
+$OutRoot = [IO.Path]::GetFullPath($OutRoot)
+$Reference = [IO.Path]::GetFullPath($Reference)
 $recorderSrc = Join-Path $parity 'godot\recorder'
 $jobDir = Join-Path $parity 'jobs'
 $installDir = Join-Path $Reference 'tools\parity'
@@ -86,6 +94,14 @@ try {
     Set-Content $marker 'Temporary parity recorder files; removed by Invoke-GodotCapture.ps1.'
     Copy-Item (Join-Path $recorderSrc 'ParityRecorder.gd'), (Join-Path $recorderSrc 'ParityStage.gd'), (Join-Path $recorderSrc 'ParityBlank.tscn') $installDir -Force
     Copy-Item (Join-Path $recorderSrc 'override.cfg.template') $overrideCfg -Force
+    # Phase 5 test scenes (res://tools/parity/tests/...). They sit inside $installDir, so the
+    # finally block below removes them with the recorder.
+    $testsSrc = Join-Path $parity 'godot\tests'
+    if (Test-Path $testsSrc) {
+        $testsDst = Join-Path $installDir 'tests'
+        New-Item -ItemType Directory $testsDst -Force | Out-Null
+        Copy-Item (Join-Path $testsSrc '*') $testsDst -Recurse -Force
+    }
 
     foreach ($jf in $jobFiles) {
         $job = Get-Content $jf.FullName -Raw | ConvertFrom-Json

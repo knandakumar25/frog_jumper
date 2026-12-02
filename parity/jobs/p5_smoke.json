@@ -1,0 +1,30 @@
+{
+  "id": "p5_smoke",
+  "scene": "res://tools/parity/tests/p5_smoke.tscn",
+  "group": "phase5",
+  "mode": "scene",
+  "frames": 120,
+  "screenshots": [
+    0,
+    30,
+    60,
+    119
+  ],
+  "seed": 1157,
+  "timeline": "rest",
+  "timeline_steps": [],
+  "masks": [
+    {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "sizes": [
+        "1920x1080"
+      ],
+      "h": 50,
+      "note": "Godot autoload key-hint banner (AXIOM-OS); its Unity twin belongs to Phase 6/7"
+    }
+  ],
+  "ignore_paths": [],
+  "note": "Phase 5.0: proves the harness (moving, rotating, hiding nodes; filled rectangles)."
+}
