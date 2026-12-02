@@ -19,8 +19,13 @@ namespace AxiomForce.GodotCompat
         /// <summary>Alpha, 0 to 255.</summary>
         public readonly byte A;
 
+        /// <summary>Texture U, 0 to 1 across the texture (unused for untextured shapes).</summary>
+        public readonly float U;
+        /// <summary>Texture V, 0 at the top of the image (Godot convention).</summary>
+        public readonly float Tv;
+
         /// <summary>Creates a vertex.</summary>
-        public CanvasVertex(float x, float y, byte r, byte g, byte b, byte a) { X = x; Y = y; R = r; G = g; B = b; A = a; }
+        public CanvasVertex(float x, float y, byte r, byte g, byte b, byte a, float u = 0f, float v = 0f) { X = x; Y = y; R = r; G = g; B = b; A = a; U = u; Tv = v; }
     }
 
     /// <summary>An 8-bit RGBA colour in Godot's non-linear (sRGB) space, as <c>Color8</c> makes it.</summary>
@@ -70,7 +75,12 @@ namespace AxiomForce.GodotCompat
             public int Start;
             /// <summary>Number of indices.</summary>
             public int Count;
+            /// <summary>The <c>res://</c> path of the texture this run samples, or null for flat colour.</summary>
+            public string? Texture;
         }
+
+        /// <summary>The texture new triangles are drawn with (null = none). Set by the canvas around textured draws.</summary>
+        public string? CurrentTexture;
 
         /// <summary>Adds a vertex and returns its index.</summary>
         public int AddVertex(CanvasVertex v) { Vertices.Add(v); return Vertices.Count - 1; }
@@ -93,11 +103,11 @@ namespace AxiomForce.GodotCompat
 
         private void Extend(bool lines)
         {
-            if (Runs.Count > 0 && Runs[Runs.Count - 1].IsLines == lines) return;
-            Runs.Add(new IndexRun { IsLines = lines, Start = lines ? Lines.Count : Triangles.Count, Count = 0 });
+            if (Runs.Count > 0 && Runs[Runs.Count - 1].IsLines == lines && Runs[Runs.Count - 1].Texture == CurrentTexture) return;
+            Runs.Add(new IndexRun { IsLines = lines, Start = lines ? Lines.Count : Triangles.Count, Count = 0, Texture = CurrentTexture });
         }
 
         /// <summary>Clears everything for a redraw.</summary>
-        public void Clear() { Vertices.Clear(); Triangles.Clear(); Lines.Clear(); Runs.Clear(); }
+        public void Clear() { CurrentTexture = null; Vertices.Clear(); Triangles.Clear(); Lines.Clear(); Runs.Clear(); }
     }
 }

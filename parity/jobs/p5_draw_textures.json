@@ -1,0 +1,29 @@
+{
+  "id": "p5_draw_textures",
+  "scene": "res://tools/parity/tests/p5_draw_textures.tscn",
+  "group": "phase5",
+  "mode": "scene",
+  "frames": 4,
+  "screenshots": [
+    0,
+    3
+  ],
+  "seed": 1157,
+  "timeline": "rest",
+  "timeline_steps": [],
+  "masks": [
+    {
+      "y": 0,
+      "w": 2400,
+      "note": "Godot autoload key-hint banner (AXIOM-OS); its Unity twin belongs to Phase 6/7",
+      "h": 50,
+      "x": 0
+    }
+  ],
+  "ignore_paths": [],
+  "note": "Phase 5b slice 3: draw_texture_rect and draw_texture_rect_region with modulate, a scale transform and mirrored rectangles. Known gap: bilinear sampling of scaled and downscaled pixel art differs on sharp edges (no sub-pixel shift: best fit is exactly 0, mean difference 0.0135); measured worst 2.4171 percent of pixels at 1920x1080, 1.979 percent and delta 44 at 1600x1200. 1:1 draws are identical.",
+  "frame_limits": {
+    "max_delta": 48,
+    "max_changed_pct": 2.6
+  }
+}

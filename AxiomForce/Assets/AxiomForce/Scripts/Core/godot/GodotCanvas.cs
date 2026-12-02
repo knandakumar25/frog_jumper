@@ -83,6 +83,47 @@ namespace AxiomForce.GodotCompat
         private int V(float x, float y, CanvasColor col)
             => Mesh.AddVertex(new CanvasVertex(_a * x + _c * y + _tx, _b * x + _d * y + _ty, col.R, col.G, col.B, col.A));
 
+        private int VT(float x, float y, float u, float v, CanvasColor col)
+            => Mesh.AddVertex(new CanvasVertex(_a * x + _c * y + _tx, _b * x + _d * y + _ty, col.R, col.G, col.B, col.A, u, v));
+
+        /// <summary>
+        /// Godot <c>draw_texture_rect(texture, rect, false, modulate)</c>: the whole texture stretched over the rectangle.
+        /// A negative width or height mirrors the image and keeps the rectangle's position, as in Godot.
+        /// </summary>
+        public void DrawTextureRect(string texture, float x, float y, float w, float h, CanvasColor modulate)
+            => DrawTextureRectRegion(texture, x, y, w, h, 0f, 0f, 1f, 1f, modulate);
+
+        /// <summary>
+        /// Godot <c>draw_texture_rect_region</c>: the source region (as 0..1 fractions of the texture, so
+        /// <c>region / textureSize</c>) stretched over the destination rectangle.
+        /// </summary>
+        public void DrawTextureRectRegion(string texture, float x, float y, float w, float h, float u0, float v0, float u1, float v1, CanvasColor modulate)
+        {
+            // Measured against Godot 4.7.2 (p5_draw_textures): a negative size flips the image but keeps the
+            // rectangle's position, so the rectangle covers [x, x + |w|], not [x + w, x].
+            if (w < 0) { w = -w; (u0, u1) = (u1, u0); }
+            if (h < 0) { h = -h; (v0, v1) = (v1, v0); }
+            string? prev = Mesh.CurrentTexture;
+            Mesh.CurrentTexture = texture;
+            Quad(VT(x, y, u0, v0, modulate), VT(x + w, y, u1, v0, modulate), VT(x + w, y + h, u1, v1, modulate), VT(x, y + h, u0, v1, modulate));
+            Mesh.CurrentTexture = prev;
+        }
+
+        /// <summary>
+        /// A Godot <c>Line2D</c> node's mesh: the points joined and capped by <see cref="GodotLine2DBuilder"/>, drawn in one
+        /// colour. Not anti-aliased (the node's <c>antialiased</c> is off by default and the game never turns it on).
+        /// </summary>
+        public void DrawLine2D(float[] xy, CanvasColor color, GodotLine2DBuilder builder)
+        {
+            builder.Build(xy);
+            float[] v = builder.VertexXy;
+            int[] idx = builder.Indices;
+            if (idx.Length == 0) return;
+            var map = new int[v.Length / 2];
+            for (int i = 0; i < map.Length; i++) map[i] = V(v[i * 2], v[i * 2 + 1], color);
+            for (int i = 0; i + 2 < idx.Length; i += 3) Mesh.AddTriangle(map[idx[i]], map[idx[i + 1]], map[idx[i + 2]]);
+        }
+
         private static CanvasColor Transparent(CanvasColor c) => new CanvasColor(c.R, c.G, c.B, 0);
 
         /// <summary>Godot renders a 4-point primitive as two triangles: (0, 1, 2) and (0, 2, 3).</summary>

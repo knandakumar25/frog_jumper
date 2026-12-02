@@ -75,6 +75,46 @@ public class GodotCanvasTests
         Assert.That(minX, Is.EqualTo(-2f).Within(1e-4)); Assert.That(minY, Is.EqualTo(-2f).Within(1e-4));
     }
 
+    /// <summary>A whole-texture draw covers the rectangle with UV 0..1 and tags its run with the texture path.</summary>
+    [Test]
+    public void TextureRectMapsWholeTexture()
+    {
+        var c = new GodotCanvas();
+        c.DrawTextureRect("res://a.png", 10, 20, 30, 40, Red);
+        Assert.That(c.Mesh.Vertices.Count, Is.EqualTo(4));
+        Assert.That(c.Mesh.Vertices[0].U, Is.EqualTo(0f)); Assert.That(c.Mesh.Vertices[0].Tv, Is.EqualTo(0f));
+        Assert.That(c.Mesh.Vertices[2].U, Is.EqualTo(1f)); Assert.That(c.Mesh.Vertices[2].Tv, Is.EqualTo(1f));
+        Assert.That(c.Mesh.Runs[0].Texture, Is.EqualTo("res://a.png"));
+        Assert.That(c.Mesh.CurrentTexture, Is.Null);
+    }
+
+    /// <summary>Godot 4.7.2 keeps the rectangle's position for a negative size and only flips the image (measured by p5_draw_textures).</summary>
+    [Test]
+    public void NegativeTextureRectKeepsPositionAndFlipsUv()
+    {
+        var c = new GodotCanvas();
+        c.DrawTextureRect("res://a.png", 100, 50, -30, -40, Red);
+        Assert.That(c.Mesh.Vertices[0].X, Is.EqualTo(100)); Assert.That(c.Mesh.Vertices[0].Y, Is.EqualTo(50));
+        Assert.That(c.Mesh.Vertices[2].X, Is.EqualTo(130)); Assert.That(c.Mesh.Vertices[2].Y, Is.EqualTo(90));
+        Assert.That(c.Mesh.Vertices[0].U, Is.EqualTo(1f)); Assert.That(c.Mesh.Vertices[0].Tv, Is.EqualTo(1f));
+        Assert.That(c.Mesh.Vertices[2].U, Is.EqualTo(0f)); Assert.That(c.Mesh.Vertices[2].Tv, Is.EqualTo(0f));
+    }
+
+    /// <summary>Different textures, or a texture and a flat shape, land in separate runs so each gets its own material.</summary>
+    [Test]
+    public void TextureChangeStartsANewRun()
+    {
+        var c = new GodotCanvas();
+        c.DrawRect(0, 0, 5, 5, Red);
+        c.DrawTextureRect("res://a.png", 0, 0, 5, 5, Red);
+        c.DrawTextureRect("res://b.png", 0, 0, 5, 5, Red);
+        c.DrawTextureRect("res://b.png", 9, 0, 5, 5, Red);
+        Assert.That(c.Mesh.Runs.Count, Is.EqualTo(3));
+        Assert.That(c.Mesh.Runs[0].Texture, Is.Null);
+        Assert.That(c.Mesh.Runs[2].Texture, Is.EqualTo("res://b.png"));
+        Assert.That(c.Mesh.Runs[2].Count, Is.EqualTo(12));
+    }
+
     /// <summary>Concave polygons triangulate; a self-intersecting one returns null, so Godot-style, nothing is drawn.</summary>
     [Test]
     public void TriangulatorHandlesConcaveAndRejectsBowTies()
