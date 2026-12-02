@@ -19,3 +19,17 @@
 - **Facts found:** Godot's enum order is Linear, Sine, Quint, Quart, Quad, Expo, Elastic, **Cubic**, **Circ**, Bounce, Back, Spring. Expo carries 0.001 / 1.001 correction terms. Godot evaluates the curves in 32-bit float, so the port rounds inputs and result to float.
 - **Not compared against a live Godot tween yet:** the step logic (chain, parallel, loops) follows `tween.cpp` and is unit-tested, but no Godot-recorded multi-step tween trace exists. Add one in 5b when a drawn test scene can carry it.
 - **Left in 5a's plan, handled by mapping rather than code:** `AddChild`/`QueueFree` are Unity's hierarchy and `Destroy`; signals are C# events. Tween property paths (`modulate:a`, `scale`) become getter/setter lambdas at the call site.
+
+## 5b slice 1: shape drawing (done 2026-12-01, not committed)
+
+- **Code:** `Scripts/Core/godot/GodotCanvasMesh.cs` and `GodotCanvas.cs` (rect, outline, line, circle, arc, polyline, colored polygon, per-vertex polygon, `draw_set_transform`, ear-clipping triangulator); `Scripts/Runtime/GodotCanvasItem.cs` (records through a `GodotCanvas`, shows one mesh, rebuilds before any camera renders in either render pipeline). Tests: `GodotCanvasTests` (7).
+- **Gate:** Godot scene `parity/godot/tests/p5_draw_shapes.tscn`, Unity twin `ShapesParityScene`, job `p5_draw_shapes`. Result: 1920x1080 worst 0.0024% of pixels, 2400x1080 0.0019%, 1600x1200 0.0141%; trace and events equal. The job carries a measured limit (`max_changed_pct` 0.02) for the one known gap below.
+- **Facts found about Godot 4.7:**
+  - Circles are 64-point fans; arcs are polylines with `i / (count - 1)` spacing; `draw_set_transform` scales, then rotates, then moves.
+  - Wide lines are quads centred on the segment. Polylines use a true mitre (full width kept at corners) and a polyline whose last point equals its first is joined at the seam, which is how an unfilled `draw_rect` gets square corners.
+  - Width -1 lines are one pixel wide.
+  - A polygon Godot cannot triangulate (self-intersecting) draws nothing; the port does the same.
+- **Harness fix (important for every later screenshot):** Unity renders into a texture upside down relative to the screen, which flips which pixel wins when an edge passes exactly through a pixel centre. `ParityRunner.SaveFrame` now renders with a mirrored projection and flips the saved image back. That removed every tie mismatch (45-degree edges, half-pixel rectangles, odd-width lines) with no change to game code. A vertex nudge was tried first and rejected.
+- **Known gap:** thin (width -1) diagonal lines. Godot draws them as GPU lines (one pixel per step, diamond-exit rule); D3D11 draws a 1 px wide quad, so a few pixels per diagonal differ (and the 8-point width -1 arc). The port draws them as 1 px quads; horizontal and vertical ones match exactly. A software line rasterizer is not possible in screen space at 1600x1200 (Godot rasterizes in screen pixels), so this stays a documented limit unless a later scene shows it matters.
+- **Correction to an earlier claim:** the game does pass `antialiased = true` in about 42 draw calls, so anti-aliasing must be ported (next slice).
+- **Left in 5b:** anti-aliased lines, circles and arcs; `draw_string` (fonts); `draw_texture_rect` and `draw_texture_rect_region` (and the point-sampling material for Nearest sites); `Line2D` and `Polygon2D` nodes; lights and the two shaders. Each needs a Godot scene and a twin, like this slice.

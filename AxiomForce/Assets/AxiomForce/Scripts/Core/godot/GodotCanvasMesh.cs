@@ -1,0 +1,103 @@
+using System;
+using System.Collections.Generic;
+
+namespace AxiomForce.GodotCompat
+{
+    /// <summary>One canvas vertex: a position in Godot pixels (origin top left, Y down) and an 8-bit RGBA colour.</summary>
+    public readonly struct CanvasVertex
+    {
+        /// <summary>X in Godot pixels.</summary>
+        public readonly float X;
+        /// <summary>Y in Godot pixels (down is positive).</summary>
+        public readonly float Y;
+        /// <summary>Red, 0 to 255.</summary>
+        public readonly byte R;
+        /// <summary>Green, 0 to 255.</summary>
+        public readonly byte G;
+        /// <summary>Blue, 0 to 255.</summary>
+        public readonly byte B;
+        /// <summary>Alpha, 0 to 255.</summary>
+        public readonly byte A;
+
+        /// <summary>Creates a vertex.</summary>
+        public CanvasVertex(float x, float y, byte r, byte g, byte b, byte a) { X = x; Y = y; R = r; G = g; B = b; A = a; }
+    }
+
+    /// <summary>An 8-bit RGBA colour in Godot's non-linear (sRGB) space, as <c>Color8</c> makes it.</summary>
+    public readonly struct CanvasColor
+    {
+        /// <summary>Red, 0 to 255.</summary>
+        public readonly byte R;
+        /// <summary>Green, 0 to 255.</summary>
+        public readonly byte G;
+        /// <summary>Blue, 0 to 255.</summary>
+        public readonly byte B;
+        /// <summary>Alpha, 0 to 255.</summary>
+        public readonly byte A;
+
+        /// <summary>Creates a colour from 8-bit channels.</summary>
+        public CanvasColor(byte r, byte g, byte b, byte a = 255) { R = r; G = g; B = b; A = a; }
+    }
+
+    /// <summary>
+    /// Triangles and lines produced by the canvas drawing functions, ready for a renderer. Engine-free:
+    /// the Unity side only copies these vertices and indices into a <c>Mesh</c>.
+    /// </summary>
+    /// <remarks>Phase 5b. <see cref="Triangles"/> and <see cref="Lines"/> index into <see cref="Vertices"/>.</remarks>
+    public sealed class GodotCanvasMesh
+    {
+        /// <summary>All vertices, already transformed by the transform that was current when they were added.</summary>
+        public readonly List<CanvasVertex> Vertices = new List<CanvasVertex>();
+
+        /// <summary>Triangle list indices, three per triangle.</summary>
+        public readonly List<int> Triangles = new List<int>();
+
+        /// <summary>Line list indices, two per 1 px line.</summary>
+        public readonly List<int> Lines = new List<int>();
+
+        /// <summary>
+        /// Draw order: consecutive index ranges, each all triangles or all lines. A renderer draws the runs in this
+        /// order so overlapping shapes blend as they do in Godot (command order).
+        /// </summary>
+        public readonly List<IndexRun> Runs = new List<IndexRun>();
+
+        /// <summary>A range of <see cref="Triangles"/> or <see cref="Lines"/> that is drawn as one unit.</summary>
+        public struct IndexRun
+        {
+            /// <summary>True for a line run (indexes <see cref="Lines"/>), false for a triangle run.</summary>
+            public bool IsLines;
+            /// <summary>First index in the matching list.</summary>
+            public int Start;
+            /// <summary>Number of indices.</summary>
+            public int Count;
+        }
+
+        /// <summary>Adds a vertex and returns its index.</summary>
+        public int AddVertex(CanvasVertex v) { Vertices.Add(v); return Vertices.Count - 1; }
+
+        /// <summary>Appends one triangle to the current triangle run (or starts one).</summary>
+        public void AddTriangle(int a, int b, int c)
+        {
+            Extend(false);
+            Triangles.Add(a); Triangles.Add(b); Triangles.Add(c);
+            IndexRun r = Runs[Runs.Count - 1]; r.Count += 3; Runs[Runs.Count - 1] = r;
+        }
+
+        /// <summary>Appends one 1 px line to the current line run (or starts one).</summary>
+        public void AddLine(int a, int b)
+        {
+            Extend(true);
+            Lines.Add(a); Lines.Add(b);
+            IndexRun r = Runs[Runs.Count - 1]; r.Count += 2; Runs[Runs.Count - 1] = r;
+        }
+
+        private void Extend(bool lines)
+        {
+            if (Runs.Count > 0 && Runs[Runs.Count - 1].IsLines == lines) return;
+            Runs.Add(new IndexRun { IsLines = lines, Start = lines ? Lines.Count : Triangles.Count, Count = 0 });
+        }
+
+        /// <summary>Clears everything for a redraw.</summary>
+        public void Clear() { Vertices.Clear(); Triangles.Clear(); Lines.Clear(); Runs.Clear(); }
+    }
+}

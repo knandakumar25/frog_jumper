@@ -47,6 +47,7 @@ namespace AxiomForce.Tests.Parity
         private static readonly Dictionary<string, Func<IParityScene>> Factories = new()
         {
             ["p5_smoke"] = () => new SmokeParityScene(),
+            ["p5_draw_shapes"] = () => new ShapesParityScene(),
         };
 
         /// <summary>True when a twin exists for <paramref name="jobId"/>.</summary>

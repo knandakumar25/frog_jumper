@@ -127,15 +127,34 @@ namespace AxiomForce.Tests.Parity
         /// <summary>Renders the camera into the render texture and saves it as a PNG.</summary>
         private static void SaveFrame(Camera cam, RenderTexture rt, string path)
         {
+            // Unity draws into a render texture upside down relative to the screen, which flips which pixel wins when an
+            // edge passes exactly through a pixel centre (Godot, and Unity on screen, give it to the top and left edges).
+            // Rendering with a mirrored projection and flipping the saved image back reproduces the screen's rule.
+            cam.ResetProjectionMatrix();
+            cam.projectionMatrix = cam.projectionMatrix * Matrix4x4.Scale(new Vector3(1f, -1f, 1f));
             cam.Render();
             var previous = RenderTexture.active;
             RenderTexture.active = rt;
             var tex = new Texture2D(rt.width, rt.height, TextureFormat.RGBA32, false);
             tex.ReadPixels(new Rect(0, 0, rt.width, rt.height), 0, 0);
+            FlipVertically(tex);
             tex.Apply();
             File.WriteAllBytes(path, tex.EncodeToPNG());
             Object.DestroyImmediate(tex);
             RenderTexture.active = previous;
+        }
+
+        /// <summary>Reverses the row order of <paramref name="tex"/> in place.</summary>
+        private static void FlipVertically(Texture2D tex)
+        {
+            Color32[] px = tex.GetPixels32();
+            int w = tex.width, h = tex.height;
+            for (int y = 0; y < h / 2; y++)
+                for (int x = 0; x < w; x++)
+                {
+                    Color32 t = px[y * w + x]; px[y * w + x] = px[(h - 1 - y) * w + x]; px[(h - 1 - y) * w + x] = t;
+                }
+            tex.SetPixels32(px);
         }
 
         /// <summary>Every <see cref="IParityTrackable"/> under <paramref name="root"/>, depth first in sibling order (Godot's child order), including inactive objects.</summary>
