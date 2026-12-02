@@ -36,8 +36,8 @@ namespace AxiomForce.Editor
             (10, "GodotL3_Iso"),
         };
 
-        /// <summary>Sorting layers in draw order: the Godot -10 backdrop, Unity's Default, then the Godot world layer.</summary>
-        public static readonly string[] SortingLayers = { "Backdrop", "Default", "World" };
+        /// <summary>Sorting layers in draw order: negative Godot CanvasLayers, Unity's Default and the Godot world layer, then Godot CanvasLayers 0 and above (<c>GodotCanvasLayer</c>).</summary>
+        public static readonly string[] SortingLayers = { "Backdrop", "Default", "World", "Screen" };
 
         /// <summary>Applies every setting and saves the assets.</summary>
         public static void Apply()

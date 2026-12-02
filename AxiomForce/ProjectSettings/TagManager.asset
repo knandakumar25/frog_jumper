@@ -47,5 +47,9 @@ TagManager:
   - name: World
     uniqueID: 3714116915
     locked: 0
+  - name: Screen
+    uniqueID: 2614674993
+    locked: 0
   m_RenderingLayers:
   - Default
+  m_MigratedRenderPipelines: []

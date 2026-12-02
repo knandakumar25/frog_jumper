@@ -55,4 +55,42 @@ public class GodotGlyphRasterizerTests
         for (int x = 0; x < b.Width / 3; x++) left = System.Math.Max(left, b.Alpha[row + x]);
         Assert.That(left, Is.GreaterThan(200));
     }
+
+    /// <summary>Phase 5b slice 11 part 2: a space has no stroke either, and a zero radius draws nothing.</summary>
+    [Test]
+    public void StrokeOfSpaceIsEmpty()
+    {
+        var f = Noto();
+        Assert.That(GodotGlyphRasterizer.RenderStroke(f, f.GlyphIndex(' '), 16, 2f).Width, Is.EqualTo(0));
+        Assert.That(GodotGlyphRasterizer.RenderStroke(f, f.GlyphIndex('l'), 16, 0f).Width, Is.EqualTo(0));
+    }
+
+    /// <summary>The stroke reaches the radius beyond the glyph on every side.</summary>
+    [Test]
+    public void StrokeExtendsByTheRadius()
+    {
+        var f = Noto();
+        int g = f.GlyphIndex('O');
+        var fill = GodotGlyphRasterizer.Render(f, g, 48);
+        var ring = GodotGlyphRasterizer.RenderStroke(f, g, 48, 2.5f);
+        Assert.That(fill.Left - ring.Left, Is.InRange(2, 4));
+        Assert.That(ring.Top - fill.Top, Is.InRange(2, 4));
+        Assert.That(ring.Width - fill.Width, Is.InRange(5, 7));
+        Assert.That(ring.Height - fill.Height, Is.InRange(5, 7));
+    }
+
+    /// <summary>
+    /// Across the straight stem of an <c>l</c>, a row of the stroke holds two bands, each twice the radius wide
+    /// (FreeType strokes both sides of a contour), so its coverage sums to about 4 x radius pixels.
+    /// </summary>
+    [Test]
+    public void StrokeBandIsTwiceTheRadiusPerEdge()
+    {
+        var f = Noto();
+        var ring = GodotGlyphRasterizer.RenderStroke(f, f.GlyphIndex('l'), 96, 2.5f);
+        int row = ring.Height / 2;
+        float sum = 0;
+        for (int x = 0; x < ring.Width; x++) sum += ring.Alpha[row * ring.Width + x] / 255f;
+        Assert.That(sum, Is.EqualTo(10f).Within(0.3f));
+    }
 }

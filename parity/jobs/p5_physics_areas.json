@@ -1,0 +1,31 @@
+{
+  "id": "p5_physics_areas",
+  "scene": "res://tools/parity/tests/p5_physics_areas.tscn",
+  "group": "phase5",
+  "mode": "scene",
+  "frames": 300,
+  "screenshots": [
+    0,
+    100,
+    160,
+    299
+  ],
+  "seed": 1157,
+  "timeline": "rest",
+  "timeline_steps": [],
+  "masks": [
+    {
+      "y": 0,
+      "w": 2400,
+      "h": 50,
+      "note": "Godot autoload key-hint banner (AXIOM-OS); its Unity twin belongs to Phase 6/7",
+      "x": 0
+    }
+  ],
+  "ignore_paths": [],
+  "note": "Phase 5c slice 2: AnimatableBody2D platforms with sync_to_physics carrying character bodies (sideways, up and down, platform_on_leave), Area2D body and area signals with monitoring switched off and on, intersect_ray (nearest hit, hit_from_inside) and intersect_shape with areas. Signals and query results are compared as events, with query positions and normals printed to 6 decimals so any float rounding difference shows. Measured exact: trace, events and all frames (0 changed pixels) at all three sizes.",
+  "frame_limits": {
+    "max_changed_pct": 0.005,
+    "max_delta": 255
+  }
+}

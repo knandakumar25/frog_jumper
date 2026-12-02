@@ -95,7 +95,7 @@ def trace_result(exp_file, act_file, job, pos_tol):
 
 def events_result(exp_file, act_file, job, include_logs):
     """Compares event sequences; returns (ok, message)."""
-    types = {"audio_start", "audio_stop", "scene", "pause", "input", "particle_seed"}
+    types = {"audio_start", "audio_stop", "scene", "pause", "input", "particle_seed", "signal", "query"}
     if include_logs:
         types.add("log")
     exp, act = compare_events.load(exp_file, types), compare_events.load(act_file, types)

@@ -53,6 +53,7 @@ var _logger: Object = null
 ## Reads the command line; stays inert unless a job is given.
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	add_to_group("parity_recorder")  # test scenes log events with get_tree().call_group("parity_recorder", "scene_event", {...})
 	# Run after every game node in the same tick, so traces show the tick's final state.
 	process_physics_priority = 100000
 	process_priority = 100000
@@ -372,6 +373,12 @@ func _record_scene_state() -> void:
 func _event(data: Dictionary) -> void:
 	data["f"] = _frame
 	_event_lines.append(JSON.stringify(data))
+
+
+## Logs an event from a test scene (for example an Area2D signal or a query result). The dictionary must hold
+## "type"; the tick number "f" is added. Values should be strings or ints so both engines print them alike.
+func scene_event(data: Dictionary) -> void:
+	_event(data)
 
 
 ## Saves the root viewport image for `frame` as frames/NNNNNN.png.

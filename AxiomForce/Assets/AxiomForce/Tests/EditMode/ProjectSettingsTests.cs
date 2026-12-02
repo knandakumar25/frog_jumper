@@ -42,7 +42,7 @@ namespace AxiomForce.Tests
         /// <summary>Sorting layers draw Backdrop, then Default, then World.</summary>
         [Test]
         public void SortingLayersAreInDrawOrder() =>
-            Assert.That(SortingLayer.layers.Select(l => l.name).ToArray(), Is.EqualTo(new[] { "Backdrop", "Default", "World" }));
+            Assert.That(SortingLayer.layers.Select(l => l.name).ToArray(), Is.EqualTo(new[] { "Backdrop", "Default", "World", "Screen" }));
 
         /// <summary>The Boot scene is the only, enabled, Build Settings scene.</summary>
         [Test]

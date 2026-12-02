@@ -1,0 +1,31 @@
+{
+  "id": "p5_physics_bodies",
+  "scene": "res://tools/parity/tests/p5_physics_bodies.tscn",
+  "group": "phase5",
+  "mode": "scene",
+  "frames": 300,
+  "screenshots": [
+    0,
+    60,
+    150,
+    299
+  ],
+  "seed": 1157,
+  "timeline": "rest",
+  "timeline_steps": [],
+  "masks": [
+    {
+      "y": 0,
+      "w": 2400,
+      "h": 50,
+      "note": "Godot autoload key-hint banner (AXIOM-OS); its Unity twin belongs to Phase 6/7",
+      "x": 0
+    }
+  ],
+  "ignore_paths": [],
+  "note": "Phase 5c slice 1: CharacterBody2D move_and_slide (grounded and floating), floor snap and stop on slope, one-way platform with a 10 px margin, ceiling bump, wall slide and wall jump, a body landing on another character body. The trace compares position, velocity, floor and wall state every tick: exact on all 300 ticks for all five bodies at 0.001 px. Frames differ only in one or two polygon edge pixels of bodies at fractional positions (measured worst 0.0001 percent at 1920x1080).",
+  "frame_limits": {
+    "max_changed_pct": 0.005,
+    "max_delta": 255
+  }
+}

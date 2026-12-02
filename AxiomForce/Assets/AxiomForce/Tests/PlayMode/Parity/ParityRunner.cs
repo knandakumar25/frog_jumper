@@ -68,17 +68,24 @@ namespace AxiomForce.Tests.Parity
                 for (int tick = 0; tick <= frames; tick++)
                 {
                     // 1. Input due on this tick, then the scene's own update.
+                    var inputLines = new List<string>();
                     while (steps.Count > 0 && steps.Peek().Frame <= tick)
                     {
                         var s = steps.Dequeue();
                         scene.Input(s.Action, s.Pressed, s.Strength);
-                        eventLines.Add($"{{\"type\":\"input\",\"action\":\"{ParityTraceWriter.Escape(s.Action)}\",\"pressed\":{(s.Pressed ? "true" : "false")},\"f\":{tick}}}");
+                        inputLines.Add($"{{\"type\":\"input\",\"action\":\"{ParityTraceWriter.Escape(s.Action)}\",\"pressed\":{(s.Pressed ? "true" : "false")},\"f\":{tick}}}");
                     }
                     scene.Tick(tick);
 
-                    // 2. Events: the scene event comes first, at tick 0, like Godot's.
+                    // 2. Events in Godot's order: what the scene script logged during the tick (scene_event: signals,
+                    //    queries), then the recorder's own events, which it writes last in the tick (input, audio and
+                    //    the other recorded types, then the scene at tick 0). Particle seeds count as scene-time: the recorder logs
+                    //    them from its node_added hook, while the scene code adds the emitter.
+                    var drained = scene.DrainEvents();
+                    foreach (var e in drained) if (IsSceneTime(e)) eventLines.Add(EventLine(e, tick));
+                    eventLines.AddRange(inputLines);
+                    foreach (var e in drained) if (!IsSceneTime(e)) eventLines.Add(EventLine(e, tick));
                     if (tick == 0) eventLines.Add($"{{\"type\":\"scene\",\"scene\":\"{ParityTraceWriter.Escape(job.Scene)}\",\"f\":0}}");
-                    foreach (var e in scene.DrainEvents()) eventLines.Add(EventLine(e, tick));
 
                     // 3. The tick's trace, after all game logic (the Godot recorder runs last).
                     traceLines.Add(ParityTraceWriter.Line(tick, Collect(scene.Root.transform)));
@@ -178,6 +185,9 @@ namespace AxiomForce.Tests.Parity
         }
 
         /// <summary>One events line: type, fields, tick.</summary>
+        /// <summary>Events Godot logs during the scene's own code in a tick (before the recorder's input and audio).</summary>
+        private static bool IsSceneTime(ParityEvent e) => e.Type == "signal" || e.Type == "query" || e.Type == "particle_seed";
+
         private static string EventLine(ParityEvent e, int tick)
         {
             var sb = new StringBuilder("{\"type\":\"").Append(ParityTraceWriter.Escape(e.Type)).Append('"');
@@ -192,7 +202,7 @@ namespace AxiomForce.Tests.Parity
                     default: sb.Append('"').Append(ParityTraceWriter.Escape(Convert.ToString(kv.Value, CultureInfo.InvariantCulture) ?? "")).Append('"'); break;
                 }
             }
-            return sb.Append(",\"f\":").Append(tick).Append('}').ToString();
+            return sb.Append(",\"f\":").Append(e.Frame ?? tick).Append('}').ToString();
         }
 
         /// <summary>Writes <c>meta.json</c>: what ran, how, and whether anything went wrong.</summary>

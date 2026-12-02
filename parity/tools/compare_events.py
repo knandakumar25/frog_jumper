@@ -7,7 +7,8 @@ Usage:
 
 Events are {"f": frame, "type": ..., ...} lines written by the recorder. By default the
 gameplay-relevant types are compared in order: sound starts and stops (clip, bus, volume dB,
-pitch), scene changes, pause changes and input. Log lines ("type": "log") differ between engines,
+pitch), scene changes, pause changes, input, particle seeds, and the "signal" and "query" events test scenes
+log through the recorder's scene_event (Area2D signals, ray and shape query results). Log lines ("type": "log") differ between engines,
 so they are compared only with --include-logs (used for Godot-vs-Godot repeat runs).
 Two events match when every field is equal and their frames differ by at most --frame-tol.
 Pure Python; exit status 0 if the sequences match.
@@ -63,7 +64,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--expected", required=True)
     ap.add_argument("--actual", required=True)
-    ap.add_argument("--types", default="audio_start,audio_stop,scene,pause,input")
+    ap.add_argument("--types", default="audio_start,audio_stop,scene,pause,input,particle_seed,signal,query")
     ap.add_argument("--frame-tol", type=int, default=0)
     ap.add_argument("--include-logs", action="store_true")
     args = ap.parse_args()

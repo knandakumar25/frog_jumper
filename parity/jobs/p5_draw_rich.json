@@ -1,0 +1,29 @@
+{
+  "id": "p5_draw_rich",
+  "scene": "res://tools/parity/tests/p5_draw_rich.tscn",
+  "group": "phase5",
+  "mode": "scene",
+  "frames": 4,
+  "screenshots": [
+    0,
+    3
+  ],
+  "seed": 1157,
+  "timeline": "rest",
+  "timeline_steps": [],
+  "masks": [
+    {
+      "y": 0,
+      "w": 2400,
+      "h": 50,
+      "note": "Godot autoload key-hint banner (AXIOM-OS); its Unity twin belongs to Phase 6/7",
+      "x": 0
+    }
+  ],
+  "ignore_paths": [],
+  "note": "Phase 5b slice 12: RichTextLabel as InputGlyphText and the dialogue bubble build it (img button images, lb and rb escapes, center and color, WordSmart wrap, fit_content, visible_characters typewriter, fixed-size centred overlay, outline and shadow). Line breaks, line heights, image places and sizes, alignment and the typewriter cut match. Known gaps: glyph edge pixels (hinting, as in p5_draw_text) and the button image pixels (Godot samples them LinearWithMipmaps, Unity textures have no mipmaps until Phase 7); measured worst 1.6061 percent of pixels at 1600x1200, 1.3211 at 1920x1080, 1.0569 at 2400x1080, delta 246.",
+  "frame_limits": {
+    "max_changed_pct": 1.8,
+    "max_delta": 250
+  }
+}

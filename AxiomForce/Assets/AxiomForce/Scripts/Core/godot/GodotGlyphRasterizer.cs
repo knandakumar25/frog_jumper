@@ -33,37 +33,8 @@ namespace AxiomForce.GodotCompat
         /// <summary>Renders glyph <paramref name="glyph"/> of <paramref name="font"/> at <paramref name="size"/> pixels per em.</summary>
         public static GodotGlyphBitmap Render(GodotTrueType font, int glyph, int size)
         {
-            List<GodotTrueType.OutlinePoint[]> contours = font.GlyphOutline(glyph);
             var bmp = new GodotGlyphBitmap();
-            if (contours.Count == 0) return bmp;
-            float scale = size / (float)font.UnitsPerEm;
-
-            // Flatten every contour into line segments in pixel space (y down is applied at the end).
-            var segs = new List<(float x0, float y0, float x1, float y1)>();
-            float minX = float.MaxValue, minY = float.MaxValue, maxX = float.MinValue, maxY = float.MinValue;
-            foreach (var c in contours)
-            {
-                var pts = ExpandImplicit(c, scale);
-                if (pts.Count < 3) continue;
-                int i0 = pts[0].on ? 0 : -1;
-                // Start at an on-curve point (ExpandImplicit guarantees one exists).
-                int start = pts.FindIndex(p => p.on);
-                var cur = pts[start];
-                int n = pts.Count;
-                var flat = new List<(float x, float y)> { (cur.x, cur.y) };
-                for (int k = 1; k <= n; k++)
-                {
-                    var p = pts[(start + k) % n];
-                    if (p.on) { flat.Add((p.x, p.y)); continue; }
-                    var next = pts[(start + k + 1) % n];   // an on-curve point always follows a control point after expansion
-                    var prev = flat[flat.Count - 1];
-                    Quad(flat, prev.x, prev.y, p.x, p.y, next.x, next.y);
-                    k++;
-                }
-                for (int k = 0; k + 1 < flat.Count; k++) segs.Add((flat[k].x, flat[k].y, flat[k + 1].x, flat[k + 1].y));
-                _ = i0;
-                foreach (var f in flat) { minX = Math.Min(minX, f.x); maxX = Math.Max(maxX, f.x); minY = Math.Min(minY, f.y); maxY = Math.Max(maxY, f.y); }
-            }
+            var segs = Flatten(font, glyph, size, out float minX, out float minY, out float maxX, out float maxY);
             if (segs.Count == 0) return bmp;
 
             int left = (int)Math.Floor(minX), top = (int)Math.Ceiling(maxY);   // top is measured up from the baseline
@@ -87,6 +58,101 @@ namespace AxiomForce.GodotCompat
                 }
             }
             return bmp;
+        }
+
+        /// <summary>
+        /// Renders the stroke of a glyph's outline: every point within <paramref name="radius"/> pixels of a contour,
+        /// on either side. This is FreeType's <c>FT_Glyph_Stroke</c> with round joins, which Godot uses for text
+        /// outlines (radius = <c>outline_size / 4</c>, measured by <c>p5_draw_outline</c>); the text drawn on top hides
+        /// the inner half. Pixels well inside or outside the band are decided from the distance at the centre; the
+        /// ones on its edges are supersampled 8 x 8.
+        /// </summary>
+        public static GodotGlyphBitmap RenderStroke(GodotTrueType font, int glyph, int size, float radius)
+        {
+            var bmp = new GodotGlyphBitmap();
+            var segs = Flatten(font, glyph, size, out float minX, out float minY, out float maxX, out float maxY);
+            if (segs.Count == 0 || radius <= 0f) return bmp;
+
+            int left = (int)Math.Floor(minX - radius), top = (int)Math.Ceiling(maxY + radius);
+            int right = (int)Math.Ceiling(maxX + radius), bottom = (int)Math.Floor(minY - radius);
+            int w = Math.Max(1, right - left), h = Math.Max(1, top - bottom);
+            bmp.Width = w; bmp.Height = h; bmp.Left = left; bmp.Top = top;
+            bmp.Alpha = new byte[w * h];
+            const float Half = 0.7072f;   // half a pixel diagonal: farther than this from the band edge, the whole pixel is on one side
+            const int Sub = 8;
+            for (int py = 0; py < h; py++)
+            {
+                for (int px = 0; px < w; px++)
+                {
+                    float cx = left + px + 0.5f, cy = top - py - 0.5f;   // pixel centre in font pixel space (y up)
+                    float d = Distance(segs, cx, cy);
+                    byte a;
+                    if (d <= radius - Half) a = 255;
+                    else if (d >= radius + Half) a = 0;
+                    else
+                    {
+                        int inside = 0;
+                        for (int sy = 0; sy < Sub; sy++)
+                            for (int sx = 0; sx < Sub; sx++)
+                                if (Distance(segs, left + px + (sx + 0.5f) / Sub, top - py - (sy + 0.5f) / Sub) <= radius) inside++;
+                        a = (byte)Math.Round(inside * 255f / (Sub * Sub));
+                    }
+                    bmp.Alpha[py * w + px] = a;
+                }
+            }
+            return bmp;
+        }
+
+        /// <summary>The distance from a point to the nearest of the line segments.</summary>
+        private static float Distance(List<(float x0, float y0, float x1, float y1)> segs, float x, float y)
+        {
+            float best = float.MaxValue;
+            foreach (var s in segs)
+            {
+                float dx = s.x1 - s.x0, dy = s.y1 - s.y0;
+                float len2 = dx * dx + dy * dy;
+                float t = len2 > 0f ? Math.Max(0f, Math.Min(1f, ((x - s.x0) * dx + (y - s.y0) * dy) / len2)) : 0f;
+                float ex = s.x0 + t * dx - x, ey = s.y0 + t * dy - y;
+                float d2 = ex * ex + ey * ey;
+                if (d2 < best) best = d2;
+            }
+            return (float)Math.Sqrt(best);
+        }
+
+        /// <summary>
+        /// Flattens every contour of a glyph into line segments in pixel units (x right, y up from the baseline) and
+        /// returns their bounds. Empty for a glyph with no outline.
+        /// </summary>
+        private static List<(float x0, float y0, float x1, float y1)> Flatten(GodotTrueType font, int glyph, int size, out float minX, out float minY, out float maxX, out float maxY)
+        {
+            List<GodotTrueType.OutlinePoint[]> contours = font.GlyphOutline(glyph);
+            float scale = size / (float)font.UnitsPerEm;
+            var segs = new List<(float x0, float y0, float x1, float y1)>();
+            minX = float.MaxValue; minY = float.MaxValue; maxX = float.MinValue; maxY = float.MinValue;
+            foreach (var c in contours)
+            {
+                var pts = ExpandImplicit(c, scale);
+                if (pts.Count < 3) continue;
+                int i0 = pts[0].on ? 0 : -1;
+                // Start at an on-curve point (ExpandImplicit guarantees one exists).
+                int start = pts.FindIndex(p => p.on);
+                var cur = pts[start];
+                int n = pts.Count;
+                var flat = new List<(float x, float y)> { (cur.x, cur.y) };
+                for (int k = 1; k <= n; k++)
+                {
+                    var p = pts[(start + k) % n];
+                    if (p.on) { flat.Add((p.x, p.y)); continue; }
+                    var next = pts[(start + k + 1) % n];   // an on-curve point always follows a control point after expansion
+                    var prev = flat[flat.Count - 1];
+                    Quad(flat, prev.x, prev.y, p.x, p.y, next.x, next.y);
+                    k++;
+                }
+                for (int k = 0; k + 1 < flat.Count; k++) segs.Add((flat[k].x, flat[k].y, flat[k + 1].x, flat[k + 1].y));
+                _ = i0;
+                foreach (var f in flat) { minX = Math.Min(minX, f.x); maxX = Math.Max(maxX, f.x); minY = Math.Min(minY, f.y); maxY = Math.Max(maxY, f.y); }
+            }
+            return segs;
         }
 
         /// <summary>Scales a contour to pixels and inserts the on-curve midpoints TrueType leaves implicit between consecutive control points.</summary>

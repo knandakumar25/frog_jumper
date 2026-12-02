@@ -24,6 +24,7 @@ Shader "AxiomForce/GodotCanvasLit"
         [PerRendererData] _MainTex ("Sprite Texture", 2D) = "white" {}
         _Color ("Tint", Color) = (1,1,1,1)
         [PerRendererData] _RendererColor ("RendererColor", Color) = (1,1,1,1)
+        [PerRendererData] _GodotLit ("Lit (0 outside canvas layer 0)", Float) = 1
     }
 
     SubShader
@@ -62,6 +63,7 @@ Shader "AxiomForce/GodotCanvasLit"
 
             fixed4 _Color;
             fixed4 _RendererColor;
+            float _GodotLit;   // 0 for items in a CanvasLayer other than 0: Godot lights reach only layer 0
             Texture2D _MainTex;
             SamplerState sampler_MainTex;
             float4 _MainTex_TexelSize;
@@ -94,7 +96,7 @@ Shader "AxiomForce/GodotCanvasLit"
             #endif
 
                 float3 baseRgb = c.rgb;
-                int count = (int)_GodotLightCount;
+                int count = _GodotLit > 0.5 ? (int)_GodotLightCount : 0;
                 for (int i = 0; i < count; i++)
                 {
                     float2 uv = float2(dot(_GodotLightU[i].xy, IN.world) + _GodotLightU[i].z,

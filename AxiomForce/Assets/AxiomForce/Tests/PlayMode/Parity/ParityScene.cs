@@ -12,6 +12,12 @@ namespace AxiomForce.Tests.Parity
 
         /// <summary>Fields written after the type; values are bool, int, float or string.</summary>
         public readonly SortedDictionary<string, object> Fields = new(StringComparer.Ordinal);
+
+        /// <summary>
+        /// The frame to write instead of the current tick, for events Godot logs outside a tick: -1 for emitters seeded
+        /// while the scene is built, before the recorder starts counting.
+        /// </summary>
+        public int? Frame;
     }
 
     /// <summary>
@@ -56,6 +62,13 @@ namespace AxiomForce.Tests.Parity
             ["p5_draw_lights"] = () => new LightsParityScene(),
             ["p5_draw_shaders"] = () => new ShadersParityScene(),
             ["p5_draw_text"] = () => new TextParityScene(),
+            ["p5_draw_label"] = () => new LabelParityScene(),
+            ["p5_draw_outline"] = () => new OutlineParityScene(),
+            ["p5_draw_rich"] = () => new RichParityScene(),
+            ["p5_canvas_layer"] = () => new CanvasLayerParityScene(),
+            ["p5_physics_bodies"] = () => new PhysicsBodiesParityScene(),
+            ["p5_physics_areas"] = () => new PhysicsAreasParityScene(),
+            ["p5_particles"] = () => new ParticlesParityScene(),
             ["p5_draw_sprites"] = () => new SpritesParityScene(),
         };
 

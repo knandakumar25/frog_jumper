@@ -428,6 +428,17 @@ namespace AxiomForce.GodotCompat
             for (int i = 0; i < tri.Length; i += 3) Mesh.AddTriangle(idx[tri[i]], idx[tri[i + 1]], idx[tri[i + 2]]);
         }
 
+        /// <summary>
+        /// A flat-coloured quad given by its four corners (x, y pairs), split as Godot's particle mesh is: triangles
+        /// (0, 1, 2) and (2, 3, 0). Used for CPUParticles2D, whose corners are already in final pixel space.
+        /// </summary>
+        public void DrawQuad(float[] xy, CanvasColor color)
+        {
+            int a = V(xy[0], xy[1], color), b = V(xy[2], xy[3], color), c = V(xy[4], xy[5], color), d = V(xy[6], xy[7], color);
+            Mesh.AddTriangle(a, b, c);
+            Mesh.AddTriangle(c, d, a);
+        }
+
         /// <summary>Godot <c>draw_polygon(points, colors)</c>: a filled polygon with one colour per vertex.</summary>
         public void DrawPolygon(float[] xy, CanvasColor[] colors)
         {

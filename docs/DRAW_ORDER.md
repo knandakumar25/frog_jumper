@@ -42,11 +42,13 @@ Classes that are CanvasLayers themselves: ActIIEndScreen, ActIIIStartScreen, Act
   - 200: dropdown list (`CyberDropdown.cs:164`)
 - **Scenes** (7): `main_menu.tscn` uses 10, 100 and 101 (twice); `game_home.tscn` uses 10; `deployment_cutscene.tscn` uses 10 and 20.
 
-## Unity mapping (to be built in Phase 5)
+## Unity mapping (CanvasLayers built in Phase 5b slice 13; z_index and Y-sort still to build)
 
-- **One Canvas or camera layer per Godot CanvasLayer.**
-  - Screen-space layers (HUD, menus, cutscenes) become a Screen Space – Camera Canvas with `sortingOrder = layer`.
-  - The backdrop (-10) and the world (0) render through the world camera with sorting layers `Backdrop` and `World`, so -10 always draws before 0 and every UI layer draws after the world.
+- **CanvasLayers (built: `GodotCanvasLayer`).** Each Godot CanvasLayer is a GameObject with a `SortingGroup` whose `sortingOrder` is the Godot layer. `sortAtRoot` is on, so a layer nested in another still sorts on its own number.
+  - Sorting layers, in draw order: `Backdrop` (negative Godot layers, such as the -10 skyline), `Default` and `World` (the Godot world, layer 0), then `Screen` (Godot layers 0 and above). So -10 always draws before the world, and every UI layer draws after it whatever the world's own sorting orders are.
+  - Screen space: before each camera renders, a layer moves to the camera's top-left corner. It scales so one layer pixel is one pixel of the Godot viewport (1920 x 1080, widened or heightened by the `expand` aspect). The camera's position and zoom do not reach it, and neither do its parents' transforms. These are not uGUI Canvases, because all game drawing goes through `GodotCanvasItem` meshes.
+  - Items in a layer other than 0 are unlit, because Godot lights reach only layer 0. Modulate and texture-filter inheritance stop at the layer. `Visible = false` hides the layer without deactivating its children.
+  - Unity assigns renderers to sorting groups once per frame, so the layer refreshes the groups (`SortingGroup.UpdateAllSortingGroups`) before each render. Without that, a layer built in the same frame draws outside its group.
 - **Inside a layer:** `SpriteRenderer.sortingOrder` (and `Canvas.sortingOrder` for nested UI) = absolute z_index × 64 + tree-order index within that z bucket.
   - The absolute z_index adds up the parents' z_index when `z_as_relative`.
   - The ×64 spacing keeps tree order inside one z value; no bucket here holds more than 64 siblings at the same z.

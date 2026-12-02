@@ -1,0 +1,29 @@
+{
+  "id": "p5_canvas_layer",
+  "scene": "res://tools/parity/tests/p5_canvas_layer.tscn",
+  "group": "phase5",
+  "mode": "scene",
+  "frames": 4,
+  "screenshots": [
+    0,
+    3
+  ],
+  "seed": 1157,
+  "timeline": "rest",
+  "timeline_steps": [],
+  "masks": [
+    {
+      "y": 0,
+      "w": 2400,
+      "h": 50,
+      "note": "Godot autoload key-hint banner (AXIOM-OS); its Unity twin belongs to Phase 6/7",
+      "x": 0
+    }
+  ],
+  "ignore_paths": [],
+  "note": "Phase 5b slice 13: CanvasLayer sorting (layers added out of order, a layer nested in another, a hidden layer, a tinted and moved parent above a layer, the -10 backdrop under the world, a world light under an unlit HUD panel, a camera off the origin). Layer order, screen placement, visibility, unlit layers and modulate all match exactly; the only differences are 1-level blend rounding inside the half-transparent HUD panel (measured worst 1.2607 percent of pixels at 2400x1080, 0.9662 at 1920x1080, 0.6845 at 1600x1200, delta 1).",
+  "frame_limits": {
+    "max_changed_pct": 1.5,
+    "max_delta": 1
+  }
+}

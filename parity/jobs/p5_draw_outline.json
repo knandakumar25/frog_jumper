@@ -1,0 +1,29 @@
+{
+  "id": "p5_draw_outline",
+  "scene": "res://tools/parity/tests/p5_draw_outline.tscn",
+  "group": "phase5",
+  "mode": "scene",
+  "frames": 4,
+  "screenshots": [
+    0,
+    3
+  ],
+  "seed": 1157,
+  "timeline": "rest",
+  "timeline_steps": [],
+  "masks": [
+    {
+      "y": 0,
+      "w": 2400,
+      "h": 50,
+      "note": "Godot autoload key-hint banner (AXIOM-OS); its Unity twin belongs to Phase 6/7",
+      "x": 0
+    }
+  ],
+  "ignore_paths": [],
+  "note": "Phase 5b slice 11 part 2: Label outlines (outline_size 1 to 10, colours, translucent) and shadow outlines (shadow_outline_size default 1, 0 and 4), Noto Sans, Rajdhani, Orbitron and Comic Neue at 16 to 96 px. Stroke radius is outline_size / 4 (FreeType stroker), measured on a 96 px stem and matched there within 8 levels. Known gap: glyph edge pixels (Godot hints, this port draws unhinted coverage, as in p5_draw_text), including thin features that flip a whole pixel; measured worst 2.6973 percent of pixels at 1600x1200, 2.2413 at 1920x1080, 1.793 at 2400x1080, delta 255.",
+  "frame_limits": {
+    "max_changed_pct": 2.9,
+    "max_delta": 255
+  }
+}

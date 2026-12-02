@@ -99,9 +99,9 @@ namespace AxiomForce.Tests.Parity
             sb.Append("{\"t\":\"").Append(n.Type).Append("\",\"p\":\"").Append(Escape(n.Path)).Append('"');
             if (n.Type != "CanvasLayer")
             {
-                sb.Append(",\"pos\":").Append(Vec(n.Pos, 0.001f));
-                sb.Append(",\"rot\":").Append(Num(n.Rot, 0.0001f));
-                sb.Append(",\"scl\":").Append(Vec(n.Scale, 0.001f));
+                sb.Append(",\"pos\":").Append(Vec(n.Pos, 0.001));
+                sb.Append(",\"rot\":").Append(Num(n.Rot, 0.0001));
+                sb.Append(",\"scl\":").Append(Vec(n.Scale, 0.001));
             }
             sb.Append(",\"vis\":").Append(n.Visible ? "true" : "false");
             foreach (var kv in n.Extra)
@@ -111,8 +111,8 @@ namespace AxiomForce.Tests.Parity
                 {
                     case bool b: sb.Append(b ? "true" : "false"); break;
                     case int i: sb.Append(i.ToString(CultureInfo.InvariantCulture)); break;
-                    case float f: sb.Append(Num(f, 0.001f)); break;
-                    case Vector2 v: sb.Append(Vec(v, 0.001f)); break;
+                    case float f: sb.Append(Num(f, 0.001)); break;
+                    case Vector2 v: sb.Append(Vec(v, 0.001)); break;
                     default: sb.Append('"').Append(Escape(Convert.ToString(kv.Value, CultureInfo.InvariantCulture) ?? "")).Append('"'); break;
                 }
             }
@@ -120,14 +120,15 @@ namespace AxiomForce.Tests.Parity
         }
 
         /// <summary>A number rounded to a multiple of <paramref name="step"/> (Godot's <c>snappedf</c>), in invariant culture, shortest form.</summary>
-        public static string Num(float value, float step)
+        public static string Num(float value, double step)
         {
-            double snapped = Math.Round(value / (double)step, MidpointRounding.AwayFromZero) * step;
+            // Godot snappedf: floor(value / step + 0.5) * step, in double with the GDScript literal step.
+            double snapped = Math.Floor(value / step + 0.5) * step;
             return Math.Round(snapped, 6).ToString("R", CultureInfo.InvariantCulture);
         }
 
         /// <summary>A two-number JSON array.</summary>
-        public static string Vec(Vector2 v, float step) => "[" + Num(v.x, step) + "," + Num(v.y, step) + "]";
+        public static string Vec(Vector2 v, double step) => "[" + Num(v.x, step) + "," + Num(v.y, step) + "]";
 
         /// <summary>Escapes a string for JSON (paths and names only: quote and backslash).</summary>
         public static string Escape(string s) => s.Replace("\\", "\\\\").Replace("\"", "\\\"");

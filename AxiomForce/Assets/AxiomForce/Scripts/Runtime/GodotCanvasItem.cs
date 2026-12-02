@@ -91,7 +91,10 @@ namespace AxiomForce
             {
                 Color c = Modulate;
                 for (Transform? t = transform.parent; t != null; t = t.parent)
+                {
+                    if (t.TryGetComponent(out GodotCanvasLayer _)) break;   // a CanvasLayer is not a canvas item: inheritance stops there
                     if (t.TryGetComponent(out GodotCanvasItem parent)) c *= parent.Modulate;
+                }
                 return c * SelfModulate;
             }
         }
@@ -103,8 +106,11 @@ namespace AxiomForce
             {
                 if (TextureFilter != GodotTextureFilter.Inherit) return TextureFilter == GodotTextureFilter.Nearest;
                 for (Transform? t = transform.parent; t != null; t = t.parent)
+                {
+                    if (t.TryGetComponent(out GodotCanvasLayer _)) break;   // the chain stops at a CanvasLayer, as for modulate
                     if (t.TryGetComponent(out GodotCanvasItem parent) && parent.TextureFilter != GodotTextureFilter.Inherit)
                         return parent.TextureFilter == GodotTextureFilter.Nearest;
+                }
                 return false;
             }
         }
@@ -231,12 +237,51 @@ namespace AxiomForce
             _appliedNearest = nearest;
         }
 
-        /// <summary>Re-resolves inherited filter and modulate; cheap, so it runs for every item before each render.</summary>
+        private static readonly int LitId = Shader.PropertyToID("_GodotLit");
+        private GodotCanvasLayer? _canvasLayer;
+        private int _canvasLayerVersion = -1;
+        private int _appliedLit = -1;
+
+        /// <summary>
+        /// The <see cref="GodotCanvasLayer"/> this item draws in (the nearest one above it, or on it), or null for the
+        /// world (Godot layer 0). Cached; looked up again when a layer is added, removed or changed, or when this item or
+        /// one of its parents gets a new parent.
+        /// </summary>
+        public GodotCanvasLayer? CanvasLayer
+        {
+            get
+            {
+                if (_canvasLayerVersion != GodotCanvasLayer.Version)
+                {
+                    _canvasLayer = GetComponentInParent<GodotCanvasLayer>();
+                    _canvasLayerVersion = GodotCanvasLayer.Version;
+                }
+                return _canvasLayer;
+            }
+        }
+
+        /// <summary>Unity calls this on this item and all its children when any of them gets a new parent.</summary>
+        private void OnTransformParentChanged() => _canvasLayerVersion = -1;
+
+        /// <summary>
+        /// Re-resolves inherited filter and modulate, the layer's visibility, and whether Godot lights reach this item
+        /// (only layer 0 by Godot's default light range); cheap, so it runs for every item before each render.
+        /// </summary>
         private void ApplyStyle()
         {
             bool nearest = EffectiveNearest;
             if (nearest != _appliedNearest) AssignMaterials(nearest);
             ApplyModulate();
+            GodotCanvasLayer? layer = CanvasLayer;
+            var r = GetComponent<MeshRenderer>();
+            r.forceRenderingOff = layer != null && !layer.Visible;
+            int lit = layer == null || layer.Lit ? 1 : 0;
+            if (lit == _appliedLit) return;
+            _appliedLit = lit;
+            _block ??= new MaterialPropertyBlock();
+            r.GetPropertyBlock(_block);
+            _block.SetFloat(LitId, lit);
+            r.SetPropertyBlock(_block);
         }
 
         private void ApplyModulate()

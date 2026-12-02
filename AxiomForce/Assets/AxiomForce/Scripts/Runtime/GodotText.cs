@@ -5,9 +5,6 @@ using UnityEngine;
 
 namespace AxiomForce
 {
-    /// <summary>Godot <c>HorizontalAlignment</c> for <c>draw_string</c> (Fill is drawn as Left).</summary>
-    public enum GodotHAlign { Left, Center, Right, Fill }
-
     /// <summary>
     /// Text drawing for the canvas, the Unity twin of Godot <c>CanvasItem.draw_string</c> with a TrueType font:
     /// <see cref="GodotFont"/> places glyphs, <see cref="GodotGlyphRasterizer"/> draws them, and each glyph is a small
@@ -21,7 +18,7 @@ namespace AxiomForce
     public static class GodotText
     {
         private static readonly Dictionary<string, GodotFont> Fonts = new Dictionary<string, GodotFont>();
-        private static readonly Dictionary<(GodotFont, int, int), Glyph> Glyphs = new Dictionary<(GodotFont, int, int), Glyph>();
+        private static readonly Dictionary<(GodotFont, int, int, int), Glyph> Glyphs = new Dictionary<(GodotFont, int, int, int), Glyph>();   // font, size, glyph, outline size (0 = the filled glyph)
 
         private sealed class Glyph
         {
@@ -49,6 +46,20 @@ namespace AxiomForce
         /// aligned inside it and glyphs that do not fit are not drawn; with -1 it is left aligned and unlimited.
         /// </summary>
         public static void DrawString(this GodotCanvas canvas, GodotFont font, float x, float y, string text, GodotHAlign align, float width, int size, CanvasColor color)
+            => DrawGlyphs(canvas, font, x, y, text, align, width, size, 0, color);
+
+        /// <summary>
+        /// Godot <c>draw_string_outline(font, pos, text, alignment, width, font_size, size, modulate)</c>: the stroke of every
+        /// glyph, <paramref name="outlineSize"/> wide in Godot terms (FreeType stroker radius <c>outlineSize / 4</c> px),
+        /// at the same positions as <see cref="DrawString"/>. A Label draws it under its text.
+        /// </summary>
+        public static void DrawStringOutline(this GodotCanvas canvas, GodotFont font, float x, float y, string text, GodotHAlign align, float width, int size, int outlineSize, CanvasColor color)
+        {
+            if (outlineSize > 0) DrawGlyphs(canvas, font, x, y, text, align, width, size, outlineSize, color);
+        }
+
+        /// <summary>Places and draws the glyphs of a line, filled (<paramref name="outline"/> 0) or stroked.</summary>
+        private static void DrawGlyphs(GodotCanvas canvas, GodotFont font, float x, float y, string text, GodotHAlign align, float width, int size, int outline, CanvasColor color)
         {
             if (text.Length == 0) return;
             double[] pen = font.PenOffsets(text, size);
@@ -62,7 +73,7 @@ namespace AxiomForce
             for (int i = 0; i < text.Length; i++)
             {
                 if (width > 0 && pen[i + 1] > width + 1e-6 && i > 0) break;   // glyph does not fit in the width
-                Glyph g = GetGlyph(font, size, font.Face.GlyphIndex(text[i]));
+                Glyph g = GetGlyph(font, size, font.Face.GlyphIndex(text[i]), outline);
                 if (g.Key == null) continue;
                 float gx = (float)Math.Floor(origin + pen[i] + 0.5) + g.Left;
                 float gy = y - g.Top;
@@ -70,11 +81,11 @@ namespace AxiomForce
             }
         }
 
-        /// <summary>Renders a glyph (cached) into a texture whose alpha is the coverage.</summary>
-        private static Glyph GetGlyph(GodotFont font, int size, int glyph)
+        /// <summary>Renders a glyph, or its stroke when <paramref name="outline"/> is above 0, (cached) into a texture whose alpha is the coverage.</summary>
+        private static Glyph GetGlyph(GodotFont font, int size, int glyph, int outline)
         {
-            if (Glyphs.TryGetValue((font, size, glyph), out Glyph? cached) && (cached.Key == null || GodotCanvasItem.IsRegistered(cached.Key))) return cached;
-            GodotGlyphBitmap bmp = GodotGlyphRasterizer.Render(font.Face, glyph, size);
+            if (Glyphs.TryGetValue((font, size, glyph, outline), out Glyph? cached) && (cached.Key == null || GodotCanvasItem.IsRegistered(cached.Key))) return cached;
+            GodotGlyphBitmap bmp = outline > 0 ? GodotGlyphRasterizer.RenderStroke(font.Face, glyph, size, outline / 4f) : GodotGlyphRasterizer.Render(font.Face, glyph, size);
             var g = new Glyph { Left = bmp.Left, Top = bmp.Top, Width = bmp.Width, Height = bmp.Height };
             if (bmp.Width > 0 && bmp.Height > 0)
             {
@@ -82,7 +93,7 @@ namespace AxiomForce
                 {
                     filterMode = FilterMode.Bilinear,
                     wrapMode = TextureWrapMode.Clamp,
-                    name = "GodotGlyph " + glyph + "@" + size,
+                    name = "GodotGlyph " + glyph + "@" + size + (outline > 0 ? " outline " + outline : ""),
                     hideFlags = HideFlags.HideAndDontSave,
                 };
                 var px = new Color32[bmp.Width * bmp.Height];
@@ -93,7 +104,7 @@ namespace AxiomForce
                 tex.Apply(false, true);
                 g.Key = GodotCanvasItem.RegisterTexture(tex);
             }
-            Glyphs[(font, size, glyph)] = g;
+            Glyphs[(font, size, glyph, outline)] = g;
             return g;
         }
     }
