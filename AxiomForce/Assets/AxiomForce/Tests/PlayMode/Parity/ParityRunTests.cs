@@ -26,7 +26,9 @@ namespace AxiomForce.Tests.Parity
         public static string OutRoot => Path.Combine(RepoRoot, "parity", "runs", "p5", "unity");
 
         /// <summary>Records each twin at each size and checks the files the compare tools need.</summary>
+        /// <remarks>Recording every twin at three sizes takes several minutes, beyond the default 180 s test timeout.</remarks>
         [UnityTest]
+        [Timeout(1200000)]
         public IEnumerator EveryTwinRecordsAWellFormedRun()
         {
             string jobDir = Path.Combine(RepoRoot, "parity", "jobs");

@@ -58,6 +58,9 @@ namespace AxiomForce.Tests.Parity
 
             // Seed the global generator before the scene is built, as the Godot recorder does.
             UnityEngine.Random.InitState(job.Seed);
+            // A fresh Godot viewport sized like the recorded window, so cameras built with the scene see the right size.
+            AxiomForce.GodotViewport.Reset();
+            AxiomForce.GodotViewport.PixelSize = new Vector2Int(width, height);
             var scene = ParitySceneRegistry.Create(job.Id);
             var rt = new RenderTexture(width, height, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Default) { antiAliasing = 1 };
             try
@@ -90,6 +93,9 @@ namespace AxiomForce.Tests.Parity
                     // 3. The tick's trace, after all game logic (the Godot recorder runs last).
                     traceLines.Add(ParityTraceWriter.Line(tick, Collect(scene.Root.transform)));
 
+                    // 3b. Godot's idle step (cameras) runs after the recorder's trace and before the frame is drawn.
+                    if (scene is IParityPostTrace post) post.AfterTrace(tick);
+
                     // 4. Screenshot of the finished tick.
                     if (shots.Contains(tick))
                     {
@@ -108,6 +114,7 @@ namespace AxiomForce.Tests.Parity
                 rt.Release();
                 Object.DestroyImmediate(rt);
                 Object.DestroyImmediate(scene.Root);
+                AxiomForce.GodotViewport.Reset();
             }
 
             result.TraceLines = traceLines.Count;

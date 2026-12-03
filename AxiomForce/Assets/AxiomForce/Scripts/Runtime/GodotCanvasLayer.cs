@@ -141,10 +141,13 @@ namespace AxiomForce
             Vector2 viewport = ViewportSize(cam.pixelWidth, cam.pixelHeight);
             // World units per viewport pixel, over the units one Godot pixel normally takes.
             float s = 2f * halfH / viewport.y * GodotSpace.PixelsPerUnit;
+            // A Camera2D zoom with different x and y (GodotViewport sets the camera's aspect for it) needs its own x
+            // scale. With the window's own aspect the x scale is s itself, kept bit for bit as before.
+            float sx = cam.aspect == (float)cam.pixelWidth / cam.pixelHeight ? s : 2f * halfW / viewport.x * GodotSpace.PixelsPerUnit;
             Transform t = transform;
             t.SetPositionAndRotation(new Vector3(c.x - halfW, c.y + halfH, t.position.z), Quaternion.identity);
             Vector3 parent = t.parent != null ? t.parent.lossyScale : Vector3.one;
-            t.localScale = new Vector3(s / parent.x, s / parent.y, 1f / parent.z);
+            t.localScale = new Vector3(sx / parent.x, s / parent.y, 1f / parent.z);
         }
     }
 }

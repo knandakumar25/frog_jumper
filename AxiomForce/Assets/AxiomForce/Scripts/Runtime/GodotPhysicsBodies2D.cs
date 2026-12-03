@@ -205,6 +205,15 @@ namespace AxiomForce
             get { SyncFromUnity(); var o = GlobalTransform().Origin; return new Vector2(o.X, o.Y); }
         }
 
+        /// <summary>
+        /// The node's exact global transform in Godot pixels (no Unity unit rounding), for children that need the exact
+        /// pose, such as a <see cref="GodotCamera2D"/> following a player.
+        /// </summary>
+        public GTransform2D GodotGlobalTransform
+        {
+            get { SyncFromUnity(); return GlobalTransform(); }
+        }
+
         /// <summary>Reads the shapes from the children and adds the object to the space at its current transform.</summary>
         protected virtual void OnEnable()
         {

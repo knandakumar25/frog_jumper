@@ -47,6 +47,16 @@ namespace AxiomForce.Tests.Parity
         IReadOnlyList<ParityEvent> DrainEvents();
     }
 
+    /// <summary>
+    /// Optional for a twin: work Godot does in the idle step of a tick, after the recorder has written the tick's
+    /// trace (in the physics step) and before the frame is drawn, such as the current Camera2D's update.
+    /// </summary>
+    public interface IParityPostTrace
+    {
+        /// <summary>Runs the idle-step work for tick <paramref name="tick"/>; the runner calls it after the trace line.</summary>
+        void AfterTrace(int tick);
+    }
+
     /// <summary>Maps a job id to the factory that builds its Unity twin.</summary>
     public static class ParitySceneRegistry
     {
@@ -68,6 +78,7 @@ namespace AxiomForce.Tests.Parity
             ["p5_canvas_layer"] = () => new CanvasLayerParityScene(),
             ["p5_physics_bodies"] = () => new PhysicsBodiesParityScene(),
             ["p5_physics_areas"] = () => new PhysicsAreasParityScene(),
+            ["p5_camera"] = () => new CameraParityScene(),
             ["p5_particles"] = () => new ParticlesParityScene(),
             ["p5_draw_sprites"] = () => new SpritesParityScene(),
         };
