@@ -1,0 +1,29 @@
+{
+  "id": "p5_campaign_art",
+  "scene": "res://tools/parity/tests/p5_campaign_art.tscn",
+  "group": "phase5",
+  "mode": "scene",
+  "frames": 3,
+  "screenshots": [
+    0,
+    2
+  ],
+  "seed": 1157,
+  "timeline": "rest",
+  "timeline_steps": [],
+  "masks": [
+    {
+      "h": 50,
+      "y": 0,
+      "note": "Godot autoload key-hint banner (AXIOM-OS); its Unity twin belongs to Phase 6/7",
+      "w": 2400,
+      "x": 0
+    }
+  ],
+  "ignore_paths": [],
+  "note": "Phase 5: the shared CampaignArtwork helper (DrawEnvironment with the light pulse, DrawSquad with speaker ring and name from the judgment_day_intro cues, DrawOperative atlas cells, DrawCivilian variants, DrawDrone, DrawBoss fitted with a tint, DrawCommander, and AttachBoss Sprite2D armour: Nearest, unshaded, z_index 2). The Godot scene restates the helper in GDScript (the capture builds no C#); Focus() is compared through query events (exact). The tint is the aftermath stages' opaque Color(0.55, 0.55, 0.6): modulate colours are 8-bit in the port, so a translucent tint such as alpha 0.9 (229.5) differs by one level. Measured worst 0.7503 percent of pixels at 1920x1080 (delta 136), 0.6003 at 2400x1080, 1.507 at 1600x1200 (delta 203): sprite-edge bilinear sampling (the known gap) and the bottom row of the scaled SURYA label (the known text-scaling gap at 1600x1200).",
+  "frame_limits": {
+    "max_delta": 203,
+    "max_changed_pct": 0.1437
+  }
+}

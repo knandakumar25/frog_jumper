@@ -13,17 +13,17 @@
   "timeline_steps": [],
   "masks": [
     {
+      "h": 50,
       "y": 0,
       "note": "Godot autoload key-hint banner (AXIOM-OS); its Unity twin belongs to Phase 6/7",
-      "x": 0,
-      "h": 50,
-      "w": 2400
+      "w": 2400,
+      "x": 0
     }
   ],
   "ignore_paths": [],
   "note": "Phase 5b slice 5: Sprite2D (frame grid, region, centered/offset, flips, modulate, self_modulate, inherited modulate and texture_filter, Nearest point sampling). Layout, frames, flips, region, modulate and filter inheritance match. Nearest stretches match an exact nearest-neighbour reference (198 of 200 rows; the rest are tie pixels, hence delta 235). Known gap: bilinear (Linear) sampling of downscaled pixel art deviates from Godot by a small systematic vertical offset (about 0.06 px, cause not found), flagged on sharp edges; measured worst 1.6886 percent of pixels at 1920x1080, 1.2914 percent at 1600x1200, 1.3508 percent at 2400x1080.",
   "frame_limits": {
-    "max_delta": 235,
-    "max_changed_pct": 2.0
+    "max_delta": 231,
+    "max_changed_pct": 0.0436
   }
 }

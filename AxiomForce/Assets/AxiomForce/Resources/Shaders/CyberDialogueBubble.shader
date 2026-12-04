@@ -28,7 +28,7 @@ Shader "AxiomForce/CyberDialogueBubble"
         Cull Off
         Lighting Off
         ZWrite Off
-        Blend One OneMinusSrcAlpha
+        Blend SrcAlpha OneMinusSrcAlpha, One OneMinusSrcAlpha   // Godot's BLEND_MODE_MIX (straight alpha)
 
         Pass
         {
@@ -37,6 +37,7 @@ Shader "AxiomForce/CyberDialogueBubble"
             #pragma vertex vert
             #pragma fragment frag
             #include "UnityCG.cginc"
+            #include "GodotBlend.cginc"
 
             struct appdata_t { float4 vertex : POSITION; float4 color : COLOR; float2 texcoord : TEXCOORD0; };
             struct v2f { float4 vertex : SV_POSITION; float4 color : COLOR; float2 texcoord : TEXCOORD0; };
@@ -122,9 +123,7 @@ Shader "AxiomForce/CyberDialogueBubble"
                     final_color.rgb += _accent_color.rgb * _transmission_pulse * 0.08 * scanline;
 
                 float4 c = final_color * COLOR;
-                c.rgb = saturate(c.rgb);   // fixed-point targets clamp the fragment output before blending
-                c.rgb *= c.a;
-                return c;
+                return GodotFixedPointOutput(c);   // clamp and convert to 8 bits as Godot's GPU does (GodotBlend.cginc)
             }
             ENDCG
         }

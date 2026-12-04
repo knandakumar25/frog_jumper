@@ -3,21 +3,25 @@ using System.Collections.Generic;
 
 namespace AxiomForce.GodotCompat
 {
-    /// <summary>One canvas vertex: a position in Godot pixels (origin top left, Y down) and an 8-bit RGBA colour.</summary>
+    /// <summary>
+    /// One canvas vertex: a position in Godot pixels (origin top left, Y down) and an RGBA colour in 0..1 floats.
+    /// Godot sends canvas colours to the GPU as 32-bit floats, so the colour is not rounded to 8 bits here; a
+    /// translucent tint such as alpha 0.9 would otherwise blend one level off.
+    /// </summary>
     public readonly struct CanvasVertex
     {
         /// <summary>X in Godot pixels.</summary>
         public readonly float X;
         /// <summary>Y in Godot pixels (down is positive).</summary>
         public readonly float Y;
-        /// <summary>Red, 0 to 255.</summary>
-        public readonly byte R;
-        /// <summary>Green, 0 to 255.</summary>
-        public readonly byte G;
-        /// <summary>Blue, 0 to 255.</summary>
-        public readonly byte B;
-        /// <summary>Alpha, 0 to 255.</summary>
-        public readonly byte A;
+        /// <summary>Red, 0 to 1.</summary>
+        public readonly float R;
+        /// <summary>Green, 0 to 1.</summary>
+        public readonly float G;
+        /// <summary>Blue, 0 to 1.</summary>
+        public readonly float B;
+        /// <summary>Alpha, 0 to 1.</summary>
+        public readonly float A;
 
         /// <summary>Texture U, 0 to 1 across the texture (unused for untextured shapes).</summary>
         public readonly float U;
@@ -25,23 +29,35 @@ namespace AxiomForce.GodotCompat
         public readonly float Tv;
 
         /// <summary>Creates a vertex.</summary>
-        public CanvasVertex(float x, float y, byte r, byte g, byte b, byte a, float u = 0f, float v = 0f) { X = x; Y = y; R = r; G = g; B = b; A = a; U = u; Tv = v; }
+        public CanvasVertex(float x, float y, float r, float g, float b, float a, float u = 0f, float v = 0f) { X = x; Y = y; R = r; G = g; B = b; A = a; U = u; Tv = v; }
     }
 
-    /// <summary>An 8-bit RGBA colour in Godot's non-linear (sRGB) space, as <c>Color8</c> makes it.</summary>
+    /// <summary>
+    /// An RGBA colour in Godot's non-linear (sRGB) space, held as 0..1 floats like Godot's <c>Color</c>. Make one from
+    /// 8-bit channels (<c>Color8</c>, hex colours) with the constructor, or from Godot float channels with
+    /// <see cref="FromFloat"/>, which keeps values such as 0.55 or alpha 0.9 unrounded.
+    /// </summary>
     public readonly struct CanvasColor
     {
-        /// <summary>Red, 0 to 255.</summary>
-        public readonly byte R;
-        /// <summary>Green, 0 to 255.</summary>
-        public readonly byte G;
-        /// <summary>Blue, 0 to 255.</summary>
-        public readonly byte B;
-        /// <summary>Alpha, 0 to 255.</summary>
-        public readonly byte A;
+        /// <summary>Red, 0 to 1.</summary>
+        public readonly float R;
+        /// <summary>Green, 0 to 1.</summary>
+        public readonly float G;
+        /// <summary>Blue, 0 to 1.</summary>
+        public readonly float B;
+        /// <summary>Alpha, 0 to 1.</summary>
+        public readonly float A;
 
-        /// <summary>Creates a colour from 8-bit channels.</summary>
-        public CanvasColor(byte r, byte g, byte b, byte a = 255) { R = r; G = g; B = b; A = a; }
+        /// <summary>Creates a colour from 8-bit channels (each divided by 255, as Godot's <c>Color8</c> does).</summary>
+        public CanvasColor(byte r, byte g, byte b, byte a = 255) { R = r / 255f; G = g / 255f; B = b / 255f; A = a / 255f; }
+
+        private CanvasColor(float r, float g, float b, float a, bool _) { R = r; G = g; B = b; A = a; }
+
+        /// <summary>Creates a colour from Godot float channels (<c>new Color(r, g, b, a)</c>), without rounding.</summary>
+        public static CanvasColor FromFloat(float r, float g, float b, float a = 1f) => new CanvasColor(r, g, b, a, true);
+
+        /// <summary>The same colour with alpha <paramref name="a"/> (0 to 1).</summary>
+        public CanvasColor WithAlpha(float a) => new CanvasColor(R, G, B, a, true);
     }
 
     /// <summary>

@@ -171,14 +171,12 @@ namespace AxiomForce
         public void Restart(bool keepSeed = false) => Emitter.Restart(keepSeed);
 
         /// <summary>
-        /// Float colour to the canvas's 8-bit vertex colour: rounded to half precision first, as Godot's renderer
-        /// passes particle colours, then to 8 bits with round-to-nearest.
+        /// Particle colour to the canvas vertex colour: rounded to half precision, as Godot's renderer passes particle
+        /// colours, and kept as a float (no 8-bit rounding before blending).
         /// </summary>
         private static CanvasColor ToCanvasColor(GodotParticleColor c) =>
-            new CanvasColor(ToByte(GodotCpuParticleEmitter.HalfPrecision(c.R)), ToByte(GodotCpuParticleEmitter.HalfPrecision(c.G)),
-                ToByte(GodotCpuParticleEmitter.HalfPrecision(c.B)), ToByte(GodotCpuParticleEmitter.HalfPrecision(c.A)));
-
-        private static byte ToByte(float f) => (byte)Mathf.Clamp(Mathf.RoundToInt(f * 255f), 0, 255);
+            CanvasColor.FromFloat(GodotCpuParticleEmitter.HalfPrecision(c.R), GodotCpuParticleEmitter.HalfPrecision(c.G),
+                GodotCpuParticleEmitter.HalfPrecision(c.B), GodotCpuParticleEmitter.HalfPrecision(c.A));
 
         /// <summary>Reads the pose from the Unity transform when it was changed there (or never set here).</summary>
         private void SyncFromUnity()

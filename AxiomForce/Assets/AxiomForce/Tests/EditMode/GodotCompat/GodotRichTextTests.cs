@@ -78,10 +78,11 @@ public class GodotRichTextTests
         Assert.AreEqual(3, paras.Count);
         Assert.AreEqual(GodotHAlign.Center, paras[0].Align);
         Assert.IsNull(paras[2].Align);
-        Assert.AreEqual(255, paras[0].Elements[0].Color!.Value.G);
+        // CanvasColor channels are 0..1 floats; a hex channel is its byte divided by 255, as Godot's Color does.
+        Assert.AreEqual(1f, paras[0].Elements[0].Color!.Value.G);
         Assert.IsNull(paras[2].Elements[0].Color);
-        Assert.IsTrue(GodotBbcode.TryHex("#0F0", out var c3) && c3.G == 255 && c3.R == 0 && c3.A == 255);
-        Assert.IsTrue(GodotBbcode.TryHex("11223380", out var c8) && c8.R == 0x11 && c8.A == 0x80);
+        Assert.IsTrue(GodotBbcode.TryHex("#0F0", out var c3) && c3.G == 1f && c3.R == 0f && c3.A == 1f);
+        Assert.IsTrue(GodotBbcode.TryHex("11223380", out var c8) && c8.R == 0x11 / 255f && c8.A == 0x80 / 255f);
     }
 
     /// <summary>

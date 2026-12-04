@@ -54,7 +54,7 @@ namespace AxiomForce.Tests.Parity
         private static float[] P(params float[] xy) => xy;
 
         private static CanvasColor Rgba(float r, float g, float b, float a)
-            => new CanvasColor((byte)System.Math.Round(r * 255f), (byte)System.Math.Round(g * 255f), (byte)System.Math.Round(b * 255f), (byte)System.Math.Round(a * 255f));
+            => CanvasColor.FromFloat(r, g, b, a);
 
         /// <summary>Same calls, same order and same numbers as <c>_draw</c> in <c>p5_draw_aa.gd</c>.</summary>
         private static void DrawAll(GodotCanvas c)

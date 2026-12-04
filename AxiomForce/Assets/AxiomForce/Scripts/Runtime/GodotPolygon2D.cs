@@ -54,10 +54,9 @@ namespace AxiomForce
             if (_polygon.Length < 3) return;
             var xy = new float[_polygon.Length * 2];
             for (int i = 0; i < _polygon.Length; i++) { xy[i * 2] = _polygon[i].x + _offset.x; xy[i * 2 + 1] = _polygon[i].y + _offset.y; }
-            var c = new CanvasColor(ToByte(_color.r), ToByte(_color.g), ToByte(_color.b), ToByte(_color.a));
+            var c = CanvasColor.FromFloat(_color.r, _color.g, _color.b, _color.a);   // float, as Godot's vertex colours
             canvas.DrawColoredPolygon(xy, c);
         }
 
-        private static byte ToByte(float f) => (byte)Mathf.Clamp(Mathf.RoundToInt(f * 255f), 0, 255);
     }
 }

@@ -61,11 +61,11 @@ namespace AxiomForce.Tests.Parity
             c.SetTransform(-960 + o, -540 + oy, 0f, cover, cover);
             c.DrawTextureRect(Layer + "city_base.png", 0, 0, 1920, 1080, new CanvasColor(255, 255, 255));
             c.DrawTextureRect(Layer + "city_structure.png", 5.5f, -2.25f, 1920, 1080, new CanvasColor(255, 255, 255));
-            c.DrawTextureRect(Layer + "city_lights.png", 5.5f, -2.25f, 1920, 1080, new CanvasColor(255, 255, 255, (byte)System.Math.Round(0.9f * 255f)));
+            c.DrawTextureRect(Layer + "city_lights.png", 5.5f, -2.25f, 1920, 1080, CanvasColor.FromFloat(1f, 1f, 1f, 0.9f));
             c.SetTransform(0, 0, 0, 1, 1);
 
             c.DrawTextureRect(Frame, -900, -500, 256, 160, new CanvasColor(255, 255, 255));
-            c.DrawTextureRect(Frame, -620, -500, 200, 200, new CanvasColor(255, (byte)System.Math.Round(0.6f * 255f), (byte)System.Math.Round(0.3f * 255f), (byte)System.Math.Round(0.8f * 255f)));
+            c.DrawTextureRect(Frame, -620, -500, 200, 200, CanvasColor.FromFloat(1f, 0.6f, 0.3f, 0.8f));
             c.DrawTextureRectRegion(Frame, -380, -500, 160, 100, 40f / 512f, 30f / 320f, 280f / 512f, 180f / 320f, new CanvasColor(255, 255, 255));
             c.DrawTextureRect(Frame, -180, -340, -256, 160, new CanvasColor(255, 255, 255));
             c.DrawTextureRect(Frame, 100, -500, 256, -160, new CanvasColor(255, 255, 255));

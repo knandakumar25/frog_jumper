@@ -13,17 +13,17 @@
   "timeline_steps": [],
   "masks": [
     {
+      "h": 50,
       "y": 0,
       "note": "Godot autoload key-hint banner (AXIOM-OS); its Unity twin belongs to Phase 6/7",
-      "x": 0,
-      "h": 50,
-      "w": 2400
+      "w": 2400,
+      "x": 0
     }
   ],
   "ignore_paths": [],
   "note": "Phase 5b slice 7: TextureRect drawing (scale, keep, keep centered, keep aspect, keep aspect centered, keep aspect covered, tile, flips, modulate, Nearest) inside rectangles of a given size. Layout, stretch modes, tiling, flips, modulate and Nearest match (tiled, Nearest and modulated rectangles have mean difference 0 to 0.2 levels). Known gap: linear sampling of strongly downscaled pixel art (512 px prop into 240 x 150) deviates from Godot; Unity is within 0.3 levels of an ideal bilinear reference and Godot is 1.7 away with a best-fit shift of exactly 0, cause not found; measured worst 1.6093 percent of pixels at 1920x1080, 1.3884 percent at 1600x1200, 1.2875 percent at 2400x1080, delta 80.",
   "frame_limits": {
-    "max_delta": 90,
-    "max_changed_pct": 2.0
+    "max_delta": 57,
+    "max_changed_pct": 0.0889
   }
 }

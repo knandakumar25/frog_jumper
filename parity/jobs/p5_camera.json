@@ -22,17 +22,17 @@
   "timeline_steps": [],
   "masks": [
     {
-      "y": 0,
-      "w": 2400,
       "h": 50,
-      "x": 0,
-      "note": "Godot autoload key-hint banner (AXIOM-OS); its Unity twin belongs to Phase 6/7"
+      "y": 0,
+      "note": "Godot autoload key-hint banner (AXIOM-OS); its Unity twin belongs to Phase 6/7",
+      "w": 2400,
+      "x": 0
     }
   ],
   "ignore_paths": [],
   "note": "Phase 5 camera rig: Camera2D as CodeLevel builds it (limits, position smoothing 7, offset, zoom 0.95, scale compensation under a 1.35 player, set before add_child then make_current), with offset, zoom, limit and smoothing-speed changes while smoothing, then a cutscene rig made current on tick 180 and driven like deployment_stage.gd (position, zoom, offset shake, zoom scaled by the viewport size so x and y differ on non-16:9 windows), and the follow camera made current again on tick 260 (smoothing resumes from where it stopped). A CanvasLayer panel stays fixed. The trace compares both cameras screen centres every tick.",
   "frame_limits": {
-    "max_changed_pct": 0.005,
-    "max_delta": 255
+    "max_delta": 0,
+    "max_changed_pct": 0
   }
 }

@@ -21,7 +21,7 @@ Shader "AxiomForce/CyberScanlines"
         Cull Off
         Lighting Off
         ZWrite Off
-        Blend One OneMinusSrcAlpha
+        Blend SrcAlpha OneMinusSrcAlpha, One OneMinusSrcAlpha   // Godot's BLEND_MODE_MIX (straight alpha)
 
         Pass
         {
@@ -30,6 +30,7 @@ Shader "AxiomForce/CyberScanlines"
             #pragma vertex vert
             #pragma fragment frag
             #include "UnityCG.cginc"
+            #include "GodotBlend.cginc"
 
             struct appdata_t { float4 vertex : POSITION; float4 color : COLOR; float2 texcoord : TEXCOORD0; };
             struct v2f { float4 vertex : SV_POSITION; float2 world : TEXCOORD1; };
@@ -71,9 +72,7 @@ Shader "AxiomForce/CyberScanlines"
                 float vignette = gl_smoothstep(0.3, 0.75, dist) * _vignette_intensity;
 
                 float4 c = line_color + float4(0.0, 0.0, 0.0, vignette);
-                c.rgb = saturate(c.rgb);
-                c.rgb *= c.a;
-                return c;
+                return GodotFixedPointOutput(c);   // clamp and convert to 8 bits as Godot's GPU does (GodotBlend.cginc)
             }
             ENDCG
         }

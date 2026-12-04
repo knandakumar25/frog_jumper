@@ -15,8 +15,10 @@ namespace AxiomForce.GodotCompat
     /// <c>CanvasItem::draw_*</c>: the same vertices, the same triangle layout and the same feather
     /// (anti-aliasing) strips, so a GPU rasterizes the same pixels. Positions are Godot pixels and all
     /// arithmetic is 32-bit float, as in the engine. The pixel gates are the <c>p5_draw_shapes</c> and
-    /// <c>p5_draw_aa</c> parity jobs. Thin (width -1) lines are drawn as 1 px quads, which differs from
-    /// Godot's GPU lines on diagonals by single pixels (docs/PHASE5_NOTES.md).
+    /// <c>p5_draw_aa</c> parity jobs. Thin (width -1) lines are drawn as 1 px quads. Godot draws GPU lines; Unity's
+    /// D3D11 lines come out 2 px wide (multisampled rectangle rule), so they cannot stand in. The quads match exactly at
+    /// scale 1, but a quad is 1 Godot pixel wide, so on a down-scaled window a line on a pixel boundary can miss every
+    /// pixel centre (docs/PHASE5_NOTES.md, 5j).
     /// </remarks>
     public sealed class GodotCanvas
     {
@@ -124,7 +126,7 @@ namespace AxiomForce.GodotCompat
             for (int i = 0; i + 2 < idx.Length; i += 3) Mesh.AddTriangle(map[idx[i]], map[idx[i + 1]], map[idx[i + 2]]);
         }
 
-        private static CanvasColor Transparent(CanvasColor c) => new CanvasColor(c.R, c.G, c.B, 0);
+        private static CanvasColor Transparent(CanvasColor c) => c.WithAlpha(0f);
 
         /// <summary>Godot renders a 4-point primitive as two triangles: (0, 1, 2) and (0, 2, 3).</summary>
         private void Quad(int p0, int p1, int p2, int p3)

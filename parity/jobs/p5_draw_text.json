@@ -13,17 +13,17 @@
   "timeline_steps": [],
   "masks": [
     {
+      "h": 50,
       "y": 0,
       "note": "Godot autoload key-hint banner (AXIOM-OS); its Unity twin belongs to Phase 6/7",
-      "x": 0,
-      "h": 50,
-      "w": 2400
+      "w": 2400,
+      "x": 0
     }
   ],
   "ignore_paths": [],
   "note": "Phase 5b slice 10: draw_string with the fallback font (Noto Sans) at 11, 15 and 24 px, plus Orbitron, Rajdhani (3 weights) and Comic Neue (2) at 18 and 28 px, left, center and right alignment in a width, clipping to a width, translucent colour, and a rotated and scaled line. Line positions, glyph positions, clipping and alignment match. Known gap: glyph edge pixels (Godot uses FreeType light hinting that snaps horizontal edges, this port draws unhinted exact-area coverage), and a few glyphs one pixel off horizontally where the widths differ (EXTRACTION at 24 px); those fonts use full hinting (hinting 3) in Godot so their edges differ more; measured worst 3.211 percent of pixels at 1600x1200, 2.512 at 1920x1080, 2.0096 at 2400x1080, delta 235.",
   "frame_limits": {
-    "max_delta": 240,
+    "max_delta": 235,
     "max_changed_pct": 3.4
   }
 }

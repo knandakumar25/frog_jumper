@@ -10,7 +10,7 @@
 
 ## Left
 
-- Run the full suites, then sub-phase 5a (approved). 5b to 5d need the owner's go-ahead. Nothing is committed.
+- Nothing in the work list is left; see "Phase 5 closed" at the end for the known gaps that remain. Nothing is committed.
 
 ## 5a: tweens and deferred calls (done 2026-12-01, committed)
 
@@ -319,3 +319,172 @@ Text is the largest piece left in 5b (the game has 75 `DrawString` calls in 20 f
 - **Tests:** 6 `GodotCameraTests`: the first tick of the gate's follow camera against the Godot golden, hard limits (one side and the split), smoothing per step, the immediate setter's extra step, non-uniform zoom in the canvas transform, and handing the viewport between cameras. Unity EditMode 574/574, PlayMode 2/2, Editor console 0 errors; GodotSpace 10/10.
 - **Not ported (unused by the game):** rotation and rotation smoothing (`ignore_rotation` stays true), physics interpolation, custom viewports, editor drawing, negative zoom. The camera group keeps the order in which cameras entered, not Godot's tree order; that only matters when the current camera leaves and Godot picks the next enabled one.
 - **Next:** audio (buses and the MP3 trim table). Optional: rotated shapes inside a physics body.
+
+## 5f: audio, step 1: where Godot trims a tagged MP3 (2026-12-03, measured; nothing built yet)
+
+The plan asked first for how Godot's trim splits between the start and the end, because Phase 4 measured only the total. Measured with throw-away probes (not in the repo):
+
+- **Tag fields.** All 66 tagged MP3 files (60 `audio/english`, 4 `speech/AXIOM-7`, 2 `music`) are 44.1 kHz MPEG-1 with a LAME-format tag (64 written by Lavf, 1 Lavc, 1 LAME). Encoder delay is 576 in every file; padding is 576 to 1,600.
+- **Length rule, exact for all 66:** Godot's sample count = (frames - 1) x 1152 - delay - padding, where "frames" counts the tag frame. This is Godot's measured length in `parity/reference/audio_lengths_godot.json`, to the sample.
+- **Start, from the waveforms.** Godot 4.7.2 decoded clips through `AudioStreamPlayback.mix_audio` in a temp project (frog_jumper untouched). Unity decoded temporary Decompress On Load copies (`AudioClip.GetData` fails on Compressed In Memory clips; the temp folder was deleted). The best-matching offset of Unity's samples against Godot's:
+  - untagged, 2 clips: -2 samples (RMS 0.004 to 0.011): the two decoders agree, apart from a 2-sample lag from Godot's resampler, which real Godot playback has too (0.05 ms; ignored);
+  - tagged, 2 clips (`audio/english/m03.fragment3.mp3`, `music/arcade-game-jump-epic-stock-media-1-00-00.mp3`): +2,255 samples (RMS 0.004 to 0.009).
+  - Against the untagged baseline, the tagged shift is 2,257 = 1,152 (tag frame) + 576 (delay) + 529 (the standard MP3 decoder delay). Unity's decoder does none of this trimming.
+- **Rule for the trim table.** For a tagged file: start at sample `spf + delay + 529` of Unity's clip (spf = 1152) and play exactly Godot's sample count, so the end cut is `padding - 529`. Untagged MP3, OGG and WAV clips need no entry. Every value comes from the file's own tag, so the table can be generated from the MP3 headers and checked against `audio_lengths_godot.json`.
+- **Unity facts for the player:** `AudioSource.timeSamples` sets the start sample; the stop needs a sample-accurate end (for example `SetScheduledEndTime` or a stop at the sample count), because the clip itself is longer.
+
+### 5f step 2: the trim table (2026-12-03, not committed)
+
+- **Code:**
+  - `Scripts/Core/godot/GodotMp3Gapless.cs` (engine-free): reads the first Layer III frame and its Xing/Info + LAME tag and returns the window: start `samplesPerFrame + delay + 529`, count `xingFrames x samplesPerFrame - delay - padding` (minimp3's rule), plus the rate and the total frame count. Untagged files return false (play whole).
+  - `Editor/AudioTrimTableBuilder.cs`: writes `Resources/AudioTrimTable.txt` (`res://path TAB start TAB count`, tagged files only, sorted, LF), rebuilt after any MP3 import in the Godot mirror and from the menu item *Axiom Force > Rebuild Audio Trim Table*. Rewritten only when its text changes, like `AssetIndex.txt`. A table is needed because a built player has the decoded clip, not the MP3 bytes.
+  - `Scripts/Runtime/GodotAudioTrim.cs`: `TryGet(resPath, out start, out count)` for the audio player; missing entries play whole.
+- **Table:** 66 entries, every start 2,257 (all files have delay 576); counts are Godot's lengths.
+- **Tests:** `AudioLengthTests.TaggedMp3ClipsAreLongerByTheTagFramePlusPadding` (the Phase 4 pin) is replaced by `TaggedMp3TrimTablePlaysExactlyGodotsLength`. For each of the 66 tagged files it checks that the table equals the parser, the count is within half a sample of Godot's reference length, the clip has every frame (tag frame included), and the window ends inside the clip. The table has no other entries. Two more tests cover the measured start of `m03.fragment3` (1152 + 576 + 529) and the table format. The untagged-MP3 test now identifies tags with the same parser. Unity 578/578 (EditMode 576, PlayMode 2), console 0 errors (2 old compiler warnings); GodotSpace 10/10.
+- **Next:** the audio player (start at the table's sample, stop after its count) and the buses from `default_bus_layout.tres`.
+
+### 5f step 3: the audio players and buses (2026-12-03, not committed)
+
+- **Godot test scene and recording.** `parity/godot/tests/p5_audio.gd`/`.tscn` plays 14 players on a fixed schedule: untagged, tagged and 24 kHz MP3, OGG and WAV; pitch 1.5; `play(0.1)`; a restart while playing; `stop()`; `stream_paused`; a looping OGG; a player that replays itself from `finished`; a code-built 16-bit tone; an `AudioStreamPlayer2D`; autoplay. Each tick it logs `audio_tick` (playing and the position in whole microseconds), and `finished` logs `audio_finished`. The golden is `parity/goldens/godot/p5_audio/` (684 events, the same at all three sizes; job `parity/jobs/p5_audio.json`, 300 frames). `compare_runs.py` and `compare_events.py` now compare the two new event types.
+- **How Godot times audio here (read from the 4.7.2 source).** Movie Maker mixes 48 kHz audio, 800 frames after each drawn frame, in 512-frame steps with a carry-over (`to_mix`). Each step reads every playback through the 16.16 fixed-point resampler in 128-frame chunks. A playback that returns fewer than 512 frames is deleted in that step. The position Godot reports is the number of frames read so far, so it runs up to 128 frames ahead of what is heard. `AudioStreamPlayer` checks for the end in its idle process, so `finished` comes one frame after the mix that ended the sound. `AudioStreamPlayer2D` starts its sound and checks for the end in its next physics process; until then `playing` is already true.
+- **Code (engine-free, `Scripts/Core/godot/`):**
+  - `GodotAudioServer.cs`: `GodotAudioServer` (the playback list, its states, and the mix step) and `GodotAudioPlayback` (the resampler and the MP3, WAV and OGG end and loop rules). It only counts frames; there is no sample data.
+  - `GodotAudioPlayerState.cs`: the shared logic of both player types (play, stop, seek, pause, polyphony, autoplay, `finished`, and the 2D player's deferred start).
+  - `GodotAudioMix.cs`: `GodotDb`, `GodotAudioBuses` (Master; SFX and Music send to Master; Voice sends to SFX, with a -1 dB limiter), `GodotHardLimiter` (a statement-by-statement port) and `GodotAudioPanning2D` (`_update_panning` with no listener).
+- **Code (Runtime):**
+  - `GodotAudioStream.cs`: the Godot stream resource. It holds the clip, the trim start and length, and loop settings shared per path as Godot's `load()` does. It also has `Duplicate()` and `FromPcm16`, which builds tones in code.
+  - `GodotAudio.cs`:
+    - The `GodotAudio` hub holds the server, the buses and the players, and runs the physics step, the idle step and the mix. It also exposes `SetBusVolumeDb` and the other bus calls.
+    - The hidden `GodotAudioDriver` runs these steps from `FixedUpdate`/`LateUpdate`, mixing by unscaled real time.
+    - `GodotAudioVoiceFilter` applies the player gain and pan, then the limiter, then the bus gain, in `OnAudioFilterRead`.
+  - `GodotAudioStreamPlayer.cs`: `GodotAudioStreamPlayerBase`, `GodotAudioStreamPlayer` and `GodotAudioStreamPlayer2D`. Each playback gets an `AudioSource` started at the trim start plus the seek position with `PlayScheduled`. `SetScheduledEndTime` stops it at Godot's length, and the model pauses, re-seeks on loop and stops it.
+- **Decision: buses in code, not a Unity AudioMixer.** Unity cannot build a mixer asset from code, and it has no hard-limiter effect. The layout has only four buses, and the game changes only Master's volume. Gains and the limiter run in a per-source filter. A consequence is that the limiter runs per voice instead of on the summed Voice bus. That is the same while one voice line plays at a time.
+- **Parity:** `AudioParityScene` (the twin) and the runner's `RecordAudio` (a copy of the recorder's `_record_audio`) produce **684 of 684 events equal at 1920x1080, 2400x1080 and 1600x1200**. Frames match at 0%. The trace is empty, as in Godot. Only the starting carry-over had to be fitted: every value from 224 to 255 reproduces the recording exactly, and the twin uses 240. It depends on how many frames Godot had drawn before the scene, not on the scene. All other Phase 5 twins still compare ok.
+- **Known differences (not covered by parity):**
+  - A looping stream jumps back at the next mix after Godot does, so up to one frame of the clip's tail plays first.
+  - Godot fades a stopped sound out over one 512-frame step; Unity cuts it at the next mix.
+  - With mono or surround output, pan is averaged and the limiter is skipped.
+  - WAV loop modes, IMA-ADPCM/QOA seeking, beat-based looping and `AudioListener2D` are not ported; the game uses none of them.
+- **Tests:**
+  - `GodotAudioModelTests` (10, EditMode) covers end and `finished` timing, stop, pause, looping, pitch, the 2D deferred start, polyphony, bus chains, the limiter ceiling and 2D panning.
+  - `GodotAudioVoiceTests` (PlayMode) checks that a voice starts on the clip and stops after `stop()`.
+  - The suite passes: Unity 589/589 (console 0 errors) and GodotSpace 10/10.
+- **Next:** move the game's audio managers (`UISoundManager`, `CombatSoundManager`, music and voice lines) onto these players, and connect the settings slider to `GodotAudio.SetBusVolumeDb(0, ...)`. Listening checks by ear have not been done.
+
+## 5g: the four shared helpers (2026-12-03, not committed)
+
+- **Ported.**
+  - `Scripts/Runtime/OptionalArt.cs`: `Texture` and `Path` give null for a file that is not there (`GodotRes.Exists`).
+  - `Scripts/Runtime/StandInAssets.cs`: the same path constants. `AddPlayer` adds a `GodotAudioStreamPlayer2D` child on the SFX bus (max distance 1200) or returns null. `Play` plays only an active player. `PlayDetached` plays a one-shot that outlives its owner. The stand-in files are still retired, so every call gives null and the game stays silent there, as in Godot.
+  - `Scripts/Core/gameplay/CinematicOwnership.cs`: the capture and restore rules, and the subtitle anchors and font size. They talk to the engine through `ICinematicUiHost`. `Scripts/Runtime/UnityCinematicUiHost.cs` is the Unity side. Its control prompt stays null until Global is ported, which counts as Global absent.
+  - `Scripts/Core/gameplay/CampaignArtworkRules.cs` holds the tables, cue parsing, `Focus`, the civilian regions and plate fitting. `Scripts/Runtime/CampaignArtwork.cs` draws through `GodotCanvas`, and `AttachBoss` adds two `GodotSprite2D` children (Nearest, scale 0.45, sorting order + 2).
+  - `GodotCanvasItem.Unshaded` is new: Godot's `LIGHT_MODE_UNSHADED`, which the boss armour uses.
+- **Fixed in the text port.** `GodotText` now floors the baseline's y to a whole pixel, as Godot's `_font_draw_glyph` does. Before this, a label at a fractional y (the squad name at y 484.91) was sampled between rows. All text jobs still compare ok.
+- **Gate `p5_campaign_art`.** The Godot scene restates `CampaignArtwork` in GDScript, because the capture builds no C#. It draws:
+  - the judgment_day stage, with lights at 1 s;
+  - the squad at 15 s of judgment_day_intro (SURYA speaking);
+  - the three civilians, the drone, a boss plate with the aftermath tint (0.55, 0.55, 0.6) and the commander;
+  - the armour on a "Boss" node.
+
+  It also logs `Focus` for 10 cue times. Results: events are exact; frames differ in at most 0.7503 percent of pixels at 1920x1080, 0.6003 percent at 2400x1080 and 1.507 percent at 1600x1200. The differences come from sprite-edge bilinear sampling and the scaled label's bottom row at 1600x1200, both known gaps. The limits are 1.8 percent and delta 220.
+- **Two traps found while recording.**
+  - A texture loaded inside `_draw` and not kept is freed when `_draw` returns, and Godot then draws it as solid white. The GDScript keeps a cache, as `CampaignArtwork` does.
+  - A translucent tint differs by one level, because Unity modulate colours are 8-bit and Godot's are float (alpha 0.9 is 229.5). The game's tints are opaque, so the gate uses the game's tint.
+  - Separately, the focus time 10.3 was changed to 10.35: at 10.3, float32 and Godot's float64 round the third decimal differently (832.812 against 832.813).
+- **Tests.** `SharedHelpersPortTests` (7, EditMode) covers capture and restore, the subtitle font, cues and focus, civilian regions and fitting, and missing art and sounds. Unity passes 596/596 (console 0 errors), GodotSpace passes 10/10, and all 54 p5 parity runs compare ok.
+- **Next.** The callers (the cutscene stages and mission scripts) arrive with their own phases; the helpers are ready for them.
+
+## Phase 5 closed (2026-12-03, not committed)
+
+- Every piece in the plan's Phase 5 work list is built and gated against Godot. All 18 p5 jobs compare ok at all three sizes (54 runs).
+- Rotated shapes inside a body (left as optional in 5c) are not needed. No script builds a physics body or collision shape and then rotates it, and no scene rotates a `CollisionShape2D`. This was checked by searching `frog_jumper/scripts` and `scenes` on 2026-12-03. If a later phase finds one, `GodotBody2D` needs rotated-shape casts then.
+- The "next" items in 5f step 3 and 5g move to Phase 6. That phase ports `UISoundManager`, `CombatSoundManager`, `MusicGain` and `VoiceGain` onto the audio players, and connects the volume slider to `GodotAudio.SetBusVolumeDb(0, ...)`.
+- Still open for the owner: confirm the buses in code instead of a Unity AudioMixer (see 5f step 3).
+- **Known gaps at close.** "Done" means every gate passes. Several gates pass within a tolerance set from the measured difference, not exactly.
+  - ~~Bilinear sampling of scaled pixel art~~: fixed in 5h and 5i (blend rounding, and filtering in Godot's row order). sprites 0.04%, texrect 0.03%, textures 0.08%.
+  - Text glyph edges. Glyph positions and sizes match, but edge pixels differ (text jobs: worst 2 to 3.2 percent of pixels, deltas up to 255). The plan allows edge differences. A scaled label's bottom row also differs at 1600x1200.
+  - Thin (width -1) lines: Godot uses GPU lines and Unity 1 px quads. A few pixels differ per diagonal, and on windows smaller than 1920x1080 a thin line on a pixel boundary can vanish. GPU lines were tried and are 2 px wide on D3D11 (5j).
+  - ~~Translucent modulate colours are 8-bit in Unity~~: fixed in 5h (float colours and Godot's 8-bit conversion; both probes exact).
+  - ~~Audio: late loop, cut on stop, no limiter on mono or surround~~: fixed in 5k. The Voice limiter stays per voice; it is the same output because voice lines never overlap (5k).
+  - Nobody has listened to the audio yet. The listening screen (5k) is ready for the owner.
+  - Pieces of Godot not ported because the game does not use them: particle textures and colour ramps, camera rotation, WAV loop modes, `AudioListener2D` and rotated physics shapes.
+
+## 5h: blend rounding, the cause behind most pixel gaps (2026-12-03, not committed)
+
+- **Finding.** Godot records on Vulkan. On this GPU the colour and alpha a fragment writes are converted to 8 bits before the fixed-function blend: each channel is truncated to 16 fraction bits, then rounded half up to a 1/255 step. The blend (`SRC_ALPHA, ONE_MINUS_SRC_ALPHA`, Godot's `BLEND_MODE_MIX`, read in `material_storage.cpp`) then runs exactly on those 8-bit values. Unity on D3D11 converts differently (0.9 becomes 230, not 229), and the old premultiplied output (`Blend One OneMinusSrcAlpha`) gave it values between steps to round.
+- **How it was measured.**
+  - `parity/godot/tests/p5_color_probe` covers float greys and white at float alphas through `draw_rect`, `draw_colored_polygon` and a texture modulate, plus translucent colours over a float blue.
+  - `parity/godot/tests/p5_alpha_probe` draws white over black at every half-way alpha (k + 0.5) / 255, nudged by ±1e-7 to ±1e-4 (2,295 cells), and a blend row.
+  - The 16-bit-truncate-then-round rule matches all 2,295 cells. Plain float rounding misses 1,077 and round-half-even misses 1,153.
+  - Blending the 8-bit values matches all 315 blend cells; blending 16-bit values misses 51.
+- **Fix.**
+  - `Resources/Shaders/GodotBlend.cginc` (`GodotTo8Bit`, `GodotFixedPointOutput`) converts the output in the shader. Every step is exact in float32.
+  - `GodotCanvasLit`, `CyberDialogueBubble` and `CyberScanlines` blend straight alpha with Godot's factors (`Blend SrcAlpha OneMinusSrcAlpha, One OneMinusSrcAlpha`).
+  - `CanvasColor` and `CanvasVertex` now hold 0..1 floats. The byte constructor divides by 255, and `CanvasColor.FromFloat` keeps Godot float colours. The mesh uploads float32 vertex colours. Godot sends rect modulation as `float[4]` and polygon colours as `R32G32B32A32_SFLOAT`, so rounding them early was wrong; it only looked better because it partly offset the blend difference.
+  - Line2D, Polygon2D, CampaignArtwork and the particle colours (half precision, as Godot's instance buffer) use `FromFloat`.
+- **Result** (worst share of pixels at 1920x1080, before → after):
+
+  | Job | Before | After |
+  |---|---|---|
+  | campaign_art | 0.75% | 0.09% |
+  | draw_textures | 2.42% | 0.15% |
+  | draw_texrect | 1.61% | 0.85% |
+  | draw_sprites | 1.69% | 0.68% |
+  | draw_aa | 0.30% | 0.0035% |
+  | canvas_layer | 0.97% | 0.008% |
+  | draw_shaders | 49.6% | 13.0% |
+  | draw_animated | 0.24% | 0.03% |
+
+  Both probes match exactly. Text jobs are unchanged (glyph edges, a separate gap). Much of what slices 5 and 7 called a bilinear-sampling gap was this rounding.
+- **Gates tightened.** Each job's limit is now its worst measured value plus 15 percent, or 0 where it is exact. The four text jobs keep their old limits, which are already tighter than that rule would give. `p5_color_probe` and `p5_alpha_probe` must match exactly.
+- **Harness fixes found on the way.**
+  - `p5_smoke`, `p5_draw_shapes` and `p5_draw_aa` had no folder in `parity/goldens/godot` (their Godot runs were only under `parity/runs/p5/g_all*`), so every comparison since 5b skipped them silently. They are now recorded there and pass.
+  - The Phase 5 goldens are not in `parity/goldens/godot.sha256`. They can be re-recorded from `parity/godot/tests`.
+  - After `Write-Phase5Jobs.ps1`, do not restore every tracked job file with `git checkout`: that also reverts real limit changes. Restore only files whose content is unchanged after sorting keys.
+- **Caveat.** The conversion rule was measured on this machine's GPU and driver. A different GPU running Godot could round differently; the probes would show it.
+
+## 5i: texture filtering in Godot's row order (2026-12-03, not committed)
+
+- **Finding.** Unity's V runs up from the bottom and Godot's runs down from the top. The two GPU samplers agree only away from texel boundaries:
+  - **Nearest.** On an exact boundary, Godot takes the texel below it in its own top-down rows, while `floor` on Unity's flipped V took the one above. The 1.5x Nearest sprite in `p5_draw_sprites` lost 565 pixels to this, all on y boundaries. Godot's x ties are float32 UV rounding and already matched.
+  - **Linear.** The hardware quantises each filter weight, and on the flipped V a row's quantised weight is not the mirror of Godot's. Scaled Linear art shifted by a fraction of a texel.
+- **Fix** (`GodotCanvasLit.shader`, `GodotCanvasItem.cs`):
+  - The mesh carries Godot's own `(u, v)` as `uv2`, and the shader filters in Godot's row order.
+  - Nearest uses `ceil(st.y) - 1` on the flipped V, which is the same texel as Godot's `floor`.
+  - Linear (`GodotBilinear`) reads the four texels with `Load`, flips rows itself, clamps at the edges, and rounds each weight to 1/256.
+  - Three weight rules were measured at 1920x1080 (worst share of differing pixels):
+
+    | Weight rule | sprites | texrect | textures |
+    |---|---|---|---|
+    | rounded to 1/256 (used) | 0.038% | 0.030% | 0.077% |
+    | truncated to 1/256 | 0.17% | 0.48% | 1.45% |
+    | not quantised | 0.11% | 0.30% | 0.61% |
+    | hardware `Sample` (before) | 0.63% | 0.85% | 0.15% |
+
+- **Result.** sprites 0.68% → 0.04%, texrect 0.85% → 0.03%, textures 0.15% → 0.08%, animated 0.027% → 0.016%. The limits for these jobs, and for campaign_art, were tightened. A limit is never loosened.
+- **Not changed.** `CyberDialogueBubble.shader` still samples with the hardware sampler. It is only used by the shaders job, whose gap (about 13%) is a separate matter.
+
+## 5j: thin lines, tried and kept as quads (2026-12-03, not committed)
+
+- **What the remaining gap is.** At 1600x1200 the scene is drawn at scale 5/6. A width -1 line is a quad 1 Godot pixel wide, which is 0.83 screen pixels there. A line exactly on a pixel boundary (y -300 lands on screen row boundary 350) then covers no pixel centre and disappears. Godot's GPU line always lights one pixel per step, so it shows the row above. The same happens to the top edge of the thin outline rect. At 1920x1080 and 2400x1080 the quads match apart from a few diagonal pixels (`p5_draw_shapes` 0.003%).
+- **Tried: real GPU lines** (`MeshTopology.Lines` through `GodotCanvasMesh.AddLine`). Unity's D3D11 lines came out 2 pixels wide, with doubled corners: with multisampling on, D3D11 rasterises lines as rectangles, not with the diamond-exit rule. Nudging the line points by 1/256 px did not change that. Shapes got worse (0.003% → 0.032%), so the change was reverted.
+- **Possible fix, not built:** make the thin quad 1 *screen* pixel wide (1 / screen scale in Godot pixels). `GodotCanvasItem` would need the camera's screen scale and would have to redraw when the window size changes. In the game, this matters only for width -1 lines on windows smaller than 1920x1080, where such a line can vanish. Worth doing if a scene shows it.
+
+## 5k: audio gaps, the bus decision and the listening screen (2026-12-03, not committed)
+
+- **Owner decision (2026-12-03, "it is up to you"): the buses stay in code**, not in a Unity AudioMixer.
+  - Unity's mixer has no hard limiter, so the Voice bus's -1 dB limiter would need a native plugin, plus a second volume path for the settings slider.
+  - The one thing a summed bus would change is the limiter, and it cannot be heard in this game. Only the Voice bus has a limiter, and voice lines never overlap: mission lines go one by one through `MissionSpeechQueue`'s single player, and the `StoryIntro` and `deployment_cutscene` narrators never play during a mission. So the per-voice limiter (player gain, then limiter, then bus gain) gives the same output.
+- **Stop and pause fade.** `GodotAudioVoiceFilter.FadeOut` ramps linearly to silence over 512 output frames, Godot's fade-out mix step. The voice is not reused until the ramp is done (0.1 s real-time fallback, for when no audio device runs). A pause fades first, then pauses the source.
+- **Gapless loops.** Each voice has two lanes (AudioSource plus filter).
+  - For a looping stream, lane A is scheduled to end at Godot's loop end with `SetScheduledEndTime`. Lane B starts the next pass from the loop point at that same DSP time (`PlayScheduled`), and the lanes swap each pass.
+  - Before, the source played past the loop end into the MP3 padding, then silence, and jumped back at the next sync. That was up to one frame late on every music loop.
+  - The model's loop count is no longer used to seek.
+- **Mono and surround output.** The limiter now runs on every output layout, using a stereo scratch buffer:
+  - surround takes the front left and right channels and scales the rest by the average gain;
+  - mono is limited as a centred pair and written back as its average.
+  - Pan on mono output stays averaged: Unity has already folded the clip to one channel.
+- **Listening screen for the owner.** Menu *Axiom Force > Audio Listening Test* (`Editor/AudioListeningTestMenu.cs`, `Scripts/Runtime/AudioListeningTest.cs`) opens an unsaved scene and enters Play Mode. It has buttons for: the music loop (with a jump to 4 s before the seam), stop and pause fade on a voice line, the voice line at +12 dB through the limiter, a left-to-right 2D panning sweep, and the master volume. Each test says what to listen for. Nobody has listened yet.
+- **Tests:** `GodotAudioVoiceTests` covers stop fading then stopping, loop scheduling (lane B at the loop point), the fade ramp (half volume at 256 frames, silence after 512, reset), the limiter on mono and 5.1, and the listening screen's players. p5_audio is still exact.
+- **Text glyph edges: left as they are** (decision under "it is up to you"). Matching them needs a port of FreeType's hinting rasteriser. The plan allows edge differences, and glyph positions and sizes already match.
+

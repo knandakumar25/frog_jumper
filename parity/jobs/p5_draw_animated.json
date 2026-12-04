@@ -15,17 +15,17 @@
   "timeline_steps": [],
   "masks": [
     {
+      "h": 50,
       "y": 0,
       "note": "Godot autoload key-hint banner (AXIOM-OS); its Unity twin belongs to Phase 6/7",
-      "x": 0,
-      "h": 50,
-      "w": 2400
+      "w": 2400,
+      "x": 0
     }
   ],
   "ignore_paths": [],
   "note": "Phase 5b slice 6: AnimatedSprite2D (play, loop, one-shot finish, speed_scale, play_backwards, paused frame, centered/offset, flip, modulate); the trace compares anim, frame and playing every frame. Trace is exact on all 120 frames (the twin reports the state from before each frame step, as the Godot recorder does). Known gap: bilinear sampling of downscaled sprite edges (same cause as p5_draw_sprites); measured worst 0.2351 percent of pixels at 1920x1080, delta 50.",
   "frame_limits": {
-    "max_delta": 60,
-    "max_changed_pct": 0.3
+    "max_delta": 59,
+    "max_changed_pct": 0.0189
   }
 }

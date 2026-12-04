@@ -162,19 +162,22 @@ namespace AxiomForce
             _mesh.Clear();
             int n = src.Vertices.Count;
             var pos = new Vector3[n];
-            var col = new Color32[n];
+            var col = new Color[n];   // float32 vertex colours: Godot does not round canvas colours to 8 bits
             var uv = new Vector2[n];
+            var godotUv = new Vector2[n];   // Godot's own (u, v), V down from the top: the canvas shader filters in Godot's row order
             for (int i = 0; i < n; i++)
             {
                 CanvasVertex v = src.Vertices[i];
                 Vector2 u = GodotSpace.ToUnity(new Vector2(v.X, v.Y));
                 pos[i] = new Vector3(u.x, u.y + TieBreakBias, 0f);
-                col[i] = new Color32(v.R, v.G, v.B, v.A);
+                col[i] = new Color(v.R, v.G, v.B, v.A);
                 uv[i] = new Vector2(v.U, 1f - v.Tv); // Godot V is down from the top; Unity V is up from the bottom.
+                godotUv[i] = new Vector2(v.U, v.Tv);
             }
             _mesh.vertices = pos;
-            _mesh.colors32 = col;
+            _mesh.colors = col;
             _mesh.uv = uv;
+            _mesh.uv2 = godotUv;
             int runs = src.Runs.Count;
             _mesh.subMeshCount = Math.Max(runs, 1);
             _runTextures = new string?[Math.Max(runs, 1)];
@@ -243,6 +246,12 @@ namespace AxiomForce
         private int _appliedLit = -1;
 
         /// <summary>
+        /// Godot <c>CanvasItemMaterial.light_mode = LIGHT_MODE_UNSHADED</c>: 2D lights do not touch this item. Applied
+        /// before the next render, with the other per-item style values.
+        /// </summary>
+        public bool Unshaded;
+
+        /// <summary>
         /// The <see cref="GodotCanvasLayer"/> this item draws in (the nearest one above it, or on it), or null for the
         /// world (Godot layer 0). Cached; looked up again when a layer is added, removed or changed, or when this item or
         /// one of its parents gets a new parent.
@@ -275,7 +284,7 @@ namespace AxiomForce
             GodotCanvasLayer? layer = CanvasLayer;
             var r = GetComponent<MeshRenderer>();
             r.forceRenderingOff = layer != null && !layer.Visible;
-            int lit = layer == null || layer.Lit ? 1 : 0;
+            int lit = !Unshaded && (layer == null || layer.Lit) ? 1 : 0;
             if (lit == _appliedLit) return;
             _appliedLit = lit;
             _block ??= new MaterialPropertyBlock();

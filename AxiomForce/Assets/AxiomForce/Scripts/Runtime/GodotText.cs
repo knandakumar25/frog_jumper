@@ -76,7 +76,9 @@ namespace AxiomForce
                 Glyph g = GetGlyph(font, size, font.Face.GlyphIndex(text[i]), outline);
                 if (g.Key == null) continue;
                 float gx = (float)Math.Floor(origin + pen[i] + 0.5) + g.Left;
-                float gy = y - g.Top;
+                // Godot's _font_draw_glyph floors the baseline's y to a whole pixel (measured in p5_campaign_art, where a
+                // squad label sits at y 484.91 and Godot draws it on row 484); without it the quad is sampled between rows.
+                float gy = (float)Math.Floor(y) - g.Top;
                 canvas.DrawTextureRect(g.Key, gx, gy, g.Width, g.Height, color);
             }
         }

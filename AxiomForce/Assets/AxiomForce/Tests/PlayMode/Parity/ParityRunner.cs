@@ -53,6 +53,7 @@ namespace AxiomForce.Tests.Parity
 
             var traceLines = new List<string>();
             var eventLines = new List<string>();
+            var audioState = new Dictionary<AxiomForce.GodotAudioStreamPlayerBase, (bool playing, double pos)>();   // the recorder's _audio_state
             var shots = new HashSet<int>(job.ScreenshotFrames(size));
             int frames = job.FramesFor(size);
 
@@ -88,6 +89,7 @@ namespace AxiomForce.Tests.Parity
                     foreach (var e in drained) if (IsSceneTime(e)) eventLines.Add(EventLine(e, tick));
                     eventLines.AddRange(inputLines);
                     foreach (var e in drained) if (!IsSceneTime(e)) eventLines.Add(EventLine(e, tick));
+                    RecordAudio(scene.Root.transform, audioState, eventLines, tick);
                     if (tick == 0) eventLines.Add($"{{\"type\":\"scene\",\"scene\":\"{ParityTraceWriter.Escape(job.Scene)}\",\"f\":0}}");
 
                     // 3. The tick's trace, after all game logic (the Godot recorder runs last).
@@ -193,7 +195,61 @@ namespace AxiomForce.Tests.Parity
 
         /// <summary>One events line: type, fields, tick.</summary>
         /// <summary>Events Godot logs during the scene's own code in a tick (before the recorder's input and audio).</summary>
-        private static bool IsSceneTime(ParityEvent e) => e.Type == "signal" || e.Type == "query" || e.Type == "particle_seed";
+        private static bool IsSceneTime(ParityEvent e) =>
+            e.Type == "signal" || e.Type == "query" || e.Type == "particle_seed" || e.Type == "audio_tick" || e.Type == "audio_finished";
+
+        /// <summary>
+        /// The recorder's <c>_record_audio</c>: for every Godot audio player under the root (tree order), an audio_start
+        /// when it starts or jumps back more than 0.05 s while playing, and an audio_stop when it stops.
+        /// </summary>
+        private static void RecordAudio(Transform root, Dictionary<AxiomForce.GodotAudioStreamPlayerBase, (bool playing, double pos)> state, List<string> lines, int tick)
+        {
+            var seen = new HashSet<AxiomForce.GodotAudioStreamPlayerBase>();
+            foreach (var p in root.GetComponentsInChildren<AxiomForce.GodotAudioStreamPlayerBase>(true))
+            {
+                var id = p;
+                seen.Add(id);
+                bool playing = p.Playing;
+                double pos = playing ? p.GetPlaybackPosition() : 0.0;
+                (bool playing, double pos) prev = state.TryGetValue(id, out var s) ? s : (false, 0.0);
+                bool restarted = playing && prev.playing && pos + 0.05 < prev.pos;
+                string path = AudioPath(root, p.transform);
+                if ((playing && !prev.playing) || restarted)
+                {
+                    var e = new ParityEvent { Type = "audio_start" };
+                    e.Fields["path"] = path;
+                    e.Fields["clip"] = p.Stream?.ResourcePath ?? "";
+                    e.Fields["bus"] = p.Bus;
+                    e.Fields["db"] = (float)Snapped(p.VolumeDb, 0.01);
+                    e.Fields["pitch"] = (float)Snapped(p.PitchScale, 0.0001);
+                    lines.Add(EventLine(e, tick));
+                }
+                else if (!playing && prev.playing)
+                {
+                    var e = new ParityEvent { Type = "audio_stop" };
+                    e.Fields["path"] = path;
+                    lines.Add(EventLine(e, tick));
+                }
+                state[id] = (playing, pos);
+            }
+            foreach (var id in state.Keys.Where(k => !seen.Contains(k)).ToList()) state.Remove(id);
+        }
+
+        /// <summary>Godot's <c>snappedf</c>: <c>floor(v / step + 0.5) * step</c>.</summary>
+        private static double Snapped(double v, double step) => Math.Floor(v / step + 0.5) * step;
+
+        /// <summary>The player's path from the Godot root: the scene root's name, then each node below it.</summary>
+        private static string AudioPath(Transform root, Transform t)
+        {
+            var parts = new List<string>();
+            for (var c = t; c != null; c = c.parent)
+            {
+                parts.Add(c.name);
+                if (c == root) break;
+            }
+            parts.Reverse();
+            return string.Join("/", parts);
+        }
 
         private static string EventLine(ParityEvent e, int tick)
         {

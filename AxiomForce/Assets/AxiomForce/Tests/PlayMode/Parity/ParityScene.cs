@@ -81,6 +81,10 @@ namespace AxiomForce.Tests.Parity
             ["p5_camera"] = () => new CameraParityScene(),
             ["p5_particles"] = () => new ParticlesParityScene(),
             ["p5_draw_sprites"] = () => new SpritesParityScene(),
+            ["p5_audio"] = () => new AudioParityScene(),
+            ["p5_campaign_art"] = () => new CampaignArtParityScene(),
+            ["p5_color_probe"] = () => new ColorProbeParityScene(),
+            ["p5_alpha_probe"] = () => new AlphaProbeParityScene(),
         };
 
         /// <summary>True when a twin exists for <paramref name="jobId"/>.</summary>

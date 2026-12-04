@@ -1,5 +1,6 @@
 using System.Text.Json;
 using AxiomForce;
+using AxiomForce.GodotCompat;
 using UnityEngine;
 
 /// <summary>
@@ -11,9 +12,9 @@ using UnityEngine;
 /// Result when written: OGG (82) and WAV (9) match to 0.000 ms. MP3 files without an Xing/Info tag (154)
 /// match too. The 66 MP3 files that carry an Xing/Info tag are longer in Unity: Unity decodes the tag
 /// frame as 1152 samples of silence and keeps the encoder delay and padding, while Godot (minimp3)
-/// drops them. That is 26 to 75 ms of extra silence, mostly before the speech starts. It is pinned by
-/// <see cref="TaggedMp3ClipsAreLongerByTheTagFramePlusPadding"/> and must be trimmed by Phase 5's audio
-/// player; see docs/PHASE4_IMPORT_NOTES.md.
+/// drops them. That is 26 to 75 ms of extra silence, mostly before the speech starts. Phase 5f trims it in
+/// playback from a generated table (<see cref="GodotAudioTrim"/>); <see cref="TaggedMp3TrimTablePlaysExactlyGodotsLength"/>
+/// checks every entry against Godot. See docs/PHASE4_IMPORT_NOTES.md and docs/PHASE5_NOTES.md (5f).
 /// </remarks>
 [TestFixture]
 public class AudioLengthTests
@@ -33,23 +34,6 @@ public class AudioLengthTests
         var clip = GodotRes.Load<AudioClip>("res://" + assetPath);
         Assert.That(clip, Is.Not.Null, assetPath);
         return (double)clip!.samples / clip.frequency;
-    }
-
-    /// <summary>
-    /// Reads an MP3's sample rate and whether the first frame is an Xing/Info tag frame (a VBR header,
-    /// not audio). Returns (sampleRate, tagged, samplesPerFrame): 1152 for MPEG-1, 576 for MPEG-2 and 2.5.
-    /// </summary>
-    private static (int sampleRate, bool tagged, int samplesPerFrame) Mp3Header(string file)
-    {
-        byte[] b = File.ReadAllBytes(file);
-        int i = 0;
-        if (b.Length > 10 && b[0] == 'I' && b[1] == 'D' && b[2] == '3')   // skip an ID3v2 tag
-            i = 10 + ((b[6] << 21) | (b[7] << 14) | (b[8] << 7) | b[9]);
-        while (i < b.Length - 4 && !(b[i] == 0xFF && (b[i + 1] & 0xE0) == 0xE0)) i++;
-        int version = (b[i + 1] >> 3) & 3, rate = (b[i + 2] >> 2) & 3;
-        int[] table = version == 3 ? new[] { 44100, 48000, 32000 } : version == 2 ? new[] { 22050, 24000, 16000 } : new[] { 11025, 12000, 8000 };
-        string window = System.Text.Encoding.ASCII.GetString(b, i + 4, Math.Min(48, b.Length - i - 4));
-        return (table[rate], window.Contains("Xing") || window.Contains("Info"), version == 3 ? 1152 : 576);
     }
 
     /// <summary>All 311 Godot audio files have a Unity clip and a Godot reference length.</summary>
@@ -86,7 +70,7 @@ public class AudioLengthTests
         int n = 0;
         foreach (var (path, godot) in GodotLengths().Where(kv => kv.Key.EndsWith(".mp3")))
         {
-            if (Mp3Header(Path.Combine(GodotReference.Root, path)).tagged) continue;
+            if (GodotMp3Gapless.TryGetTrim(File.ReadAllBytes(Path.Combine(GodotReference.Root, path)), out _)) continue;
             n++;
             double diffMs = (UnityLength(path) - godot) * 1000.0;
             if (Math.Abs(diffMs) > 1.0) bad.Add($"{path}: {diffMs:F3} ms");
@@ -96,27 +80,56 @@ public class AudioLengthTests
     }
 
     /// <summary>
-    /// KNOWN DEVIATION, pinned: the 66 tagged MP3 clips are longer in Unity than in Godot by at least the
-    /// tag frame (1152 samples) and by less than 100 ms. This test records the size of the problem so a
-    /// change (a fix, or a different Editor decoder) is noticed; it does not accept the deviation as final.
-    /// Phase 5 must make playback start and end where Godot's does.
+    /// Phase 5f gate for the 66 tagged MP3 clips: the trim table has exactly one entry per tagged file, and
+    /// each entry plays exactly Godot's length (within half a sample of the reference seconds) from a start
+    /// that lies inside the Unity clip, whose length is every frame including the tag frame.
+    /// Replaces the Phase 4 test that pinned the extra 26 to 75 ms.
     /// </summary>
     [Test]
-    public void TaggedMp3ClipsAreLongerByTheTagFramePlusPadding()
+    public void TaggedMp3TrimTablePlaysExactlyGodotsLength()
     {
+        GodotAudioTrim.Invalidate();
+        var table = GodotAudioTrim.Entries;
         var wrong = new List<string>();
         int n = 0;
         foreach (var (path, godot) in GodotLengths().Where(kv => kv.Key.EndsWith(".mp3")))
         {
-            var (rate, tagged, samplesPerFrame) = Mp3Header(Path.Combine(GodotReference.Root, path));
-            if (!tagged) continue;
+            if (!GodotMp3Gapless.TryGetTrim(File.ReadAllBytes(Path.Combine(GodotReference.Root, path)), out var trim)) continue;
             n++;
-            double extraMs = (UnityLength(path) - godot) * 1000.0;
-            double tagFrameMs = (double)samplesPerFrame / rate * 1000.0;
-            // At least the tag frame; 100 ms is far above the largest padding seen (about 75 ms).
-            if (extraMs < tagFrameMs - 1.0 || extraMs > 100.0) wrong.Add($"{path}: extra {extraMs:F3} ms (tag frame {tagFrameMs:F3} ms)");
+            var clip = GodotRes.Load<AudioClip>("res://" + path)!;
+            if (!GodotAudioTrim.TryGet("res://" + path, out int start, out int count)) { wrong.Add($"{path}: no table entry"); continue; }
+            if (start != trim.StartSample || count != trim.SampleCount) wrong.Add($"{path}: table {start}/{count}, parser {trim.StartSample}/{trim.SampleCount}");
+            if (clip.frequency != trim.SampleRate) wrong.Add($"{path}: rate {clip.frequency} vs {trim.SampleRate}");
+            if (clip.samples != trim.TotalFrames * trim.SamplesPerFrame) wrong.Add($"{path}: clip {clip.samples} samples, frames x spf {trim.TotalFrames * trim.SamplesPerFrame}");
+            if (start + count > clip.samples) wrong.Add($"{path}: window {start}+{count} past clip end {clip.samples}");
+            double offBy = count - godot * trim.SampleRate;
+            if (Math.Abs(offBy) >= 0.5) wrong.Add($"{path}: count {count} is {offBy:F3} samples from Godot's {godot} s");
         }
         Assert.That(n, Is.EqualTo(66));
+        Assert.That(table.Count, Is.EqualTo(66), "the table lists only tagged files");
         Assert.That(wrong, Is.Empty);
+    }
+
+    /// <summary>
+    /// The trim start is the tag frame plus the encoder delay plus the 529-sample decoder delay; measured
+    /// against Godot's waveform for <c>audio/english/m03.fragment3.mp3</c> (2,257 samples later than an
+    /// untagged clip's alignment; docs/PHASE5_NOTES.md, 5f).
+    /// </summary>
+    [Test]
+    public void TrimStartForAMeasuredClipIsTagFramePlusDelayPlusDecoderDelay()
+    {
+        Assert.That(GodotAudioTrim.TryGet("res://assets/audio/english/m03.fragment3.mp3", out int start, out _), Is.True);
+        Assert.That(start, Is.EqualTo(1152 + 576 + 529));
+    }
+
+    /// <summary>The table text format round-trips: path, start and count separated by tabs; blank lines and CRs ignored.</summary>
+    [Test]
+    public void TrimTableParsesTabSeparatedLines()
+    {
+        var t = GodotAudioTrim.Parse("res://assets/a.mp3\t2257\t1000\r\n\nres://assets/b c.mp3\t1\t2\n");
+        Assert.That(t.Count, Is.EqualTo(2));
+        Assert.That(t["res://assets/a.mp3"], Is.EqualTo((2257, 1000)));
+        Assert.That(t["res://assets/b c.mp3"], Is.EqualTo((1, 2)));
+        Assert.Throws<FormatException>(() => GodotAudioTrim.Parse("res://x.mp3\t1\n"));
     }
 }
