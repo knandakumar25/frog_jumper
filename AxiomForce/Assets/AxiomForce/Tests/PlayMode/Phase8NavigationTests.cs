@@ -19,7 +19,7 @@ namespace AxiomForce.Tests
             var host = FrontEndHost.Instance!;
             try
             {
-                host.Load(LevelCatalog.ScenePath(5));
+                host.Load("res://scenes/levels/unavailable_test_scene.tscn");
                 Assert.That(host.CurrentScreenId, Is.EqualTo("loading_screen"));
                 const string recovery = "CenterContainer/MainPanel/VBoxContainer/ReturnToMenu";
                 float deadline = Time.realtimeSinceStartup + 5;

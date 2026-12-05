@@ -1,0 +1,25 @@
+{
+  "id": "p12_later",
+  "scene": "res://tools/parity/tests/p12_later.tscn",
+  "group": "phase12",
+  "mode": "scene",
+  "seed": 1201,
+  "frames": 18,
+  "exact_ticks": true,
+  "screenshots": [
+    2,
+    12
+  ],
+  "timeline_steps": [],
+  "ignore_event_types": [
+    "audio_start",
+    "audio_stop",
+    "particle_seed"
+  ],
+  "ignore_event_types_reason": "Phase 12 parity compares CoolantVent state transitions, neutralization, and procedural concrete/vapor visuals.",
+  "frame_limits": {
+    "max_delta": 255,
+    "max_changed_pct": 1.5,
+    "channel_tolerance": 32
+  }
+}

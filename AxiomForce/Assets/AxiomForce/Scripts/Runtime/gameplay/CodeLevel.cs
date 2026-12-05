@@ -469,7 +469,11 @@ namespace AxiomForce
 
             if (MissionNumber == 4)
                 _scorecard?.ShowActScorecard(finalScore, peakCombo, operative);
-            else if (MissionNumber < 4)
+            else if (MissionNumber == 7)
+                _scorecard?.ShowActIIScorecard(finalScore, peakCombo, operative);
+            else if (MissionNumber == 12)
+                _scorecard?.ShowCampaignCompleteScorecard(finalScore, peakCombo, operative);
+            else if (MissionNumber < 12)
                 _scorecard?.ShowMissionScorecard(finalScore, peakCombo, operative, MissionNumber + 1);
             else
                 _scorecard?.ShowScorecard(finalScore, peakCombo, operative);

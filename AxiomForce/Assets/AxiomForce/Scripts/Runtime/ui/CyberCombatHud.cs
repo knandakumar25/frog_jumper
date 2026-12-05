@@ -60,6 +60,14 @@ namespace AxiomForce
             OnBossHealthChanged(boss.CurrentHealth, boss.MaxHealth, boss.CurrentPhase);
         }
 
+        /// <summary>Binds a later-campaign boss to the HUD's boss bar.</summary>
+        public void BindCampaignBoss(CampaignBossBase boss)
+        {
+            boss.BossHealthChanged += OnBossHealthChanged;
+            boss.BossDefeated += HideCampaignBoss;
+            OnBossHealthChanged(boss.CurrentHealth, boss.MaxHealth, boss.CurrentPhase);
+        }
+
         /// <summary>Locates or binds to the active player's combat events.</summary>
         public void BindPlayer(CyberShogun player)
         {

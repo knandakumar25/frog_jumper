@@ -25,6 +25,13 @@ namespace AxiomForce
         public Func<int, bool>? PhaseAcceptance { get; set; }
         public bool PhaseBlocked { get; private set; }
 
+        /// <summary>Sets the boss's world position and patrol origin in Godot pixels.</summary>
+        public void SetSpawnPosition(Vector2 pos)
+        {
+            _originPosition = pos;
+            if (Body != null) Body.Position = pos;
+        }
+
         protected GodotCharacterBody2D? Body;
         private Vector2 _originPosition;
         private float _hoverTimer;

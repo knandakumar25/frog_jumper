@@ -38,6 +38,13 @@ namespace AxiomForce
             _drawItem.QueueRedraw();
         }
 
+        /// <summary>Sets the interlock body position in Godot coordinates.</summary>
+        public void SetSpawnPosition(Vector2 pos)
+        {
+            if (_body != null) _body.Position = pos;
+            else transform.localPosition = AxiomForce.Parity.GodotSpace.ToUnity(pos);
+        }
+
         /// <summary>Evaluates <see cref="Accepted"/> and disables the barrier once satisfied.</summary>
         public void StepPhysics()
         {
