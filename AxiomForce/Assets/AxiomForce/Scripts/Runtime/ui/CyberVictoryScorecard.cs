@@ -46,9 +46,30 @@ namespace AxiomForce
             if (_rootPanel != null) _rootPanel.SetActive(false);
         }
 
+        private int _missionNumber = 1;
+        private string _completionId = "";
+        private int _sessionId = -1;
+        private int _nextMission = -1;
+
+        /// <summary>Records completion context for the scorecard's Continue action.</summary>
+        public void ConfigureCompletion(int missionNumber, int score, string completionId, int sessionId)
+        {
+            _missionNumber = missionNumber;
+            _completionId = completionId;
+            _sessionId = sessionId;
+        }
+
         /// <summary>Displays the victory scorecard with calculated S/A/B rank.</summary>
         public void ShowScorecard(int score, int maxCombo, string operative = "KAITO KUROGANE // CYBER SHOGUN") =>
             RenderScorecard(score, maxCombo, operative);
+
+        /// <summary>Displays the mission scorecard and configures the next mission number for Continue.</summary>
+        public void ShowMissionScorecard(int score, int maxCombo, string operative, int nextMission)
+        {
+            _nextMission = nextMission;
+            RenderScorecard(score, maxCombo, operative);
+            if (_titleLabel != null) _titleLabel.text = $"MISSION {_missionNumber} COMPLETE";
+        }
 
         /// <summary>Shows Act I complete header.</summary>
         public void ShowActScorecard(int score, int maxCombo, string operative)

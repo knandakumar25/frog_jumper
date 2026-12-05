@@ -23,6 +23,9 @@ namespace AxiomForce
         /// <summary>Physics body driving Godot-exact <c>MoveAndSlide</c>.</summary>
         protected GodotCharacterBody2D? Body;
 
+        /// <summary>Current body position in Godot pixels.</summary>
+        public Vector2 GlobalPosition => Body != null ? Body.Position : Vector2.zero;
+
         /// <summary>Animated sprite node for locomotion and combat states.</summary>
         protected GodotAnimatedSprite2D? Sprite2d;
 

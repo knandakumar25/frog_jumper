@@ -8,5 +8,17 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/AxiomForce/Scenes/Boot.unity
     guid: 92b0d0c09bd849146b8389b12ef8ea04
+  - enabled: 1
+    path: Assets/AxiomForce/Scenes/Gameplay/level1.unity
+    guid: ba4e11128f2f3c843a38212045211e53
+  - enabled: 1
+    path: Assets/AxiomForce/Scenes/Gameplay/level2.unity
+    guid: 97df86492770eb5499206107e9728a8c
+  - enabled: 1
+    path: Assets/AxiomForce/Scenes/Gameplay/level3.unity
+    guid: 10e15b60507de23488d11809611c63f9
+  - enabled: 1
+    path: Assets/AxiomForce/Scenes/Gameplay/level4.unity
+    guid: 9fd3a83278c7e0c43ac592d0f9512d97
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

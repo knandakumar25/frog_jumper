@@ -16,8 +16,10 @@ namespace AxiomForce.Tests
         [SetUp]
         public void SetUp()
         {
+            if (ManagerRoot.Instance != null) Object.DestroyImmediate(ManagerRoot.Instance.gameObject);
             GodotPhysicsWorld.Reset();
             OperativeRoster.BeginLevel(1);
+            OperativeRoster.Current.SetActive("Cyber Shogun");
             _root = new GameObject("Phase9TestRoot");
         }
 

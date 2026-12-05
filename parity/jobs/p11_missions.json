@@ -1,0 +1,26 @@
+{
+  "id": "p11_missions",
+  "scene": "res://tools/parity/tests/p11_missions.tscn",
+  "group": "phase11",
+  "mode": "scene",
+  "seed": 1158,
+  "frames": 24,
+  "exact_ticks": true,
+  "screenshots": [
+    2,
+    10,
+    20
+  ],
+  "timeline_steps": [],
+  "ignore_event_types": [
+    "audio_start",
+    "audio_stop",
+    "particle_seed"
+  ],
+  "ignore_event_types_reason": "Phase 11 parity compares mission platform/mover positions, beacon shield/damage state, ability gate clearing, and primitive visuals.",
+  "frame_limits": {
+    "max_delta": 255,
+    "max_changed_pct": 1.5,
+    "channel_tolerance": 32
+  }
+}

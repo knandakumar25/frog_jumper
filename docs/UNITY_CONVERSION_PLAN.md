@@ -293,6 +293,7 @@ Windows checks passed with 637 Unity tests, 408 Godot GdUnit4 tests, 55 focused 
 - **Gate:** Each enemy and boss, run against a fixed input timeline, gives matching traces, projectile spawns and phase-change ticks.
 
 ### Phase 11: Act I, missions 1 to 4
+- **Status (2026-12-05, not committed):** Passed on Windows. Ported `CodeLevel`, `PalacePlatform`, `PalaceMovingPlatform`, `PalaceObjective`, `AbilityGate`, `RecruitBeat`, `SkylineBackdrop`, `MissionSpeechQueue`, `WildfireText`, `IFiniteCombatHost`, `PalaceMission` (`level1`), `ConcreteWildfireMission` + Wildfire helpers (`level2`), `NeonRustMission` + `NeonRustVisual` (`level3`), and `ShatteredAegisMission` + Aegis helpers (`level4`). Generated `Assets/AxiomForce/Scenes/Gameplay/level1.unity`–`level4.unity` via `Phase11Scenes` and registered them in `EditorBuildSettings`. Parity job `p11_missions` passes `0 with differences` across `1920x1080` (`0.0708%`), `2400x1080` (`0.5456%`), and `1600x1200` (`0.5081%`), with `trace ok` and `events ok`.
 - **Missions:** 1 Ghost in the Gridlock, 2 The Concrete Wildfire, 3 Neon Rust and Data Dust, 4 Shattered Aegis (`level1` to `level4`).
 - **Scripts:**
   - `gameplay/`: CodeLevel, PalaceMission, PalacePlatform, PalaceMovingPlatform, PalaceObjective, AbilityGate, RecruitBeat, SkylineBackdrop, MissionSpeechQueue, EnglishSpeechCatalog;

@@ -48,7 +48,7 @@ namespace AxiomForce.Tests
         [Test]
         public void BootSceneIsTheBuildScene()
         {
-            Assert.That(EditorBuildSettings.scenes.Length, Is.EqualTo(1));
+            Assert.That(EditorBuildSettings.scenes.Length, Is.GreaterThanOrEqualTo(1));
             Assert.That(EditorBuildSettings.scenes[0].path, Is.EqualTo("Assets/AxiomForce/Scenes/Boot.unity"));
             Assert.That(EditorBuildSettings.scenes[0].enabled, Is.True);
         }

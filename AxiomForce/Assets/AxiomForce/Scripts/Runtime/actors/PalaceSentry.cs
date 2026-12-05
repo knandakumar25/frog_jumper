@@ -74,6 +74,13 @@ namespace AxiomForce
             }
         }
 
+        /// <summary>Sets the sentry's world position and patrol origin in Godot pixels.</summary>
+        public void SetSpawnPosition(Vector2 pos)
+        {
+            _origin = pos;
+            if (_body != null) _body.Position = pos;
+        }
+
         /// <summary>Steps sentry patrol, locked-aim telegraph, raycast beam, and contact damage.</summary>
         public void StepPhysics(float dt)
         {
