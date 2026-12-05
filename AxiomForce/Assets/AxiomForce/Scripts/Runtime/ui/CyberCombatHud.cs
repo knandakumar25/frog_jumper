@@ -48,6 +48,16 @@ namespace AxiomForce
 
             var player = FindAnyObjectByType<CyberShogun>();
             if (player != null) BindPlayer(player);
+            var boss = FindAnyObjectByType<CyberBossMech2D>();
+            if (boss != null) BindBoss(boss);
+        }
+
+        /// <summary>Locates or binds to a <see cref="CyberBossMech2D"/> encounter.</summary>
+        public void BindBoss(CyberBossMech2D boss)
+        {
+            boss.BossHealthChanged += OnBossHealthChanged;
+            boss.BossDefeated += HideCampaignBoss;
+            OnBossHealthChanged(boss.CurrentHealth, boss.MaxHealth, boss.CurrentPhase);
         }
 
         /// <summary>Locates or binds to the active player's combat events.</summary>

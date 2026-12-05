@@ -1,0 +1,26 @@
+{
+  "id": "p10_bosses",
+  "scene": "res://tools/parity/tests/p10_bosses.tscn",
+  "group": "phase10",
+  "mode": "scene",
+  "seed": 1157,
+  "frames": 24,
+  "exact_ticks": true,
+  "screenshots": [
+    2,
+    10,
+    20
+  ],
+  "timeline_steps": [],
+  "ignore_event_types": [
+    "audio_start",
+    "audio_stop",
+    "particle_seed"
+  ],
+  "ignore_event_types_reason": "Phase 10 parity compares boss phase transitions, damage/overdrive thresholds, patrol/hover positions, and hazard states; particle seeds and audio are gated in Phase 5.",
+  "frame_limits": {
+    "max_delta": 255,
+    "max_changed_pct": 1.5,
+    "channel_tolerance": 32
+  }
+}
