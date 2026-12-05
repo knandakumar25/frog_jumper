@@ -115,13 +115,15 @@ public class AssetImportTests
             if (platform.maxTextureSize < Math.Max(w, h)) problems.Add($"{p}: max size {platform.maxTextureSize} < {Math.Max(w, h)}");
             if (imp.npotScale != TextureImporterNPOTScale.None) problems.Add($"{p}: npotScale {imp.npotScale}");
             if (imp.textureCompression != TextureImporterCompression.Uncompressed) problems.Add($"{p}: compressed");
-            if (imp.mipmapEnabled) problems.Add($"{p}: mipmaps on");
+            bool glyph = GodotAssetImport.IsInputGlyph(p);
+            if (imp.mipmapEnabled != glyph) problems.Add($"{p}: mipmaps {imp.mipmapEnabled}, expected {glyph}");
             if (!imp.alphaIsTransparency) problems.Add($"{p}: alphaIsTransparency off");
             if (imp.spritePixelsPerUnit != 100f) problems.Add($"{p}: ppu {imp.spritePixelsPerUnit}");
             if (imp.textureType != TextureImporterType.Sprite) problems.Add($"{p}: type {imp.textureType}");
             if (imp.spriteImportMode != (sliced ? SpriteImportMode.Multiple : SpriteImportMode.Single)) problems.Add($"{p}: sprite mode {imp.spriteImportMode}");
             if (s.spriteMeshType != SpriteMeshType.FullRect) problems.Add($"{p}: mesh {s.spriteMeshType}");
-            var expectedFilter = GodotAssetImport.PointFilteredPaths.Contains(p.ToLowerInvariant()) ? FilterMode.Point : FilterMode.Bilinear;
+            var expectedFilter = glyph ? FilterMode.Trilinear :
+                GodotAssetImport.PointFilteredPaths.Contains(p.ToLowerInvariant()) ? FilterMode.Point : FilterMode.Bilinear;
             if (imp.filterMode != expectedFilter) problems.Add($"{p}: filter {imp.filterMode}");
             checkedCount++;
         }

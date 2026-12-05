@@ -155,6 +155,53 @@ namespace AxiomForce.Tests
             Assert.That(replacement.GetAccountDocsAsync().Result, Is.Empty);
         }
 
+        /// <summary>Restores saved chords and style through the real account event, then resets preferences across identities.</summary>
+        [UnityTest]
+        public IEnumerator InputPreferencesFollowTheAccount()
+        {
+            var locale = _fixture.AddComponent<LocaleService>();
+            var global = _fixture.AddComponent<Global>();
+            var prompts = _fixture.AddComponent<InputPromptService>();
+            locale.Initialize();
+            global.Initialize();
+            prompts.Initialize();
+            prompts.Connect(global, _session, locale);
+            global.Connect(_session);
+
+            var first = new InMemorySaveStore();
+            yield return Await(first.PutAccountDocAsync("user_keybindings",
+                "{\"left\":[90],\"right\":[],\"jump\":[\"invalid\"],\"escape\":[{\"physical\":4194306,\"shift\":true}]}"));
+            yield return Await(first.PutAccountDocAsync("input_prompt_settings", "{\"glyph_style\":6.0}"));
+            SaveStore.Current = first;
+            yield return Await(_auth.StartBrowserLoginAsync());
+            Assert.That(prompts.Style, Is.EqualTo(ControllerGlyphStyle.XboxOne));
+            Assert.That(prompts.Binding("left", false), Is.EqualTo("Z"));
+            Assert.That(prompts.Binding("right", false), Is.EqualTo("Unbound"));
+            Assert.That(prompts.Binding("jump", false), Is.EqualTo("Up / Space"));
+            Assert.That(prompts.Binding("escape", false), Is.EqualTo("Shift+Tab"));
+            Assert.That(prompts.Actions.Catalog["right"].Bindings, Has.Length.EqualTo(2));
+
+            Assert.That(prompts.RebindKeyboard("left", true, GodotInputCatalog.Keyboard(67, 0, false, true, false, false)!), Is.True);
+            Assert.That(prompts.SetStyle((int)ControllerGlyphStyle.PlayStation), Is.True);
+            yield return Await(_session.LoadAccountAsync());
+            Assert.That(prompts.Binding("left", false), Is.EqualTo("Ctrl+C"));
+            Assert.That(prompts.Style, Is.EqualTo(ControllerGlyphStyle.PlayStation));
+
+            var second = new InMemorySaveStore();
+            yield return Await(second.PutAccountDocAsync("user_keybindings", "{\"jump\":[86.0]}"));
+            yield return Await(second.PutAccountDocAsync("input_prompt_settings", "{\"glyph_style\":2.5}"));
+            SaveStore.Current = second;
+            yield return Await(_auth.StartBrowserLoginAsync());
+            Assert.That(prompts.Style, Is.EqualTo(ControllerGlyphStyle.AutoDetect));
+            Assert.That(prompts.Binding("left", false), Is.EqualTo("Left / A"));
+            Assert.That(prompts.Binding("right", false), Is.EqualTo("Right / D"));
+            Assert.That(prompts.Binding("jump", false), Is.EqualTo("V"));
+
+            _auth.Logout();
+            Assert.That(prompts.Binding("jump", false), Is.EqualTo("Up / Space"));
+            Assert.That(prompts.Style, Is.EqualTo(ControllerGlyphStyle.AutoDetect));
+        }
+
         /// <summary>Waits for a task with a frame-based time limit and propagates its error to NUnit.</summary>
         private static IEnumerator Await(Task task)
         {

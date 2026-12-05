@@ -6,6 +6,8 @@
     "AxiomForce.Core",
     "AxiomForce.GodotSpace",
     "UnityEngine.UI",
+    "Unity.TextMeshPro",
+    "Unity.InputSystem",
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner"
   ],

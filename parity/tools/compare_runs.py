@@ -14,6 +14,8 @@ Per-job settings come from parity/jobs/<job>.json:
   ignore_paths          trace node paths (regex) that are not compared
   frame_limits          {"max_changed_pct": x, "max_delta": y} allowed screenshot difference
   event_frame_tol       allowed frame difference for matching events (default 0)
+  event_types           additional fixture event kinds to compare in order
+  foreground_limits     overlap and color difference for black-background fixture frames
   tick_count_tol        allowed difference in recorded tick count (default 0)
 These limits exist only for the known wall-clock items listed in docs/PARITY_HARNESS.md.
 
@@ -42,7 +44,7 @@ def job_settings(job_id):
 
 
 def frames_result(exp, act, job, size_name, heat_dir):
-    """Compares every screenshot pair; returns (ok, worst changed %, worst delta, failing count, total)."""
+    """Compares screenshots and records the worst whole-frame and foreground measurements."""
     masks = []
     for m in job.get("masks", []):
         if m.get("sizes") and size_name not in m["sizes"]:
@@ -51,25 +53,33 @@ def frames_result(exp, act, job, size_name, heat_dir):
     limits = job.get("frame_limits", {})
     max_pct = float(limits.get("max_changed_pct", 0.0))
     max_delta = int(limits.get("max_delta", 0))
+    foreground = job.get("foreground_limits")
     names = sorted({p.name for p in exp.glob("*.png")} | {p.name for p in act.glob("*.png")})
     worst_pct, worst_delta, failing = 0.0, 0, 0
+    overlap, fg_changed = 1.0, 0.0
     for name in names:
         a, b = exp / name, act / name
         if not a.exists() or not b.exists():
             failing += 1
             continue
-        res, changed = compare_frames.compare_pair(a, b, masks, 0)
+        res, changed = compare_frames.compare_pair(a, b, masks, 0, foreground)
         if not res["size_ok"]:
             failing += 1
             continue
         worst_pct = max(worst_pct, res["changed_pct"])
         worst_delta = max(worst_delta, res["max_delta"])
-        if res["changed_pct"] > max_pct or res["max_delta"] > max_delta:
+        foreground_ok = True
+        if foreground:
+            overlap = min(overlap, res["foreground_overlap"])
+            fg_changed = max(fg_changed, res["foreground_changed"])
+            foreground_ok = (res["foreground_overlap"] >= foreground["min_overlap"]
+                             and res["foreground_changed"] <= foreground["max_changed"])
+        if res["changed_pct"] > max_pct or res["max_delta"] > max_delta or not foreground_ok:
             failing += 1
             if heat_dir:
                 heat_dir.mkdir(parents=True, exist_ok=True)
                 compare_frames.write_heatmap(a, changed, heat_dir / name)
-    return failing == 0 and bool(names), worst_pct, worst_delta, failing, len(names)
+    return failing == 0 and bool(names), worst_pct, worst_delta, failing, len(names), overlap, fg_changed
 
 
 def trace_result(exp_file, act_file, job, pos_tol):
@@ -96,6 +106,7 @@ def trace_result(exp_file, act_file, job, pos_tol):
 def events_result(exp_file, act_file, job, include_logs):
     """Compares event sequences; returns (ok, message)."""
     types = {"audio_start", "audio_stop", "scene", "pause", "input", "particle_seed", "signal", "query", "audio_tick", "audio_finished"}
+    types.update(job.get("event_types", []))
     if include_logs:
         types.add("log")
     exp, act = compare_events.load(exp_file, types), compare_events.load(act_file, types)
@@ -133,7 +144,8 @@ def main():
                 bad += 1
                 continue
             heat = Path(args.heatmaps) / job_dir.name / size_dir.name if args.heatmaps else None
-            f_ok, pct, delta, f_fail, f_total = frames_result(size_dir / "frames", other / "frames", job, size_dir.name, heat)
+            f_ok, pct, delta, f_fail, f_total, overlap, fg_changed = frames_result(
+                size_dir / "frames", other / "frames", job, size_dir.name, heat)
             t_ok, t_n, t_first = trace_result(size_dir / "trace.jsonl", other / "trace.jsonl", job, args.pos_tol)
             e_ok, e_msg = events_result(size_dir / "events.jsonl", other / "events.jsonl", job, args.include_logs)
             ok = f_ok and t_ok and e_ok
@@ -141,6 +153,8 @@ def main():
             measurements[key] = {"max_changed_pct": pct, "max_delta": delta, "frames_failing": f_fail,
                                  "frames": f_total, "trace_diffs": t_n, "trace_first": t_first,
                                  "events_ok": e_ok, "events": e_msg}
+            if job.get("foreground_limits"):
+                measurements[key].update(foreground_overlap=overlap, foreground_changed=fg_changed)
             print(f"{key:44} {'ok  ' if ok else 'DIFF'} frames {f_total - f_fail}/{f_total} "
                   f"(worst {pct}% / {delta})  trace {'ok' if t_ok else str(t_n) + ' diffs'}  "
                   f"events {'ok' if e_ok else 'DIFF'}")

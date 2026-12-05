@@ -96,9 +96,11 @@ namespace AxiomForce.Editor
             importer.SetTextureSettings(settings);
 
             string relative = assetPath.Substring(ResourcesAssetsRoot.Length).ToLowerInvariant();
-            importer.filterMode = PointFilteredPaths.Contains(relative) ? FilterMode.Point : FilterMode.Bilinear;
+            bool glyph = IsInputGlyph(relative);
+            importer.filterMode = glyph ? FilterMode.Trilinear :
+                PointFilteredPaths.Contains(relative) ? FilterMode.Point : FilterMode.Bilinear;
             importer.wrapMode = TextureWrapMode.Clamp;
-            importer.mipmapEnabled = false;
+            importer.mipmapEnabled = glyph;
             importer.textureCompression = TextureImporterCompression.Uncompressed;
             importer.crunchedCompression = false;
             importer.alphaSource = TextureImporterAlphaSource.FromInput;
@@ -109,6 +111,15 @@ namespace AxiomForce.Editor
             importer.isReadable = false;
             importer.streamingMipmaps = false;
         }
+
+        /// <summary>Only the prompt glyph textures follow Godot's LinearWithMipmaps draw path.</summary>
+        public static bool IsInputGlyph(string relative) =>
+            relative.StartsWith("ui/input_prompts/", StringComparison.OrdinalIgnoreCase) &&
+            relative.EndsWith(".png", StringComparison.OrdinalIgnoreCase);
+
+        /// <summary>Reimports prompt glyphs without regenerating unrelated Godot assets.</summary>
+        public static void ApplyInputGlyphs() => AssetDatabase.ImportAsset(ResourcesAssetsRoot + "ui/input_prompts",
+            ImportAssetOptions.ImportRecursive | ImportAssetOptions.ForceUpdate);
 
         /// <summary>Sets every audio rule on <paramref name="importer"/>.</summary>
         public static void ConfigureAudio(AudioImporter importer, string assetPath)

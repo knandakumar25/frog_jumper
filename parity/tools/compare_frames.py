@@ -40,7 +40,7 @@ def load_masks(job_path, size_name):
     return masks
 
 
-def compare_pair(a_path, b_path, masks, channel_tol):
+def compare_pair(a_path, b_path, masks, channel_tol, foreground=None):
     """Compares two PNGs; returns a dict of results and the boolean change map (or None)."""
     a = np.asarray(Image.open(a_path).convert("RGBA"), dtype=np.int16)
     b = np.asarray(Image.open(b_path).convert("RGBA"), dtype=np.int16)
@@ -52,11 +52,22 @@ def compare_pair(a_path, b_path, masks, channel_tol):
         keep[max(y, 0):y + h, max(x, 0):x + w] = False
     changed = (diff > channel_tol) & keep
     total = int(keep.sum())
-    return {
+    result = {
         "size_ok": True,
         "changed_pct": round(100.0 * int(changed.sum()) / total, 4) if total else 0.0,
         "max_delta": int(diff[keep].max()) if total else 0,
-    }, changed
+    }
+    if foreground:
+        # The black background can dominate a whole-frame percentage. This check
+        # measures the shape and color where either capture drew the widget.
+        cutoff = int(foreground["threshold"])
+        visible_a = (a[..., :3].max(axis=2) > cutoff) & keep
+        visible_b = (b[..., :3].max(axis=2) > cutoff) & keep
+        region = visible_a | visible_b
+        pixels = int(region.sum())
+        result["foreground_overlap"] = float((visible_a & visible_b).sum()) / pixels if pixels else 1.0
+        result["foreground_changed"] = float((diff[region] > foreground["channel_tolerance"]).sum()) / pixels if pixels else 0.0
+    return result, changed
 
 
 def write_heatmap(base_path, changed, out_path):

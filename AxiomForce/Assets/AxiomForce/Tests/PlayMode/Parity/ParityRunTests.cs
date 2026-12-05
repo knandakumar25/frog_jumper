@@ -51,5 +51,22 @@ namespace AxiomForce.Tests.Parity
                 }
             }
         }
+
+        /// <summary>Captures all three viewport shapes using the actual Phase 7 prompt and touch prefabs.</summary>
+        [UnityTest]
+        [Timeout(180000)]
+        public IEnumerator Phase7UiRecordsEveryViewport()
+        {
+            var job = ParityJob.Load(Path.Combine(RepoRoot, "parity", "jobs", "p7_ui.json"));
+            string destination = Path.Combine(RepoRoot, "parity", "runs", "p7", "unity");
+            foreach (var (width, height) in Sizes)
+            {
+                var result = ParityRunner.Run(job, width, height, destination);
+                Assert.That(result.Errors, Is.Empty, $"{width}x{height}");
+                Assert.That(result.Screenshots.Count, Is.EqualTo(13));
+                Assert.That(File.ReadAllText(Path.Combine(result.OutDir, "events.jsonl")), Does.Contain("suppressed"));
+                yield return null;
+            }
+        }
     }
 }

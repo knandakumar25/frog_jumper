@@ -7,7 +7,7 @@ Phase 1 of the Unity conversion (`UNITY_CONVERSION_PLAN.md`). This document defi
 | Topic | Rule |
 |---|---|
 | World units | 1 Unity unit = 100 Godot px. Y is flipped. Ported code keeps the Godot numbers and converts through `shared/GodotSpace/GodotSpace.cs` (`Point`, `Size`, `Rect`, `RectCenter`, `RotationDegrees`, `Control`) |
-| Pixels | Sprites at 100 pixels per unit, bilinear filter (Godot's default; Nearest draw sites use a point-sampling material, Phase 5), no mipmaps, no compression |
+| Pixels | Sprites at 100 pixels per unit, bilinear filter (Godot's default), no compression. Nearest draw sites use a point-sampling material. Controller glyphs use mipmaps. |
 | Time | 60 physics ticks per second (`Time.fixedDeltaTime = 1/60`), which is Godot's default. Gameplay code runs in `FixedUpdate`; `_Process` visuals run in `Update` |
 | Gravity | 2500 px/s², which is 25 units/s² downward, applied by the ported mover (not Unity physics) |
 | Screen | 1920×1080 base, `expand` stretch: height fixed at 1080 px, and wider or taller windows show more world |
@@ -47,6 +47,8 @@ Each job is recorded at **1920×1080**, **2400×1080** and **1600×1200**. Each 
 | Animation name, frame, visibility, floor/wall contact, health | Exactly equal on the same tick |
 | Events (sound, scene, pause) | Same sequence. Same frame, unless a per-job tolerance is recorded with a reason |
 | Screenshots | Same size. Changed pixels and the largest channel difference no more than the per-scene limits set when each phase first passes, kept in the job file with the reason. Starting limit: 0% (exact) outside masks |
+
+Phase 7 compares the prompt text and image paths, placement and touch action events exactly. Its black-background UI fixture also checks visible foreground overlap and color changes to catch a missing widget that covers only a small part of a full frame. [Phase 7 capture commands](../parity/README.md#phase-7-input-and-ui)
 
 Godot against Godot (the Phase 1 gate) must match exactly, apart from the known non-deterministic items below.
 

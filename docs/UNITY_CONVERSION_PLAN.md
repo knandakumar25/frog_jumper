@@ -239,10 +239,11 @@ Windows checks passed with 637 Unity tests, 408 Godot GdUnit4 tests, 55 focused 
   - Deferred Phase 3 tests pass: `MusicGainTests`, `VoiceGainTests` and the `AuthManager.SessionEnded` test (5 cases, restored into `AccountLinksTests`). Copy them from Godot with the two recorded edits (`GodotReference.Root`, `TestCompat`); `Tests/EditMode/GodotReference.cs`, `GlobalUsings.cs` and `TestCompat.cs` already exist.
 
 ### Phase 7: Input, localization and touch
+- **Status (2026-12-05): Windows Editor gate passed.** Unity passed 737 tests with zero current console errors. All 39 UI screenshots passed, and 207 prompt, placement and hold events matched across the three viewport sizes. The exhaustive fixtures compare 141 actions and all 17 locales. Physical controller and mobile-device acceptance remain separate. [Verification and release notes](../../HANDOFF.md#unity-phase-7-windows-editor-verification-2026-12-05)
 - **Sources:** `input/` (ControllerGlyphCatalog, InputActionDefaults, InputGlyphText, InputPromptBinding, InputPromptService), `ui/InputBootstrap.cs`, `ui/touch/` (TouchActionButton, TouchControls, TouchLayout), the gohud add-on parts those use, the translation CSVs and JSON, and `docs/localization/`.
 - **Work:**
-  - Build an Input System asset with every action, binding and the 0.5 deadzone.
-  - Keep glyph selection for Xbox 360, Xbox One, Series X|S, PS5, Switch 2 and keyboard.
+  - Use the existing Input System asset with every effective action and binding, including the 0.5 default deadzone and the applied 0.25 isometric and 0.20 world overrides.
+  - Keep glyph selection for Xbox 360, Xbox One, Series X|S, PS5 and Switch 2, with text for keyboard and generic controllers.
   - Port the CSV loader with the same key lookup, fallback language and subtitle bindings.
   - Rebuild the gohud widgets the game uses as uGUI prefabs from the same SVG skins.
   - Rebuild the touch layout with the same positions and safe-area handling.

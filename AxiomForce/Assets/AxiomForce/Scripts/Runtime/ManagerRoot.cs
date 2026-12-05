@@ -27,8 +27,8 @@ namespace AxiomForce
             DontDestroyOnLoad(gameObject);
 
             Register<GameManager>(manager => manager.Initialize());
-            Register<LocaleService>(manager => manager.Initialize());
-            Register<InputPromptService>(manager => manager.Initialize());
+            var locale = Register<LocaleService>(manager => manager.Initialize());
+            var prompts = Register<InputPromptService>(manager => manager.Initialize());
             var global = Register<Global>(manager => manager.Initialize());
             var session = Register<SessionManager>(manager => manager.Initialize());
             Register<NarrativeManager>(manager => manager.Initialize());
@@ -42,6 +42,8 @@ namespace AxiomForce
             gameObject.AddComponent<NeonPulseManager>().Initialize();
             gameObject.AddComponent<CombatSoundManager>().Initialize();
 
+            prompts.Connect(global, session, locale);
+            PromptBanner.Create(global, prompts, transform);
             global.Connect(session);
             progression.Connect(session);
             session.Connect(auth);

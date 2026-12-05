@@ -63,3 +63,16 @@ Python is not on PATH on this machine, so the script runs the tools through `uv 
 ## Phase 5 test harness
 
 `Write-Phase5Jobs.ps1` writes the Phase 5 jobs; Unity runs them with the PlayMode `ParityRunTests`. See `docs/PHASE5_NOTES.md`.
+
+## Phase 7 input and UI
+
+From this directory, record Godot's banner and touch overlays and then compare them to the Unity PlayMode `Phase7UiRecordsEveryViewport` output.
+
+```powershell
+./tools/Invoke-GodotCapture.ps1 -Jobs p7_ui -OutRoot ./runs/p7/godot -SkipExisting
+./tools/Compare-ParityRuns.ps1 -Expected ./runs/p7/godot -Actual ./runs/p7/unity -Measure ./runs/p7/comparison.json
+```
+
+The recordings cover keyboard, five glyph sets and generic pad text, plus idle and held states in all three touch layouts. The comparison checks the exact prompt markup, button rectangles, and action strength after a touch is canceled or suppressed. It also checks foreground overlap and color differences against the black background. The Unity fixture replays the desktop safe-area insets measured by the Godot captures at each window size. If a different recording machine reports different DPI or insets, use its captured placement events to update the fixture measurements.
+
+`reference/phase7_native.json.gz` holds the effective Godot action map and the translated strings and subtitle resolutions across all 17 locales. To refresh it, run the Godot console executable with `--headless --path <reference folder> --script <absolute path to tools/Capture-Phase7.gd> -- <absolute capture path>`. Pass that JSON file to `tools/write_phase7_input.py` to regenerate the fixture, the existing project Input System asset, and its reference metadata. Gameplay, touch and remaps use `GameActions` for source arbitration and press and release edges.

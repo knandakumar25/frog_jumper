@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json;
-using System.Text.RegularExpressions;
 using TMPro;
 using UnityEngine;
 
@@ -19,9 +18,9 @@ namespace AxiomForce
             "Orbitron-VariableFont.ttf", "Rajdhani-Bold.ttf", "Rajdhani-Medium.ttf", "Rajdhani-Regular.ttf"
         };
         private readonly Dictionary<TMP_FontAsset, List<TMP_FontAsset>> _originalFallbacks = new();
-        private Dictionary<string, string> _english = new();
-        private Dictionary<string, string> _translated = new();
-        private Dictionary<string, string> _sourceAliases = new();
+        private const string TranslationFolder = "res://assets/translations/";
+        private TranslationTable _translations = null!;
+        private IReadOnlyDictionary<string, string> _subtitleKeys = new Dictionary<string, string>();
 
         /// <summary>The locale component registered by the manager root.</summary>
         public static LocaleService? Instance { get; private set; }
@@ -45,9 +44,11 @@ namespace AxiomForce
         public void Initialize()
         {
             Instance = this;
-            var aliases = GodotRes.LoadText("res://assets/translations/source_aliases.json");
-            if (aliases != null)
-                _sourceAliases = JsonSerializer.Deserialize<Dictionary<string, string>>(aliases) ?? new();
+            var aliases = ReadMap("source_aliases.json");
+            _translations = new TranslationTable(
+                GodotRes.LoadText(TranslationFolder + "Translations - Sheet1.csv") ?? "",
+                GodotRes.LoadText(TranslationFolder + "InputPrompts.csv") ?? "", aliases);
+            _subtitleKeys = ReadMap("subtitle_bindings.json");
             ApplyLocale("en");
         }
 
@@ -71,21 +72,26 @@ namespace AxiomForce
         public void ApplyLocale(string? locale)
         {
             Language = LocaleCatalog.Resolve(locale);
-            LoadManagerTranslations();
             UpdateFontForLocale(Language.Key);
             NarrativeManager.Instance?.ReloadForLocale(Language.Key);
-            Global.Instance?.UpdatePromptText();
             LanguageChanged?.Invoke(Language.Key);
         }
 
-        /// <summary>Returns the translated manager string or its English/source fallback.</summary>
-        public string Translate(string key)
+        /// <summary>Resolves a direct key or reviewed alias in this locale, then English and the source key.</summary>
+        public string Translate(string key) => _translations.Translate(Language.Key, key);
+
+        /// <summary>Resolves a stable cue, using its inventory key when no reviewed binding exists.</summary>
+        public string Subtitle(string cueId, string authoredText, string inventoryKey = "")
         {
-            if (_translated.TryGetValue(key, out var text)) return text;
-            if (_sourceAliases.TryGetValue(key, out string alias) && _translated.TryGetValue(alias, out text)) return text;
-            if (_english.TryGetValue(key, out text)) return text;
-            return alias != null && _english.TryGetValue(alias, out text) ? text : key;
+            string key = _subtitleKeys.GetValueOrDefault(cueId, inventoryKey);
+            if (key.Length == 0) return authoredText;
+            string text = Translate(key);
+            return text == key || string.IsNullOrWhiteSpace(text) ? Translate(authoredText) : text;
         }
+
+        /// <summary>Loads a reviewed identity map from the mirrored Godot resources.</summary>
+        private static Dictionary<string, string> ReadMap(string file) =>
+            JsonSerializer.Deserialize<Dictionary<string, string>>(GodotRes.LoadText(TranslationFolder + file) ?? "{}") ?? new();
 
         /// <summary>Returns the ordered, duplicate-free fallback resource paths used by the styled HUD fonts.</summary>
         public IReadOnlyList<string> FallbackFontPaths(string? locale) =>
@@ -111,46 +117,6 @@ namespace AxiomForce
                 styled.fallbackFontAssetTable = new List<TMP_FontAsset>(fallbacks);
             }
         }
-
-        /// <summary>Loads mission cards and the legacy state manager captions from the bundled translation sheet.</summary>
-        private void LoadManagerTranslations()
-        {
-            _translated = new(StringComparer.Ordinal);
-            _english = new(StringComparer.Ordinal);
-            string? csv = GodotRes.LoadText("res://assets/translations/Translations - Sheet1.csv");
-            if (csv == null) return;
-
-            // Match CSV records including commas, escaped quotes, and line breaks inside a quoted cell.
-            const string cell = "(?:\"(?:[^\"]|\"\")*\"|[^\"\\r\\n,]*)";
-            int selectedColumn = -1;
-            int englishColumn = -1;
-            foreach (Match row in Regex.Matches(csv, $"(?:\\A|(?<=\\n)){cell}(?:,{cell})*(?=\\r?\\n|\\z)"))
-            {
-                if (row.Length == 0) continue;
-                var fields = Regex.Matches(row.Value, $"(?:\\A|(?<=,)){cell}(?=,|\\z)")
-                    .Cast<Match>().Select(field => DecodeCell(field.Value)).ToArray();
-                if (fields.Length == 0) continue;
-                if (row.Index == 0)
-                {
-                    englishColumn = Array.IndexOf(fields, "english");
-                    selectedColumn = Array.IndexOf(fields, Language.Key);
-                    continue;
-                }
-
-                string key = fields[0];
-                if (!key.StartsWith("MISSION_", StringComparison.Ordinal) &&
-                    key is not ("Points" or "Navigate" or "Select" or "Back" or "Advance" or "Skip"))
-                    continue;
-                if (englishColumn >= 0 && englishColumn < fields.Length && !string.IsNullOrWhiteSpace(fields[englishColumn]))
-                    _english[key] = fields[englishColumn];
-                if (selectedColumn >= 0 && selectedColumn < fields.Length && !string.IsNullOrWhiteSpace(fields[selectedColumn]))
-                    _translated[key] = fields[selectedColumn];
-            }
-        }
-
-        /// <summary>Removes CSV quoting and reduces doubled double quotes without changing the cell contents.</summary>
-        private static string DecodeCell(string value) =>
-            value.Length >= 2 && value[0] == '"' ? value.Substring(1, value.Length - 2).Replace("\"\"", "\"") : value;
 
         /// <summary>Releases the registration and restores unmodified font fallback lists after Play Mode.</summary>
         private void OnDestroy()
