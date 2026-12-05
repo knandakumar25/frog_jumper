@@ -212,6 +212,13 @@ Each phase lists its sources, its method, what it delivers and its gate. The app
 - **Gate:** Every test scene's trace and screenshot matches its Godot golden.
 
 ### Phase 6: Managers, accounts and saves
+
+**Implementation and Windows parity (2026-12-04).** Boot starts the runtime autoloads in Godot order and starts remembered sign-in after account subscribers are wired. The Phase 5 viewport provides the camera registry. The Godot AI helper belongs to the reference editor tooling. Input prompt bindings and the player-facing sign-in menu belong to their own phases.
+
+The Windows Editor and a Windows Godot 4.7.2 fixture using the original manager and save code shared one disposable Clerk development account. Unity created and advanced the campaign to mission 2 at revision 2. Godot loaded the same campaign and account documents, advanced it to mission 3, and changed its progression. Unity restored the account automatically after restarting Play Mode and read revision 3 with Godot's slot and account documents intact. No backend or schema change was needed.
+
+Windows checks passed with 637 Unity tests, 408 Godot GdUnit4 tests, 55 focused Godot NUnit tests, 10 GodotSpace tests, and 182 backend tests. The re-recorded audio job matched 684 events at each resolution. The app-store guard reported a localhost URL in the source-only scan. Production endpoint setup, native privacy checks and store account-deletion validation remain platform work.
+
 - **Sources:**
   - `managers/`: AuthManager, SessionManager, CharacterProgressionManager, UISoundManager, CombatSoundManager, GainTable, MusicGain, VoiceGain, NeonPulseManager, CampaignProgress, LevelCatalogBridge, LocaleService, `GameManager.gd`, `global.gd`, `NarrativeManager.gd`;
   - `gameplay/GameManager.cs`.

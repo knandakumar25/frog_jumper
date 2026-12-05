@@ -178,6 +178,39 @@ public static class WorldStorage
         return Read(snapshot) ?? (progress>1?WorldSave.AfterMission(progress-1,preferredOperative??OperativeRoster.Starter):null);
     }
 
+    /// <summary>Reads the current campaign and initializes only missing legacy exploration state at its last safe terminal.</summary>
+    public static async Task<SlotSnapshot> ResolveCampaignContinueAsync(int session, ISaveStore store)
+    {
+        var result = await SlotTransaction.RunAsync(store, session, snapshot =>
+        {
+            int progress = LevelCatalog.Clamp(snapshot.Slot.CurrentLevel);
+            if (Read(snapshot) != null || progress <= 1) return null;
+
+            var initial = WorldSave.AfterMission(progress - 1, snapshot.Slot.Character);
+            return new SlotCommit(snapshot.Slot.Revision, Character: initial.Operative, Docs: new[] { Write(initial) });
+        }).ConfigureAwait(false);
+        ThrowUnlessSaved(result);
+        return result.Snapshot!;
+    }
+
+    /// <summary>Sets a Los Angeles mission waypoint on the latest campaign state, retaining all other exploration progress.</summary>
+    public static async Task SaveMissionEntranceAsync(int session, int mission, int knownProgress, ISaveStore store)
+    {
+        var result = await SlotTransaction.RunAsync(store, session, snapshot =>
+        {
+            int progress = LevelCatalog.Clamp(Math.Max(knownProgress, snapshot.Slot.CurrentLevel));
+            var state = Read(snapshot) ?? WorldSave.AfterMission(Math.Max(1, progress - 1));
+            var waypoint = WorldCatalog.Entrances[mission - 1].Position;
+            if (snapshot.Docs.ContainsKey(DocKey(null)) && state.Resume == "world" &&
+                state.Waypoint == waypoint && state.CurrentCity == null)
+                return null;
+
+            var updated = state with { Resume = "world", Waypoint = waypoint, CurrentCity = null };
+            return new SlotCommit(snapshot.Slot.Revision, Character: updated.Operative, Docs: new[] { Write(updated) });
+        }).ConfigureAwait(false);
+        ThrowUnlessSaved(result);
+    }
+
     /// <summary>
     /// Loads the record of the city the player is currently in. Los Angeles stores which city that
     /// is. A missing city record falls back to Los Angeles rather than stranding the player.

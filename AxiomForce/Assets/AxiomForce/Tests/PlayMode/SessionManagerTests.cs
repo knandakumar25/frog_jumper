@@ -1,0 +1,167 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Net;
+using System.Net.Http;
+using System.Threading;
+using System.Threading.Tasks;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+using Object = UnityEngine.Object;
+
+namespace AxiomForce.Tests
+{
+    /// <summary>Exercises account cache state and real session operations without contacting an account.</summary>
+    public sealed class SessionManagerTests
+    {
+        /// <summary>Returns deterministic browser sign-in responses with a distinct identity for each login.</summary>
+        private sealed class BrowserHandler : HttpMessageHandler
+        {
+            private int _userId;
+
+            /// <summary>Returns a private browser request followed by that request's profile and tokens.</summary>
+            protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellation)
+            {
+                string body = request.RequestUri.AbsolutePath.EndsWith("/browser-start/")
+                    ? "{\"session_id\":\"id\",\"secret\":\"private\",\"auth_url\":\"http://localhost:5173/auth/browser-confirm\",\"expires_at\":\"2099-01-01T00:00:00Z\"}"
+                    : $"{{\"access\":\"access\",\"refresh\":\"refresh\",\"user\":{{\"id\":{++_userId},\"username\":\"fixture\"}}}}";
+                return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(body) });
+            }
+        }
+
+        /// <summary>Models a request dispatched on a previous account before its response is released.</summary>
+        private sealed class DeferredCreateStore : ISaveStore
+        {
+            private readonly InMemorySaveStore _store = new();
+            /// <summary>The pending create that the test completes after switching accounts.</summary>
+            public readonly TaskCompletionSource<SaveSlot> Pending = new(TaskCreationOptions.RunContinuationsAsynchronously);
+            /// <summary>Whether the old create reached this store before the switch.</summary>
+            public bool Started { get; private set; }
+
+            /// <inheritdoc/>
+            public Task<SaveSlot> CreateSlotAsync(string character) { Started = true; return Pending.Task; }
+            /// <inheritdoc/>
+            public Task<IReadOnlyList<SaveSlot>> ListSlotsAsync() => _store.ListSlotsAsync();
+            /// <inheritdoc/>
+            public Task<SlotSnapshot> GetSlotAsync(int id) => _store.GetSlotAsync(id);
+            /// <inheritdoc/>
+            public Task<CommitResult> CommitAsync(int id, SlotCommit commit) => _store.CommitAsync(id, commit);
+            /// <inheritdoc/>
+            public Task<bool> DeleteSlotAsync(int id) => _store.DeleteSlotAsync(id);
+            /// <inheritdoc/>
+            public Task<int> DeleteAllSlotsAsync() => _store.DeleteAllSlotsAsync();
+            /// <inheritdoc/>
+            public Task<Dictionary<string, string>> GetAccountDocsAsync() => _store.GetAccountDocsAsync();
+            /// <inheritdoc/>
+            public Task PutAccountDocAsync(string key, string value) => _store.PutAccountDocAsync(key, value);
+        }
+
+        private GameObject _fixture;
+        private ISaveStore _previousStore;
+        private AuthManager _auth;
+        private SessionManager _session;
+        private HttpClient _http;
+
+        /// <summary>Starts the real managers with a fake browser transport and an isolated save store.</summary>
+        [UnitySetUp]
+        public IEnumerator SetUp()
+        {
+            _previousStore = SaveStore.Current;
+            if (ManagerRoot.Instance != null)
+            {
+                Object.Destroy(ManagerRoot.Instance.gameObject);
+                yield return null;
+            }
+
+            _fixture = new GameObject("Session test");
+            _session = _fixture.AddComponent<SessionManager>();
+            _auth = _fixture.AddComponent<AuthManager>();
+            _http = new HttpClient(new BrowserHandler());
+            _session.Initialize();
+            _auth.Initialize(new AccountAuthentication("http://localhost/api", _http, null, _ => true,
+                (_, _) => Task.CompletedTask));
+            _session.Connect(_auth);
+        }
+
+        /// <summary>Disposes the isolated managers and restores the project's store.</summary>
+        [UnityTearDown]
+        public IEnumerator TearDown()
+        {
+            Object.Destroy(_fixture);
+            yield return null;
+            _http.Dispose();
+            SaveStore.Current = _previousStore;
+        }
+
+        /// <summary>Runs the campaign slot lifecycle and verifies offline failures keep the cached selection.</summary>
+        [UnityTest]
+        public IEnumerator SlotOperationsAndOfflineErrors()
+        {
+            var store = new InMemorySaveStore();
+            SaveStore.Current = store;
+            yield return Await(_auth.StartBrowserLoginAsync());
+            Assert.That(_session.AccountReady, Is.True);
+            var create = _session.CreateNewSessionAsync("cyber_shogun");
+            yield return Await(create);
+            int id = create.Result;
+            Assert.That(id, Is.GreaterThan(0));
+            yield return Await(_session.UpdateSessionAsync(id, 4, 120, 2));
+            yield return Await(_session.UpdateSessionAsync(id, 2, 30, 1));
+            Assert.That(_session.CurrentSessionData["current_level"], Is.EqualTo(4));
+            Assert.That(_session.CurrentSessionData["total_score"], Is.EqualTo(150));
+            Assert.That(_session.CurrentSessionData["collectables"], Is.EqualTo(3));
+            Assert.That(_session.WriteStateJson("user_settings", "{\"volume\":0.5}"), Is.True);
+            Assert.That(_session.WriteStateJson("user_settings", "[]"), Is.False);
+            Assert.That(_session.ReadStateJson("user_settings"), Is.EqualTo("{\"volume\":0.5}"));
+
+            store.Offline = true;
+            var read = _session.GetAllSessionsAsync();
+            yield return Await(read);
+            Assert.That(read.Result, Is.Empty);
+            Assert.That(_session.LastStorageError, Does.Contain("could not be reached"));
+            Assert.That(_session.CurrentSessionId, Is.EqualTo(id));
+            Assert.That(_session.HasSessions(), Is.True);
+
+            store.Offline = false;
+            yield return Await(_session.DeleteSessionAsync(id));
+            Assert.That(_session.LastStorageError, Is.Empty);
+            Assert.That(_session.CurrentSessionId, Is.EqualTo(-1));
+            Assert.That(_session.HasSessions(), Is.False);
+        }
+
+        /// <summary>A prior account's late create and pending writes cannot repopulate the new account's state.</summary>
+        [UnityTest]
+        public IEnumerator AccountSwitchDiscardsOldResults()
+        {
+            var old = new DeferredCreateStore();
+            SaveStore.Current = old;
+            yield return Await(_auth.StartBrowserLoginAsync());
+            var create = _session.CreateNewSessionAsync("old-account");
+            Assert.That(old.Started, Is.True);
+            Assert.That(_session.WriteStateJson("user_settings", "{\"old\":true}"), Is.True);
+
+            var replacement = new InMemorySaveStore();
+            SaveStore.Current = replacement;
+            yield return Await(_auth.StartBrowserLoginAsync());
+            Assert.That(_session.AccountReady, Is.True);
+            old.Pending.SetResult(new SaveSlot(52, "old-account", 1, 0, 0, "", "", 0));
+            yield return Await(create);
+            Assert.That(create.Result, Is.EqualTo(-1));
+            Assert.That(_session.CurrentSessionId, Is.EqualTo(-1));
+            Assert.That(_session.ReadStateJson("user_settings"), Is.EqualTo("{}"));
+            Assert.That(_session.LastStorageError, Is.Empty);
+            Assert.That(old.GetAccountDocsAsync().Result, Is.Empty);
+            Assert.That(replacement.GetAccountDocsAsync().Result, Is.Empty);
+        }
+
+        /// <summary>Waits for a task with a frame-based time limit and propagates its error to NUnit.</summary>
+        private static IEnumerator Await(Task task)
+        {
+            float expires = Time.realtimeSinceStartup + 10;
+            while (!task.IsCompleted && Time.realtimeSinceStartup < expires) yield return null;
+            Assert.That(task.IsCompleted, Is.True, "The session operation did not finish.");
+            task.GetAwaiter().GetResult();
+        }
+    }
+}

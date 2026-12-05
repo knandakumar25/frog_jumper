@@ -119,12 +119,53 @@ namespace AxiomForce.Editor
         }
 
         /// <summary>
-        /// Creates Boot.unity with one orthographic URP camera (size 5.4, black background) at
-        /// z = -10, and makes it the only Build Settings scene. The template's SampleScene is removed.
+        /// Generates the Boot scene and sets it as the only Build Settings scene.
+        /// The template's SampleScene is removed.
         /// </summary>
         private static void CreateBootScene()
         {
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            PopulateBootScene(scene);
+            EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(BootScenePath, true) };
+
+            if (AssetDatabase.LoadAssetAtPath<SceneAsset>("Assets/Scenes/SampleScene.unity") != null)
+                AssetDatabase.DeleteAsset("Assets/Scenes/SampleScene.unity");
+            if (AssetDatabase.IsValidFolder("Assets/Scenes") && !AssetDatabase.FindAssets("", new[] { "Assets/Scenes" }).Any())
+                AssetDatabase.DeleteAsset("Assets/Scenes");
+        }
+
+        /// <summary>Regenerates only Boot while preserving the current scene and project-wide settings.</summary>
+        public static void RegenerateBootScene()
+        {
+            var existing = SceneManager.GetSceneByPath(BootScenePath);
+            if (existing.isLoaded)
+            {
+                if (existing.isDirty) throw new System.InvalidOperationException("Save the open Boot scene before regenerating it.");
+                if (!existing.GetRootGameObjects().Any(root => root.GetComponent<ManagerRoot>() != null))
+                {
+                    var managers = new GameObject("Managers");
+                    managers.AddComponent<ManagerRoot>();
+                    // New GameObjects enter the active scene, which can differ in additive editing.
+                    if (managers.scene != existing) SceneManager.MoveGameObjectToScene(managers, existing);
+                    EditorSceneManager.SaveScene(existing);
+                }
+                return;
+            }
+            var active = SceneManager.GetActiveScene();
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+            try { PopulateBootScene(scene); }
+            finally
+            {
+                SceneManager.SetActiveScene(active);
+                EditorSceneManager.CloseScene(scene, true);
+            }
+        }
+
+        /// <summary>Writes a fresh Boot scene with its manager root and black orthographic URP camera.</summary>
+        private static void PopulateBootScene(Scene scene)
+        {
+            SceneManager.SetActiveScene(scene);
+            new GameObject("Managers").AddComponent<ManagerRoot>();
             var cameraObject = new GameObject("Main Camera") { tag = "MainCamera" };
             cameraObject.transform.position = new Vector3(0f, 0f, -10f);
             var camera = cameraObject.AddComponent<Camera>();
@@ -135,13 +176,6 @@ namespace AxiomForce.Editor
             var urp = cameraObject.AddComponent<UniversalAdditionalCameraData>();
             urp.renderPostProcessing = false;
             EditorSceneManager.SaveScene(scene, BootScenePath);
-
-            if (AssetDatabase.LoadAssetAtPath<SceneAsset>("Assets/Scenes/SampleScene.unity") != null)
-                AssetDatabase.DeleteAsset("Assets/Scenes/SampleScene.unity");
-            if (AssetDatabase.IsValidFolder("Assets/Scenes") && !AssetDatabase.FindAssets("", new[] { "Assets/Scenes" }).Any())
-                AssetDatabase.DeleteAsset("Assets/Scenes");
-
-            EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(BootScenePath, true) };
         }
     }
 }

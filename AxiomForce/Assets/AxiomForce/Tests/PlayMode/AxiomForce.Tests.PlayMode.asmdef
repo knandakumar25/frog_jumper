@@ -5,6 +5,7 @@
     "AxiomForce.Runtime",
     "AxiomForce.Core",
     "AxiomForce.GodotSpace",
+    "UnityEngine.UI",
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner"
   ],

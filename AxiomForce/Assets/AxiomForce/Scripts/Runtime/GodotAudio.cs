@@ -59,6 +59,13 @@ namespace AxiomForce
         /// <summary><c>AudioServer.get_bus_volume_db</c>.</summary>
         public static float GetBusVolumeDb(int index) => Buses.GetBusVolumeDb(index);
 
+        /// <summary>Master volume as the settings slider's linear gain. Zero is silence, one is 0 dB.</summary>
+        public static float MasterVolumeLinear
+        {
+            get => GodotDb.ToLinear(GetBusVolumeDb(0));
+            set => SetBusVolumeDb(0, GodotDb.FromLinear(Mathf.Clamp01(value)));
+        }
+
         /// <summary><c>AudioServer.set_bus_mute</c>.</summary>
         public static void SetBusMute(int index, bool mute) => Buses.SetBusMute(index, mute);
 

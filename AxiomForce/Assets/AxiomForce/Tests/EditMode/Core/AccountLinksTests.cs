@@ -1,3 +1,5 @@
+using AxiomForce;
+
 /// <summary>
 /// Account deletion links and session handling (2026-11-18): the game's "Delete account" button
 /// opens the website's deletion page in the player's language, and a 401 or 404 profile answer
@@ -21,4 +23,12 @@ public class AccountLinksTests
     public void ConfiguredBaseWithTrailingSlash() =>
         Assert.That(AccountLinks.DeleteAccountUrl("https://axiom.example/", "de"), Is.EqualTo("https://axiom.example/de/account/delete"));
 
+    [TestCase(401, true)]
+    [TestCase(404, true)]
+    [TestCase(403, false)]
+    [TestCase(500, false)]
+    [TestCase(200, false)]
+    /// <summary>Only a missing session or missing account invalidates the game's credentials.</summary>
+    public void OnlyMissingAccountOrSessionSignsOut(int status, bool ends) =>
+        Assert.That(AuthManager.SessionEnded(status), Is.EqualTo(ends));
 }

@@ -221,17 +221,20 @@ public sealed class InMemorySaveStore : ISaveStore
 /// </summary>
 public sealed class HttpSaveStore : ISaveStore
 {
-    private static readonly JsonSerializerOptions Options = new() { PropertyNameCaseInsensitive = true };
+    private readonly IAuthorizedSender? _sender;
+
+    /// <summary>Uses the registered sender, or a sender restricted to one account for a multi-request operation.</summary>
+    public HttpSaveStore(IAuthorizedSender? sender = null) => _sender = sender;
 
     /// <summary>Sends one authorized request and returns status plus body text.</summary>
-    private static async Task<(HttpStatusCode Status, string Body)> SendAsync(HttpMethod method, string path, JsonNode? body = null)
+    private async Task<(HttpStatusCode Status, string Body)> SendAsync(HttpMethod method, string path, JsonNode? body = null)
     {
-        var auth = AuthGateway.Sender ?? throw new SaveStoreException("Sign in to save.", notSignedIn: true);
+        var auth = _sender ?? AuthGateway.Sender ?? throw new SaveStoreException("Sign in to save.", notSignedIn: true);
         try
         {
             using var response = await auth.SendAuthorizedAsync(() =>
             {
-                var request = new HttpRequestMessage(method, AuthGateway.ApiBaseUrl + "/game" + path);
+                var request = new HttpRequestMessage(method, auth.ApiBaseUrl + "/game" + path);
                 if (body != null) request.Content = new StringContent(body.ToJsonString(), Encoding.UTF8, "application/json");
                 return request;
             }).ConfigureAwait(false);
@@ -246,7 +249,8 @@ public sealed class HttpSaveStore : ISaveStore
     private static void Ensure(HttpStatusCode status)
     {
         if (status == HttpStatusCode.Unauthorized) throw new SaveStoreException("Sign in to save.", notSignedIn: true);
-        if ((int)status >= 400) throw new SaveStoreException($"The save service refused the request ({(int)status}).");
+        if ((int)status is < 200 or >= 300)
+            throw new SaveStoreException($"The save service refused the request ({(int)status}).");
     }
 
     /// <summary>Parses a slot object from the API.</summary>
@@ -354,8 +358,9 @@ public sealed class HttpSaveStore : ISaveStore
         var (status, body) = await SendAsync(HttpMethod.Get, "/account-docs/").ConfigureAwait(false);
         Ensure(status);
         var result = new Dictionary<string, string>();
-        if (JsonNode.Parse(body) is JsonObject map)
-            foreach (var (key, value) in map) result[key] = value?.ToJsonString() ?? "{}";
+        if (JsonNode.Parse(body) is not JsonObject map)
+            throw new SaveStoreException("The save service sent an unreadable answer.");
+        foreach (var (key, value) in map) result[key] = value?.ToJsonString() ?? "{}";
         return result;
     }
 
@@ -370,7 +375,7 @@ public sealed class HttpSaveStore : ISaveStore
 /// <summary>
 /// The signed-in account's documents (settings, key bindings, prompt style, operative progression),
 /// cached in memory after sign-in so synchronous callers can read them. Engine-free, so tests can
-/// fill it directly. <see cref="SessionManager"/> loads and saves it through the store.
+/// fill it directly. The runtime session manager loads and saves it through the store.
 /// </summary>
 public static class AccountDocs
 {

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 namespace AxiomForce
@@ -47,6 +48,10 @@ namespace AxiomForce
 
         /// <summary>Returns the text of a json, csv, txt or md asset, or null when the path is unknown.</summary>
         public static string? LoadText(string resPath) => Load<TextAsset>(resPath)?.text;
+
+        /// <summary>Loads the Phase 4 TMP asset generated beside a Godot TTF or OTF source font.</summary>
+        public static TMP_FontAsset? LoadTmpFont(string resPath) =>
+            Exists(resPath) ? Resources.Load<TMP_FontAsset>(ToResourcesPath(resPath) + " SDF") : null;
 
         /// <summary>
         /// Converts <c>res://assets/x/y.ext</c> to the <c>Resources.Load</c> path <c>assets/x/y</c>.

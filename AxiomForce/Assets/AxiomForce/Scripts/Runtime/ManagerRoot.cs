@@ -1,0 +1,66 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace AxiomForce
+{
+    /// <summary>Boots the game's persistent managers in Godot autoload order.</summary>
+    [DisallowMultipleComponent]
+    public sealed class ManagerRoot : MonoBehaviour
+    {
+        private readonly List<string> _startupOrder = new();
+
+        /// <summary>The manager root that survived the first Boot scene load.</summary>
+        public static ManagerRoot Instance { get; private set; }
+        /// <summary>The registrations completed by this root, in startup order.</summary>
+        public IReadOnlyList<string> StartupOrder => _startupOrder.AsReadOnly();
+
+        /// <summary>Registers every service, then connects observers before starting account restoration.</summary>
+        private void Awake()
+        {
+            if (Instance != null)
+            {
+                Destroy(gameObject);
+                return;
+            }
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+
+            Register<GameManager>(manager => manager.Initialize());
+            Register<LocaleService>(manager => manager.Initialize());
+            Register<InputPromptService>(manager => manager.Initialize());
+            var global = Register<Global>(manager => manager.Initialize());
+            var session = Register<SessionManager>(manager => manager.Initialize());
+            Register<NarrativeManager>(manager => manager.Initialize());
+            var auth = Register<AuthManager>(manager => manager.Initialize());
+            Register<UISoundManager>(manager => manager.Initialize());
+            var progression = Register<CharacterProgressionService>(manager => manager.Initialize(), "CharacterProgressionManager");
+            // The Phase 5 viewport supplies the camera registry. Godot's AI helper is editor tooling.
+            _ = GodotViewport.Main;
+            _startupOrder.Add("PhantomCameraManager");
+
+            gameObject.AddComponent<NeonPulseManager>().Initialize();
+            gameObject.AddComponent<CombatSoundManager>().Initialize();
+
+            global.Connect(session);
+            progression.Connect(session);
+            session.Connect(auth);
+            auth.BeginRememberedSignIn();
+        }
+
+        /// <summary>Initializes one named autoload synchronously and records the order for parity tests.</summary>
+        private T Register<T>(Action<T> initialize, string autoloadName = null) where T : MonoBehaviour
+        {
+            var manager = gameObject.AddComponent<T>();
+            initialize(manager);
+            _startupOrder.Add(autoloadName ?? typeof(T).Name);
+            return manager;
+        }
+
+        /// <summary>Releases root ownership so a subsequent Play Mode session can register fresh services.</summary>
+        private void OnDestroy()
+        {
+            if (ReferenceEquals(Instance, this)) Instance = null;
+        }
+    }
+}

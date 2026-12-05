@@ -1,3 +1,4 @@
+#nullable enable
 using System;
 using System.Net.Http;
 using System.Threading.Tasks;
@@ -18,7 +19,7 @@ public interface IAuthorizedSender
     string ApiBaseUrl { get; }
 
     /// <summary>Builds and sends one authorized request; retries once after a token refresh. Null when signed out.</summary>
-    Task<HttpResponseMessage> SendAuthorizedAsync(Func<HttpRequestMessage> makeRequest);
+    Task<HttpResponseMessage?> SendAuthorizedAsync(Func<HttpRequestMessage> makeRequest);
 }
 
 /// <summary>Holds the registered <see cref="IAuthorizedSender"/> (the Unity stand-in for <c>AuthManager.Instance</c>).</summary>
