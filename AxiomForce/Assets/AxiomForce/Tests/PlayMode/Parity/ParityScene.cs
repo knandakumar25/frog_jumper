@@ -110,6 +110,8 @@ namespace AxiomForce.Tests.Parity
             ["p8_menu"] = () => new Phase8MenuParityScene(),
             ["p8_transitions"] = () => new Phase8TransitionParityScene(),
             ["p8_screens"] = () => new Phase8ScreensParityScene(),
+            ["p9_player"] = () => new Phase9PlayerParityScene(),
+            ["p9_hud"] = () => new Phase9HudParityScene(),
         };
 
         /// <summary>True when a twin exists for <paramref name="jobId"/>.</summary>

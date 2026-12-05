@@ -1,0 +1,26 @@
+{
+  "id": "p9_player",
+  "scene": "res://tools/parity/tests/p9_player.tscn",
+  "group": "phase9",
+  "mode": "scene",
+  "seed": 1157,
+  "frames": 24,
+  "exact_ticks": true,
+  "screenshots": [
+    2,
+    12,
+    20
+  ],
+  "timeline_steps": [],
+  "ignore_event_types": [
+    "audio_start",
+    "audio_stop",
+    "particle_seed"
+  ],
+  "ignore_event_types_reason": "Phase 9 player parity checks deterministic actor state, physics position/velocity, damage/swap math, and query checkpoints; audio and particle seeds are gated in Phase 5.",
+  "frame_limits": {
+    "max_delta": 255,
+    "max_changed_pct": 1.0,
+    "channel_tolerance": 32
+  }
+}

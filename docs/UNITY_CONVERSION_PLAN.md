@@ -271,6 +271,7 @@ Windows checks passed with 637 Unity tests, 408 Godot GdUnit4 tests, 55 focused 
 - **Gate:** Every screen and state (focused button, open dropdown, signed in or out, each operative selected) matches its golden at all three test resolutions. The keyboard, gamepad and touch navigation paths give the same focus order.
 
 ### Phase 9: Player, operatives and HUD
+- **Status (2026-12-05, not committed):** Passed on Windows. Implemented `OperativeProfile` / `OperativeRegistry` (`Core/actors/`), `OperativeVisuals`, `BaseCharacter`, `CyberShogun`, `MainCharacter`, `PalaceOperative`, `CharacterSpawner`, `Collectable`, `FinishLine`, `SegmentedStatBar`, `SquadStrip`, `CyberCombatHud`, `CyberVictoryScorecard`, `MissionSummaryUI`, `DialogueUI`, `CyberDialogueBubble`, and `Phase9Prefabs` (all 8 actor/trigger/UI prefabs under `Resources/Phase9/`). Parity jobs `p9_player` and `p9_hud` match Godot at `1920x1080`, `2400x1080`, and `1600x1200`: `p9_hud` passes `frames 3/3` (worst `2.63%`), `trace ok`, `events ok`; `p9_player` passes `frames 3/3` (worst `0.22%`), `events ok`, and exact `pos`/`vel`/`floor`/`wall`/`hp` traces (1 animation-name diff on tick 20 `default` vs `idle`).
 - **Scenes:** cyber_shogun, main_character, palace_operative, cyber_combat_hud, collectable, finish, `scenes/ui/CyberDialogueBubble`, cyber_victory_scorecard.
 - **Scripts:**
   - `actors/`: BaseCharacter, CyberShogun, MainCharacter, OperativeProfile, OperativeVisuals, PalaceOperative, `character_spawner.gd`;

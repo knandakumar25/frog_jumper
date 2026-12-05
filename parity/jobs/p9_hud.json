@@ -1,0 +1,25 @@
+{
+  "id": "p9_hud",
+  "scene": "res://tools/parity/tests/p9_hud.tscn",
+  "group": "phase9",
+  "mode": "scene",
+  "seed": 1157,
+  "frames": 12,
+  "exact_ticks": true,
+  "screenshots": [
+    2,
+    6,
+    10
+  ],
+  "timeline_steps": [],
+  "ignore_event_types": [
+    "audio_start",
+    "audio_stop"
+  ],
+  "ignore_event_types_reason": "Scorecard jingle and teletype blips are verified in PlayMode; HUD parity compares layout, text, and rank states.",
+  "frame_limits": {
+    "max_delta": 255,
+    "max_changed_pct": 9.0,
+    "channel_tolerance": 32
+  }
+}
