@@ -50,8 +50,10 @@ namespace AxiomForce.Tests.Parity
         /// <summary>The Godot scene path the job records, for example <c>res://tools/parity/tests/p5_smoke.tscn</c>. The Unity twin reports this path in its scene event.</summary>
         public string Scene { get; private set; } = "";
 
-        /// <summary>Number of ticks to record (the trace holds one more line: ticks 0 to <c>Frames</c>, as Godot's does).</summary>
+        /// <summary>Number of ticks requested. Older jobs include an additional closing tick.</summary>
         public int Frames { get; private set; }
+        /// <summary>Stop both recorders at the requested number of physics samples.</summary>
+        public bool ExactTicks { get; private set; }
 
         /// <summary>Seed for the global random number generator (1157 for every job).</summary>
         public int Seed { get; private set; } = 1157;
@@ -74,6 +76,7 @@ namespace AxiomForce.Tests.Parity
                 Id = root.GetProperty("id").GetString() ?? "",
                 Scene = root.GetProperty("scene").GetString() ?? "",
                 Frames = root.TryGetProperty("frames", out var f) ? f.GetInt32() : 300,
+                ExactTicks = root.TryGetProperty("exact_ticks", out var exactTicks) && exactTicks.GetBoolean(),
                 Seed = root.TryGetProperty("seed", out var s) ? s.GetInt32() : 1157,
                 _screenshotEvery = root.TryGetProperty("screenshot_every", out var e) ? e.GetInt32() : 0,
             };

@@ -44,8 +44,9 @@ namespace AxiomForce
         {
             var text = GetComponent<TMP_Text>();
             var locale = _locale ?? LocaleService.Instance;
-            text.text = locale?.Subtitle(_cue, _fallback, _inventoryKey) ?? _fallback;
             text.isRightToLeftText = locale?.Language.Rtl == true;
+            string raw = locale?.Subtitle(_cue, _fallback, _inventoryKey) ?? _fallback;
+            text.text = ArabicShaper.Shape(raw, reverseArabicRuns: !text.isRightToLeftText);
             if (locale?.ThemeFallback is { } font) text.font = font;
         }
     }

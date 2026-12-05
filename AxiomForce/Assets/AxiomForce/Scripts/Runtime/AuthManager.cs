@@ -15,7 +15,6 @@ namespace AxiomForce
     [DisallowMultipleComponent]
     public sealed class AuthManager : MonoBehaviour, IAuthorizedSender
     {
-        private const string DefaultApiBaseUrl = "http://localhost:8000/api";
         private AccountAuthentication? _account;
         private SynchronizationContext? _mainContext;
         private bool _rememberedSignInStarted;
@@ -131,9 +130,11 @@ namespace AxiomForce
             else _mainContext.Post(_ => { if (_account != null) action(); }, null);
         }
 
-        /// <summary>Returns the endpoint override without changing the existing API path contract.</summary>
-        private static string ConfiguredApi() =>
-            (Environment.GetEnvironmentVariable("AXIOM_API_BASE_URL") ?? DefaultApiBaseUrl).TrimEnd('/');
+        /// <summary>
+        /// The configured accounts API (see <see cref="ServiceEndpoints"/>): environment variable, release endpoints
+        /// file, or the local Docker API in Editor and development builds only. Empty when a release build has none.
+        /// </summary>
+        private static string ConfiguredApi() => ServiceEndpoints.Api;
 
         /// <summary>Disables credential storage and automatic resume in headless launches and Unity tests.</summary>
         internal static bool CanUseRememberedSignIn()

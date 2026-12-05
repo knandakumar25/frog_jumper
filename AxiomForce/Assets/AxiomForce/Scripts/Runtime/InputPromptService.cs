@@ -103,7 +103,12 @@ namespace AxiomForce
         /// <summary>Replaces the context action list and applies the matching cursor policy.</summary>
         public void SetContext(string context, params string[] actions)
         {
-            if (Context == context && _contextActions.SequenceEqual(actions)) return;
+            if (Context == context && _contextActions.SequenceEqual(actions))
+            {
+                // A pause or cinematic can restore a captured gameplay cursor just before the same menu context returns.
+                UpdateCursor();
+                return;
+            }
             Context = context;
             _contextActions = actions.ToArray();
             UpdateCursor();

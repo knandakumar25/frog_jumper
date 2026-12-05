@@ -1,0 +1,31 @@
+{
+  "id": "p8_transitions",
+  "group": "parity",
+  "scene": "res://tools/parity/tests/phase8_transitions.tscn",
+  "mode": "scene",
+  "timeline": "rest",
+  "timeline_steps": [],
+  "seed": 1157,
+  "frames": 23,
+  "screenshots": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22
+  ],
+  "ignore_paths": [],
+  "masks": [],
+  "frame_limits": {
+    "max_delta": 255,
+    "max_changed_pct": 2.0,
+    "channel_tolerance": 32
+  },
+  "frame_limits_reason": "Measured 2026-12-05: worst 1.22% (frame 16, 1920x1080). Text is shaped by TMP signed-distance fonts in Unity and by Godot's font rasterizer, so glyph edges, line heights and the black label outlines differ by a pixel or two; CyberButton nine-patches sample slightly differently at their slice edges. Hover tweens (0.18 s scale and color) do not advance inside the capture's single Unity frame, so a focused CyberButton stays at its start scale where Godot's is at 1.025."
+}

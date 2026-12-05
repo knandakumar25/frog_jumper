@@ -37,16 +37,19 @@ namespace AxiomForce
 
         /// <summary>
         /// Wires descendant buttons once, including inactive descendants. Ordinary buttons sound on focus and
-        /// activation. A button that supplies its own hover sound can opt in to just the activation hook.
+        /// activation. The authored main menu wires a second activation sound over the CyberButton's own cue.
         /// </summary>
-        public static void AutoWireButtons(Transform root, Func<UnityEngine.UI.Button, bool>? ownsHover = null)
+        public static void AutoWireButtons(Transform root, Func<UnityEngine.UI.Button, bool>? ownsHover = null,
+            bool customButtonsClickTwice = false)
         {
             if (root == null || Instance == null) return;
             foreach (var button in root.GetComponentsInChildren<UnityEngine.UI.Button>(true))
             {
                 if (button.transform == root || button.TryGetComponent<UIButtonSoundBinding>(out _)) continue;
                 var binding = button.gameObject.AddComponent<UIButtonSoundBinding>();
-                binding.Bind(button, ownsHover?.Invoke(button) != true);
+                bool customClick = customButtonsClickTwice &&
+                    button.TryGetComponent<GodotControlStyle>(out var style) && style.IndexCaption != null;
+                binding.Bind(button, ownsHover?.Invoke(button) != true, customClick);
             }
         }
 

@@ -37,6 +37,7 @@ namespace AxiomForce
             public readonly ISaveStore Store;
             public readonly SemaphoreSlim Queue = new(1, 1);
             public readonly Dictionary<string, PendingDoc> PendingDocs = new();
+            public Task<bool> Loading;
             public List<SaveSlot> Slots = new();
 
             /// <summary>Captures the signed-in generation and its store at registration.</summary>
@@ -132,8 +133,28 @@ namespace AxiomForce
             finally { account.Queue.Release(); }
         }
 
-        /// <summary>Loads documents and the slot list together. On failure, the player can retry.</summary>
-        public Task<bool> LoadAccountAsync() => RunAsync(false, async account =>
+        /// <summary>Loads documents and slots together, sharing the request with simultaneous callers.</summary>
+        public Task<bool> LoadAccountAsync()
+        {
+            var active = _account;
+            if (active == null || !IsCurrent(active)) return Task.FromResult(false);
+            if (active.Loading is { IsCompleted: false } pendingLoad) return pendingLoad;
+            // Publish the shared task before a synchronous fixture can raise AccountLoaded.
+            var completion = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            active.Loading = completion.Task;
+            _ = CompleteAccountLoadAsync(completion);
+            return completion.Task;
+        }
+
+        /// <summary>Settles the account-owned task when the serialized load completes.</summary>
+        private async Task CompleteAccountLoadAsync(TaskCompletionSource<bool> completion)
+        {
+            try { completion.SetResult(await RunAsync(false, LoadDocumentsAsync)); }
+            catch (Exception error) { completion.SetException(error); }
+        }
+
+        /// <summary>Publishes documents and slots together after checking account identity.</summary>
+        private async Task<bool> LoadDocumentsAsync(Account account)
         {
             var docs = await account.Store.GetAccountDocsAsync();
             if (!IsCurrent(account)) return false;
@@ -146,7 +167,7 @@ namespace AxiomForce
             LastStorageError = "";
             AccountLoaded?.Invoke(true);
             return IsCurrent(account);
-        });
+        }
 
         /// <summary>Creates and selects a campaign, or returns -1 if the request cannot complete.</summary>
         public Task<int> CreateNewSessionAsync(string characterName) => RunAsync(-1, async account =>
@@ -219,7 +240,7 @@ namespace AxiomForce
         public Task UpdateLastPlayedAsync(int sessionId) => Task.CompletedTask;
 
         /// <summary>Deletes one account campaign and clears the selection if it was selected.</summary>
-        public Task DeleteSessionAsync(int sessionId) => RunAsync(false, async account =>
+        public Task<bool> DeleteSessionAsync(int sessionId) => RunAsync(false, async account =>
         {
             await account.Store.DeleteSlotAsync(sessionId);
             if (!IsCurrent(account)) return false;
@@ -230,7 +251,7 @@ namespace AxiomForce
         });
 
         /// <summary>Deletes all campaigns belonging to the active account.</summary>
-        public Task DeleteAllSessionsAsync() => RunAsync(false, async account =>
+        public Task<bool> DeleteAllSessionsAsync() => RunAsync(false, async account =>
         {
             await account.Store.DeleteAllSlotsAsync();
             if (!IsCurrent(account)) return false;

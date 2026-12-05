@@ -1,5 +1,3 @@
-using System;
-
 /// <summary>
 /// Website addresses the game opens for account tasks it does not handle itself.
 /// Engine-free (no Godot calls), so NUnit can test it.
@@ -10,20 +8,19 @@ using System;
 /// </summary>
 public static class AccountLinks
 {
-    /// <summary>Default website address for local development (the Docker `website` service).</summary>
-    public const string DefaultWebsiteBaseUrl = "http://localhost:5173";
-
     /// <summary>
-    /// The website's base address: the <c>AXIOM_WEBSITE_URL</c> environment variable when set
-    /// (for example a deployed site), otherwise <see cref="DefaultWebsiteBaseUrl"/>.
+    /// Picks a service base address: the first candidate that is not blank, trimmed and without a
+    /// trailing slash, or an empty string when none is set. Callers list their sources in priority
+    /// order (environment variable, build-time endpoints file, then a development-only default), so a
+    /// release build with nothing configured gets an empty address, which the game reports as
+    /// unavailable instead of silently calling a local development server.
     /// </summary>
-    public static string WebsiteBaseUrl
+    /// <param name="candidates">Possible addresses, highest priority first; null and blank entries are skipped.</param>
+    public static string FirstConfigured(params string?[] candidates)
     {
-        get
-        {
-            string? configured = Environment.GetEnvironmentVariable("AXIOM_WEBSITE_URL");
-            return string.IsNullOrWhiteSpace(configured) ? DefaultWebsiteBaseUrl : configured.Trim().TrimEnd('/');
-        }
+        foreach (var candidate in candidates)
+            if (!string.IsNullOrWhiteSpace(candidate)) return candidate!.Trim().TrimEnd('/');
+        return "";
     }
 
     /// <summary>

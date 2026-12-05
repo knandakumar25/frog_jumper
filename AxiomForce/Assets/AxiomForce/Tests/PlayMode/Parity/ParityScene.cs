@@ -57,6 +57,26 @@ namespace AxiomForce.Tests.Parity
         void AfterTrace(int tick);
     }
 
+    /// <summary>
+    /// Optional for a twin whose Godot scene draws a CanvasLayer above its WorldEnvironment glow, such as the
+    /// autoload prompt banner. Production draws that layer as a screen overlay after the camera's post effects; the
+    /// capture reproduces this by rendering the base canvases with the overlay hidden, then the overlay over that image.
+    /// </summary>
+    public interface IParityOverlay
+    {
+        /// <summary>Hides the overlay so the base camera draws only the screen and its post effects.</summary>
+        void HideOverlay();
+
+        /// <summary>
+        /// Draws the overlay over the finished base image already in <paramref name="target"/>, with
+        /// <paramref name="baseCamera"/>'s projection, and leaves the result in <paramref name="target"/>.
+        /// </summary>
+        void RenderOverlay(Camera baseCamera, RenderTexture target);
+
+        /// <summary>Shows every canvas again for the next tick's game logic and layout.</summary>
+        void ShowAll();
+    }
+
     /// <summary>Maps a job id to the factory that builds its Unity twin.</summary>
     public static class ParitySceneRegistry
     {
@@ -86,6 +106,10 @@ namespace AxiomForce.Tests.Parity
             ["p5_color_probe"] = () => new ColorProbeParityScene(),
             ["p5_alpha_probe"] = () => new AlphaProbeParityScene(),
             ["p7_ui"] = () => new Phase7UiParityScene(),
+            ["p8_selectors"] = () => new Phase8SelectorParityScene(),
+            ["p8_menu"] = () => new Phase8MenuParityScene(),
+            ["p8_transitions"] = () => new Phase8TransitionParityScene(),
+            ["p8_screens"] = () => new Phase8ScreensParityScene(),
         };
 
         /// <summary>True when a twin exists for <paramref name="jobId"/>.</summary>

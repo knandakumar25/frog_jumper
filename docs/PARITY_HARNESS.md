@@ -50,6 +50,10 @@ Each job is recorded at **1920×1080**, **2400×1080** and **1600×1200**. Each 
 
 Phase 7 compares the prompt text and image paths, placement and touch action events exactly. Its black-background UI fixture also checks visible foreground overlap and color changes to catch a missing widget that covers only a small part of a full frame. [Phase 7 capture commands](../parity/README.md#phase-7-input-and-ui)
 
+Phase 8 front-end screens are mostly text, which TMP and Godot draw differently at every glyph edge. So the Phase 8 job files set `frame_limits.channel_tolerance` to 32: a pixel counts as changed only when a colour channel differs by more than 32. `max_changed_pct` is then the measured worst share, rounded up, and each job file records the measurement. Two further job options exist for differences in how the fixtures are driven, not in what they show. Each job file states its reason.
+- `ignore_event_types` leaves an event kind out of a job. `p8_menu` leaves out audio events because its Godot script calls handlers directly; `p8_input` compares the real button sounds instead.
+- `event_path_aliases` renames one Unity audio player path to the Godot one, and the rest of the event is still compared. `p8_screens` uses it for the briefing voice, whose Godot player has an engine-generated name.
+
 Godot against Godot (the Phase 1 gate) must match exactly, apart from the known non-deterministic items below.
 
 ## How recordings are kept repeatable

@@ -1,0 +1,231 @@
+using System;
+using System.Collections;
+using System.Net;
+using System.Net.Http;
+using System.Threading;
+using System.Threading.Tasks;
+using NUnit.Framework;
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.TestTools;
+using UnityEngine.UI;
+using Object = UnityEngine.Object;
+
+namespace AxiomForce.Tests
+{
+    /// <summary>Exercises real main-menu controls with isolated browser, account and saved-game fixtures.</summary>
+    public sealed class Phase8MenuTests
+    {
+        private const string Actions = "/VBoxContainer/ButtonContainer/";
+        private const string Settings = "SettingsPopup/VBoxContainer/AudioOptions/VBoxContainer/";
+        private const string Profile = "ProfileContainer/";
+        private GameObject _fixture;
+        private AuthManager _auth;
+        private SessionManager _sessions;
+        private InMemorySaveStore _store;
+        private ISaveStore _previousStore;
+        private HttpClient _http;
+        private TaskCompletionSource<bool> _approve;
+        private int _opens;
+
+        /// <summary>Implements the existing browser HTTP contract without external I/O.</summary>
+        internal sealed class BrowserFixture : HttpMessageHandler
+        {
+            /// <summary>Returns an approval and a stable profile for the account fixture.</summary>
+            protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellation)
+            {
+                string path = request.RequestUri.AbsolutePath;
+                string body = path.EndsWith("/browser-start/")
+                    ? "{\"session_id\":\"fixture\",\"secret\":\"fixture\",\"auth_url\":\"http://localhost:5173/auth/browser-confirm\",\"expires_at\":\"2099-01-01T00:00:00Z\"}"
+                    : path.EndsWith("/browser-poll/") ? "{\"access\":\"fixture\",\"refresh\":\"fixture\",\"user\":{\"id\":8,\"username\":\"parity-operative\"}}" : "{}";
+                return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(body) });
+            }
+        }
+
+        /// <summary>Starts production menu services with a test-local account and save transport.</summary>
+        [UnitySetUp]
+        public IEnumerator Initialize()
+        {
+            if (ManagerRoot.Instance != null) Object.Destroy(ManagerRoot.Instance.gameObject);
+            if (FrontEndHost.Instance != null) Object.Destroy(FrontEndHost.Instance.gameObject);
+            yield return null;
+            _previousStore = SaveStore.Current;
+            _store = new InMemorySaveStore();
+            SaveStore.Current = _store;
+            _fixture = new GameObject("Phase 8 menu account fixture");
+            _http = new HttpClient(new BrowserFixture());
+            _sessions = _fixture.AddComponent<SessionManager>();
+            _sessions.Initialize();
+            _auth = _fixture.AddComponent<AuthManager>();
+            _auth.Initialize(new AccountAuthentication("http://localhost/api", _http, null, _ => { _opens++; return true; }, WaitForApproval));
+            _sessions.Connect(_auth);
+            _fixture.AddComponent<LocaleService>().Initialize();
+            var global = _fixture.AddComponent<Global>();
+            global.Initialize();
+            global.Connect(_sessions);
+            var prompts = _fixture.AddComponent<InputPromptService>();
+            prompts.Initialize();
+            prompts.Connect(global, _sessions, LocaleService.Instance);
+            FrontEndHost.Open("main_menu");
+            Assert.That(FrontEndHost.Instance?.CurrentScreenId, Is.EqualTo("main_menu"));
+            yield return null;
+        }
+
+        /// <summary>Closes the synthetic browser flow and restores the workspace store before the next test.</summary>
+        [UnityTearDown]
+        public IEnumerator TearDown()
+        {
+            if (FrontEndHost.Instance != null) Object.Destroy(FrontEndHost.Instance.gameObject);
+            if (_fixture != null) Object.Destroy(_fixture);
+            yield return null;
+            _http?.Dispose();
+            SaveStore.Current = _previousStore;
+            _opens = 0;
+        }
+
+        /// <summary>Checks guest gating, cancel and retry, loading failure feedback, and the save list.</summary>
+        [UnityTest]
+        public IEnumerator BrowserCancellationAndAccountLoadRetry()
+        {
+            Button play = FindButton("ButtonContainer/Play");
+            Button continueButton = FindButton("ButtonContainer/ContinueButton");
+            Assert.That(play.interactable, Is.False);
+            Assert.That(continueButton.gameObject.activeSelf, Is.False);
+            Click(Profile + "BrowserSignInUI/AUTH_LOGIN");
+            Assert.That(_auth.IsWaiting, Is.True);
+            Assert.That(FindButton(Profile + "BrowserSignInUI/AUTH_SIGNUP").interactable, Is.False);
+            Assert.That(_opens, Is.EqualTo(1));
+            Click(Profile + "WaitingForBrowser/AUTH_CANCEL");
+            Assert.That(_auth.IsWaiting, Is.False);
+            Assert.That(_auth.CurrentUser, Is.Null);
+
+            yield return Await(_store.CreateSlotAsync(OperativeRoster.Starter));
+            _store.Offline = true;
+            Click(Profile + "BrowserSignInUI/AUTH_SIGNUP");
+            _approve.SetResult(true);
+            yield return Until(() => _auth.CurrentUser != null && !_auth.IsWaiting);
+            Assert.That(play.interactable, Is.False);
+            Assert.That(FindButton(Profile + "RetrySaveLoad").gameObject.activeSelf, Is.True);
+            _store.Offline = false;
+            Click(Profile + "RetrySaveLoad");
+            yield return Until(() => _sessions.AccountReady);
+            Assert.That(play.interactable, Is.True);
+            Assert.That(continueButton.gameObject.activeSelf, Is.True);
+        }
+
+        /// <summary>Verifies failed creation and purge keep their confirmation open and that purge can be retried.</summary>
+        [UnityTest]
+        public IEnumerator FailedSaveConfirmationsAreRecoverable()
+        {
+            yield return Await(_store.CreateSlotAsync(OperativeRoster.Starter));
+            Click(Profile + "BrowserSignInUI/AUTH_LOGIN");
+            _approve.SetResult(true);
+            yield return Until(() => _sessions.AccountReady);
+
+            Click("ButtonContainer/Settings");
+            Click("SettingsPopup" + Actions + "CloseButton");
+            Click("ButtonContainer/Play");
+            // Menu transitions in one frame must keep the New Game fade alive after modal groups are released.
+            yield return null;
+            _store.Offline = true;
+            Click("NewGamePopup" + Actions + "ConfirmButton");
+            yield return Until(() => Text("NewGamePopup/VBoxContainer/Message").Contains("could not be reached"));
+            Assert.That(FrontEndHost.Instance.CurrentScreenId, Is.EqualTo("main_menu"));
+            Click("NewGamePopup" + Actions + "CancelButton");
+
+            _store.Offline = false;
+            Click("ButtonContainer/ContinueButton");
+            const string purge = "ContinuePopup/VBoxContainer/ScrollContainer/SessionsContainer/PurgeActions/PurgeAll";
+            yield return Until(() => Screen().Node(purge) != null);
+            Click(purge);
+            Assert.That(Text("ConfirmPopup/VBoxContainer/ConfirmLabel"), Does.Contain("cannot be undone"));
+            Assert.That(EventSystem.current.currentSelectedGameObject.name, Is.EqualTo("NoButton"));
+            _store.Offline = true;
+            Click("ConfirmPopup" + Actions + "YesButton");
+            yield return Until(() => Text("ConfirmPopup/VBoxContainer/ConfirmLabel").Contains("could not be reached"));
+            Assert.That(_sessions.HasSessions(), Is.True);
+            _store.Offline = false;
+            Click("ConfirmPopup" + Actions + "YesButton");
+            yield return Until(() => !_sessions.HasSessions());
+            Assert.That(FindButton("ButtonContainer/ContinueButton").gameObject.activeSelf, Is.False);
+        }
+
+        /// <summary>Verifies the authored dropdown expands and closing Settings retains the applied values.</summary>
+        [UnityTest]
+        public IEnumerator GuestCanOpenLanguageAndDisplayDropdowns()
+        {
+            Click("ButtonContainer/Settings");
+            yield return null;
+            var language = Screen().Node(Settings + "LanguageDropdown").GetComponent<TMP_Dropdown>();
+            var display = Screen().Node(Settings + "DisplayDropdown").GetComponent<TMP_Dropdown>();
+            Assert.That(language.options.Count, Is.GreaterThan(1));
+            Assert.That(display.options.Count, Is.EqualTo(3));
+            language.Show();
+            Assert.That(language.IsExpanded, Is.True);
+            language.Hide();
+            display.Show();
+            Assert.That(display.IsExpanded, Is.True);
+            display.Hide();
+            Click("SettingsPopup" + Actions + "CloseButton");
+            Assert.That(LocaleService.Instance.Language.Key, Is.EqualTo("english"));
+            Assert.That(FrontEndHost.Instance.CurrentScreenId, Is.EqualTo("main_menu"));
+        }
+
+        /// <summary>Returning to an already-selected menu context releases restored gameplay capture.</summary>
+        [UnityTest]
+        public IEnumerator ReturningToMenuReleasesCapturedPointer()
+        {
+            if (Application.isBatchMode) yield break;
+            var prior = GodotMouse.Mode;
+            try
+            {
+                GodotMouse.Mode = GodotMouseMode.Captured;
+                FrontEndHost.Instance.Show("main_menu");
+                Assert.That(Cursor.lockState, Is.EqualTo(CursorLockMode.None));
+                yield return null;
+            }
+            finally { GodotMouse.Mode = prior; }
+        }
+
+        /// <summary>Waits for a test approval or a browser cancellation before releasing the synthetic poll.</summary>
+        private async Task WaitForApproval(TimeSpan _, CancellationToken token)
+        {
+            var approval = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            _approve = approval;
+            using (token.Register(() => approval.TrySetCanceled())) await approval.Task;
+        }
+
+        /// <summary>Finds the screen instance created by the normal menu host.</summary>
+        private static FrontEndScreen Screen() => FrontEndHost.Instance.GetComponentInChildren<FrontEndScreen>();
+
+        /// <summary>Looks up an authored or code-created button at its stable path.</summary>
+        private static Button FindButton(string path) => Screen().Node(path).GetComponent<Button>();
+
+        /// <summary>Reads visible confirmation text through the prefab's authored node path.</summary>
+        private static string Text(string path) => Screen().Node(path).GetComponent<TMP_Text>().text;
+
+        /// <summary>Asserts an action is enabled before invoking its normal click event.</summary>
+        private static void Click(string path)
+        {
+            var button = FindButton(path);
+            Assert.That(button.isActiveAndEnabled && button.IsInteractable(), Is.True, path);
+            button.onClick.Invoke();
+        }
+
+        /// <summary>Waits a bounded number of frames for an async menu state to become observable.</summary>
+        private static IEnumerator Until(Func<bool> predicate)
+        {
+            float deadline = Time.realtimeSinceStartup + 5f;
+            while (!predicate() && Time.realtimeSinceStartup < deadline) yield return null;
+            Assert.That(predicate(), Is.True);
+        }
+
+        /// <summary>Waits for a fixture operation and surfaces any unexpected exception to NUnit.</summary>
+        private static IEnumerator Await(Task task)
+        {
+            yield return Until(() => task.IsCompleted);
+            task.GetAwaiter().GetResult();
+        }
+    }
+}

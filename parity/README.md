@@ -76,3 +76,22 @@ From this directory, record Godot's banner and touch overlays and then compare t
 The recordings cover keyboard, five glyph sets and generic pad text, plus idle and held states in all three touch layouts. The comparison checks the exact prompt markup, button rectangles, and action strength after a touch is canceled or suppressed. It also checks foreground overlap and color differences against the black background. The Unity fixture replays the desktop safe-area insets measured by the Godot captures at each window size. If a different recording machine reports different DPI or insets, use its captured placement events to update the fixture measurements.
 
 `reference/phase7_native.json.gz` holds the effective Godot action map and the translated strings and subtitle resolutions across all 17 locales. To refresh it, run the Godot console executable with `--headless --path <reference folder> --script <absolute path to tools/Capture-Phase7.gd> -- <absolute capture path>`. Pass that JSON file to `tools/write_phase7_input.py` to regenerate the fixture, the existing project Input System asset, and its reference metadata. Gameplay, touch and remaps use `GameActions` for source arbitration and press and release edges.
+
+## Phase 8 front end
+
+`p8_menu` exercises guest and account states, save dialogs and settings. `p8_selectors` cycles through the six operatives and three public leaderboard responses. `p8_transitions` seeks the deployment timeline and opens and closes pause. `p8_screens` shows the title, missions, upgrades, a falling operative, the briefing and the loading screen in fixed states. The fixtures use local account and score data. `p8_input` sends synthetic keyboard, controller and touch events to the production guest menu and records focus, the open panel and the durations of UI sounds that started.
+
+```powershell
+./tools/Invoke-GodotCapture.ps1 -Jobs game_home,main_menu,level_selection,character_selection,operative_upgrade_screen,leaderboard,loading_screen,deployment_cutscene,falling_character,story_intro,pause_menu -OutRoot ./runs/p8/godot -SkipExisting
+./tools/Invoke-GodotCapture.ps1 -Jobs p8_menu,p8_selectors,p8_transitions,p8_screens -OutRoot ./runs/p8/godot_fixtures -SkipExisting
+./tools/Invoke-GodotCapture.ps1 -Jobs p8_input -OutRoot ./runs/p8/godot_input -SkipExisting
+./tools/Compare-ParityRuns.ps1 -Expected ./runs/p8/godot_fixtures -Actual ./runs/p8/unity -RequireJobs p8_menu,p8_selectors,p8_transitions,p8_screens -RequireSizes 1920x1080,2400x1080,1600x1200 -Measure ./runs/p8/comparison.json
+foreach ($size in '1920x1080','2400x1080','1600x1200') {
+    uv run --system-certs python ./tools/compare_events.py --types query --expected ./runs/p8/godot_input/p8_input/$size/events.jsonl --actual ./runs/p8/unity_input/p8_input/events.jsonl
+    if ($LASTEXITCODE -ne 0) { throw "Input checkpoint mismatch at $size" }
+}
+```
+
+Run the `Phase8` PlayMode tests before comparing. The visual fixtures write screenshots and traces at each Phase 8 viewport size. The input fixture exercises Boot at the Unity Game view's current size and compares eight checkpoints with all three Godot runs. The ordinary Godot jobs record the native scenes for visual inspection.
+
+Each fixture job file gives its measured `frame_limits` (with `channel_tolerance` 32) and the reason for every exception: `p8_menu` leaves out audio events because its Godot script calls handlers directly (`p8_input` checks button sounds), and `p8_screens` maps the briefing voice player's path with `event_path_aliases`. Results on 2026-12-05: all 12 folders pass, and the eight input checkpoints match at every size.

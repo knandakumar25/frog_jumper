@@ -1,8 +1,11 @@
 using System.Collections;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
+using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 
 namespace AxiomForce.Tests
 {
@@ -12,6 +15,57 @@ namespace AxiomForce.Tests
     /// </summary>
     public class BootSceneTests
     {
+        /// <summary>Normal Boot displays the title and a fresh key opens the guest main menu.</summary>
+        [UnityTest]
+        public IEnumerator BootRoutesToTitleAndAcceptsKeyboardInput()
+        {
+            var keyboard = InputSystem.AddDevice<Keyboard>();
+            try
+            {
+                yield return SceneManager.LoadSceneAsync("Boot", LoadSceneMode.Single);
+                Assert.That(FrontEndHost.Instance?.CurrentScreenId, Is.EqualTo("game_home"));
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.F));
+                yield return AwaitMainMenu();
+            }
+            finally { InputSystem.RemoveDevice(keyboard); }
+        }
+
+        /// <summary>The same title accepts controller and touch input without changing route ownership.</summary>
+        [UnityTest]
+        public IEnumerator BootTitleAcceptsControllerAndTouch()
+        {
+            var gamepad = InputSystem.AddDevice<Gamepad>();
+            var touch = InputSystem.AddDevice<Touchscreen>();
+            try
+            {
+                yield return SceneManager.LoadSceneAsync("Boot", LoadSceneMode.Single);
+                Assert.That(FrontEndHost.Instance?.CurrentScreenId, Is.EqualTo("game_home"));
+                InputSystem.QueueStateEvent(gamepad, new GamepadState().WithButton(GamepadButton.South));
+                yield return AwaitMainMenu();
+                InputSystem.QueueStateEvent(gamepad, new GamepadState());
+
+                yield return SceneManager.LoadSceneAsync("Boot", LoadSceneMode.Single);
+                Assert.That(FrontEndHost.Instance?.CurrentScreenId, Is.EqualTo("game_home"));
+                InputSystem.QueueStateEvent(touch, new TouchState { touchId = 1, phase = TouchPhase.Began,
+                    position = new Vector2(320, 220) });
+                yield return AwaitMainMenu();
+            }
+            finally
+            {
+                InputSystem.RemoveDevice(gamepad);
+                InputSystem.RemoveDevice(touch);
+            }
+        }
+
+        /// <summary>Waits through the real title fade before checking the production menu route.</summary>
+        private static IEnumerator AwaitMainMenu()
+        {
+            float deadline = Time.realtimeSinceStartup + 5f;
+            while (FrontEndHost.Instance.CurrentScreenId != "main_menu" && Time.realtimeSinceStartup < deadline)
+                yield return null;
+            Assert.That(FrontEndHost.Instance.CurrentScreenId, Is.EqualTo("main_menu"));
+        }
+
         /// <summary>The Boot camera is orthographic, size 5.4 (10.8 units = 1080 px tall), clearing to black.</summary>
         [UnityTest]
         public IEnumerator BootCameraShows1080PixelsOnBlack()

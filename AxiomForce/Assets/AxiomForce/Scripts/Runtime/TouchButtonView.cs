@@ -24,7 +24,7 @@ namespace AxiomForce
             if (font != null) _label.font = font;
             _label.isRightToLeftText = locale?.Language.Rtl == true && !ascii;
             _label.color = held ? Color.white : GoHudGraphic.Cyan;
-            _label.text = caption.ToUpperInvariant();
+            _label.text = ArabicShaper.Shape(caption.ToUpperInvariant(), reverseArabicRuns: !_label.isRightToLeftText);
             float radius = diameter * .5f - 2;
             _label.fontSize = Mathf.Clamp(Mathf.RoundToInt(radius * .38f), 10, 22);
             float width = _label.GetPreferredValues(_label.text).x;

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace AxiomForce
 {
@@ -48,6 +49,13 @@ namespace AxiomForce
             progression.Connect(session);
             session.Connect(auth);
             auth.BeginRememberedSignIn();
+            SceneManager.sceneLoaded += OnSceneLoaded;
+        }
+
+        /// <summary>Routes normal Boot to the title once the persistent managers have started.</summary>
+        private static void OnSceneLoaded(Scene scene, LoadSceneMode _)
+        {
+            if (scene.name == "Boot") FrontEndHost.Open("game_home");
         }
 
         /// <summary>Initializes one named autoload synchronously and records the order for parity tests.</summary>
@@ -62,7 +70,9 @@ namespace AxiomForce
         /// <summary>Releases root ownership so a subsequent Play Mode session can register fresh services.</summary>
         private void OnDestroy()
         {
-            if (ReferenceEquals(Instance, this)) Instance = null;
+            if (!ReferenceEquals(Instance, this)) return;
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+            Instance = null;
         }
     }
 }

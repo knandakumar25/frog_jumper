@@ -15,7 +15,7 @@ namespace AxiomForce.Tests.Parity
         /// <summary>The folder the four outputs were written to.</summary>
         public string OutDir = "";
 
-        /// <summary>Number of trace lines written (ticks 0 to frames, so frames + 1).</summary>
+        /// <summary>Number of recorded physics samples.</summary>
         public int TraceLines;
 
         /// <summary>Screenshot ticks that were saved.</summary>
@@ -55,7 +55,7 @@ namespace AxiomForce.Tests.Parity
             var eventLines = new List<string>();
             var audioState = new Dictionary<AxiomForce.GodotAudioStreamPlayerBase, (bool playing, double pos)>();   // the recorder's _audio_state
             var shots = new HashSet<int>(job.ScreenshotFrames(size));
-            int frames = job.FramesFor(size);
+            int traceLength = job.FramesFor(size) + (job.ExactTicks ? 0 : 1);
 
             // Seed the global generator before the scene is built, as the Godot recorder does.
             UnityEngine.Random.InitState(job.Seed);
@@ -69,7 +69,7 @@ namespace AxiomForce.Tests.Parity
                 ConfigureCamera(scene.Camera, rt, width, height);
                 var steps = new Queue<ParityInputStep>(job.Timeline);
 
-                for (int tick = 0; tick <= frames; tick++)
+                for (int tick = 0; tick < traceLength; tick++)
                 {
                     // 1. Input due on this tick, then the scene's own update.
                     var inputLines = new List<string>();
@@ -101,7 +101,7 @@ namespace AxiomForce.Tests.Parity
                     // 4. Screenshot of the finished tick.
                     if (shots.Contains(tick))
                     {
-                        SaveFrame(scene.Camera, rt, Path.Combine(result.OutDir, "frames", $"{tick:D6}.png"));
+                        SaveFrame(scene.Camera, rt, Path.Combine(result.OutDir, "frames", $"{tick:D6}.png"), scene as IParityOverlay);
                         result.Screenshots.Add(tick);
                     }
                 }
@@ -122,7 +122,7 @@ namespace AxiomForce.Tests.Parity
             result.TraceLines = traceLines.Count;
             File.WriteAllText(Path.Combine(result.OutDir, "trace.jsonl"), string.Join("\n", traceLines) + "\n");
             File.WriteAllText(Path.Combine(result.OutDir, "events.jsonl"), eventLines.Count > 0 ? string.Join("\n", eventLines) + "\n" : "");
-            WriteMeta(job, width, height, frames, traceLines.Count, result);
+            WriteMeta(job, width, height, traceLength, traceLines.Count, result);
             return result;
         }
 
@@ -140,15 +140,33 @@ namespace AxiomForce.Tests.Parity
             cam.enabled = false;                 // rendered by hand, once per screenshot
         }
 
-        /// <summary>Renders the camera into the render texture and saves it as a PNG.</summary>
-        private static void SaveFrame(Camera cam, RenderTexture rt, string path)
+        /// <summary>
+        /// Renders the camera into the render texture and saves it as a PNG. When the scene has an
+        /// <see cref="IParityOverlay"/>, the base pass excludes the overlay and a second camera then draws only the
+        /// overlay over the finished base image (after the base camera's post effects), as the production overlay does.
+        /// </summary>
+        private static void SaveFrame(Camera cam, RenderTexture rt, string path, IParityOverlay overlay = null)
         {
             // Unity draws into a render texture upside down relative to the screen, which flips which pixel wins when an
             // edge passes exactly through a pixel centre (Godot, and Unity on screen, give it to the top and left edges).
             // Rendering with a mirrored projection and flipping the saved image back reproduces the screen's rule.
             cam.ResetProjectionMatrix();
             cam.projectionMatrix = cam.projectionMatrix * Matrix4x4.Scale(new Vector3(1f, -1f, 1f));
-            cam.Render();
+            if (overlay == null) cam.Render();
+            else
+            {
+                try
+                {
+                    overlay.HideOverlay();
+                    Canvas.ForceUpdateCanvases();
+                    cam.Render();
+                    overlay.RenderOverlay(cam, rt);
+                }
+                finally
+                {
+                    overlay.ShowAll();
+                }
+            }
             var previous = RenderTexture.active;
             RenderTexture.active = rt;
             var tex = new Texture2D(rt.width, rt.height, TextureFormat.RGBA32, false);
@@ -245,7 +263,7 @@ namespace AxiomForce.Tests.Parity
             for (var c = t; c != null; c = c.parent)
             {
                 parts.Add(c.name);
-                if (c == root) break;
+                if (c == root || c.GetComponent<UISoundManager>() != null) break;
             }
             parts.Reverse();
             return string.Join("/", parts);
@@ -269,7 +287,7 @@ namespace AxiomForce.Tests.Parity
         }
 
         /// <summary>Writes <c>meta.json</c>: what ran, how, and whether anything went wrong.</summary>
-        private static void WriteMeta(ParityJob job, int width, int height, int frames, int traceLines, ParityRunResult result)
+        private static void WriteMeta(ParityJob job, int width, int height, int traceLength, int traceLines, ParityRunResult result)
         {
             var sb = new StringBuilder("{\n");
             sb.Append("  \"engine\": \"Unity ").Append(Application.unityVersion).Append("\",\n");
@@ -279,7 +297,7 @@ namespace AxiomForce.Tests.Parity
             sb.Append("  \"mode\": \"scene\",\n");
             sb.Append("  \"physics_ticks_per_second\": 60,\n");
             sb.Append("  \"requested_size\": [").Append(width).Append(", ").Append(height).Append("],\n");
-            sb.Append("  \"result\": \"").Append(result.Errors.Count == 0 && traceLines == frames + 1 ? "ok" : "failed").Append("\",\n");
+            sb.Append("  \"result\": \"").Append(result.Errors.Count == 0 && traceLines == traceLength ? "ok" : "failed").Append("\",\n");
             sb.Append("  \"scene\": \"").Append(ParityTraceWriter.Escape(job.Scene)).Append("\",\n");
             sb.Append("  \"seed\": ").Append(job.Seed).Append('\n');
             sb.Append('}');

@@ -105,9 +105,9 @@ namespace AxiomForce
                 }
                 var label = Label(labelCount++);
                 if (font != null) label.font = font;
-                label.text = run.Text;
                 label.isRightToLeftText = LocaleService.Instance?.Language.Rtl == true;
-                parts.Add((label.rectTransform, Measure(label, run.Text)));
+                label.text = ArabicShaper.Shape(run.Text, reverseArabicRuns: !label.isRightToLeftText);
+                parts.Add((label.rectTransform, Measure(label, label.text)));
             }
             if (parts.Sum(part => part.Width) > availableWidth)
                 parts = SplitLongRuns(parts, availableWidth, ref labelCount);

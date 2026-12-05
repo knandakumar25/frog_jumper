@@ -254,6 +254,10 @@ Windows checks passed with 637 Unity tests, 408 Godot GdUnit4 tests, 55 focused 
   - Deferred Phase 3 tests pass: `ControllerGlyphCatalogTests`, `InputPromptFamilyTests` and `TouchLayoutTests` (70 tests; two of the files use `Godot` types and need Unity equivalents).
 
 ### Phase 8: Menus and front-end screens
+
+- **Status (2026-12-05, committed):** Passed on Windows. Four fixture jobs (`p8_menu`, `p8_selectors`, `p8_transitions`, `p8_screens`) match Godot at 1920x1080, 2400x1080 and 1600x1200: traces and events exactly, screenshots within measured limits (at most 3.2%, 5.0%, 1.3% and 8.3% of pixels differ by more than 32 in a channel, mostly from text rendering). The eight guest input checkpoints match at all three sizes. Follow-up fixes added `ArabicShaper` for TMP, `CyberDropdownItem` 4 px hover shift, `CyberDropdownBody.PlaceList()`, `FrontEndScreen.AllowDisabledFocus` / `UIButtonSoundBinding` disabled-focus hover sound, `ServiceEndpoints.json` (clearing the `AccountLinks.cs:14` localhost release fallback), and `<RollForward>Major</RollForward>` on `GodotSpace.Tests.csproj`.
+  [Verification](../../HANDOFF.md#unity-phase-8-front-end-2026-12-05)
+
 - **Scenes:** `scenes/main_menu/`: game_home, main_menu, story_intro, level_selection, character_selection, operative_upgrade_screen, leaderboard, loading_screen, deployment_cutscene, falling_character. Also `scenes/gameplay/pause_menu.tscn`.
 - **Scripts:**
   - `main_menu/`: all 16 files, including `deployment_cutscene.gd`, `deployment_stage.gd`, `leaderboard.gd`, `level_selection.gd` and `deployment_scan.gdshader`;

@@ -20,7 +20,9 @@ param(
     [Parameter(Mandatory)] [string]$Actual,
     [switch]$IncludeLogs,
     [string]$Heatmaps = '',
-    [string]$Measure = ''
+    [string]$Measure = '',
+    [string[]]$RequireJobs = @(),
+    [string[]]$RequireSizes = @()
 )
 
 $py = @('run', '--quiet', '--system-certs', '--with', 'pillow', '--with', 'numpy', 'python', (Join-Path $PSScriptRoot 'compare_runs.py'),
@@ -28,5 +30,7 @@ $py = @('run', '--quiet', '--system-certs', '--with', 'pillow', '--with', 'numpy
 if ($IncludeLogs) { $py += '--include-logs' }
 if ($Heatmaps) { $py += @('--heatmaps', $Heatmaps) }
 if ($Measure) { $py += @('--measure', $Measure) }
+foreach ($job in $RequireJobs) { $py += @('--require-job', $job) }
+foreach ($size in $RequireSizes) { $py += @('--require-size', $size) }
 & uv @py
 exit $LASTEXITCODE

@@ -33,6 +33,7 @@ var _requested_size := Vector2i.ZERO
 var _active := false
 var _frame := -1                 ## physics ticks since the target scene was added
 var _total_frames := 0
+var _exact_ticks := false
 var _shots := {}                 ## frame number -> true, for screenshots still to take
 var _pending_shots := 0          ## screenshots waiting for frame_post_draw
 var _stop_on_scene_change := false  ## end the run when the target scene hands over (cutscenes)
@@ -76,6 +77,7 @@ func _ready() -> void:
 	_job = parsed
 	DirAccess.make_dir_recursive_absolute(_out_dir.path_join("frames"))
 	_total_frames = int(_job.get("frames", 300))
+	_exact_ticks = bool(_job.get("exact_ticks", false))
 	# Optional shorter length per resolution ("frames_by_size": {"2400x1080": 1200}).
 	var frames_by_size: Dictionary = _job.get("frames_by_size", {})
 	var run_size := "%dx%d" % [_requested_size.x, _requested_size.y]
@@ -216,6 +218,8 @@ func _start_scene() -> void:
 ## Applies due input steps, then records the tick (runs after all game physics this tick).
 func _physics_process(_delta: float) -> void:
 	if not _active or _finished:
+		return
+	if _exact_ticks and _frame >= _total_frames:
 		return
 	_apply_timeline()
 	_record_trace()

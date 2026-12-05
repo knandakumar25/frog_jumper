@@ -12,9 +12,14 @@ compare_events (same rules, no extra Python start-up per job).
 Per-job settings come from parity/jobs/<job>.json:
   masks                 rectangles ignored in screenshots
   ignore_paths          trace node paths (regex) that are not compared
-  frame_limits          {"max_changed_pct": x, "max_delta": y} allowed screenshot difference
+  frame_limits          {"max_changed_pct": x, "max_delta": y, "channel_tolerance": t} allowed screenshot
+                        difference; a pixel counts as changed when a color channel differs by more than t
+                        (default 0, every difference counts)
   event_frame_tol       allowed frame difference for matching events (default 0)
   event_types           additional fixture event kinds to compare in order
+  ignore_event_types    event kinds left out of this job's comparison (each job file gives the reason)
+  event_path_aliases    {"actual path": "expected path"} for audio players whose node path is an engine
+                        detail (each job file gives the reason); the rest of the event is still compared
   foreground_limits     overlap and color difference for black-background fixture frames
   tick_count_tol        allowed difference in recorded tick count (default 0)
 These limits exist only for the known wall-clock items listed in docs/PARITY_HARNESS.md.
@@ -22,6 +27,7 @@ These limits exist only for the known wall-clock items listed in docs/PARITY_HAR
 --measure writes, per folder, the largest screenshot difference and trace/event results seen,
 which is how the limits for the known items are measured from two Godot runs.
 Exit status 0 if every folder is within its limits.
+Use --require-job and --require-size to reject incomplete fixture sets.
 """
 import argparse
 import json
@@ -53,6 +59,7 @@ def frames_result(exp, act, job, size_name, heat_dir):
     limits = job.get("frame_limits", {})
     max_pct = float(limits.get("max_changed_pct", 0.0))
     max_delta = int(limits.get("max_delta", 0))
+    channel_tol = int(limits.get("channel_tolerance", 0))
     foreground = job.get("foreground_limits")
     names = sorted({p.name for p in exp.glob("*.png")} | {p.name for p in act.glob("*.png")})
     worst_pct, worst_delta, failing = 0.0, 0, 0
@@ -62,7 +69,7 @@ def frames_result(exp, act, job, size_name, heat_dir):
         if not a.exists() or not b.exists():
             failing += 1
             continue
-        res, changed = compare_frames.compare_pair(a, b, masks, 0, foreground)
+        res, changed = compare_frames.compare_pair(a, b, masks, channel_tol, foreground)
         if not res["size_ok"]:
             failing += 1
             continue
@@ -107,9 +114,15 @@ def events_result(exp_file, act_file, job, include_logs):
     """Compares event sequences; returns (ok, message)."""
     types = {"audio_start", "audio_stop", "scene", "pause", "input", "particle_seed", "signal", "query", "audio_tick", "audio_finished"}
     types.update(job.get("event_types", []))
+    types.difference_update(job.get("ignore_event_types", []))
     if include_logs:
         types.add("log")
     exp, act = compare_events.load(exp_file, types), compare_events.load(act_file, types)
+    # Rename only the listed actual paths, so every other field (clip, bus, dB, pitch, frame) is still checked.
+    aliases = job.get("event_path_aliases", {})
+    for ev in act:
+        if ev.get("path") in aliases:
+            ev["path"] = aliases[ev["path"]]
     tol = int(job.get("event_frame_tol", 0))
     for i, (a, b) in enumerate(zip(exp, act)):
         if not compare_events.same(a, b, tol):
@@ -117,6 +130,34 @@ def events_result(exp_file, act_file, job, include_logs):
     if len(exp) != len(act):
         return False, f"event count {len(exp)} vs {len(act)}"
     return True, f"{len(exp)} events"
+
+
+def missing_capture(root, job_id, size, job):
+    """Reports a missing, incomplete, or failed recording for one required job and viewport."""
+    directory = root / job_id / size
+    try:
+        metadata = json.loads((directory / "meta.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        return str(error)
+    if metadata.get("result") != "ok":
+        return f"recording result is {metadata.get('result')!r}"
+    width, height = (int(value) for value in size.split("x"))
+    if metadata.get("requested_size") != [width, height]:
+        return "metadata has a different viewport size"
+    for name in ("trace.jsonl", "events.jsonl"):
+        log = directory / name
+        if not log.is_file() or log.stat().st_size == 0:
+            return f"{name} is missing or empty"
+    total_ticks = job.get("frames_by_size", {}).get(size, job.get("frames", 300))
+    every = job.get("screenshot_every_by_size", {}).get(size, job.get("screenshot_every", 0))
+    screenshots = set(job.get("screenshots", []))
+    if every > 0:
+        screenshots.update(range(0, total_ticks, every))
+        screenshots.add(total_ticks - 1)
+    for tick in sorted(screenshots):
+        if not (directory / "frames" / f"{tick:06d}.png").is_file():
+            return f"screenshot at tick {tick} is missing"
+    return ""
 
 
 def main():
@@ -128,9 +169,22 @@ def main():
     ap.add_argument("--heatmaps", default="")
     ap.add_argument("--measure", default="")
     ap.add_argument("--pos-tol", type=float, default=0.5)
+    ap.add_argument("--require-job", action="append", default=[])
+    ap.add_argument("--require-size", action="append", default=[])
     args = ap.parse_args()
 
     exp_root, act_root = Path(args.expected), Path(args.actual)
+    if bool(args.require_job) != bool(args.require_size):
+        ap.error("--require-job and --require-size must be supplied together")
+    for job_id in args.require_job:
+        job = job_settings(job_id)
+        if not job:
+            ap.error(f"missing job definition for {job_id!r}")
+        for size in args.require_size:
+            for root in (exp_root, act_root):
+                if reason := missing_capture(root, job_id, size, job):
+                    print(f"{root / job_id / size}: {reason}", file=sys.stderr)
+                    return 1
     measurements, bad = {}, 0
     rows = 0
     for job_dir in sorted(p for p in exp_root.iterdir() if p.is_dir()):
@@ -165,8 +219,8 @@ def main():
     if args.measure:
         Path(args.measure).write_text(json.dumps(measurements, indent=2), encoding="utf-8")
     print(f"{rows} folder(s) compared, {bad} with differences.")
-    sys.exit(1 if bad else 0)
+    return 1 if bad else 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
