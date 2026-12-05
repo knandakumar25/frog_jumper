@@ -50,5 +50,50 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/AxiomForce/Scenes/UI/act_iii_start_screen.unity
     guid: 21b36b678a04ef447aa96fef24a375ad
+  - enabled: 1
+    path: Assets/AxiomForce/Scenes/Cutscenes/act_ii_opening.unity
+    guid: 0a9980ee222082446880daa47252f5b3
+  - enabled: 1
+    path: Assets/AxiomForce/Scenes/Cutscenes/cyber_grave_intro.unity
+    guid: 13972cb701207bc4a869a949985faec5
+  - enabled: 1
+    path: Assets/AxiomForce/Scenes/Cutscenes/cyber_grave_aftermath.unity
+    guid: 4513b67bbbe3c5848b189faa97ec6d2e
+  - enabled: 1
+    path: Assets/AxiomForce/Scenes/Cutscenes/foundry_forge_intro.unity
+    guid: 30425b5a6afedcd41979428475c85bf1
+  - enabled: 1
+    path: Assets/AxiomForce/Scenes/Cutscenes/foundry_forge_aftermath.unity
+    guid: 69ad4724ba90d67418b73d8920bf64be
+  - enabled: 1
+    path: Assets/AxiomForce/Scenes/Cutscenes/stratos_docks_intro.unity
+    guid: a15dfb5c8e8f64242901b3ff6d508570
+  - enabled: 1
+    path: Assets/AxiomForce/Scenes/Cutscenes/stratos_docks_aftermath.unity
+    guid: b8dcebc5541d1b749864c8085ce2efba
+  - enabled: 1
+    path: Assets/AxiomForce/Scenes/Cutscenes/spire_outer_hull_intro.unity
+    guid: 0d7380115f60bfb4fadad320f620fe46
+  - enabled: 1
+    path: Assets/AxiomForce/Scenes/Cutscenes/spire_outer_hull_aftermath.unity
+    guid: 09b77bd4c6336b048afb632f08637323
+  - enabled: 1
+    path: Assets/AxiomForce/Scenes/Cutscenes/cyber_nexus_intro.unity
+    guid: cb727d384c844d54180d918f96eb8478
+  - enabled: 1
+    path: Assets/AxiomForce/Scenes/Cutscenes/cyber_nexus_aftermath.unity
+    guid: 6b32e5df5482b2541bbe6aa91b3619e5
+  - enabled: 1
+    path: Assets/AxiomForce/Scenes/Cutscenes/apex_bastion_intro.unity
+    guid: 36b8c3963abee6a49babc187ad8c464b
+  - enabled: 1
+    path: Assets/AxiomForce/Scenes/Cutscenes/apex_bastion_aftermath.unity
+    guid: 03b178328ba37504bb797efb2a3c7136
+  - enabled: 1
+    path: Assets/AxiomForce/Scenes/Cutscenes/judgment_day_intro.unity
+    guid: 4d8bfdbd0405e6b49bf10925efe01b22
+  - enabled: 1
+    path: Assets/AxiomForce/Scenes/Cutscenes/judgment_day_aftermath.unity
+    guid: 075c8f99571186d47b00e5f7b830d8fe
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

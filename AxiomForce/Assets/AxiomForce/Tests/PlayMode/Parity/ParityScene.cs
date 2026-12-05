@@ -115,6 +115,7 @@ namespace AxiomForce.Tests.Parity
             ["p10_bosses"] = () => new Phase10BossParityScene(),
             ["p11_missions"] = () => new Phase11MissionParityScene(),
             ["p12_later"] = () => new Phase12LaterParityScene(),
+            ["p13_cutscenes"] = () => new Phase13CutsceneParityScene(),
         };
 
         /// <summary>True when a twin exists for <paramref name="jobId"/>.</summary>
