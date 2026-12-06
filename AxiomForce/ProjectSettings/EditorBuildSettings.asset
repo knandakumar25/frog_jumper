@@ -95,5 +95,29 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/AxiomForce/Scenes/Cutscenes/judgment_day_aftermath.unity
     guid: 075c8f99571186d47b00e5f7b830d8fe
+  - enabled: 1
+    path: Assets/AxiomForce/Scenes/World/neo_kyoto.unity
+    guid: 26b8652598b60694f8429102dcb40c3d
+  - enabled: 1
+    path: Assets/AxiomForce/Scenes/Gameplay/isometric_operative.unity
+    guid: 593884ecaa0badd4cb1ab9dd11c78d58
+  - enabled: 1
+    path: Assets/AxiomForce/Scenes/Gameplay/beirut_broadcast_tower.unity
+    guid: 464c030cdeacf4e4c91bd3fbc3ad5793
+  - enabled: 1
+    path: Assets/AxiomForce/Scenes/Gameplay/dubai_salt_plant.unity
+    guid: 72bb58d9d9462f842b205fbc69ec079a
+  - enabled: 1
+    path: Assets/AxiomForce/Scenes/Gameplay/honolulu_pumping_station.unity
+    guid: 4148eff617d3f664f815da53c4a7e1e8
+  - enabled: 1
+    path: Assets/AxiomForce/Scenes/Gameplay/kyoto_kamo_locks.unity
+    guid: 112f0e5bfdc1c2b488158f0753464b5a
+  - enabled: 1
+    path: Assets/AxiomForce/Scenes/Gameplay/luanda_power_station.unity
+    guid: 0aa529d83cca7484dae4ca6ac85fa2c9
+  - enabled: 1
+    path: Assets/AxiomForce/Scenes/Gameplay/mumbai_viaduct_grid.unity
+    guid: 9661033a31e309a42b7a872ea48d5b0a
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

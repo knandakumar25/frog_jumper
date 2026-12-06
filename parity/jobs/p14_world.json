@@ -1,0 +1,25 @@
+{
+  "id": "p14_world",
+  "scene": "res://tools/parity/tests/p14_world.tscn",
+  "group": "phase14",
+  "mode": "scene",
+  "seed": 1401,
+  "frames": 14,
+  "exact_ticks": true,
+  "screenshots": [
+    2,
+    10
+  ],
+  "timeline_steps": [],
+  "ignore_event_types": [
+    "audio_start",
+    "audio_stop",
+    "particle_seed"
+  ],
+  "ignore_event_types_reason": "Phase 14 parity compares top-down chunk projection, weather cycle state, and grid rendering.",
+  "frame_limits": {
+    "max_delta": 255,
+    "max_changed_pct": 1.5,
+    "channel_tolerance": 32
+  }
+}
