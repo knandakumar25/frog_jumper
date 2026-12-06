@@ -199,3 +199,23 @@ The real level scene had no Unity camera, so a loaded level drew nothing; every 
 ### Level 1 measurement after the glow (2026-12-06, 1920x1080, 10 frames)
 
 With the glow on the capture camera, frames differ from the Godot golden by more than 32 on any channel in **4.8 to 5.6 %** of the world rows (rows 130 to 960) and **10.0 to 10.6 %** of the whole frame; mean absolute difference 10.7 to 11.5 (was about 46 % of the world rows before the glow). The remaining gap is the HUD, dialogue and hint line (not captured by this harness) plus likely texture filtering (Godot draws the backdrop with nearest filtering; Unity here is bilinear). This is a picture-only measure of one scene at one size; there is no per-node trace comparison, and it is not a pass against a stated limit.
+
+## 10. Mission suite, title card, arrival intros, level 4 and open world (2026-12-06)
+
+**Fixed in code:**
+- `CodeLevel.BuildTitleCard` now shows the Godot title card (act heading for missions 1 and 5, "MISSION n: TITLE", objective; held 3.2 s, faded over 1.2 s; city operations show one line). Before this the `TitleCardTitle` and `TitleCardObjective` hooks were never used.
+- Missions 2, 3 and 4 never played their arrival intros (`BeginArrivalPresentation` was never called). They do now. The arrival freezes game time, hides the mission HUD and pauses the music until the intro finishes, as Godot does. In tests the intro finishes at once because its art is not loaded there.
+
+**Mission suite (`Phase15MissionSuiteTests`, levels 6 to 12):** squad of six, three fragments, heading and blocked extraction pass for all seven. Twelve Godot actors have no Unity counterpart in missions 8 to 12 (flak/cryo/siphon vents, the throne-room, apex-ascent, airlock and VTOL triggers, and the three Cyber-Nexus nodes). The test pins that exact list, so it fails if a gap closes or a new one opens. These are **open gaps, not accepted differences.**
+
+**Whole-scene captures (`Phase15LevelCaptureTests`, compare with `parity/tools/compare_frames.py`):**
+
+| Job | Whole frame >32 | World rows >32 | Reading |
+|---|---|---|---|
+| `level1_arrival` | 10.1 to 10.6 % | 4.9 to 5.5 % | close; HUD and dialogue not captured |
+| `level4_arrival` | about 61 % | about 62 % | **not comparable.** The Godot golden is the 120 s arrival cutscene covering the world; overlay canvases cannot be captured in this harness, so Unity shows the bare world |
+| `neo_kyoto_arrival` | about 97 % | about 98 % | **real gap.** The Unity frame is a blank blue field with a crosshair and a box. The top-down tiles, buildings, markers and HUD text in the Godot frame do not appear; the open world has no working gameplay camera or tile rendering in this path |
+
+So level 4 and the open world are **not** shown to match. The open world needs its own renderer and camera work before it can be compared.
+
+**Test status after these edits:** PlayMode batch 102 of 102 passed on the final run. An earlier batch run had six input tests fail (`Phase7InputTests` x4, `Phase8InputParityTests`, `Phase15CombatInputTests`); each passes alone and the batch passed on rerun, so the cause was not found. Treat as flaky, not fixed. EditMode: the CLI showed passing lines but I did not capture a clean total.

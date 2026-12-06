@@ -218,6 +218,7 @@ namespace AxiomForce
 
         protected override void OnLevelReady()
         {
+            BeginArrivalPresentation(new GameObject("NeonRustIntro").AddComponent<NeonRustIntro>().gameObject);
             var auraGo = new GameObject("PhoeniciaJoins");
             auraGo.transform.SetParent(Actors, false);
             _aura = auraGo.AddComponent<RecruitBeat>();

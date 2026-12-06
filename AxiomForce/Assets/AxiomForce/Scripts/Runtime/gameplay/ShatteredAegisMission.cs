@@ -202,6 +202,7 @@ namespace AxiomForce
 
         protected override void OnLevelReady()
         {
+            BeginArrivalPresentation(new GameObject("ShatteredAegisIntro").AddComponent<ShatteredAegisIntro>().gameObject);
             var dlgGo = new GameObject("AegisDialogue");
             dlgGo.transform.SetParent(transform, false);
             _dialogue = dlgGo.AddComponent<AegisDialogue>();

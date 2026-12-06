@@ -9,13 +9,31 @@ namespace AxiomForce.Tests
     public sealed class Phase11MissionTests
     {
         [SetUp]
-        public void SetUp() => GodotPhysicsWorld.Reset();
+        public void SetUp()
+        {
+            Time.timeScale = 1f;
+            GodotPhysicsWorld.Reset();
+        }
 
         [TearDown]
         public void TearDown()
         {
+            Time.timeScale = 1f;
             GodotPhysicsWorld.Reset();
             CampaignProgress.PrepareMission(1, "Cyber Shogun");
+        }
+
+        /// <summary>
+        /// Missions 2 to 4 open with an arrival intro that freezes the mission (Godot did the same; its tests call Finish on
+        /// the intro node first). Finishing it returns the mission to normal play for the checks below.
+        /// </summary>
+        private static void FinishArrival(CodeLevel mission, GameObject root)
+        {
+            // The intro finishes itself at once when its art cannot be loaded, so only an intro still running is finished here.
+            var intro = root.GetComponentInChildren<CutsceneOverlayBase>(true);
+            if (mission.ArrivalActive && intro != null) intro.Finish();
+            Assert.That(mission.ArrivalActive, Is.False);
+            Assert.That(Time.timeScale, Is.EqualTo(1f));
         }
 
         [UnityTest]
@@ -54,6 +72,7 @@ namespace AxiomForce.Tests
             var root = new GameObject("level2");
             var mission = root.AddComponent<ConcreteWildfireMission>();
             yield return null;
+            FinishArrival(mission, root);
 
             Assert.That(mission.Player, Is.Not.Null);
             Assert.That(mission.Artillery, Is.Not.Null);
@@ -77,6 +96,7 @@ namespace AxiomForce.Tests
             var root = new GameObject("level3");
             var mission = root.AddComponent<NeonRustMission>();
             yield return null;
+            FinishArrival(mission, root);
 
             Assert.That(mission.Player, Is.Not.Null);
             Assert.That(mission.CommsBlackedOut, Is.False);
@@ -93,6 +113,7 @@ namespace AxiomForce.Tests
             var root = new GameObject("level4");
             var mission = root.AddComponent<ShatteredAegisMission>();
             yield return null;
+            FinishArrival(mission, root);
 
             Assert.That(mission.Player, Is.Not.Null);
             Assert.That(mission.BossDefeated, Is.False);

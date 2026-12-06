@@ -29,6 +29,8 @@ namespace AxiomForce.Editor
             if (target == BuildTarget.Android)
                 EditorUserBuildSettings.buildAppBundle = output.EndsWith(".aab", StringComparison.OrdinalIgnoreCase);
 
+            ApplyApplicationIcon();
+
             string[] scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
             if (scenes.Length == 0)
                 throw new InvalidOperationException("No enabled scenes found in EditorBuildSettings.");
@@ -44,6 +46,23 @@ namespace AxiomForce.Editor
             if (summary.result != BuildResult.Succeeded)
                 throw new InvalidOperationException($"Build failed for {target}: {summary.result} ({summary.totalErrors} errors).");
             Debug.Log($"Build succeeded for {target}: {summary.totalSize} bytes -> {output}");
+        }
+
+        /// <summary>
+        /// Sets the default application icon from <c>Resources/assets/icons/axiom_force.png</c> (the Godot project's
+        /// <c>config/icon</c>). Unity derives the Windows .ico, the macOS icon and the mobile launcher icons from it, so no
+        /// separate .ico file is kept. Done at build time so the build does not depend on hand-edited player settings.
+        /// </summary>
+        private static void ApplyApplicationIcon()
+        {
+            const string path = "Assets/AxiomForce/Resources/assets/icons/axiom_force.png";
+            var icon = UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+            if (icon == null)
+            {
+                Debug.LogWarning("Application icon not found at " + path + "; the build keeps Unity's default icon.");
+                return;
+            }
+            UnityEditor.PlayerSettings.SetIcons(UnityEditor.Build.NamedBuildTarget.Unknown, new[] { icon }, UnityEditor.IconKind.Any);
         }
 
         /// <summary>Default output path per target, matching unity-export/export.sh.</summary>

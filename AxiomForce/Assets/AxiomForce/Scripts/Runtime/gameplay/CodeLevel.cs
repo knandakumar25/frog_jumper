@@ -209,6 +209,12 @@ namespace AxiomForce
 
         // ─── Arrival presentation ────────────────────────────────────────────────
 
+        /// <summary>
+        /// Freezes the mission and shows an arrival overlay (Godot <c>BeginArrivalPresentation</c>): game time stops (the
+        /// overlay runs on unscaled time and audio position, as the pause menu's screens do), the mission HUD is hidden, and
+        /// the stage music pauses. Everything is restored exactly once when the overlay finishes. A second call while one is
+        /// active discards the new overlay.
+        /// </summary>
         protected void BeginArrivalPresentation(GameObject overlayGo)
         {
             if (ArrivalActive)
@@ -217,6 +223,10 @@ namespace AxiomForce
                 return;
             }
             ArrivalActive = true;
+            _arrivalTimeScale = Time.timeScale;
+            Time.timeScale = 0f;
+            _arrivalHud = transform.Find("MissionHUD")?.gameObject;
+            if (_arrivalHud != null) _arrivalHud.SetActive(false);
             if (_musicPlayer != null) _musicPlayer.StreamPaused = true;
             overlayGo.transform.SetParent(transform, false);
             if (overlayGo.TryGetComponent<IMissionOverlay>(out var overlay))
@@ -225,10 +235,16 @@ namespace AxiomForce
                 RestoreArrivalState();
         }
 
+        private float _arrivalTimeScale = 1f;
+        private GameObject? _arrivalHud;
+
         private void RestoreArrivalState()
         {
             if (!ArrivalActive) return;
             ArrivalActive = false;
+            // Only undo the freeze this presentation made; a pause that began meanwhile keeps its own value.
+            if (Time.timeScale == 0f) Time.timeScale = _arrivalTimeScale;
+            if (_arrivalHud != null) _arrivalHud.SetActive(true);
             if (_musicPlayer != null) _musicPlayer.StreamPaused = false;
             ShowSpeechSubtitle(IntroLine(), 11f);
         }
@@ -543,10 +559,85 @@ namespace AxiomForce
             _dialogueLabel = CreateText(_dialoguePanel.transform, "DialogueLabel", 14, new Color(1f, 0.914f, 0.788f));
             _dialoguePanel.SetActive(false);
 
+            BuildTitleCard(hudGo.transform);
+
             _promptPanel = CreatePanel(hudGo.transform, "PromptPanel", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(-300f, -154f), new Vector2(300f, -90f));
             _promptLabel = CreateText(_promptPanel.transform, "PromptLabel", 16, Color.white);
             _promptLabel.alignment = TextAlignmentOptions.Center;
             _promptPanel.SetActive(false);
+        }
+
+        /// <summary>
+        /// Shows "MISSION N: TITLE" and the story's objective for a few seconds, then fades it out (Godot
+        /// <c>CodeLevel.BuildTitleCard</c>). Title and objective come from <see cref="NarrativeManager"/> when it is loaded,
+        /// else from <see cref="LevelCatalog"/>; each mission's <see cref="TitleCardTitle"/> and
+        /// <see cref="TitleCardObjective"/> overrides and the localized <c>MISSION_nn_TITLE</c> and <c>MISSION_nn_BRIEFING</c>
+        /// keys apply on top. Missions 1 and 5 add an act heading above. City operations show a single title line instead.
+        /// The card does not take pointer input and removes itself.
+        /// </summary>
+        private void BuildTitleCard(Transform hud)
+        {
+            var cardGo = new GameObject("TitleCard", typeof(RectTransform), typeof(CanvasGroup));
+            cardGo.transform.SetParent(hud, false);
+            var rect = (RectTransform)cardGo.transform;
+            // Godot offsets (-560, -120) to (560, 40) from the screen centre, y down; Unity's y is up.
+            rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
+            rect.offsetMin = new Vector2(-560f, -40f);
+            rect.offsetMax = new Vector2(560f, 120f);
+            cardGo.GetComponent<CanvasGroup>().blocksRaycasts = false;
+            var layout = cardGo.AddComponent<VerticalLayoutGroup>();
+            layout.childAlignment = TextAnchor.MiddleCenter;
+            layout.childControlWidth = layout.childControlHeight = true;
+            layout.childForceExpandWidth = true;
+            layout.childForceExpandHeight = false;
+
+            TMP_Text Line(string name, string text, float size, Color color)
+            {
+                var label = CreateText(cardGo.transform, name, size, color);
+                label.alignment = TextAlignmentOptions.Center;
+                label.text = text;
+                var element = label.gameObject.AddComponent<LayoutElement>();
+                element.minHeight = size * 1.6f;
+                label.rectTransform.offsetMin = label.rectTransform.offsetMax = Vector2.zero;
+                return label;
+            }
+
+            if (IsCityOperation)
+            {
+                Line("Heading", WildfireText.EnglishUppercase(CityOperationTitle), 34f, new Color(0.467f, 0.937f, 1f));
+                StartCoroutine(FadeAndRemove(cardGo));
+                return;
+            }
+
+            LevelEntry entry = LevelCatalog.Get(MissionNumber);
+            var narrative = NarrativeManager.Instance;
+            string title = narrative != null ? narrative.GetLevelTitle(entry.NarrativeKey) : "";
+            string objective = narrative != null ? narrative.GetLevelObjective(entry.NarrativeKey) : "";
+            objective = TitleCardObjective(objective);
+            if (string.IsNullOrEmpty(title)) title = entry.Title;
+            title = WildfireText.EnglishUppercase(WildfireText.Get($"MISSION_{MissionNumber:D2}_TITLE", TitleCardTitle(title)));
+            objective = WildfireText.Get($"MISSION_{MissionNumber:D2}_BRIEFING", objective);
+            if (MissionNumber == 1 || MissionNumber == 5)
+            {
+                string fallback = MissionNumber == 1 ? "ACT I" : "ACT II // THE UNREGISTERED";
+                Line("ActHeading", fallback, 24f, MissionNumber == 5 ? new Color(0.894f, 0.718f, 0.467f) : new Color(0.467f, 0.937f, 1f));
+            }
+            Line("MissionHeading", WildfireText.Format("MISSION_HEADING", "MISSION {number}: {title}", ("number", MissionNumber), ("title", title)), 34f, new Color(0.467f, 0.937f, 1f));
+            if (!string.IsNullOrEmpty(objective)) Line("MissionBriefing", objective, 16f, new Color(1f, 0.914f, 0.788f));
+            StartCoroutine(FadeAndRemove(cardGo));
+        }
+
+        /// <summary>Holds the title card for 3.2 seconds, fades it over 1.2 seconds, then destroys it (Godot's tween).</summary>
+        private IEnumerator FadeAndRemove(GameObject card)
+        {
+            yield return new WaitForSeconds(3.2f);
+            var group = card != null ? card.GetComponent<CanvasGroup>() : null;
+            for (float t = 0f; t < 1.2f && group != null; t += Time.deltaTime)
+            {
+                group.alpha = 1f - t / 1.2f;
+                yield return null;
+            }
+            if (card != null) Destroy(card);
         }
 
         private void UpdateFragmentLabel()
