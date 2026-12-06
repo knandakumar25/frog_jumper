@@ -25,10 +25,13 @@ namespace AxiomForce
         private RenderTexture? _texture;
         private RawImage _output = null!;
         private bool _glow;
+        /// <summary>Whether the camera being created applies the glow (set by <see cref="EnsureFor"/>; Godot's open world has no WorldEnvironment).</summary>
+        private static bool _nextGlow = true;
 
         /// <summary>Adds the camera under <paramref name="parent"/> when the viewport has none; returns it, or null when skipped.</summary>
-        public static GameplayCamera? EnsureFor(Transform parent)
+        public static GameplayCamera? EnsureFor(Transform parent, bool glow = true)
         {
+            _nextGlow = glow;
             if (GodotViewport.UnityCamera != null) return null;
             if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null) return null;
             var go = new GameObject("GameplayCamera");
@@ -47,7 +50,7 @@ namespace AxiomForce
             _camera.allowMSAA = false;
             // Keep this camera first in draw order; UI cameras (menus) use higher depths.
             _camera.depth = -100f;
-            _glow = gameObject.AddComponent<FrontEndGlow>().Available;
+            if (_nextGlow) _glow = gameObject.AddComponent<FrontEndGlow>().Available;
 
             var canvasGo = new GameObject("GameplayOutput", typeof(RectTransform), typeof(Canvas));
             canvasGo.transform.SetParent(transform, false);

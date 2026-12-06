@@ -89,10 +89,42 @@ namespace AxiomForce
 
         public void DrawToCanvas(GodotCanvas canvas) => DrawMap(canvas);
 
+        /// <summary>Fills the part of a rectangle that lies inside the map box; Godot clips the control's contents, canvas items here do not.</summary>
+        private void ClipRect(GodotCanvas canvas, float x, float y, float w, float h, CanvasColor color)
+        {
+            float x0 = Math.Max(x, 0f), y0 = Math.Max(y, 0f), x1 = Math.Min(x + w, Size.x), y1 = Math.Min(y + h, Size.y);
+            if (x1 > x0 && y1 > y0) canvas.DrawRect(x0, y0, x1 - x0, y1 - y0, color);
+        }
+
+        /// <summary>Draws the part of a line inside the map box (Liang-Barsky clipping).</summary>
+        private void ClipLine(GodotCanvas canvas, float ax, float ay, float bx, float by, CanvasColor color, float width)
+        {
+            float t0 = 0f, t1 = 1f, dx = bx - ax, dy = by - ay;
+            float[] p = { -dx, dx, -dy, dy };
+            float[] q = { ax, Size.x - ax, ay, Size.y - ay };
+            for (int i = 0; i < 4; i++)
+            {
+                if (p[i] == 0f) { if (q[i] < 0f) return; continue; }
+                float r = q[i] / p[i];
+                if (p[i] < 0f) { if (r > t1) return; t0 = Math.Max(t0, r); }
+                else { if (r < t0) return; t1 = Math.Min(t1, r); }
+            }
+            canvas.DrawLine(ax + t0 * dx, ay + t0 * dy, ax + t1 * dx, ay + t1 * dy, color, width);
+        }
+
+        /// <summary>Draws a rectangle's outline as four clipped lines.</summary>
+        private void ClipOutline(GodotCanvas canvas, float x, float y, float w, float h, CanvasColor color, float width)
+        {
+            ClipLine(canvas, x, y, x + w, y, color, width);
+            ClipLine(canvas, x + w, y, x + w, y + h, color, width);
+            ClipLine(canvas, x + w, y + h, x, y + h, color, width);
+            ClipLine(canvas, x, y + h, x, y, color, width);
+        }
+
         private void DrawMap(GodotCanvas canvas)
         {
             if (World == null) return;
-            canvas.DrawRect(0f, 0f, Size.x, Size.y, Hex("0b1523"));
+            ClipRect(canvas, 0f, 0f, Size.x, Size.y, Hex("0b1523"));
 
             if (Layer == 0)
             {
@@ -104,8 +136,8 @@ namespace AxiomForce
                     CanvasColor col = region.Biome is "highland" or "forest" or "solar" or "wetland"
                         ? Hex("1c403b")
                         : region.Biome == "mountain" ? Hex("354151") : Hex("213349");
-                    canvas.DrawRect(at.x, at.y, side, side, col);
-                    canvas.DrawRectOutline(at.x, at.y, side, side, Hex("53717b"), 1f);
+                    ClipRect(canvas, at.x, at.y, side, side, col);
+                    ClipOutline(canvas, at.x, at.y, side, side, Hex("53717b"), 1f);
                 }
 
                 for (int i = 0; i < City.Size / WorldDefinition.ArterialSpacing; i++)
@@ -113,17 +145,17 @@ namespace AxiomForce
                     double at = WorldDefinition.ArterialOffset + i * WorldDefinition.ArterialSpacing;
                     Vector2 vx0 = MapPoint(new WorldPoint(at, 0));
                     Vector2 vx1 = MapPoint(new WorldPoint(at, City.Size));
-                    canvas.DrawLine(vx0.x, vx0.y, vx1.x, vx1.y, Hex("426678"), Mini ? 2f : 1f);
+                    ClipLine(canvas, vx0.x, vx0.y, vx1.x, vx1.y, Hex("426678"), Mini ? 2f : 1f);
                     Vector2 hy0 = MapPoint(new WorldPoint(0, at));
                     Vector2 hy1 = MapPoint(new WorldPoint(City.Size, at));
-                    canvas.DrawLine(hy0.x, hy0.y, hy1.x, hy1.y, Hex("426678"), Mini ? 2f : 1f);
+                    ClipLine(canvas, hy0.x, hy0.y, hy1.x, hy1.y, Hex("426678"), Mini ? 2f : 1f);
                 }
 
                 for (int i = 1; i < City.River.Count; i++)
                 {
                     Vector2 a = MapPoint(City.River[i - 1]);
                     Vector2 b = MapPoint(City.River[i]);
-                    canvas.DrawLine(a.x, a.y, b.x, b.y, Hex("24657c"), Math.Max(2f, (float)(City.RiverHalfWidth * 2 * MapScale)));
+                    ClipLine(canvas, a.x, a.y, b.x, b.y, Hex("24657c"), Math.Max(2f, (float)(City.RiverHalfWidth * 2 * MapScale)));
                 }
 
                 foreach (var edge in City.SeaEdges)
@@ -138,20 +170,20 @@ namespace AxiomForce
                     };
                     Vector2 pos = MapPoint(start);
                     bool horiz = edge.Side is SeaSide.North or SeaSide.South;
-                    canvas.DrawRect(pos.x, pos.y, horiz ? full : depth, horiz ? depth : full, Hex("24657c"));
+                    ClipRect(canvas, pos.x, pos.y, horiz ? full : depth, horiz ? depth : full, Hex("24657c"));
                 }
 
                 if (City.CoastStartX is double coast)
                 {
                     Vector2 pos = MapPoint(new WorldPoint(coast, 0));
-                    canvas.DrawRect(pos.x, pos.y, (float)((City.Size - coast) * MapScale), (float)(City.Size * MapScale), Hex("24657c"));
+                    ClipRect(canvas, pos.x, pos.y, (float)((City.Size - coast) * MapScale), (float)(City.Size * MapScale), Hex("24657c"));
                 }
 
                 if (City.RailY is double rail)
                 {
                     Vector2 a = MapPoint(new WorldPoint(4000, rail));
                     Vector2 b = MapPoint(new WorldPoint(City.Size - 4000, rail));
-                    canvas.DrawLine(a.x, a.y, b.x, b.y, Hex("b99060"), 2f);
+                    ClipLine(canvas, a.x, a.y, b.x, b.y, Hex("b99060"), 2f);
                 }
             }
             else
@@ -159,7 +191,7 @@ namespace AxiomForce
                 var elevator = City.Elevators[Layer - 1];
                 Vector2 topLeft = MapPoint(elevator with { X = elevator.X - 1024, Y = elevator.Y - 1024 });
                 float box = (float)(2048 * MapScale);
-                canvas.DrawRect(topLeft.x, topLeft.y, box, box, Hex("253349"));
+                ClipRect(canvas, topLeft.x, topLeft.y, box, box, Hex("253349"));
                 Marker(canvas, elevator, Hex("8edc9b"), 6f);
             }
 
@@ -174,8 +206,8 @@ namespace AxiomForce
             {
                 Vector2 wp = MapPoint(waypoint);
                 CanvasColor gold = Hex("ffd700");
-                canvas.DrawLine(wp.x - 7f, wp.y, wp.x + 7f, wp.y, gold, 2f);
-                canvas.DrawLine(wp.x, wp.y - 7f, wp.x, wp.y + 7f, gold, 2f);
+                ClipLine(canvas, wp.x - 7f, wp.y, wp.x + 7f, wp.y, gold, 2f);
+                ClipLine(canvas, wp.x, wp.y - 7f, wp.x, wp.y + 7f, gold, 2f);
             }
 
             if (World.PositionMetres.Layer == Layer)

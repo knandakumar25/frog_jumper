@@ -67,7 +67,7 @@ namespace AxiomForce.Tests.Parity
             camera.clearFlags = CameraClearFlags.SolidColor;
             camera.backgroundColor = Color.black;
             camera.allowHDR = false;
-            camGo.AddComponent<FrontEndGlow>();   // the same glow the gameplay camera applies (Godot cyber_glow.tres)
+            if (rootName != "neo_kyoto") camGo.AddComponent<FrontEndGlow>();   // missions glow (Godot cyber_glow.tres); the open world scene has none
             GodotViewport.UnityCamera = camera;
             var root = new GameObject(rootName);
             build(root);

@@ -129,17 +129,14 @@ namespace AxiomForce.Tests
                 GodotPhysicsWorld.Reset();
                 yield return null;
             }
-            // Known Phase 12 gaps (Godot-only actors that Unity's shared-base missions 8 to 12 do not build). The test pins
+            // Known Phase 12 gaps (Godot-only triggers and nodes that Unity's shared-base missions 8 to 12 do not build; the coolant vents are built now, and the Stratos and Apex Bastion exits are named as in Godot; Spire and Cyber-Nexus place their exits at x 27300 against Godot's 26800, and Cyber-Nexus has one terminal against Godot's three nodes). The test pins
             // this exact list so it fails if a gap is closed (update the list) or a new one opens. Listed in
             // docs/PHASE15_PARITY_REPORT.md section 10 as follow-up work, not as accepted differences.
             string[] expected =
             {
-                "ApexBastionMission: Actors/FlakCoolantVent1", "ApexBastionMission: Actors/ThroneRoomAscentTrigger",
-                "CyberNexusMission: Actors/ApexAscentTrigger", "CyberNexusMission: Actors/CryoVent1",
-                "CyberNexusMission: Actors/NodeAlpha", "CyberNexusMission: Actors/NodeBeta", "CyberNexusMission: Actors/NodeGamma",
-                "JudgmentDayMission: Actors/SiphonCoolantVent1",
-                "SpireOuterHullMission: Actors/AirlockBreachTrigger", "SpireOuterHullMission: Actors/CryoVent1",
-                "StratosDocksMission: Actors/CryoVent1", "StratosDocksMission: Actors/VtolBoardingRampTrigger",
+                "CyberNexusMission: Actors/ApexAscentTrigger", "CyberNexusMission: Actors/NodeAlpha",
+                "CyberNexusMission: Actors/NodeBeta", "CyberNexusMission: Actors/NodeGamma",
+                "SpireOuterHullMission: Actors/AirlockBreachTrigger",
             };
             var found = new System.Collections.Generic.List<string>();
             foreach (string gap in missing)

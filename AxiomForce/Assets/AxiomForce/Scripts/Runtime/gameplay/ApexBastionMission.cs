@@ -48,6 +48,9 @@ namespace AxiomForce
 
         protected override void BuildObjectives()
         {
+            // Coolant vents at the Godot mission's positions (Godot builds these in BuildObjectives).
+            AddCoolantVent("FlakCoolantVent1", new Vector2(6600f, 600f), 0.0f);
+            AddCoolantVent("FlakCoolantVent2", new Vector2(7900f, 600f), 1.5f);
             var laser = AddLaserField(new Vector2(13200f, 360f), 240f, 28f);
             TrackPhaseBoundary(laser, "laser_curtain_phased");
 
@@ -57,7 +60,7 @@ namespace AxiomForce
             CoreTerminal.Kind = "Memory";
             CoreTerminal.SetSpawnPosition(new Vector2(26500f, 600f));
 
-            var exitGo = new GameObject("ThroneThresholdExit");
+            var exitGo = new GameObject("ThroneRoomAscentTrigger");
             exitGo.transform.SetParent(Actors, false);
             ExitTrigger = exitGo.AddComponent<PalaceObjective>();
             ExitTrigger.Kind = "Exit";

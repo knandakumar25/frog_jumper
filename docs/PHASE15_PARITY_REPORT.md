@@ -219,3 +219,25 @@ With the glow on the capture camera, frames differ from the Godot golden by more
 So level 4 and the open world are **not** shown to match. The open world needs its own renderer and camera work before it can be compared.
 
 **Test status after these edits:** PlayMode batch 102 of 102 passed on the final run. An earlier batch run had six input tests fail (`Phase7InputTests` x4, `Phase8InputParityTests`, `Phase15CombatInputTests`); each passes alone and the batch passed on rerun, so the cause was not found. Treat as flaky, not fixed. EditMode: the CLI showed passing lines but I did not capture a clean total.
+
+### 10b. Open world fixed to render (2026-12-06, later the same day)
+
+The "blank blue field" was real: `NeoKyotoWorld` created no Unity camera, drew the minimap unclipped in world space, and used the side-view operative animation instead of Godot's top-down sheet. The earlier Phase 14 "world parity" scene is a drawing fixture, not the real world, so it never showed this. Fixes:
+- `NeoKyotoWorld` adds a `GameplayCamera` (no glow: Godot's world scene has no WorldEnvironment) and a `GodotCamera2D` on the player at (0, -40), zoom 0.8, no smoothing.
+- The minimap sits on a screen-space `GodotCanvasLayer` at the top right (260 x 180, 24 px from the edges); `WorldMap` clips its drawing to its box, as Godot's `ClipContents` does.
+- `ExplorationPlayer` uses `operative_N.png` (4 x 8 sheet, scale 0.65, offset -23) and the Godot frame rule `facing * 4 + stride frame`.
+
+`neo_kyoto_arrival` now differs from the golden in about **57 % of the frame** (down from 97 %). It is **not matched**. Remaining visible differences: Godot spawns at Lantern Plaza on a wider road layout with fewer buildings, and its HUD text, location markers and heading are not captured here (screen-space overlays). The spawn position and prop layout need a separate comparison of `WorldSave.AfterMission`, the world's `Progress` and the chunk generator against Godot.
+
+### 10c. Open world matches (2026-12-06)
+
+`NeoKyotoWorld` never placed the player at the saved position inside its chunk (Godot's `Place`), so the player stood at the chunk corner and the view showed another part of the city. Fixed. `neo_kyoto_arrival` now differs from the golden by **0.7 % of the whole frame and 0.4 % of the world rows (threshold 32)** at ticks 60 to 540, which is the HUD text and markers that overlay canvases keep out of the capture. Tick 0 differs by 43 %: Godot has not finished streaming its chunks on its first frame. Supersedes the 57 % figure in 10b.
+
+### 10d. Mission actor gaps reduced, and the app-store guard (2026-12-06)
+
+**Mission actors.** Missions 8 to 12 now build their coolant vents at Godot's positions (`StandardLaterMission.AddCoolantVent`; `CryoVent1/2`, `FlakCoolantVent1/2`, `SiphonCoolantVent1/2`). Stratos Docks' exit is named `VtolBoardingRampTrigger` and Apex Bastion's `ThroneRoomAscentTrigger`, as in Godot, at the same positions. Five gaps remain and the test pins them: Spire `AirlockBreachTrigger` (Unity's exit is at x 27300, Godot's at 26800), Cyber-Nexus `ApexAscentTrigger` (same offset) and `NodeAlpha/Beta/Gamma` (Unity has one core terminal, Godot three quantum nodes). Those are layout and design differences, not names; closing them means porting the Godot mission layouts.
+
+**App-store guard** (run on the Unity project root, 2026-12-06, after the icon and privacy edits): `BLOCKED`, 3 critical. All three reviewed and judged false positives:
+- `APPLE-2.1-STAGING-BACKEND` at `ServiceEndpoints.cs:27`: the localhost URL is inside `#if UNITY_EDITOR || DEVELOPMENT_BUILD`; release builds get empty addresses unless `Resources/ServiceEndpoints.json` is filled in. The guard does not read preprocessor conditions.
+- `APPLE-3.1.1-EXTERNAL-PAYMENT` and `GOOGLE-PLAY-BILLING` at `Library/PackageCache/.../xxHash3.AVX2.cs:21`: Unity package code (a hash function), no payments. The game has no purchases.
+The guard also said: no Xcode or Gradle project exists before export, so `Info.plist` and Gradle settings were not read; scan the exported projects when the owner supplies the IDs. The human checks (privacy manifest, account deletion, privacy-policy link) are listed in section 5 and remain open.

@@ -77,9 +77,23 @@ namespace AxiomForce
             _player.City = _world;
             _player.MovementEnabled = true;
 
+            // Godot's player node carries a Camera2D at (0, -40) with zoom 0.8 and no smoothing. Without a Unity camera
+            // linked to the viewport the world drew nothing but an unscaled blank field.
+            GameplayCamera.EnsureFor(transform, glow: false);   // no WorldEnvironment in the Godot world scene
+            var camGo = new GameObject("Camera2D");
+            camGo.transform.SetParent(playerGo.transform, false);
+            camGo.transform.localPosition = AxiomForce.Parity.GodotSpace.ToUnity(new Vector2(0f, -40f));
+            var cam = camGo.AddComponent<GodotCamera2D>();
+            cam.Zoom = new Vector2(0.8f, 0.8f);
+            cam.PositionSmoothingEnabled = false;
+            cam.Enabled = true;
+
             var encGo = new GameObject("WorldEncounters");
             encGo.transform.SetParent(transform, false);
             _encounters = encGo.AddComponent<WorldEncounterController>();
+
+            // Godot's Place(): the player stands at the saved position measured from the origin chunk's corner.
+            _player.Position = ExplorationPlayer.Project(_positionMetres.X - _origin.X * 128, _positionMetres.Y - _origin.Y * 128);
 
             BuildHud();
             SyncChunks();
@@ -130,12 +144,18 @@ namespace AxiomForce
             _questLabel.fontSize = 16f;
             _questLabel.color = new Color(1f, 0.92f, 0.55f, 1f);
 
+            // Godot anchors the minimap to the top right of the HUD layer: 260 x 180 pixels, 24 from the top and right edges.
+            // A screen-space canvas layer keeps it fixed on screen while the camera follows the player.
+            var miniLayerGo = new GameObject("MiniMapLayer");
+            miniLayerGo.transform.SetParent(transform, false);
+            miniLayerGo.AddComponent<GodotCanvasLayer>().Layer = 1;
             var miniGo = new GameObject("MiniMap");
-            miniGo.transform.SetParent(transform, false);
+            miniGo.transform.SetParent(miniLayerGo.transform, false);
             _miniMap = miniGo.AddComponent<WorldMap>();
             _miniMap.World = this;
             _miniMap.Mini = true;
-            _miniMap.Size = new Vector2(220f, 220f);
+            _miniMap.Size = new Vector2(260f, 180f);
+            miniGo.transform.localPosition = AxiomForce.Parity.GodotSpace.ToUnity(new Vector2(1920f - 284f, 24f));
 
             _mapPanel = new GameObject("MapPanel");
             _mapPanel.transform.SetParent(hudGo.transform, false);

@@ -37,7 +37,7 @@ namespace AxiomForce
         public event Action? Defeated;
 
         private GodotCharacterBody2D? _body;
-        private GodotAnimatedSprite2D? _sprite;
+        private GodotSprite2D? _sprite;
         private string _operative = "";
         private double _dodgeTimer;
         private Vector2 _dodgeDirection;
@@ -65,7 +65,12 @@ namespace AxiomForce
 
             var spriteGo = new GameObject("Sprite2D");
             spriteGo.transform.SetParent(transform, false);
-            _sprite = spriteGo.AddComponent<GodotAnimatedSprite2D>();
+            // Godot: a Sprite2D over a 4 x 8 sheet (8 facings, 4 frames each), offset up 23 pixels and drawn at 0.65.
+            _sprite = spriteGo.AddComponent<GodotSprite2D>();
+            _sprite.Hframes = 4;
+            _sprite.Vframes = 8;
+            _sprite.Offset = new Vector2(0f, -23f);
+            spriteGo.transform.localScale = new Vector3(0.65f, 0.65f, 1f);
             LoadVisuals();
         }
 
@@ -75,7 +80,11 @@ namespace AxiomForce
             if (_operative == active) return;
             _operative = active;
             if (_sprite != null)
-                _sprite.SpriteFrames = OperativeVisuals.LoadFrames(active);
+            {
+                // Same atlas order as Godot: index of the operative in this list picks operative_N.png.
+                int index = Array.IndexOf(new[] { "Cyber Shogun", "Oceanus", "Apex Titan", "Aura Phoenicia", "Mirage Blade", "Surya Prime" }, active);
+                _sprite.Texture = $"res://assets/world/operative_{Math.Max(0, index)}.png";
+            }
         }
 
         public void Step(double delta, Vector2 inputDir, bool attackPressed, bool dodgePressed, bool defendHeld, bool toggleBike, bool toggleBoat)
@@ -131,7 +140,15 @@ namespace AxiomForce
 
             _body.Velocity = vel;
             _body.MoveAndSlide((float)delta);
+
+            // Godot picks the sheet frame as facing * 4 + (standing 0, else 1 to 3 cycling with the stride).
+            bool moving = inputDir.sqrMagnitude > 0.01f;
+            if (moving) _stride += delta * (IsRidingBike || IsRidingBoat ? 12.0 : 7.0);
+            if (_sprite != null) _sprite.Frame = Facing * 4 + (moving ? 1 + (int)_stride % 3 : 0);
         }
+
+        /// <summary>Walk-cycle clock; advances while moving so the frame cycles (Godot <c>_stride</c>).</summary>
+        private double _stride;
 
         public void TakeDamage(float amount)
         {

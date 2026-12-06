@@ -30,6 +30,21 @@ namespace AxiomForce
         private readonly HashSet<string> _milestoneRewards = new HashSet<string>();
         private bool _recovering;
 
+        /// <summary>
+        /// Adds a coolant vent hazard under <c>Actors</c> at <paramref name="position"/> (Godot pixels). Godot names these per
+        /// mission (for example <c>CryoVent1</c>), and the second vent of a pair starts later in its cycle through
+        /// <paramref name="startOffset"/> so the two never fire together.
+        /// </summary>
+        protected CoolantVent AddCoolantVent(string name, Vector2 position, float startOffset)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(Actors, false);
+            var vent = go.AddComponent<CoolantVent>();
+            vent.StartOffset = startOffset;
+            vent.SetSpawnPosition(position);
+            return vent;
+        }
+
         protected abstract string BossName { get; }
         protected abstract Vector2 BossSpawnPosition { get; }
         protected abstract float ArenaEntryX { get; }
