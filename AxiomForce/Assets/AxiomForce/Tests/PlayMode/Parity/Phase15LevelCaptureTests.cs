@@ -40,6 +40,8 @@ namespace AxiomForce.Tests.Parity
             captureCamera.orthographic = true;
             captureCamera.clearFlags = CameraClearFlags.SolidColor;
             captureCamera.backgroundColor = Color.black;
+            captureCamera.allowHDR = false;
+            camGo.AddComponent<FrontEndGlow>();   // the same glow the gameplay camera applies (Godot cyber_glow.tres)
             GodotViewport.UnityCamera = captureCamera;
             var root = new GameObject("level1");
             root.AddComponent<PalaceMission>();

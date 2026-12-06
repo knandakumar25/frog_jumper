@@ -191,3 +191,11 @@ I took "yes" to the three options as the recommended one (option 3: whole-scene 
 - No numeric comparison was run: with the overlays missing, the percentage would only measure the capture limit, not the game.
 
 **To finish level1:** make the capture render overlay canvases correctly (or run the real game view and capture the screen), check whether the player and sentry are visible in the Unity mission, then compare all 11 frames and the per-node trace (Godot's trace lists about 60 nodes per tick by exact path, such as `Actors/PurgeSentry01/SpriteCookBody`, which Unity would have to report the same way). This is a larger job than one session step and should be its own task.
+
+## 9. Gameplay camera and glow (2026-12-06)
+
+The real level scene had no Unity camera, so a loaded level drew nothing; every earlier test supplied its own camera. `GameplayCamera` now creates one (when none is linked), renders to a window-sized texture, applies the Godot glow port, and displays it under the HUD. Level 1 in the real scene now renders with Godot-like colours and a following camera. Open: HUD is not glowed; no numeric comparison with the Godot golden yet (needs the capture test to use this path); level 4 boss, open world and one cutscene per act still need whole-scene recordings.
+
+### Level 1 measurement after the glow (2026-12-06, 1920x1080, 10 frames)
+
+With the glow on the capture camera, frames differ from the Godot golden by more than 32 on any channel in **4.8 to 5.6 %** of the world rows (rows 130 to 960) and **10.0 to 10.6 %** of the whole frame; mean absolute difference 10.7 to 11.5 (was about 46 % of the world rows before the glow). The remaining gap is the HUD, dialogue and hint line (not captured by this harness) plus likely texture filtering (Godot draws the backdrop with nearest filtering; Unity here is bilinear). This is a picture-only measure of one scene at one size; there is no per-node trace comparison, and it is not a pass against a stated limit.

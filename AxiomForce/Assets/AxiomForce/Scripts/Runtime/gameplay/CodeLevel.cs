@@ -119,6 +119,7 @@ namespace AxiomForce
                 CampaignProgress.PrepareMission(MissionNumber, OperativeRoster.Current.Active);
             _checkpoint = StartPosition;
 
+            GameplayCamera.EnsureFor(transform);
             BuildBackdrop();
 
             var worldGo = new GameObject("PalaceGeometry");
