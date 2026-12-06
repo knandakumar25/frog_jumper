@@ -74,6 +74,7 @@ namespace AxiomForce
         protected Transform Actors = null!;
         private LevelGameManager _gameManager = null!;
         private SkylineBackdrop? _skyline;
+        private PaintedBackdrop? _painted;
         private GodotAudioStreamPlayer? _musicPlayer;
         private TMP_Text? _objectiveLabel;
         private TMP_Text? _fragmentLabel;
@@ -307,13 +308,24 @@ namespace AxiomForce
         {
             var layer = new GameObject("BackdropLayer");
             layer.transform.SetParent(transform, false);
+            // Godot puts the backdrop on CanvasLayer -10: screen space, behind the world, unaffected by the camera.
+            layer.AddComponent<GodotCanvasLayer>().Layer = -10;
+            // A declared and present painted backdrop replaces the procedural skyline, as in Godot.
+            if (BackdropPath != null && GodotRes.Exists(BackdropPath))
+            {
+                _painted = layer.AddComponent<PaintedBackdrop>();
+                _painted.TexturePath = BackdropPath;
+                return;
+            }
             _skyline = layer.AddComponent<SkylineBackdrop>();
             _skyline.Palette = SkylinePalette;
         }
 
         protected virtual void UpdateBackdrop()
         {
-            if (_camera == null || _skyline == null) return;
+            if (_camera == null) return;
+            if (_painted != null) { _painted.CameraCenter = _camera.GetScreenCenterPosition(); return; }
+            if (_skyline == null) return;
             _skyline.CameraCenter = _camera.GetScreenCenterPosition();
             _skyline.ViewSize = new Vector2(Screen.width > 0 ? Screen.width : 1920f, Screen.height > 0 ? Screen.height : 1080f);
         }

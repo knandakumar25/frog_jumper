@@ -33,3 +33,5 @@ Status (2026-12-03): Phase 5 (Godot behaviour layer) is done (not committed). La
   - When you add a new top-level path, add it to the sparse patterns first with `git sparse-checkout add <path>`, and check it doesn't clash with a Godot file (`git ls-tree -r --name-only HEAD`).
   - Until the first Unity commit, `git status` lists the Godot files as deleted. Commit nothing without the owner's permission.
 - Engine: Unity 6000.6.11f1 (Drift Circuit uses 6000.3.29f1).
+
+Phase 15 (started 2026-12-06): export image updated to Unity 6000.6.11f1, with `macos` and `ios` export targets added (see `unity-export/README.md`). The Android package name, iOS bundle identifier and signing IDs are not set yet; they are deferred until the owner has them.

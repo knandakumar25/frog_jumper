@@ -14,5 +14,11 @@
   "ignore_paths": [],
   "frames": 120,
   "seed": 1157,
-  "id": "act_iii_start_screen"
+  "id": "act_iii_start_screen",
+  "frame_limits": {
+    "max_delta": 255,
+    "max_changed_pct": 4,
+    "channel_tolerance": 32
+  },
+  "frame_limits_reason": "Measured 2026-12-06 at 1920x1080 against the provisional Godot golden: worst 4.812 percent (Act II) and 3.9362 percent (Act III) at channel tolerance 32. Differences: the Godot recording shows the global AXIOM-OS control-prompt banner across the top, which is a separate autoload and not part of this screen; TMP and Godot glyph edges differ; Godot draws the sector cards' top border 3 px wide; button fills are slightly lighter in Unity."
 }

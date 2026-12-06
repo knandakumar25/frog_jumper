@@ -68,7 +68,7 @@ Counts come from `[Test]` and `[TestCase]` attributes in the Godot files and add
 
 The owner reviewed the judgment calls made while building Phase 3 and kept all of them:
 
-1. **Editor:** keep Unity 6000.6.11f1, the only installed Editor. Unity upgraded the packages when it first opened the project (URP 17.3 to 17.6, Test Framework 1.6 to 1.8 and others). Drift Circuit stays on 6000.3.29f1. The Docker export image in `compose.yaml` and `unity-export/README.md` still names 6000.3.29f1; it is a Phase 15 item (check that a GameCI 6000.6.11f1 tag exists first).
+1. **Editor:** keep Unity 6000.6.11f1, the only installed Editor. Unity upgraded the packages when it first opened the project (URP 17.3 to 17.6, Test Framework 1.6 to 1.8 and others). Drift Circuit stays on 6000.3.29f1. The Docker export image was updated to 6000.6.11f1 on 2026-12-06 (Phase 15).
 2. **Compile route:** keep `Assets/csc.rsp` with `-langversion:latest` and the `Core/Compat` shims, so the Godot sources stay byte-identical. The risk is that the language override is unofficial; re-check it when the Editor version changes.
 3. **`CharacterProgressionManager`:** keep the static class of the same name in Core. Phase 6 names the node differently.
 4. **`HttpSaveStore`:** keep it in Core behind `AuthGateway`. Phase 6's `AuthManager` implements `IAuthorizedSender` and sets `AuthGateway.Sender`.

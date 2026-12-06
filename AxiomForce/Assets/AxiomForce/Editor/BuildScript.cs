@@ -12,7 +12,7 @@ namespace AxiomForce.Editor
     /// <c>-executeMethod AxiomForce.Editor.BuildScript.PerformBuild -buildTarget X -buildOutput path</c>.
     /// Adapted from Drift Circuit's BuildScript. It builds every enabled Build Settings scene for
     /// the active build target and throws (so the batch-mode Editor exits non-zero) when the build
-    /// fails or there is nothing to build. Exports run only after the owner names a target.
+    /// fails or there is nothing to build. macOS output is an unsigned .app and iOS output is an Xcode project folder (signing, notarization and archiving happen on a Mac). Exports run only after the owner names a target.
     /// </summary>
     public static class BuildScript
     {
@@ -24,6 +24,10 @@ namespace AxiomForce.Editor
             string directory = Path.GetDirectoryName(output);
             if (!string.IsNullOrEmpty(directory))
                 Directory.CreateDirectory(directory);
+
+            // The Android target must produce an .aab (the Play Store format), not an .apk.
+            if (target == BuildTarget.Android)
+                EditorUserBuildSettings.buildAppBundle = output.EndsWith(".aab", StringComparison.OrdinalIgnoreCase);
 
             string[] scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
             if (scenes.Length == 0)
@@ -49,6 +53,8 @@ namespace AxiomForce.Editor
             BuildTarget.StandaloneWindows64 => "Builds/windows/AxiomForce.exe",
             BuildTarget.WebGL => "Builds/web/site",
             BuildTarget.Android => "Builds/android/AxiomForce.aab",
+            BuildTarget.StandaloneOSX => "Builds/macos/AxiomForce.app",
+            BuildTarget.iOS => "Builds/ios/xcode-project",
             _ => $"Builds/{target}/AxiomForce",
         };
 

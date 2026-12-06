@@ -526,6 +526,10 @@ namespace AxiomForce
             {
                 Body.Position = position;
                 Body.Velocity = Vector2.zero;
+                // Static bodies queue their node moves until the next physics tick, but a level places the player while it is
+                // still being built. Without this flush the slide below meets every platform at the origin and pushes the
+                // player out of them. Godot has no gap: a body enters the physics server at its real transform on entering the tree.
+                GodotPhysicsWorld.Space.FlushTransforms();
                 Body.MoveAndSlide();
             }
             IsMoving = true;
