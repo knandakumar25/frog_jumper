@@ -20,6 +20,8 @@ namespace AxiomForce
         public bool IsLaserActive { get; private set; } = true;
 
         private float _cycleTimer;
+        private Vector2 _builtEnd;
+        private GodotCollisionShape2D? _shape;
         private GodotLine2D? _beamLine;
         private GodotArea2D? _hazardArea;
         private GodotLight2D? _glowLight;
@@ -52,6 +54,8 @@ namespace AxiomForce
             col.Kind = GodotShapeKind.Segment;
             col.A = Vector2.zero;
             col.B = end;
+            _shape = col;
+            _builtEnd = end;
             _hazardArea.RebuildShapes();
             _hazardArea.BodyEntered += OnBodyEntered;
 
@@ -60,9 +64,27 @@ namespace AxiomForce
             UpdateLaserState(true);
         }
 
+        /// <summary>Resizes the beam and its trigger when <see cref="BeamLength"/> or <see cref="Direction"/> changed after creation.</summary>
+        private void MatchBeamToLength()
+        {
+            Vector2 dir = Direction.sqrMagnitude > 0f ? Direction.normalized : new Vector2(0f, 1f);
+            Vector2 end = dir * BeamLength;
+            if (end == _builtEnd || _shape == null || _hazardArea == null) return;
+            _builtEnd = end;
+            _shape.B = end;
+            _hazardArea.RebuildShapes();
+            _beamLine?.ClearPoints();
+            _beamLine?.AddPoint(Vector2.zero);
+            _beamLine?.AddPoint(end);
+        }
+
+        /// <summary>Runs the cycle in play, as Godot's <c>_Process</c> did. Nothing else calls <c>Step</c> outside tests.</summary>
+        private void Update() => Step(Time.deltaTime);
+
         /// <summary>Advances the laser on/off cycle by <paramref name="dt"/> seconds.</summary>
         public void Step(float dt)
         {
+            MatchBeamToLength();
             if (AlwaysActive)
             {
                 if (!IsLaserActive) UpdateLaserState(true);

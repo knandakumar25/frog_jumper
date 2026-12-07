@@ -1,0 +1,93 @@
+# Axiom Force accounts stack: PostgreSQL and the Express accounts API (moved here from the Godot
+# folder on 2026-12-07).
+#
+# Start:              docker compose up -d
+# Start the site:     ../../axiom_force_website/start.ps1
+# Watch the backend:  docker compose logs -f backend
+# Tests:              docker compose exec -T backend npm test
+# Back up saves:      ./tools/db/backup.ps1
+#
+# Variables come from the gitignored `.env` in this folder (see `.env.example`). JWT_SIGNING_KEY is
+# required. The project name stays `axiom-force` so the existing `axiom-force_pgdata` volume, which
+# holds the accounts and saves, is reused.
+name: axiom-force
+
+services:
+  # PostgreSQL 18, matching the version the project documents. Data lives in
+  # the named `pgdata` volume and survives `docker compose down`.
+  db:
+    image: postgres:latest
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-accounts_db}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    ports:
+      # Loopback only (2026-11-15 review): other machines cannot reach the database.
+      # The game no longer connects here (2026-11-18): saves go through the backend API.
+      # The port stays published for tools/db/backup.ps1 and local inspection.
+      - "127.0.0.1:5432:5432"
+    volumes:
+      # PostgreSQL 18+ stores data in a major-version subdirectory and refuses
+      # to start when the volume is mounted at the old /var/lib/postgresql/data
+      # path, so the mount has to sit one level up.
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      # `backend` waits on this, so it must fail until the server accepts
+      # connections — pg_isready only passes once the postmaster is up.
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+  # Accounts API: Express.js on Node 26 (replaced Django on 2026-11-15). On start it waits for
+  # PostgreSQL and applies the SQL migrations in backend/migrations, then serves on 8000. The
+  # `dev` target includes the test packages so `docker compose exec -T backend npm test` works.
+  # There is no source bind mount (it would hide the image's node_modules); rebuild after
+  # editing backend code: `docker compose up -d --build backend`.
+  backend:
+    build:
+      context: ./backend
+      target: dev
+    env_file:
+      # Optional so Compose itself does not fail before anyone copies .env.example to .env.
+      # The API refuses to start without JWT_SIGNING_KEY (see backend/src/config.js); it then
+      # restarts until the key is set, while the database keeps running.
+      - path: .env
+        required: false
+    environment:
+      # Compose service name, not localhost: inside the network the database
+      # answers to `db`.
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: ${POSTGRES_DB:-accounts_db}
+      DB_USER: ${POSTGRES_USER:-postgres}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      TRUSTED_PROXY_HOST: ${TRUSTED_PROXY_HOST:-axiom-force-web-proxy}
+    ports:
+      # Loopback only (2026-11-15 review): the game on this machine still reaches
+      # localhost:8000, but other machines cannot call the API around nginx.
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      default:
+      shared-website:
+        aliases: [axiom-force-api]
+    healthcheck:
+      # /api/health answers 200 once the database is reachable.
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8000/api/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+
+networks:
+  # The website checkout joins this network. PostgreSQL stays on the default network.
+  shared-website:
+    name: axiom-force-shared-website

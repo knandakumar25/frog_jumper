@@ -41,6 +41,7 @@ namespace AxiomForce.Tests
             var body = go.GetComponent<GodotCharacterBody2D>();
             yield return null;
 
+            body.Velocity = Vector2.zero;   // real physics ran during the yield
             shogun.StepPhysics(GodotPhysicsWorld.StepSeconds);
             Assert.That(body.Velocity.y, Is.EqualTo(BaseCharacter.DefaultGravity * GodotPhysicsWorld.StepSeconds).Within(0.01f));
 

@@ -114,3 +114,11 @@ shared/GodotSpace/Dotnet~/**/bin/
 shared/GodotSpace/Dotnet~/**/obj/
 /AxiomForce/ProjectSettings/SceneTemplateSettings.json
 /AxiomForce/Assets/InitTestScene*
+
+# Local copy of the Godot reference files (history is in git up to 98648bf) and the final recordings
+reference/godot/
+parity/goldens/godot_final/
+parity/goldens/godot_final.log*
+
+# Visual Studio local cache
+.vs/

@@ -25,6 +25,9 @@ namespace AxiomForce
         private GodotCpuParticles2D? _sparks;
         private GodotCanvasItem? _floorVisual;
 
+        private float _builtWidth;
+        private GodotCollisionShape2D? _shape;
+
         private void Awake()
         {
             var areaGo = transform.Find("HazardArea")?.gameObject ?? new GameObject("HazardArea");
@@ -39,6 +42,8 @@ namespace AxiomForce
             col.Kind = GodotShapeKind.Rectangle;
             col.Size = new Vector2(FloorWidth, 14.0f);
             col.Position = new Vector2(FloorWidth * 0.5f, 7.0f);
+            _shape = col;
+            _builtWidth = FloorWidth;
             _hazardArea.RebuildShapes();
             _hazardArea.BodyEntered += OnBodyEntered;
 
@@ -59,9 +64,24 @@ namespace AxiomForce
             UpdateSurgeState(true);
         }
 
+        /// <summary>Resizes the trigger when <see cref="FloorWidth"/> changed after creation.</summary>
+        private void MatchTriggerToWidth()
+        {
+            if (FloorWidth == _builtWidth || _shape == null || _hazardArea == null) return;
+            _builtWidth = FloorWidth;
+            _shape.Size = new Vector2(FloorWidth, 14.0f);
+            _shape.Position = new Vector2(FloorWidth * 0.5f, 7.0f);
+            _hazardArea.RebuildShapes();
+            _floorVisual?.QueueRedraw();
+        }
+
+        /// <summary>Runs the cycle in play, as Godot's <c>_Process</c> did. Nothing else calls <c>Step</c> outside tests.</summary>
+        private void Update() => Step(Time.deltaTime);
+
         /// <summary>Advances the surge cycle by <paramref name="dt"/> seconds.</summary>
         public void Step(float dt)
         {
+            MatchTriggerToWidth();
             if (AlwaysActive)
             {
                 if (!IsSurging) UpdateSurgeState(true);

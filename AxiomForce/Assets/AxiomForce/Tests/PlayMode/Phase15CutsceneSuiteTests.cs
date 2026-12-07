@@ -95,5 +95,80 @@ namespace AxiomForce.Tests
                 yield return null;
             }
         }
+
+        /// <summary>
+        /// Godot's "skip and natural finish stop owned audio": once an overlay finishes, its Atmosphere and Speech players
+        /// are not playing, and a destroyed overlay never raises Finished a second time.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator FinishingStopsTheOwnedAudio()
+        {
+            foreach (object[] row in Overlays)
+            {
+                var overlay = Build((string)row[0], out GameObject go);
+                yield return null;
+                // An overlay whose art is missing finishes and removes itself during the first frame; nothing is left to check.
+                if (go == null) continue;
+                // Collected first: an overlay with nothing to enter removes its own object when it finishes.
+                var players = go.GetComponentsInChildren<GodotAudioStreamPlayer>(true);
+                overlay.Finish();
+                foreach (var player in players)
+                    if (player != null) Assert.That(player.Playing, Is.False, $"{row[0]} {player.name} stopped after Finish");
+                int finished = 0;
+                overlay.Finished += () => finished++;
+                if (go != null) Object.Destroy(go);
+                yield return null;
+                Assert.That(finished, Is.EqualTo(0), row[0] + " does not finish again when removed");
+            }
+        }
+
+        /// <summary>
+        /// Godot's "independent removal stops audio and completes once": tearing an overlay down while it is still
+        /// running leaves no live objects and raises Finished at most once.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator RemovingARunningOverlayCompletesAtMostOnce()
+        {
+            foreach (object[] row in Overlays)
+            {
+                var overlay = Build((string)row[0], out GameObject go);
+                int finished = 0;
+                overlay.Finished += () => finished++;
+                yield return null;
+                if (go == null) continue;   // finished and removed itself already (missing art)
+                overlay.Seek(1.0);
+                Object.Destroy(go);
+                yield return null;
+                yield return null;
+                Assert.That(go == null, Is.True, row[0] + " is removed");
+                Assert.That(finished, Is.LessThanOrEqualTo(1), row[0] + " completes at most once");
+            }
+        }
+
+        /// <summary>
+        /// Godot's "missing art uses a safe fallback": with no usable artwork directory the overlay delivers completion
+        /// exactly once within a few frames instead of playing an unusable stage.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator MissingArtFinishesOnceWithinAFewFrames()
+        {
+            var failures = new System.Collections.Generic.List<string>();
+            foreach (object[] row in Overlays)
+            {
+                Type? type = typeof(CutsceneOverlayBase).Assembly.GetType("AxiomForce." + row[0]);
+                var go = new GameObject((string)row[0]);
+                var overlay = (CutsceneOverlayBase)go.AddComponent(type!);
+                overlay.SpeechPath = "";
+                overlay.ArtPath = "res://missing-art-dir/";
+                overlay.EnterMissionOnFinish = false;
+                int finished = 0;
+                overlay.Finished += () => finished++;
+                for (int i = 0; i < 6; i++) yield return null;
+                if (finished != 1) failures.Add(row[0] + " finished " + finished + " times, HasFinished=" + overlay.HasFinished + ", art=" + overlay.ArtPath + ", stageArt=" + (overlay.GetComponentInChildren<CutsceneStageBase>(true)?.ArtPath ?? "none"));
+                if (go != null) Object.Destroy(go);
+                yield return null;
+            }
+            Assert.That(failures, Is.Empty, string.Join("; ", failures));
+        }
     }
 }

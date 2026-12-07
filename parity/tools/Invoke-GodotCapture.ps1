@@ -42,8 +42,8 @@ param(
     # Keep folders that already hold a successful recording (resume an interrupted pass).
     [switch]$SkipExisting,
     [string]$GodotExe = 'C:\Users\karthiknk21\Desktop\Godot_v4.7.2-stable_mono_win64\Godot_v4.7.2-stable_mono_win64_console.exe',
-    # The Godot reference checkout: the frog_jumper folder next to axiom_force_unity.
-    [string]$Reference = (Join-Path $PSScriptRoot '..\..\..\frog_jumper')
+    # The Godot reference copy inside axiom_force_unity (recording also needs the Godot app and a built, imported project).
+    [string]$Reference = (Join-Path $PSScriptRoot '..\..\reference\godot')
 )
 
 $ErrorActionPreference = 'Stop'

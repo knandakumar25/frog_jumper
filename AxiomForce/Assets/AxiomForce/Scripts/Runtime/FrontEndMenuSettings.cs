@@ -154,7 +154,7 @@ namespace AxiomForce
             var dropdown = Instantiate(_display, styleRow.transform);
             dropdown.name = "StyleDropdown";
             dropdown.gameObject.SetActive(true);
-            var size = dropdown.GetComponent<LayoutElement>() ?? dropdown.gameObject.AddComponent<LayoutElement>();
+            var size = dropdown.TryGetComponent<LayoutElement>(out var existingSize) ? existingSize : dropdown.gameObject.AddComponent<LayoutElement>();
             size.minWidth = 240f;
             size.minHeight = 44f;
             int current = Array.FindIndex(Styles, item => item.Value == (prompts?.Style ?? ControllerGlyphStyle.AutoDetect));

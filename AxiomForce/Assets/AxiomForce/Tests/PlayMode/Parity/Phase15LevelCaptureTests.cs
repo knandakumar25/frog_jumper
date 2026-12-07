@@ -44,6 +44,81 @@ namespace AxiomForce.Tests.Parity
         public IEnumerator NeoKyotoArrivalRecordsFramesEverySixtyTicks() =>
             Capture("neo_kyoto_arrival", "neo_kyoto", 1, root => root.AddComponent<NeoKyotoWorld>());
 
+        /// <summary>
+        /// Level 4's arrival intro, captured from the real screen so overlay canvases (the intro, HUD, title card) are
+        /// included. Uses the mission's own <see cref="GameplayCamera"/>; saves the Game view as-is, so the size is the
+        /// Game view's (see the comparison script, which resizes both sides to 1920 x 1080).
+        /// </summary>
+        [UnityTest, Timeout(300000)]
+        public IEnumerator Level4IntroScreenCapture()
+        {
+            if (ManagerRoot.Instance != null) Object.Destroy(ManagerRoot.Instance.gameObject);
+            yield return null;
+            string repo = Path.GetFullPath(Path.Combine(Application.dataPath, "..", ".."));
+            string frames = Path.Combine(repo, "parity", "runs", "p15", "level4_screen", "unity", "frames");
+            if (Directory.Exists(frames)) Directory.Delete(frames, true);
+            Directory.CreateDirectory(frames);
+            bool sized = GameViewSizer.Set(Width, Height);
+            for (int i = 0; i < 5; i++) yield return null;   // let the Game view resize
+            GodotViewport.Reset();
+            CampaignProgress.PrepareMission(4, "Cyber Shogun");
+            Time.timeScale = 1f;
+            var root = new GameObject("level4");
+            var mission = root.AddComponent<ShatteredAegisMission>();
+            for (int i = 0; i < 3; i++) yield return null;
+            var intro = root.GetComponentInChildren<ShatteredAegisIntro>(true);
+            Assert.That(intro, Is.Not.Null, "the arrival intro is playing");
+            // The intro runs on real time and speech position. Godot's job steps it by physics ticks, so each frame is
+            // placed at tick / 60 seconds before it is drawn.
+            for (int tick = 0; tick <= Ticks; tick += Every)
+            {
+                intro!.Seek(tick / 60.0);
+                yield return null;
+                yield return new WaitForEndOfFrame();
+                var shot = ScreenCapture.CaptureScreenshotAsTexture();
+                File.WriteAllBytes(Path.Combine(frames, $"{tick:D6}.png"), shot.EncodeToPNG());
+                File.AppendAllText(Path.Combine(frames, "size.txt"), $"{tick} {shot.width}x{shot.height} sized={sized}" + System.Environment.NewLine);
+                Object.Destroy(shot);
+            }
+            Object.Destroy(root);
+            Time.timeScale = 1f;
+        }
+
+        /// <summary>
+        /// Level 1 from the real screen (HUD, title card and dialogue included) at the golden's ticks. Runs the mission
+        /// through its own <see cref="GameplayCamera"/> on the "rest" timeline.
+        /// </summary>
+        [UnityTest, Timeout(300000)]
+        public IEnumerator Level1ScreenCapture()
+        {
+            if (ManagerRoot.Instance != null) Object.Destroy(ManagerRoot.Instance.gameObject);
+            yield return null;
+            string repo = Path.GetFullPath(Path.Combine(Application.dataPath, "..", ".."));
+            string frames = Path.Combine(repo, "parity", "runs", "p15", "level1_screen", "unity", "frames");
+            if (Directory.Exists(frames)) Directory.Delete(frames, true);
+            Directory.CreateDirectory(frames);
+            GameViewSizer.Set(Width, Height);
+            for (int i = 0; i < 5; i++) yield return null;
+            GodotViewport.Reset();
+            CampaignProgress.PrepareMission(1, "Cyber Shogun");
+            Time.timeScale = 1f;
+            var root = new GameObject("level1");
+            root.AddComponent<PalaceMission>();
+            yield return null;
+            for (int tick = 0; tick <= Ticks; tick++)
+            {
+                if (tick % Every == 0)
+                {
+                    yield return new WaitForEndOfFrame();
+                    var shot = ScreenCapture.CaptureScreenshotAsTexture();
+                    File.WriteAllBytes(Path.Combine(frames, $"{tick:D6}.png"), shot.EncodeToPNG());
+                    Object.Destroy(shot);
+                }
+                yield return new WaitForFixedUpdate();
+            }
+            Object.Destroy(root);
+        }
+
         /// <summary>Builds the scene with <paramref name="build"/> and saves a frame every <see cref="Every"/> ticks.</summary>
         private static IEnumerator Capture(string job, string rootName, int mission, Action<GameObject> build)
         {

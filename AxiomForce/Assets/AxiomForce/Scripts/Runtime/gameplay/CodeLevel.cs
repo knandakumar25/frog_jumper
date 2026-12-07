@@ -143,6 +143,19 @@ namespace AxiomForce
             {
                 var hudGo = Instantiate(hudPrefab, transform, false);
                 hudGo.name = "CyberCombatHud";
+                // The prefab is a bare RectTransform tree with no Canvas of its own, so under a mission (not a canvas) nothing
+                // of it drew: no operative panel, points or combo. Godot parents it to a CanvasLayer; give it the same here.
+                if (hudGo.GetComponentInParent<Canvas>() == null)
+                {
+                    var hudCanvas = hudGo.AddComponent<Canvas>();
+                    hudCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+                    hudCanvas.sortingOrder = 4;
+                    var hudScaler = hudGo.AddComponent<CanvasScaler>();
+                    hudScaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+                    hudScaler.referenceResolution = new Vector2(1920f, 1080f);
+                    hudScaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+                    hudScaler.matchWidthOrHeight = 0.5f;
+                }
             }
 
             var scorePrefab = Resources.Load<GameObject>("Phase9/cyber_victory_scorecard");
@@ -542,6 +555,12 @@ namespace AxiomForce
 
             var squadGo = new GameObject("SquadStrip");
             squadGo.transform.SetParent(hudGo.transform, false);
+            // Godot anchors the strip bottom right: 600 x 26 pixels, 20 from the right edge and 8 from the bottom (800 wide in mission 5).
+            var squadRect = squadGo.AddComponent<RectTransform>();
+            squadRect.anchorMin = squadRect.anchorMax = new Vector2(1f, 0f);
+            squadRect.pivot = new Vector2(1f, 0f);
+            squadRect.offsetMin = new Vector2(MissionNumber == 5 ? -800f : -620f, 8f);
+            squadRect.offsetMax = new Vector2(-20f, 34f);
             var squad = squadGo.AddComponent<SquadStrip>();
             squad.Bind(_player);
 

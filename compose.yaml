@@ -3,8 +3,8 @@
 #   export  one-shot Unity player build (set GAMECI_IMAGE_TAG per target, see unity-export/README.md); prints usage and exits unless given exactly one target,
 #           and only runs after the owner names that target (see unity-export/README.md)
 #   csharp  standalone .NET tooling (for example the GodotSpace tests) in the SDK container
-# The accounts API and PostgreSQL keep running from the Godot reference's docker-compose.yml
-# (project "axiom-force") until a later phase moves them.
+# The accounts API and PostgreSQL run from accounts/compose.yaml
+# (project "axiom-force").
 name: axiom-force-unity
 services:
   csharp:

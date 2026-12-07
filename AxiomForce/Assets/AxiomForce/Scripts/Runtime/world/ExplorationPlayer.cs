@@ -87,10 +87,11 @@ namespace AxiomForce
             }
         }
 
-        public void Step(double delta, Vector2 inputDir, bool attackPressed, bool dodgePressed, bool defendHeld, bool toggleBike, bool toggleBoat)
+        public void Step(double delta, Vector2 inputDir, bool attackPressed, bool dodgePressed, bool defendHeld, bool toggleBike, bool toggleBoat, bool run = false)
         {
             if (_body == null) return;
             AttackCooldown = Math.Max(0.0, AttackCooldown - delta);
+            if (AttackCooldown <= 0.0) IsAttacking = false;
             DodgeCooldown = Math.Max(0.0, DodgeCooldown - delta);
             _dodgeTimer = Math.Max(0.0, _dodgeTimer - delta);
 
@@ -100,18 +101,13 @@ namespace AxiomForce
             if (toggleBike && !InInterior) IsRidingBike = !IsRidingBike;
             if (toggleBoat && !InInterior) IsRidingBoat = !IsRidingBoat;
 
-            IsDefending = defendHeld && !IsDodging;
-            IsAttacking = false;
-            if (attackPressed && AttackCooldown <= 0.0 && !IsDodging)
-            {
-                AttackCooldown = 0.35;
-                IsAttacking = true;
-            }
+            if (defendHeld && !IsDodging && !IsRidingBike && !IsRidingBoat) IsDefending = true;
+            if (attackPressed) ExecuteAttack();
 
             if (dodgePressed && DodgeCooldown <= 0.0 && MovementEnabled)
             {
                 _dodgeTimer = DodgeSeconds;
-                DodgeCooldown = 0.7;
+                DodgeCooldown = 1.0;
                 _dodgeDirection = inputDir.sqrMagnitude > 0.01f ? inputDir.normalized : DirectionVector(Facing);
             }
 
@@ -130,7 +126,7 @@ namespace AxiomForce
             {
                 Vector2 dir = inputDir.normalized;
                 Facing = FacingFromVector(dir);
-                float speedMetres = IsRidingBike ? 14f : IsRidingBoat ? 12f : 6.5f;
+                float speedMetres = IsRidingBike ? 20f : IsRidingBoat ? 14f : run ? 8f : 4f;
                 vel = Project(dir.x * speedMetres, dir.y * speedMetres);
             }
             else
@@ -150,19 +146,24 @@ namespace AxiomForce
         /// <summary>Walk-cycle clock; advances while moving so the frame cycles (Godot <c>_stride</c>).</summary>
         private double _stride;
 
+        /// <summary>
+        /// Applies damage as Godot does: ignored while dodging or defeated, reduced by the operative's armour, halved
+        /// by the guard, absorbed by the shield first, with a four-second shield-regen delay.
+        /// </summary>
         public void TakeDamage(float amount)
         {
-            if (IsDodging || amount <= 0f) return;
-            float dmg = IsDefending ? amount * 0.35f : amount;
-            ShieldRegenTimer = 3.0;
+            if (IsDodging || _defeatRaised || amount <= 0f) return;
+            float mitigated = amount * (1f - OperativeRegistry.GetProfile(_operative).DamageReduction);
+            if (IsDefending) mitigated *= 0.5f;
             if (CurrentShield > 0f)
             {
-                float absorbed = Math.Min(CurrentShield, dmg);
+                float absorbed = Math.Min(CurrentShield, mitigated);
                 CurrentShield -= absorbed;
-                dmg -= absorbed;
+                mitigated -= absorbed;
             }
-            if (dmg > 0f) CurrentHealth = Math.Max(0f, CurrentHealth - dmg);
-            if (CurrentHealth <= 0f && !_defeatRaised)
+            CurrentHealth = Math.Max(0f, CurrentHealth - mitigated);
+            ShieldRegenTimer = 4.0;
+            if (CurrentHealth <= 0f)
             {
                 _defeatRaised = true;
                 Defeated?.Invoke();
@@ -174,6 +175,87 @@ namespace AxiomForce
             CurrentHealth = MaxHealth;
             CurrentShield = MaxShield;
             _defeatRaised = false;
+        }
+
+
+        /// <summary>Toggles the electric bike at the player's current position (Godot <c>ToggleBike()</c>).</summary>
+        public bool ToggleBike() => ToggleBike(new WorldPoint(0, 0));
+
+        /// <summary>Toggles the electric bike at the given world coordinates in metres.</summary>
+        public bool ToggleBikeAt(double x, double y, int layer = 0) => ToggleBike(new WorldPoint(x, y, layer));
+
+        /// <summary>
+        /// Mounts or dismounts the bike. Dismounting always works; mounting is refused inside interiors, on a boat or
+        /// in water, as in Godot.
+        /// </summary>
+        public bool ToggleBike(WorldPoint metres)
+        {
+            if (IsRidingBike) { IsRidingBike = false; return true; }
+            if (InInterior || IsRidingBoat || City.Water(metres)) return false;
+            IsRidingBike = true;
+            IsDefending = false;
+            return true;
+        }
+
+        /// <summary>Toggles the utility boat at the player's current position (Godot <c>ToggleBoat()</c>).</summary>
+        public bool ToggleBoat() => ToggleBoat(new WorldPoint(0, 0));
+
+        /// <summary>Toggles the utility boat at the given world coordinates in metres.</summary>
+        public bool ToggleBoatAt(double x, double y, int layer = 0) => ToggleBoat(new WorldPoint(x, y, layer));
+
+        /// <summary>Mounts or dismounts the boat. Mounting needs water, no interior and no bike.</summary>
+        public bool ToggleBoat(WorldPoint metres)
+        {
+            if (IsRidingBoat) { IsRidingBoat = false; return true; }
+            if (InInterior || IsRidingBike || !City.Water(metres)) return false;
+            IsRidingBoat = true;
+            return true;
+        }
+
+        /// <summary>Starts a light attack. Refused while attacking, cooling down or riding; resets the shield-regen delay.</summary>
+        public bool ExecuteAttack()
+        {
+            if (IsAttacking || AttackCooldown > 0 || IsRidingBike || IsRidingBoat) return false;
+            IsAttacking = true;
+            AttackCooldown = 0.45;
+            ShieldRegenTimer = 3.0;
+            return true;
+        }
+
+        /// <summary>Raises or lowers the guard; refused (and lowered) while riding.</summary>
+        public bool ExecuteDefend(bool active)
+        {
+            if (IsRidingBike || IsRidingBoat) { IsDefending = false; return false; }
+            IsDefending = active;
+            return true;
+        }
+
+        /// <summary>Starts a dodge burst: a one-second cooldown and <see cref="DodgeSeconds"/> of damage immunity.</summary>
+        public bool ExecuteDodge()
+        {
+            if (DodgeCooldown > 0 || IsRidingBike || IsRidingBoat) return false;
+            DodgeCooldown = 1.0;
+            _dodgeTimer = DodgeSeconds;
+            _dodgeDirection = DirectionVector(Facing);
+            return true;
+        }
+
+        /// <summary>Godot name for <see cref="RestoreVitals"/>: full health and shield, and re-arms <see cref="Defeated"/>.</summary>
+        public void RestoreFullVitals() => RestoreVitals();
+
+        /// <summary>
+        /// Advances the cooldowns and the dodge timer without moving, for callers that have no input to feed
+        /// <see cref="Step"/> (Godot's <c>_PhysicsProcess</c> cooldown block).
+        /// </summary>
+        public void TickTimers(double delta)
+        {
+            if (AttackCooldown > 0)
+            {
+                AttackCooldown = Math.Max(0, AttackCooldown - delta);
+                if (AttackCooldown == 0) IsAttacking = false;
+            }
+            DodgeCooldown = Math.Max(0, DodgeCooldown - delta);
+            _dodgeTimer = Math.Max(0, _dodgeTimer - delta);
         }
 
         public static Vector2 Project(double x, double y) => new((float)x * PixelsPerMetre, (float)y * PixelsPerMetre * GroundAngle);

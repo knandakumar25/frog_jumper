@@ -1,0 +1,9 @@
+# Build context is ./backend. Send only what the image needs; never credentials or local installs.
+node_modules/
+npm-debug.log*
+.env
+.env.*
+**/.env
+**/.env.*
+*.md
+.gdignore

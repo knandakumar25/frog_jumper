@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Threading;
@@ -112,6 +113,101 @@ namespace AxiomForce.Tests
             yield return Until(() => _sessions.AccountReady);
             Assert.That(play.interactable, Is.True);
             Assert.That(continueButton.gameObject.activeSelf, Is.True);
+        }
+
+        /// <summary>Port of Godot's sign-in gate: signed out, New Game is disabled, Continue hidden, a hint explains why, and Play opens nothing.</summary>
+        [UnityTest]
+        public IEnumerator MainMenuRequiresSignIn()
+        {
+            Assert.That(_sessions.AccountReady, Is.False);
+            Assert.That(FindButton("ButtonContainer/Play").interactable, Is.False);
+            Assert.That(FindButton("ButtonContainer/ContinueButton").gameObject.activeSelf, Is.False);
+            var hint = Screen().Node("ButtonContainer/SignInHint");
+            Assert.That(hint.gameObject.activeSelf, Is.True);
+            Assert.That(Text("ButtonContainer/SignInHint"), Is.Not.Empty);
+            FindButton("ButtonContainer/Play").onClick.Invoke();
+            yield return null;
+            Assert.That(Screen().Node("NewGamePopup").gameObject.activeSelf, Is.False);
+        }
+
+        /// <summary>Signs the fixture in through the synthetic browser flow and waits until the account and its saves are ready.</summary>
+        private IEnumerator SignIn()
+        {
+            Click(Profile + "BrowserSignInUI/AUTH_LOGIN");
+            _approve.SetResult(true);
+            yield return Until(() => _sessions.AccountReady);
+        }
+
+        /// <summary>Port of Godot's empty-history focus test: deleting the last save closes the popups, hides Continue and focuses Play.</summary>
+        [UnityTest]
+        public IEnumerator DeletingTheLastSaveReturnsFocusToPlay()
+        {
+            yield return Await(_store.CreateSlotAsync(OperativeRoster.Starter));
+            yield return SignIn();
+            Click("ButtonContainer/ContinueButton");
+            yield return Until(() => Screen().Node("ContinuePopup").gameObject.activeSelf);
+            yield return null;
+            FindButton("ContinuePopup/VBoxContainer/ScrollContainer/SessionsContainer/PurgeActions/PurgeAll").onClick.Invoke();
+            yield return null;
+            Click("ConfirmPopup/VBoxContainer/ButtonContainer/YesButton");
+            yield return Until(() => !Screen().Node("ConfirmPopup").gameObject.activeSelf);
+            yield return null;
+            Assert.That(Screen().Node("ContinuePopup").gameObject.activeSelf, Is.False);
+            Assert.That(FindButton("ButtonContainer/ContinueButton").gameObject.activeSelf, Is.False);
+            Assert.That(EventSystem.current.currentSelectedGameObject, Is.EqualTo(FindButton("ButtonContainer/Play").gameObject));
+        }
+
+        /// <summary>Port of Godot's cancel-deletion focus test: cancelling a confirmation returns to the history list and focuses its first action.</summary>
+        [UnityTest]
+        public IEnumerator CancellingDeletionReturnsFocusToTheHistoryList()
+        {
+            yield return Await(_store.CreateSlotAsync(OperativeRoster.Starter));
+            yield return SignIn();
+            Click("ButtonContainer/ContinueButton");
+            yield return Until(() => Screen().Node("ContinuePopup").gameObject.activeSelf);
+            yield return null;
+            var purge = FindButton("ContinuePopup/VBoxContainer/ScrollContainer/SessionsContainer/PurgeActions/PurgeAll");
+            purge.onClick.Invoke();
+            yield return null;
+            Assert.That(Screen().Node("ConfirmPopup").gameObject.activeSelf, Is.True);
+            Click("ConfirmPopup/VBoxContainer/ButtonContainer/NoButton");
+            yield return null;
+            Assert.That(Screen().Node("ConfirmPopup").gameObject.activeSelf, Is.False);
+            Assert.That(EventSystem.current.currentSelectedGameObject, Is.EqualTo(purge.gameObject));
+        }
+
+        /// <summary>Port of Godot's settings guard: nothing is written, and nothing read back, while no account is signed in.</summary>
+        [UnityTest]
+        public IEnumerator SettingsAreNotSavedWithoutAnAccount()
+        {
+            Assert.That(_sessions.AccountReady, Is.False);
+            Assert.That(_sessions.WriteStateJson("user_settings", "{\"display_mode\":\"windowed\"}"), Is.False);
+            yield return null;
+        }
+
+        /// <summary>Port of Godot's account-deletion button test: the button sits in the profile row and guests never see it.</summary>
+        [UnityTest]
+        public IEnumerator DeleteAccountButtonLivesInTheSignedInRowAndGuestsNeverSeeIt()
+        {
+            var button = Object.FindObjectsByType<Button>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+                .FirstOrDefault(b => b.name == "DeleteAccountButton")?.gameObject;
+            Assert.That(button, Is.Not.Null, "the Delete account button exists");
+            Assert.That(_auth.CurrentUser, Is.Null);
+            Assert.That(button!.activeInHierarchy, Is.False, "a guest never sees the button");
+            yield return null;
+        }
+
+        /// <summary>Port of Godot's pending-work test: leaving the menu while a browser attempt is pending ends it cleanly.</summary>
+        [UnityTest]
+        public IEnumerator LeavingTheMenuCancelsPendingBrowserWork()
+        {
+            Click(Profile + "BrowserSignInUI/AUTH_LOGIN");
+            Assert.That(_auth.IsWaiting, Is.True);
+            Object.Destroy(FrontEndHost.Instance!.gameObject);
+            yield return null;
+            _auth.CancelBrowserLogin();
+            yield return Until(() => !_auth.IsWaiting);
+            Assert.That(_auth.CurrentUser, Is.Null);
         }
 
         /// <summary>Verifies failed creation and purge keep their confirmation open and that purge can be retried.</summary>

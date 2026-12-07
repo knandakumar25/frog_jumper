@@ -13,7 +13,7 @@
   project that runs the script lives in a temp folder, so Godot's .godot cache never lands in the repo.
 
 .PARAMETER GodotRoot
-  The Godot reference checkout. Defaults to the sibling frog_jumper folder.
+  The Godot reference checkout. Defaults to the reference/godot copy.
 
 .PARAMETER GodotExe
   The Godot console binary (the _console.exe avoids stdout deadlocks on Windows).
@@ -26,7 +26,7 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$GodotRoot = (Join-Path $PSScriptRoot '..\..\..\frog_jumper'),
+    [string]$GodotRoot = (Join-Path $PSScriptRoot '..\..\reference\godot'),
     [string]$GodotExe = 'C:\Users\karthiknk21\Desktop\Godot_v4.7.2-stable_mono_win64\Godot_v4.7.2-stable_mono_win64_console.exe'
 )
 

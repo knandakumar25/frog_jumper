@@ -45,6 +45,9 @@ namespace AxiomForce
             else transform.localPosition = AxiomForce.Parity.GodotSpace.ToUnity(pos);
         }
 
+        /// <summary>Checks the opening condition in play; nothing else calls <c>StepPhysics</c> outside tests.</summary>
+        private void FixedUpdate() => StepPhysics();
+
         /// <summary>Evaluates <see cref="Accepted"/> and disables the barrier once satisfied.</summary>
         public void StepPhysics()
         {

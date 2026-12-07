@@ -167,6 +167,18 @@ namespace AxiomForce
         private Vector2 _position, _scale = Vector2.one;
         private float _rotation;
         private Vector3 _writtenLocal;
+        private Vector3 _writtenWorld;
+        /// <summary>Every enabled collision node, so the in-game driver can notice parents that moved.</summary>
+        private static readonly HashSet<GodotCollisionNode2D> Live = new HashSet<GodotCollisionNode2D>();
+
+        /// <summary>
+        /// Sends every move made on a Unity transform, including a parent's, to the physics world. Godot did this through
+        /// transform-changed notifications; a hazard placed after creation would otherwise keep its trigger at the old spot.
+        /// </summary>
+        public static void SyncAll()
+        {
+            foreach (var node in Live) node.SyncFromUnity();
+        }
         private bool _poseKnown;
 
         /// <summary>The object the space sees.</summary>
@@ -231,10 +243,15 @@ namespace AxiomForce
             RebuildShapes();
             Apply();
             GodotPhysicsWorld.Space.Add(Body);
+            Live.Add(this);
         }
 
         /// <summary>Takes the object out of the space (Godot: leaving the tree).</summary>
-        protected virtual void OnDisable() => GodotPhysicsWorld.Space.Remove(Body);
+        protected virtual void OnDisable()
+        {
+            Live.Remove(this);
+            GodotPhysicsWorld.Space.Remove(Body);
+        }
 
         /// <summary>Re-reads the <see cref="GodotCollisionShape2D"/> children (call after adding or changing shapes).</summary>
         public void RebuildShapes()
@@ -248,7 +265,12 @@ namespace AxiomForce
         /// <summary>Picks up a move made directly on the Unity transform since the last write.</summary>
         public void SyncFromUnity()
         {
-            if (!_poseKnown || transform.localPosition == _writtenLocal) return;
+            if (!_poseKnown) return;
+            if (transform.localPosition == _writtenLocal)
+            {
+                if (transform.position != _writtenWorld) Apply();   // a parent moved
+                return;
+            }
             Vector3 lp = transform.localPosition;
             var g = GodotSpace.PointToGodot(lp.x, lp.y);
             _position = new Vector2(g.X, g.Y);
@@ -289,6 +311,7 @@ namespace AxiomForce
             transform.localRotation = Quaternion.Euler(0f, 0f, -_rotation * Mathf.Rad2Deg);
             transform.localScale = new Vector3(_scale.x, _scale.y, 1f);
             _writtenLocal = transform.localPosition;
+            _writtenWorld = transform.position;
         }
 
         /// <summary>The parent's global transform in Godot pixels (identity for a parent at the world origin).</summary>

@@ -226,6 +226,8 @@ namespace AxiomForce
                 float strength = 0;
                 foreach (var (binding, control) in _controls[action])
                 {
+                    // A controller or keyboard can be unplugged between frames; reading its old control throws.
+                    if (!control.device.added) continue;
                     float raw = control.ReadUnprocessedValue();
                     if (binding.Kind == "axis")
                     {

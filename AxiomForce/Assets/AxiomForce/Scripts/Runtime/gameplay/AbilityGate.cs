@@ -49,7 +49,19 @@ namespace AxiomForce
             set => SetSpawnPosition(value);
         }
 
-        private void Awake() => EnsureBuilt();
+        /// <summary>
+        /// Every live gate, the counterpart of Godot's <c>ability_gates</c> group: <see cref="CyberShogun"/> tells each of
+        /// them when a signature ability is used, so no mission has to register its gates by hand.
+        /// </summary>
+        public static readonly System.Collections.Generic.List<AbilityGate> All = new();
+
+        private void Awake()
+        {
+            if (!All.Contains(this)) All.Add(this);
+            EnsureBuilt();
+        }
+
+        private void OnDestroy() => All.Remove(this);
 
         public void EnsureBuilt()
         {

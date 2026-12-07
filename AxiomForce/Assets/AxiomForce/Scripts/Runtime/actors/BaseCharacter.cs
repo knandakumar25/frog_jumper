@@ -87,6 +87,27 @@ namespace AxiomForce
             }
         }
 
+        private bool _jumpBuffered;
+
+        /// <summary>Drives the character in play at Godot's 60 Hz rate. Nothing else calls <c>StepPhysics</c> outside tests.</summary>
+        private void FixedUpdate()
+        {
+            StepPhysics(GodotPhysicsWorld.StepSeconds);
+            _jumpBuffered = false;
+        }
+
+        /// <summary>
+        /// Remembers a jump press from the frame update. Unity runs physics before it reads the next input, so a press read
+        /// only inside the physics step would be lost.
+        /// </summary>
+        protected virtual void Update()
+        {
+            if (InputPromptService.Instance?.Actions.WasPressed("jump") == true) _jumpBuffered = true;
+        }
+
+        /// <summary>True when jump was pressed this frame or since the last physics step.</summary>
+        protected bool JumpPressed(GameActions? actions) => _jumpBuffered || actions?.WasPressed("jump") == true;
+
         /// <summary>Steps movement at Godot's fixed 60 Hz physics rate.</summary>
         public virtual void StepPhysics(float dt)
         {
@@ -122,7 +143,7 @@ namespace AxiomForce
                 Sprite2d.Play();
 
             var actions = InputPromptService.Instance?.Actions;
-            if (actions != null && actions.WasPressed("jump") && Body.IsOnFloor())
+            if (JumpPressed(actions) && Body.IsOnFloor())
             {
                 Body.Velocity = new Vector2(Body.Velocity.x, JumpVelocity);
                 JumpSound?.Play();

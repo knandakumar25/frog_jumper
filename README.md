@@ -35,3 +35,9 @@ Status (2026-12-03): Phase 5 (Godot behaviour layer) is done (not committed). La
 - Engine: Unity 6000.6.11f1 (Drift Circuit uses 6000.3.29f1).
 
 Phase 15 (started 2026-12-06): export image updated to Unity 6000.6.11f1, with `macos` and `ios` export targets added (see `unity-export/README.md`). The Android package name, iOS bundle identifier and signing IDs are not set yet; they are deferred until the owner has them.
+
+## Accounts server and Godot reference (2026-12-07)
+
+- `accounts/` is the Express accounts API and PostgreSQL stack (`docker compose up -d` there; `docker compose exec -T backend npm test`). Copy `.env.example` to `.env` first.
+- `reference/godot/` (local, not in Git) is the copy of the Godot game that tests and import tools read.
+- The sparse checkout also needs `/accounts/` and `/docs/PHASE15_PARITY_REPORT.md`.

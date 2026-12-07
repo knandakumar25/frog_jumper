@@ -17,7 +17,7 @@ Scene groups and what is recorded (see docs/PARITY_HARNESS.md):
                                                            <id>_moves (480 frames, basic moves)
 #>
 [CmdletBinding()]
-param([string]$Reference = 'D:\Projects\Axiom Force\frog_jumper')
+param([string]$Reference = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\reference\godot')))
 
 $ErrorActionPreference = 'Stop'
 $parity = Split-Path $PSScriptRoot -Parent

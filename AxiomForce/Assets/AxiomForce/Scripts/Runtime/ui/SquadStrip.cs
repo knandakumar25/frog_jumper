@@ -52,7 +52,8 @@ namespace AxiomForce
             for (int i = transform.childCount - 1; i >= 0; i--)
                 DestroyImmediate(transform.GetChild(i).gameObject);
 
-            var layout = GetComponent<HorizontalLayoutGroup>() ?? gameObject.AddComponent<HorizontalLayoutGroup>();
+            // TryGetComponent: in the Editor "GetComponent ?? AddComponent" keeps a fake-null object and never adds the layout.
+            var layout = TryGetComponent<HorizontalLayoutGroup>(out var existingLayout) ? existingLayout : gameObject.AddComponent<HorizontalLayoutGroup>();
             layout.spacing = 6f;
             layout.childForceExpandWidth = false;
             layout.childForceExpandHeight = false;

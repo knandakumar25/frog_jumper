@@ -28,8 +28,9 @@ namespace AxiomForce
         }
 
         /// <summary>Queues attack inputs from <see cref="GameActions"/> before physics runs.</summary>
-        private void Update()
+        protected override void Update()
         {
+            base.Update();
             var actions = InputPromptService.Instance?.Actions;
             if (actions == null) return;
             if (actions.WasPressed("attack")) _attackPressed = true;

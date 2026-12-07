@@ -64,8 +64,11 @@ namespace AxiomForce
             var stageGo = new GameObject("Stage");
             stageGo.transform.SetParent(transform, false);
             Stage = CreateStage(stageGo);
+            string stageArt = Stage.ArtPath;
             Stage.ArtPath = ArtPath;
             Stage.EnsureInitialized();
+            // The stage already loaded its default folder in Awake; reload when the overlay points it elsewhere.
+            if (stageArt != ArtPath) Stage.Reload();
 
             BuildUi();
 
@@ -126,10 +129,14 @@ namespace AxiomForce
             var skipRect = skipGo.AddComponent<RectTransform>();
             skipRect.anchorMin = new Vector2(1f, 1f);
             skipRect.anchorMax = new Vector2(1f, 1f);
-            skipRect.offsetMin = new Vector2(-270f, -72f);
-            skipRect.offsetMax = new Vector2(-28f, -24f);
+            // Godot's InputPromptBinding.Cinematic: top right, 396 x 80 pixels, 24 from the edges.
+            skipRect.offsetMin = new Vector2(-420f, -104f);
+            skipRect.offsetMax = new Vector2(-24f, -24f);
             var skipImg = skipGo.AddComponent<Image>();
             skipImg.color = new Color(0.04f, 0.08f, 0.14f, 0.92f);
+            var skipBorder = skipGo.AddComponent<Outline>();
+            skipBorder.effectColor = new Color(0.86f, 0.9f, 0.95f, 1f);
+            skipBorder.effectDistance = new Vector2(1.5f, 1.5f);
             var skipBtn = skipGo.AddComponent<Button>();
             skipBtn.onClick.AddListener(Finish);
             SkipButton = skipBtn;
@@ -147,6 +154,12 @@ namespace AxiomForce
                 : DefaultSkipText;
             if (string.IsNullOrEmpty(skipLabel.text) || skipLabel.text == SkipTranslationKey)
                 skipLabel.text = DefaultSkipText;
+            // Godot shows the live binding with the action: "Escape / Space / Enter: Skip" on a keyboard.
+            if (InputPromptService.Instance != null)
+            {
+                string binding = InputGlyphText.ToPlain(InputPromptService.Instance.MarkedBinding("cinematic_skip"));
+                if (!string.IsNullOrEmpty(binding)) skipLabel.text = binding + ": " + skipLabel.text;
+            }
             skipLabel.fontSize = 20f;
             skipLabel.color = new Color(0.86f, 0.96f, 1f, 1f);
             skipLabel.alignment = TextAlignmentOptions.Center;
@@ -202,8 +215,12 @@ namespace AxiomForce
         {
             if (!_built || HasFinished) return;
 
+            // Godot's cinematic_skip action: Escape, Space, Enter and the controller's south and start buttons.
+            // The raw keyboard check stays as a fallback for scenes that run without the prompt service.
             var kb = UnityEngine.InputSystem.Keyboard.current;
-            if (kb != null && (kb.escapeKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame))
+            bool skip = InputPromptService.Instance?.Actions.WasPressed("cinematic_skip") == true
+                || kb != null && (kb.escapeKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame);
+            if (skip)
             {
                 Finish();
                 return;

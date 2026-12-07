@@ -7,11 +7,11 @@
   each Unity copy against its Godot original, and fails when a file differs that is not on the
   allow-list below. Also fails when a listed file is missing from Core. Read-only: writes nothing.
 .PARAMETER GodotRoot
-  The Godot reference checkout. Defaults to the sibling frog_jumper folder.
+  The Godot reference checkout. Defaults to the reference/godot copy.
 .EXAMPLE
   pwsh parity/tools/Test-CoreSourceDiff.ps1
 #>
-param([string]$GodotRoot = (Join-Path $PSScriptRoot '..\..\..\frog_jumper'))
+param([string]$GodotRoot = (Join-Path $PSScriptRoot '..\..\reference\godot'))
 
 $repo = Resolve-Path (Join-Path $PSScriptRoot '..\..')
 $core = Join-Path $repo 'AxiomForce\Assets\AxiomForce\Scripts\Core'

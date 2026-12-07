@@ -18,7 +18,7 @@ from PIL import Image
 def main() -> int:
     job = sys.argv[1]
     tol = int(sys.argv[2]) if len(sys.argv) > 2 else 32
-    golden = Path("goldens/godot") / job / "1920x1080" / "frames"
+    golden = Path("goldens/godot") / sys.argv[3] / "1920x1080" / "frames" if len(sys.argv) > 3 else Path("goldens/godot") / job / "1920x1080" / "frames"
     actual = Path("runs/p15") / job / "unity" / "frames"
     for g in sorted(golden.glob("*.png")):
         u = actual / g.name

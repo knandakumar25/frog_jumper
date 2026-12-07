@@ -241,3 +241,84 @@ The "blank blue field" was real: `NeoKyotoWorld` created no Unity camera, drew t
 - `APPLE-2.1-STAGING-BACKEND` at `ServiceEndpoints.cs:27`: the localhost URL is inside `#if UNITY_EDITOR || DEVELOPMENT_BUILD`; release builds get empty addresses unless `Resources/ServiceEndpoints.json` is filled in. The guard does not read preprocessor conditions.
 - `APPLE-3.1.1-EXTERNAL-PAYMENT` and `GOOGLE-PLAY-BILLING` at `Library/PackageCache/.../xxHash3.AVX2.cs:21`: Unity package code (a hash function), no payments. The game has no purchases.
 The guard also said: no Xcode or Gradle project exists before export, so `Info.plist` and Gradle settings were not read; scan the exported projects when the owner supplies the IDs. The human checks (privacy manifest, account deletion, privacy-policy link) are listed in section 5 and remain open.
+
+## 10e. Closing the four open items (2026-12-06)
+
+- **Level 4 intro:** captured from the real screen at 1920x1080 (`Level4IntroScreenCapture`, `GameViewSizer`) and compared with `goldens/godot/level4_arrival` (`compare_frames.py level4_screen 32 level4_arrival`). Whole-frame differences are 13.6% at tick 0 rising to 24% at tick 480 (mean absolute 14 to 19). The Aegis stage was ported earlier; the remaining gap is the stage art, which still differs from Godot's frame by frame. Not closed: the Concrete Wildfire and Neon Rust stages were not re-checked for the same port faults.
+- **Level 1 HUD and dialogue:** captured with `Level1ScreenCapture`. Found and fixed: the combat HUD prefab had no Canvas (operative panel, Points and combo never drew); the combo banner stayed visible because `GetComponent ?? AddComponent` keeps a destroyed-object stand-in in the Editor (replaced with `TryGetComponent` in `CyberCombatHud`, `SquadStrip`, `FrontEndMenuSettings`); the squad strip had no anchor. Now 5.6% (tick 240) to 7.3% (tick 480) whole-frame differences. Still different: title-card brightness and font, the controls hint text and position, dialogue box border.
+- **Mission layouts:** the five missing actors now exist at Godot's positions (Spire `AirlockBreachTrigger` and terminal; Cyber-Nexus `ApexAscentTrigger`, `NodeAlpha`, `NodeBeta`, `NodeGamma`, with all-three-overridden logic). The pinned gap list in `Phase15MissionSuiteTests` is now empty.
+- **Unported GdUnit4 tests:** only `test_campaign_unlock_high_water.gd` was ported this session (`Phase15CampaignUnlockTests`). About 389 of the 408 Godot tests are still unported; this item is **not finished**.
+- Skip button now matches Godot's size, position and "binding: Skip" label.
+- Verification: full PlayMode run 105 of 105 expected (104 passed before the new unlock test, which passed on its own run). The app-store guard (run earlier) ended `BLOCKED.` on false positives in `Library/PackageCache` and `ServiceEndpoints.cs`; no native project exists to scan.
+
+## 10f. Further test porting (2026-12-06)
+
+Added to `Phase15CutsceneSuiteTests`: owned audio stops on finish, a removed overlay completes at most once, and missing art finishes once within a few frames (all 16 overlays). The missing-art test found a real fault: stages load in `Awake` with their own default art folder, so three overlays (Shattered Aegis intro, Neon Rust and Names Without Numbers aftermaths) ignored the overlay's art path. `CutsceneStageBase.Reload()` now applies it. Full PlayMode run: 108 of 108 passed. Still unported: most of the other Godot test files (menus and HUD, accounts, assets and audio, world and cities, combat, bespoke cutscene files); the Godot suite has 408 test functions and this port covers a fraction of them by table.
+
+## 10g. More test porting and four Unity fixes (2026-12-06)
+
+New PlayMode files: `Phase15SquadAndStateTests` (6), `Phase15ScorecardSaveTests` (2), `Phase15SignatureAbilityTests` (8), `Phase15Level1Tests` (8), `Phase15WildfireGameplayTests` (7), `Phase15LaterMissionGameplayTests` (7), `Phase15ReadabilityAndBossTests` (7), `Phase15WorldPlayerTests` (9). Real gaps found by the ports and fixed:
+- Mission completion was never saved: the scorecard now settles the save (`CyberVictoryScorecard.PersistCompletion`) and holds Continue until it finishes.
+- Ability gates never answered player abilities: `AbilityGate.All` registry, notified from `CyberShogun.TriggerSignatureAbility`.
+- Cutscene stages ignored a changed art path: `CutsceneStageBase.Reload()`.
+- `ExplorationPlayer` lacked Godot's bike/boat/attack/defend/dodge/vitals API and used a different damage model; it now matches (`ToggleBikeAt`, `ToggleBoatAt`, `ExecuteAttack`, `ExecuteDefend`, `ExecuteDodge`, `RestoreFullVitals`, `TickTimers`, profile armour, shield-first absorption).
+Not ported: Godot's `InspectionState` dictionary has no Unity equivalent, so those assertions are checked on the objects behind them (weather, definition, catalog counts).
+Verification: full PlayMode run 162 of 162 passed. Roughly 300 of the 408 Godot tests are still unported (touch controls, input prompts, localisation, account/sign-in, most intro/aftermath cutscene suites, world quests, menus); this item is **not** complete.
+
+## 10h. Touch, input prompts, localisation, account, cutscenes, world quests and menus (2026-12-06)
+
+New PlayMode files: `Phase15TouchRulesTests` (6), `Phase15InputPromptRulesTests` (13), `Phase15LocalizedResultsTests` (3), `Phase15CutsceneSkipTests` (4), `Phase15WorldPlayerTests` (9), `Phase15ReadabilityAndBossTests` (7), `Phase15WorldQuestTests` (14), `Phase15SpeechQueueTests` (7), `Phase15NamesMissionTests` (4), `Phase15DeploymentTests` (3), `Phase15ActIIOpeningTests` (1), `Phase15RosterTests` (1). `Phase8MenuTests` gained four account and sign-in tests (8 in all).
+
+Unity fixes the ports found:
+- The results card was not localised and did not re-translate on a language change; it now uses the `WildfireText` keys and `LocaleService.LanguageChanged`.
+- Cutscene skip ignored the controller and Enter; it now follows the `cinematic_skip` action.
+- `NeoKyotoWorld` had no input, movement, combat waves, quests, travel or preview hooks; it was ported (`Press`, `Interact`, `AdvanceObjective`, `CompleteQuest`, `EnterMission`, `EnterOperation`, `TravelTo` and the `Preview*` hooks).
+- `ExplorationPlayer` movement speeds and damage model now match Godot.
+
+Not ported (no Unity counterpart): Godot node-path and mouse-filter checks, the transit "Free transit" button, the map ItemList count, the Turkish synthetic translation, the loading-screen logo, `InspectionState` dictionary fields, the BrowserSignInUI node, and the upgrade-screen node hierarchy. Roughly 250 of the 408 Godot tests remain unported (the rest of the intro and aftermath suites, menu focus, character upgrade screen, HUD and mechanics, hazards, voice bus, SpriteCook visuals and animated backdrops).
+
+## 10i. Blocking mission gaps found and fixed (2026-12-07)
+
+Porting `test_campaign_levels.gd` showed that parts of the later missions had never been ported:
+- Missions 7 to 12 had only a floor and two walls: 18 to 21 catwalks and 8 wall columns each were missing.
+- Missions 7 to 12 spawned the wrong enemy groups (8 instead of 14, under other names) and never started the boss support waves, so none could be finished.
+- Missions 9 and 10 had gates tied to wrong objective ids; gates, lasers, boundary walls and some terminals and exits in missions 8 to 12 differed from Godot.
+- Nothing called the Mission 5 recovery consoles or the Mission 6 captive pods, so neither mission could be finished.
+All are fixed to Godot's values. `Phase15LaterMissionCompletionTests` plays missions 6 to 12 to extraction through their spawned groups and bosses; `Phase15InteractionInputTests` presses the attack key at a console and a pod.
+
+Test runner: `FocusIndependentInput` stops input tests failing when the Editor window is not in front (the previous settings are restored after each run).
+
+Also added: `Phase15UpgradeScreenTests`, `Phase15HazardTests`, `Phase15CombatMechanicsTests`, `Phase15CampaignLevelsTests`, `Phase15FrogMechanicsTests` (EditMode) and two menu focus tests.
+
+Verification after the mission fixes: full PlayMode 244/244 and full EditMode 824/824.
+
+Open: godot's test only checked the first memory fragment per level; some second and third fragments (levels 4, 5, 6, 9 to 12) float above ground at Godot's own positions and are only checked for jump reach. None of the mission fixes has been played by hand.
+
+## 10j. The game did not run in real play (found and fixed 2026-12-07)
+
+Section 10i's "reaches extraction" results drove the missions from test code. Real play was broken further, because several things were only ever advanced by tests:
+- The operative, bosses, drones, sentries, boss projectiles, boss missiles and interlocks had no physics update. Holding the move key did nothing.
+- The physics world was never ticked, so no area trigger fired (hazards, lasers, pickups, water, finish line).
+- Timed lasers and hazard floors never cycled.
+- A trigger did not follow a parent moved after creation, and a laser length or floor width set after creation was ignored.
+- Reading input after a keyboard or controller was removed threw an exception.
+
+Fixes: `FixedUpdate`/`Update` on the objects above, a jump buffer, `GodotPhysicsDriver` and `GodotPhysicsTickEnd`, `GodotCollisionNode2D.SyncAll`, hazard resizing, and a removed-device guard in `GameActions`.
+
+`Phase15LiveSimulationTests` calls no step methods: the move key moves the operative in Mission 1, a hazard floor hurts, a timed laser cycles, and an idle operative stands unhurt at the start of all 12 missions.
+
+Verification: full PlayMode 248/248 and EditMode 824/824.
+
+Open: no mission has been played by hand, and no player build has been made, so earlier phase sign-offs should not be read as "playable". The unused `isometric_operative` scene (Godot never opens it either) is only partly ported and its operative cannot move.
+
+## 11. Removing the Godot dependency (2026-12-07, done)
+
+- Owner request: record the reference screenshots, then delete Godot.
+- The accounts server moved to `accounts/` (same Compose project `axiom-force`, same database volume). Database backed up first; server tests 182/182.
+- Tests and import tools read `reference/godot/`, a local git-ignored copy of the Godot project. EditMode 824/824 against it.
+- All parity jobs were recorded at three sizes into `parity/goldens/godot_final/` (1.7 GB, local only): 310 runs, 0 failed, none blank; hashes in `goldens/godot_final.sha256`.
+- Proof: with `frog_jumper/`'s project file, assets, scripts, scenes, docs, tools, backend, `.env`, Compose file and cache temporarily renamed, EditMode passed 824/824 and PlayMode 249/249. (`tests/` was locked by another program and stayed; nothing in Unity reads it.)
+- The Godot app and `frog_jumper/` can be deleted by the owner.
+- Found while checking: `ProjectVersion.txt` says Unity 6000.6.12f1 (since 2026-12-04), but the docs and the export image tag in `compose.yaml` still say 6000.6.11f1.
+- Recording makes reference pictures only. It does not compare them with Unity; that review is still open.
+- Before committing: the repo uses a sparse checkout, so `accounts/` must be added to its patterns, and Git's old tracked `backend/` paths need an owner decision.

@@ -81,6 +81,9 @@ namespace AxiomForce
             if (_body != null) _body.Position = pos;
         }
 
+        /// <summary>Drives this object in play at Godot's 60 Hz rate. Nothing else calls <c>StepPhysics</c> outside tests.</summary>
+        private void FixedUpdate() => StepPhysics(GodotPhysicsWorld.StepSeconds);
+
         /// <summary>Steps sentry patrol, locked-aim telegraph, raycast beam, and contact damage.</summary>
         public void StepPhysics(float dt)
         {

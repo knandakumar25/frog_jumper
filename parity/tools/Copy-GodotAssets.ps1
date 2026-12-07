@@ -25,7 +25,7 @@
   (Resources.Load cannot tell `a.mp3` from `a.ogg` of the same type) or differ only by letter case.
 
 .PARAMETER GodotRoot
-  The Godot reference checkout. Defaults to the sibling frog_jumper folder.
+  The Godot reference checkout. Defaults to the reference/godot copy.
 
 .PARAMETER ReportOnly
   Print the plan (counts, exclusions, collisions) and copy nothing.
@@ -43,7 +43,7 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$GodotRoot = (Join-Path $PSScriptRoot '..\..\..\frog_jumper'),
+    [string]$GodotRoot = (Join-Path $PSScriptRoot '..\..\reference\godot'),
     [switch]$ReportOnly,
     [switch]$Prune
 )

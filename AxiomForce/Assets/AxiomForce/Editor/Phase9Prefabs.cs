@@ -24,7 +24,7 @@ namespace AxiomForce.Editor
             BuildFinishPrefab();
 
             string project = Path.GetDirectoryName(Application.dataPath);
-            string reference = Path.GetFullPath(Path.Combine(project, "..", "..", "frog_jumper"));
+            string reference = Path.GetFullPath(Path.Combine(project, "..", "reference", "godot"));
             if (File.Exists(Path.Combine(reference, "project.godot")))
             {
                 var converter = new Phase8Prefabs.Converter(reference);

@@ -36,8 +36,10 @@ namespace AxiomForce
             _dashBadge = transform.Find("RootControl/PlayerStatusContainer/VBox/AbilitiesHBox/DashBadge")?.GetComponent<TMP_Text>();
             _katanaBadge = transform.Find("RootControl/PlayerStatusContainer/VBox/AbilitiesHBox/KatanaBadge")?.GetComponent<TMP_Text>();
             var comboTransform = transform.Find("RootControl/ComboContainer");
+            // TryGetComponent, not "GetComponent ?? AddComponent": in the Editor a missing component comes back as a fake-null
+            // object that "??" treats as present, so the group was never added and the banner stayed visible.
             if (comboTransform != null)
-                _comboContainer = comboTransform.GetComponent<CanvasGroup>() ?? comboTransform.gameObject.AddComponent<CanvasGroup>();
+                _comboContainer = comboTransform.TryGetComponent<CanvasGroup>(out var existing) ? existing : comboTransform.gameObject.AddComponent<CanvasGroup>();
             _comboLabel = transform.Find("RootControl/ComboContainer/ComboLabel")?.GetComponent<TMP_Text>();
             _bossStatusContainer = transform.Find("RootControl/BossStatusContainer")?.gameObject;
             _bossHealthBar = transform.Find("RootControl/BossStatusContainer/VBox/BossHealthBar")?.GetComponent<Slider>();
@@ -50,6 +52,24 @@ namespace AxiomForce
             if (player != null) BindPlayer(player);
             var boss = FindAnyObjectByType<CyberBossMech2D>();
             if (boss != null) BindBoss(boss);
+        }
+
+        /// <summary>
+        /// Hides the combo banner until a streak starts. The container may not exist yet when <c>Awake</c> runs (the HUD can be
+        /// built under a mission before the prefab's children are active), so the banner is looked up again here.
+        /// </summary>
+        private void Start()
+        {
+            if (_comboContainer == null)
+            {
+                var comboTransform = transform.Find("RootControl/ComboContainer");
+                if (comboTransform != null)
+                {
+                    _comboContainer = comboTransform.TryGetComponent<CanvasGroup>(out var existing) ? existing : comboTransform.gameObject.AddComponent<CanvasGroup>();
+                    _comboLabel ??= comboTransform.Find("ComboLabel")?.GetComponent<TMP_Text>();
+                }
+            }
+            if (_comboContainer != null && ComboCount <= 1) _comboContainer.alpha = 0f;
         }
 
         /// <summary>Locates or binds to a <see cref="CyberBossMech2D"/> encounter.</summary>

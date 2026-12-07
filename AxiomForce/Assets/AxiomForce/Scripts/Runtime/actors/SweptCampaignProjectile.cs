@@ -66,6 +66,9 @@ namespace AxiomForce
             Destroy(gameObject);
         }
 
+        /// <summary>Drives this object in play at Godot's 60 Hz rate. Nothing else calls <c>StepPhysics</c> outside tests.</summary>
+        private void FixedUpdate() => StepPhysics(GodotPhysicsWorld.StepSeconds);
+
         /// <summary>Advances swept ray collision by one fixed physics step.</summary>
         public void StepPhysics(float dt)
         {

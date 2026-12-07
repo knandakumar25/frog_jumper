@@ -32,7 +32,7 @@ namespace AxiomForce.Editor
         public static void Apply()
         {
             string project = Path.GetDirectoryName(Application.dataPath);
-            string reference = Path.GetFullPath(Path.Combine(project, "..", "..", "frog_jumper"));
+            string reference = Path.GetFullPath(Path.Combine(project, "..", "reference", "godot"));
             if (!File.Exists(Path.Combine(reference, "project.godot")))
                 throw new DirectoryNotFoundException($"Godot reference project not found at {reference}.");
             if (!AssetDatabase.IsValidFolder(Output))

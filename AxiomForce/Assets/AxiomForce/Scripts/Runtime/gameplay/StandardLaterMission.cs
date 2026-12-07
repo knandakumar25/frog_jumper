@@ -51,6 +51,9 @@ namespace AxiomForce
         protected abstract string BossPhasePrefix { get; }
         protected abstract string[] BossFormations { get; }
 
+        /// <summary>The right edge of the boss defense area; boss support waves start anywhere between it and 20400.</summary>
+        protected virtual float ArenaExitX => 24100f;
+
         protected override Vector2 StartPosition => new Vector2(200f, 554f);
 
         protected void AddEncounter(string id, Rect activation, (Vector2 Position, bool Gunner)[] members, bool manual = false)
@@ -62,7 +65,8 @@ namespace AxiomForce
             encounter.Activation = activation;
             encounter.Members = members;
             encounter.Mission = this;
-            encounter.ManualActivation = manual;
+            // Boss support waves ignore their own rectangle and are started by UpdateMission across the whole arena.
+            encounter.ManualActivation = manual || System.Array.IndexOf(BossFormations, id) >= 0;
             encounter.Acceptance = () => Progress.CanStartFormation(id);
             Encounters.Add(encounter);
         }
@@ -83,6 +87,11 @@ namespace AxiomForce
         {
             base.UpdateMission();
             if (GameplaySuspended || Player == null) return;
+
+            // Godot: accepted stages start their next finite wave anywhere within the defense arena.
+            if (Player.GlobalPosition.x >= 20400f && Player.GlobalPosition.x <= ArenaExitX)
+                foreach (var encounter in Encounters)
+                    if (encounter.ManualActivation) encounter.Activate();
 
             var ids = Progress.ObjectiveIds;
             for (int i = 0; i < 9 && i < ids.Count; i++)

@@ -176,8 +176,10 @@ namespace AxiomForce
         }
 
         /// <summary>Polls combat and squad-swap actions before the physics tick.</summary>
-        private void Update()
+        /// <summary>Buffers jump, then reads squad swaps and attack presses for the next physics step.</summary>
+        protected override void Update()
         {
+            base.Update();
             var actions = InputPromptService.Instance?.Actions;
             if (actions == null) return;
             if (actions.WasPressed("squad_previous")) { CycleOperative(-1); return; }
@@ -265,7 +267,7 @@ namespace AxiomForce
                 }
 
                 var actions = InputPromptService.Instance?.Actions;
-                if (actions != null && actions.WasPressed("jump"))
+                if (JumpPressed(actions))
                 {
                     Vector2 normal = Body.GetWallNormal();
                     if (normal.sqrMagnitude > 0.01f)
@@ -458,6 +460,9 @@ namespace AxiomForce
             {
                 foreach (var gate in _abilityGates)
                     gate.ReceiveAbility(tag, Body.Position, FacingSign);
+                // Godot notifies every node in the "ability_gates" group; AbilityGate.All is that group here.
+                foreach (var gate in AbilityGate.All.ToArray())
+                    if (gate != null) gate.ReceiveAbility(tag, Body.Position, FacingSign);
             }
             AbilityUsed?.Invoke(tag);
         }

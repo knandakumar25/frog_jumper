@@ -18,6 +18,7 @@ namespace AxiomForce
 
         protected override string BossName => "BastionPraetor";
         protected override Vector2 BossSpawnPosition => new Vector2(23000f, 450f);
+        protected override float ArenaExitX => 24700f;
         protected override float ArenaEntryX => 21000f;
         protected override string BossPhasePrefix => "bastion_praetor_phase";
         protected override string[] BossFormations => new[] { "arena1", "arena2", "arena3" };
@@ -36,14 +37,36 @@ namespace AxiomForce
 
         protected override void BuildGeometry()
         {
-            AddPlatform(-100f, -1600f, 100f, 2400f, PalaceSurface.Wall);
+            AddPlatform(-100f, -1600f, 100f, 2600f, PalaceSurface.Wall);
             AddPlatform(0f, 600f, 28500f, 900f, PalaceSurface.Concrete, false, "BastionFoundation");
-            AddPlatform(28500f, -1600f, 100f, 2400f, PalaceSurface.Wall);
+            AddPlatform(28500f, -1600f, 100f, 2600f, PalaceSurface.Wall);
 
-            AddObjectiveGate("FlakCoolantGate", GateKind.FireVent, new Vector2(4500f, 600f), "flak_coolant_doused");
-            AddObjectiveGate("TitanClampGate", GateKind.RubbleWall, new Vector2(8500f, 600f), "titan_clamp_shattered");
-            AddObjectiveGate("ThermalVentGate", GateKind.HeatVent, new Vector2(14500f, 600f), "thermal_vent_absorbed");
-            AddObjectiveGate("AcousticLockGate", GateKind.SonicLock, new Vector2(17800f, 600f), "acoustic_lock_resonated");
+            // Wall-jump columns and one-way catwalks, as in the Godot mission; 160 px stays clear beneath the columns.
+            foreach (float wx in new[] { 1600f, 1850f, 6500f, 8800f, 12500f, 15000f, 20000f, 24500f })
+                AddPlatform(wx, 240f, 24f, 200f, PalaceSurface.Wall, false);
+            AddPlatform(800f, 440f, 450f, 22f, PalaceSurface.Steel, true);
+            AddPlatform(2000f, 410f, 460f, 22f, PalaceSurface.Steel, true);
+            AddPlatform(2700f, 440f, 400f, 22f, PalaceSurface.Steel, true);
+            AddPlatform(3500f, 440f, 480f, 22f, PalaceSurface.Steel, true);
+            AddPlatform(5800f, 430f, 460f, 22f, PalaceSurface.Steel, true);
+            AddPlatform(7000f, 410f, 450f, 22f, PalaceSurface.Steel, true);
+            AddPlatform(8200f, 430f, 480f, 22f, PalaceSurface.Steel, true);
+            AddPlatform(11200f, 430f, 450f, 22f, PalaceSurface.Steel, true);
+            AddPlatform(12600f, 360f, 460f, 22f, PalaceSurface.Steel, true);
+            AddPlatform(14000f, 440f, 480f, 22f, PalaceSurface.Steel, true);
+            AddPlatform(16800f, 440f, 460f, 22f, PalaceSurface.Steel, true);
+            AddPlatform(17900f, 360f, 480f, 22f, PalaceSurface.Steel, true);
+            AddPlatform(19000f, 440f, 460f, 22f, PalaceSurface.Steel, true);
+            AddPlatform(20800f, 420f, 480f, 22f, PalaceSurface.Steel, true);
+            AddPlatform(21600f, 340f, 520f, 22f, PalaceSurface.Steel, true);
+            AddPlatform(22600f, 420f, 500f, 22f, PalaceSurface.Steel, true);
+            AddPlatform(25000f, 440f, 500f, 22f, PalaceSurface.Steel, true);
+            AddPlatform(26000f, 360f, 560f, 22f, PalaceSurface.Steel, true);
+
+            AddObjectiveGate("FlakCoolantGate", GateKind.FireVent, new Vector2(4800f, 600f), "flak_coolant_doused");
+            AddObjectiveGate("MooringClampGate", GateKind.RubbleWall, new Vector2(8800f, 600f), "titan_clamp_shattered");
+            AddObjectiveGate("PlasmaRadiationGate", GateKind.HeatVent, new Vector2(14800f, 600f), "thermal_vent_absorbed");
+            AddObjectiveGate("AcousticLockGate", GateKind.SonicLock, new Vector2(18800f, 600f), "acoustic_lock_resonated");
         }
 
         protected override void BuildObjectives()
@@ -51,10 +74,11 @@ namespace AxiomForce
             // Coolant vents at the Godot mission's positions (Godot builds these in BuildObjectives).
             AddCoolantVent("FlakCoolantVent1", new Vector2(6600f, 600f), 0.0f);
             AddCoolantVent("FlakCoolantVent2", new Vector2(7900f, 600f), 1.5f);
-            var laser = AddLaserField(new Vector2(13200f, 360f), 240f, 28f);
+            var laser = AddLaserField(new Vector2(10400f, 360f), 240f, 28f);
+            laser.name = "RedoubtLaserGrid";
             TrackPhaseBoundary(laser, "laser_curtain_phased");
 
-            var termGo = new GameObject("BastionGateTerminal");
+            var termGo = new GameObject("CitadelBreachTerminal");
             termGo.transform.SetParent(Actors, false);
             CoreTerminal = termGo.AddComponent<PalaceObjective>();
             CoreTerminal.Kind = "Memory";
@@ -69,14 +93,26 @@ namespace AxiomForce
 
         protected override void SpawnEnemies()
         {
-            AddEncounter("staging1", new Rect(1000f, 200f, 1200f, 500f), new[] { (new Vector2(1600f, 554f), true), (new Vector2(1900f, 554f), false) });
-            AddEncounter("staging2", new Rect(2600f, 200f, 1200f, 500f), new[] { (new Vector2(3200f, 554f), true), (new Vector2(3500f, 554f), true) });
-            AddEncounter("flak1", new Rect(5800f, 200f, 1200f, 500f), new[] { (new Vector2(6400f, 554f), true), (new Vector2(6700f, 554f), false) });
-            AddEncounter("flak2", new Rect(7400f, 200f, 1200f, 500f), new[] { (new Vector2(8000f, 554f), true), (new Vector2(8300f, 554f), true) });
-            AddEncounter("redoubt1", new Rect(11200f, 200f, 1200f, 500f), new[] { (new Vector2(11800f, 554f), false), (new Vector2(12100f, 554f), true) });
-            AddEncounter("redoubt2", new Rect(13600f, 200f, 1200f, 500f), new[] { (new Vector2(14200f, 554f), true), (new Vector2(14500f, 554f), true) });
-            AddEncounter("shaft1", new Rect(16800f, 200f, 1200f, 500f), new[] { (new Vector2(17400f, 554f), true), (new Vector2(17700f, 554f), false) });
-            AddEncounter("shaft2", new Rect(18600f, 200f, 1200f, 500f), new[] { (new Vector2(19200f, 554f), true), (new Vector2(19500f, 554f), true) });
+            // Sector 1: Stratospheric Summit Gantry encounters
+            AddEncounter("summit1", new Rect(1200f, 200f, 1200f, 500f), new[] { (new Vector2(1600f, 554f), true), (new Vector2(1900f, 554f), false) });
+            AddEncounter("summit2", new Rect(2800f, 200f, 1200f, 500f), new[] { (new Vector2(3100f, 554f), true), (new Vector2(3400f, 554f), true) });
+            // Sector 2: Flak Battery Trenches encounters
+            AddEncounter("flak1", new Rect(5000f, 200f, 1000f, 500f), new[] { (new Vector2(5400f, 554f), false), (new Vector2(5800f, 554f), true) });
+            AddEncounter("flak2", new Rect(6800f, 200f, 1000f, 500f), new[] { (new Vector2(7200f, 554f), true), (new Vector2(7500f, 554f), false) });
+            AddEncounter("flak3", new Rect(8800f, 200f, 1000f, 500f), new[] { (new Vector2(9200f, 554f), true), (new Vector2(9500f, 554f), true) });
+            // Sector 3: Lower Redoubt & Laser Defense Corridor encounters
+            AddEncounter("redoubt1", new Rect(11500f, 200f, 1000f, 500f), new[] { (new Vector2(11900f, 554f), true), (new Vector2(12200f, 554f), false) });
+            AddEncounter("redoubt2", new Rect(13000f, 200f, 1000f, 500f), new[] { (new Vector2(13400f, 554f), true), (new Vector2(13700f, 554f), true) });
+            AddEncounter("redoubt3", new Rect(14800f, 200f, 1000f, 500f), new[] { (new Vector2(15100f, 554f), false), (new Vector2(15400f, 554f), true) });
+            // Sector 4: Praetorian Hydraulic Elevator Shaft encounters
+            AddEncounter("praetorian1", new Rect(16900f, 200f, 1000f, 500f), new[] { (new Vector2(17300f, 554f), true), (new Vector2(17600f, 554f), false) });
+            AddEncounter("praetorian2", new Rect(18500f, 200f, 1000f, 500f), new[] { (new Vector2(18800f, 554f), true), (new Vector2(19200f, 554f), true) });
+            // Sector 5: Grand Bastion Redoubt boss support waves
+            AddEncounter("arena1", new Rect(20800f, 200f, 1000f, 500f), new[] { (new Vector2(21100f, 554f), true), (new Vector2(21400f, 554f), false) });
+            AddEncounter("arena2", new Rect(21800f, 200f, 1000f, 500f), new[] { (new Vector2(22100f, 554f), true), (new Vector2(22400f, 554f), true) });
+            AddEncounter("arena3", new Rect(22800f, 200f, 1000f, 500f), new[] { (new Vector2(23100f, 554f), true), (new Vector2(23400f, 554f), false) });
+            // Sector 6: Throne Room Embankment breach encounter
+            AddEncounter("breach1", new Rect(25200f, 200f, 1000f, 500f), new[] { (new Vector2(25500f, 554f), true), (new Vector2(25800f, 554f), true) });
         }
 
         protected override bool CanActivateCheckpoint(PalaceObjective shrine) => !GameplaySuspended && (shrine.name switch

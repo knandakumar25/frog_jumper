@@ -37,7 +37,20 @@ namespace AxiomForce
             _canvasItem.QueueRedraw();
         }
 
-        private void Update() => StepVisual(Time.deltaTime);
+        private void Update()
+        {
+            StepVisual(Time.deltaTime);
+            HandleInput();
+        }
+
+        /// <summary>Frees the captive on the attack action, or on a click or tap on the pod, while the player is in range.</summary>
+        private void HandleInput()
+        {
+            if (Mission == null || Mission.GameplaySuspended || !InRange) return;
+            var actions = InputPromptService.Instance?.Actions;
+            if ((actions != null && actions.WasPressed("attack")) || WorldTap.PressedOn(transform, new Rect(-45f, -150f, 90f, 160f)))
+                TryLiberate();
+        }
 
         public void StepVisual(float dt)
         {

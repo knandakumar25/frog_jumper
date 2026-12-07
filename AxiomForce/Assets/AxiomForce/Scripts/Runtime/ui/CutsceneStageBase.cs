@@ -42,6 +42,15 @@ namespace AxiomForce
 
         protected virtual void LoadResources() { }
 
+        /// <summary>
+        /// Loads the stage's resources again. Stages load in <c>Awake</c> with their own default art folder, so an overlay
+        /// that points the stage at a different folder afterwards (or at a missing one) calls this to apply it.
+        /// </summary>
+        public void Reload()
+        {
+            if (_initialized) LoadResources();
+        }
+
         public void QueueRedraw()
         {
             EnsureInitialized();

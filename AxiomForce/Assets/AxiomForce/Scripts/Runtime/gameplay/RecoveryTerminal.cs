@@ -35,7 +35,23 @@ namespace AxiomForce
             _canvasItem.QueueRedraw();
         }
 
-        private void Update() => StepVisual(Time.deltaTime);
+        private void Update()
+        {
+            StepVisual(Time.deltaTime);
+            HandleInput();
+        }
+
+        /// <summary>
+        /// Uses the console on the attack action, or on a click or tap on it, while the player is in range. Godot split
+        /// this between the mission (attack) and the terminal (pointer and touch).
+        /// </summary>
+        private void HandleInput()
+        {
+            if (Mission == null || Mission.GameplaySuspended || !InRange) return;
+            var actions = InputPromptService.Instance?.Actions;
+            if ((actions != null && actions.WasPressed("attack")) || WorldTap.PressedOn(transform, new Rect(-70f, -155f, 140f, 175f)))
+                TryInteract();
+        }
 
         public void StepVisual(float dt)
         {

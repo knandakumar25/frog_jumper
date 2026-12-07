@@ -21,16 +21,16 @@ namespace AxiomForce.Editor
     /// Godot's <c>AnimatedSprite2D</c> draws centred frames.</para>
     /// <para>Slice ids are deterministic (a hash of the atlas path and the Godot sub-resource id), so
     /// running the converter again changes no GUID and, when nothing differs, reimports nothing.</para>
-    /// <para>The <c>.tres</c> files are read from the Godot reference checkout (<c>frog_jumper/</c>); they are not copied
+    /// <para>The <c>.tres</c> files are read from the Godot reference checkout (<c>reference/godot/</c>); they are not copied
     /// into Unity. Run: <c>unity command script eval 'AxiomForce.Editor.SpriteFramesConverter.ConvertAll();'</c>.</para>
     /// </remarks>
     public static class SpriteFramesConverter
     {
         private const string ResourcesRoot = "Assets/AxiomForce/Resources/";
 
-        /// <summary>The Godot reference checkout: the <c>frog_jumper</c> folder next to <c>axiom_force_unity</c>.</summary>
+        /// <summary>The Godot reference checkout: the <c>reference/godot</c> copy inside <c>axiom_force_unity</c>.</summary>
         public static string DefaultGodotRoot() =>
-            Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "..", "frog_jumper"));
+            Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "reference", "godot"));
 
         /// <summary>Converts every SpriteFrames <c>.tres</c> under <c>&lt;godotRoot&gt;/assets</c>. Returns the number converted.</summary>
         public static int ConvertAll(string? godotRoot = null)

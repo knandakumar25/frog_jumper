@@ -16,7 +16,7 @@
   tests in Tests/EditMode/Assets.
 
 .PARAMETER GodotRoot
-  The Godot reference checkout. Defaults to the sibling frog_jumper folder.
+  The Godot reference checkout. Defaults to the reference/godot copy.
 
 .EXAMPLE
   pwsh parity/tools/Test-AssetImport.ps1
@@ -25,7 +25,7 @@
   One line per check and a final summary. Exit code 0 when every check passes, 1 otherwise.
 #>
 [CmdletBinding()]
-param([string]$GodotRoot = (Join-Path $PSScriptRoot '..\..\..\frog_jumper'))
+param([string]$GodotRoot = (Join-Path $PSScriptRoot '..\..\reference\godot'))
 
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path

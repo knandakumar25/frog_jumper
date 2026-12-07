@@ -90,6 +90,9 @@ namespace AxiomForce
             return player;
         }
 
+        /// <summary>Drives this object in play at Godot's 60 Hz rate. Nothing else calls <c>StepPhysics</c> outside tests.</summary>
+        private void FixedUpdate() => StepPhysics(GodotPhysicsWorld.StepSeconds);
+
         /// <summary>Advances boss hover patrol, missile barrages, or opt-in fortress controller.</summary>
         public void StepPhysics(float dt)
         {

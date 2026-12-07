@@ -67,6 +67,9 @@ namespace AxiomForce
             BossHealthChanged?.Invoke(CurrentHealth, MaxHealth, CurrentPhase);
         }
 
+        /// <summary>Drives this object in play at Godot's 60 Hz rate. Nothing else calls <c>StepPhysics</c> outside tests.</summary>
+        private void FixedUpdate() => StepPhysics(GodotPhysicsWorld.StepSeconds);
+
         /// <summary>Advances phase gate checks, hover patrol, and attack cadence.</summary>
         public void StepPhysics(float dt)
         {
