@@ -1,0 +1,30 @@
+# Secrets, keys and licences
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.lic
+*.ulf
+*.alf
+unity-license/
+services-config.json
+
+# Database dumps and backups
+backups/
+*.dump
+
+# Unity caches and build output
+Library/
+Temp/
+Logs/
+UserSettings/
+obj/
+bin/
+Builds/
+
+node_modules/
