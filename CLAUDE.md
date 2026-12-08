@@ -1,4 +1,4 @@
 @AGENTS.md
-@.kiro/steering/product.md
-@.kiro/steering/tech.md
-@.kiro/steering/structure.md
+@docs/agents/product.md
+@docs/agents/tech.md
+@docs/agents/structure.md

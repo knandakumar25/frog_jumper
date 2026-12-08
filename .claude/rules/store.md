@@ -9,4 +9,4 @@ paths:
   - "AxiomForce/Assets/AxiomForce/Scripts/Runtime/Touch*.cs"
 ---
 
-Before changing these files, read and follow `.kiro/steering/store.md`.
+Before changing these files, read and follow `docs/agents/store.md`.

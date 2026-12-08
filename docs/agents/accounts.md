@@ -1,8 +1,3 @@
----
-inclusion: fileMatch
-fileMatchPattern: ["accounts/**/*"]
----
-
 # Accounts server and database
 
 - Run everything from `accounts/`. Rebuild after editing: `docker compose up -d --build backend`.

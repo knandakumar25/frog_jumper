@@ -1,7 +1,3 @@
----
-inclusion: always
----
-
 # Product
 
 - 2D cyber-action platformer set in Los Angeles in 2157: a 12-mission, 3-act campaign and six operatives unlocked through the story.

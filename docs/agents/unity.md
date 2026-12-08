@@ -1,8 +1,3 @@
----
-inclusion: fileMatch
-fileMatchPattern: ["AxiomForce/**/*.cs", "AxiomForce/**/*.shader", "shared/**/*.cs"]
----
-
 # Unity code
 
 - 1 Unity unit = 100 pixels; pixel Y points down (`PixelSpace`). Physics steps at 1/60 s. Gamma colour space.

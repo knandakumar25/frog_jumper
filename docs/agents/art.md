@@ -1,8 +1,3 @@
----
-inclusion: fileMatch
-fileMatchPattern: ["AxiomForce/Assets/AxiomForce/Resources/assets/**/*.png", "docs/ART_REGENERATION.md", "docs/art_regeneration.json", "spritecook-assets.json", "tools/art/**/*"]
----
-
 # Art
 
 - All new or replacement art comes from **SpriteCook**. Do not use Blender and do not add stand-in art.

@@ -1,7 +1,3 @@
----
-inclusion: always
----
-
 # Technology and commands
 
 - Unity (URP 2D), C#. The Editor version is in `AxiomForce/ProjectSettings/ProjectVersion.txt`.

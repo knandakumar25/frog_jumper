@@ -7,4 +7,4 @@ paths:
   - "tools/art/**/*"
 ---
 
-Before changing these files, read and follow `.kiro/steering/art.md`.
+Before changing these files, read and follow `docs/agents/art.md`.
