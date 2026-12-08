@@ -15,10 +15,10 @@ namespace AxiomForce
             ExternalRespawn = true;
             if (Body != null) Body.Scale = new Vector2(1.35f, 1.35f);
 
-            var bodyShape = transform.Find("CollisionShape2D")?.GetComponent<GodotCollisionShape2D>();
+            var bodyShape = transform.Find("CollisionShape2D")?.GetComponent<AxCollisionShape2D>();
             if (bodyShape != null)
             {
-                bodyShape.Kind = GodotShapeKind.Rectangle;
+                bodyShape.Kind = AxShapeKind.Rectangle;
                 bodyShape.Size = new Vector2(40f, 94f);
                 bodyShape.Position = new Vector2(0f, -13f);
             }
@@ -27,17 +27,17 @@ namespace AxiomForce
             var attackTransform = transform.Find("AttackArea");
             if (attackTransform != null)
             {
-                if (attackTransform.TryGetComponent<GodotArea2D>(out var area))
+                if (attackTransform.TryGetComponent<AxArea2D>(out var area))
                     area.Body.CollisionMask = 2u;
-                var attackShape = attackTransform.Find("CollisionShape2D")?.GetComponent<GodotCollisionShape2D>();
+                var attackShape = attackTransform.Find("CollisionShape2D")?.GetComponent<AxCollisionShape2D>();
                 if (attackShape != null)
                 {
-                    attackShape.Kind = GodotShapeKind.Rectangle;
+                    attackShape.Kind = AxShapeKind.Rectangle;
                     attackShape.Size = new Vector2(86f, 86f);
                 }
             }
 
-            var aura = transform.Find("OperativeAuraLight")?.GetComponent<GodotLight2D>();
+            var aura = transform.Find("OperativeAuraLight")?.GetComponent<AxLight2D>();
             if (aura != null) aura.Enabled = false;
 
             if (JumpSound != null) JumpSound.VolumeDb = -18f;

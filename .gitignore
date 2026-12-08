@@ -1,101 +1,41 @@
-# Created by https://www.toptal.com/developers/gitignore/api/godot
-# Edit at https://www.toptal.com/developers/gitignore?templates=godot
-
-### Godot ###
-# Godot 4+ specific ignores
-.godot/
+# Editors and local tools
 .idea/
 .vscode/
-
-# Godot-specific ignores
-.import/
-export.cfg
-export_presets.cfg
-
-# Imported translations (automatically generated from CSV files)
-*.translation
-
-# Mono-specific ignores
-.mono/
-data_*/
-mono_crash.*.json
-
-# C# build / NuGet
-nuget.config
-# Temp DLLs (prefixed with ~)
-addons/**/~*.dll
-*.TMP
-~*.TMP
-
-# End of https://www.toptal.com/developers/gitignore/api/godot
-
+.vs/
 .fake
-
-# Android build artifacts
-android/build/.gradle/
-android/build/local.properties
-android/build/build/reports/
-
-# Scratch / temp directories
+.codex/
+.validation/
+.skill-install-staging/
 scratch/
-website/scratch/
-
-# Graphify output
 graphify-out/
 
-# Codex output
-.codex/
-
-# Local migration records and validation tools
-.validation/
-
-# Built Android binaries
-build/
-
-# Test screenshots
-assets/images/screenshot_*.png*
-
-# Python & Virtualenv
+# Python
 __pycache__/
 *.py[cod]
 .venv/
-backend/.venv/
-# Express.js accounts API packages (installed by npm ci in the image).
-backend/node_modules/
 
-# .NET / C# build outputs
+# .NET build output
 [Bb]in/
 [Oo]bj/
+*.TMP
+nuget.config
 
-# GdUnit4 Test Reports
-reports/
-
-# Logs
+# Packages, logs, backups
+backend/node_modules/
+node_modules/
 *.log
-!assets/narrative/translate_progress.log
+backups/
+build/
 
-# Local environment / secrets
-# NOTE: negation must come last, or .env.* swallows .env.example
+# Local environment and secrets (the negation must come last)
 .env
 .env.*
 !.env.example
 
-.skill-install-staging/
+# Reference screenshots: local only, too large for Git
+reference/
 
-backups/
-
-# --- Unity conversion (axiom_force_unity) ---
-# Parity scratch recordings and heat maps (goldens are handled separately; see parity/README.md)
-parity/runs/
-# .NET build output for shared tools
-shared/**/bin/
-shared/**/obj/
-# Golden recordings are ~1 GB; only parity/goldens/godot.sha256 is committed (see parity/README.md)
-parity/goldens/godot/
-# Local hash manifests of the frog_jumper reference (they list every file, including .env)
-parity/manifests/
-
-# --- Unity project (AxiomForce/) ---
+# Unity project (AxiomForce/)
 /AxiomForce/[Ll]ibrary/
 /AxiomForce/[Tt]emp/
 /AxiomForce/[Oo]bj/
@@ -108,17 +48,9 @@ parity/manifests/
 /AxiomForce/*.slnx
 /AxiomForce/.vscode/
 /AxiomForce/sysinfo.txt
-/Builds/
-/unity-license/
-shared/GodotSpace/Dotnet~/**/bin/
-shared/GodotSpace/Dotnet~/**/obj/
 /AxiomForce/ProjectSettings/SceneTemplateSettings.json
 /AxiomForce/Assets/InitTestScene*
-
-# Local copy of the Godot reference files (history is in git up to 98648bf) and the final recordings
-reference/godot/
-parity/goldens/godot_final/
-parity/goldens/godot_final.log*
-
-# Visual Studio local cache
-.vs/
+/Builds/
+/unity-license/
+shared/**/bin/
+shared/**/obj/

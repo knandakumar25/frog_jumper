@@ -27,7 +27,7 @@ namespace AxiomForce.Tests
             var entry = LevelCatalog.Get(8);
             Assert.That(entry.Number, Is.EqualTo(8));
             Assert.That(entry.Title, Is.EqualTo("Stratos Docks"));
-            Assert.That(entry.ScenePath, Is.EqualTo("res://scenes/gameplay/level8.tscn"));
+            Assert.That(entry.ScenePath, Is.EqualTo("app://scenes/gameplay/level8.scene"));
             Assert.That(entry.RequiredAbilities.Count, Is.EqualTo(6));
         }
 

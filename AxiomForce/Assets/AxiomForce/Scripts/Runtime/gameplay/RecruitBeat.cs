@@ -1,7 +1,7 @@
 #nullable enable
 using System;
 using System.Linq;
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using UnityEngine;
 
 namespace AxiomForce
@@ -23,7 +23,7 @@ namespace AxiomForce
         private Vector2 _position;
         private float _time, _promptTimeout;
         private CyberShogun? _player;
-        private GodotCanvasItem? _canvasItem;
+        private AxCanvasItem? _canvasItem;
         private bool _usingPad => InputPromptService.Instance?.IsGamepad ?? false;
         private bool _usingTouch;
 
@@ -39,7 +39,7 @@ namespace AxiomForce
 
         private void Start()
         {
-            _canvasItem = GetComponent<GodotCanvasItem>() ?? gameObject.AddComponent<GodotCanvasItem>();
+            _canvasItem = GetComponent<AxCanvasItem>() ?? gameObject.AddComponent<AxCanvasItem>();
             _canvasItem.Draw = DrawCanvas;
             _player = Level != null ? Level.Player : null;
             if (OperativeRoster.Current.LessonSeen(Operative))
@@ -54,7 +54,7 @@ namespace AxiomForce
             Redraw();
         }
 
-        private void FixedUpdate() => StepPhysics(GodotPhysicsWorld.StepSeconds);
+        private void FixedUpdate() => StepPhysics(AxPhysicsWorld.StepSeconds);
 
         public void StepPhysics(float dt)
         {
@@ -154,7 +154,7 @@ namespace AxiomForce
 
         private void Redraw() => _canvasItem?.QueueRedraw();
 
-        private void DrawCanvas(GodotCanvas _canvas)
+        private void DrawCanvas(AxCanvas _canvas)
         {
             if (Triggered) return;
             var tc = OperativeRegistry.GetProfile(Operative).ThemeColor;

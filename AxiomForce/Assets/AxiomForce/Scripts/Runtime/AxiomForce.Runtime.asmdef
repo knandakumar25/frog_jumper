@@ -3,7 +3,7 @@
   "rootNamespace": "AxiomForce",
   "references": [
     "AxiomForce.Core",
-    "AxiomForce.GodotSpace",
+    "AxiomForce.PixelSpace",
     "Unity.InputSystem",
     "UnityEngine.UI",
     "Unity.TextMeshPro",

@@ -9,7 +9,7 @@ namespace AxiomForce
     /// <summary>Connects the shared front-end host to authored mission, roster, augmentation and leaderboard views.</summary>
     internal static class FrontEndSelectors
     {
-        private const string MainMenu = "res://scenes/main_menu/main_menu.tscn";
+        private const string MainMenu = "app://scenes/main_menu/main_menu.scene";
 
         /// <summary>Attaches one matching controller to the already-instantiated authored hierarchy.</summary>
         internal static void Bind(FrontEndScreen screen, string id)
@@ -55,7 +55,7 @@ namespace AxiomForce
                 {
                     bool unlocked = i < progress && SessionManager.Instance != null && SessionManager.Instance.AccountReady;
                     buttons[i].interactable = unlocked && !pending;
-                    // level_selection.gd: modulate (.5, .5, .5, .6) on a locked card. Modulate multiplies the card and
+                    // level_selection: modulate (.5, .5, .5, .6) on a locked card. Modulate multiplies the card and
                     // its children, so the alpha goes on the CanvasGroup and the grey on every renderer's own tint.
                     tints[i].alpha = unlocked ? 1 : .6f;
                     var tint = unlocked ? Color.white : new Color(.5f, .5f, .5f, 1f);
@@ -160,7 +160,7 @@ namespace AxiomForce
         /// <summary>Reads the project's localized display string while preserving its English fallback.</summary>
         internal static string Text(string source) => FrontEndMenuWidgets.Translate(source);
 
-        /// <summary>Locates a button by its authored Godot hierarchy path.</summary>
+        /// <summary>Locates a button by its authored the original hierarchy path.</summary>
         internal static Button Button(Transform root, string path) => root.Find(path).GetComponent<Button>();
 
         /// <summary>Locates a label or button caption through the converter's attached TMP child.</summary>
@@ -176,17 +176,17 @@ namespace AxiomForce
             var label = new GameObject(name, typeof(RectTransform)).AddComponent<TextMeshProUGUI>();
             label.transform.SetParent(parent, false);
             var font = LocaleService.Instance?.ThemeDefaultFont ??
-                GodotRes.LoadTmpFont("res://assets/fonts/Rajdhani-Medium.ttf");
+                AssetPaths.LoadTmpFont("app://assets/fonts/Rajdhani-Medium.ttf");
             if (font != null) label.font = font;
             label.fontSize = size;
             label.alignment = alignment;
             label.raycastTarget = false;
             label.richText = false;
-            label.gameObject.AddComponent<GodotControlLayout>().Caption = label;
+            label.gameObject.AddComponent<AxControlLayout>().Caption = label;
             return label;
         }
 
-        /// <summary>Positions a rectangle by Godot's top-left anchored offset convention.</summary>
+        /// <summary>Positions a rectangle by the original's top-left anchored offset convention.</summary>
         internal static void TopRect(RectTransform rect, Vector2 anchorMin, Vector2 anchorMax, Vector2 min, Vector2 max)
         {
             rect.anchorMin = anchorMin;

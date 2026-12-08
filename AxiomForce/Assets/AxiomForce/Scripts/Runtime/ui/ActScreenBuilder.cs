@@ -8,9 +8,9 @@ namespace AxiomForce
 {
     /// <summary>
     /// Small uGUI builder shared by <see cref="ActIIEndScreen"/> and <see cref="ActIIIStartScreen"/>. It reproduces
-    /// the node tree the Godot screens build in code (RootControl, margin, vertical box, rows, panels, labels) so
+    /// the node tree the original screens build in code (RootControl, margin, vertical box, rows, panels, labels) so
     /// the two engines can be compared by node name. Layout comes from uGUI layout groups, which stand in for
-    /// Godot's Container nodes. Pure construction: it holds no state and never touches the scene outside the
+    /// The original's Container nodes. Pure construction: it holds no state and never touches the scene outside the
     /// parent it is given.
     /// </summary>
     internal static class ActScreenBuilder
@@ -103,7 +103,7 @@ namespace AxiomForce
         }
 
         /// <summary>
-        /// Adds a filled panel with a coloured border (Godot's StyleBoxFlat) and a vertical layout group with inner padding.
+        /// Adds a filled panel with a coloured border (the original's StyleBoxFlat) and a vertical layout group with inner padding.
         /// Returns the inner container that holds the panel's children. Pass a transparent border colour for no border.
         /// </summary>
         public static RectTransform Panel(Transform parent, string name, Color background, float minHeight, int padding,
@@ -130,7 +130,7 @@ namespace AxiomForce
             return rt;
         }
 
-        /// <summary>Adds a thin coloured bar (the Godot ColorRect divider).</summary>
+        /// <summary>Adds a thin coloured bar (the original ColorRect divider).</summary>
         public static void Divider(Transform parent, string name, Color color, float height)
         {
             RectTransform rt = Child(parent, name);
@@ -151,7 +151,7 @@ namespace AxiomForce
             element.preferredWidth = width;
             element.minHeight = height;
             element.preferredHeight = height;
-            // An inset child draws the fill so the accent colour shows as a border, as the Godot StyleBoxFlat does.
+            // An inset child draws the fill so the accent colour shows as a border, as the original StyleBoxFlat does.
             RectTransform inner = Child(rt, "Fill");
             inner.offsetMin = new Vector2(2f, 2f);
             inner.offsetMax = new Vector2(-2f, -2f);

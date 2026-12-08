@@ -1,5 +1,5 @@
 #nullable enable
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using UnityEngine;
 
 namespace AxiomForce
@@ -13,11 +13,11 @@ namespace AxiomForce
         public float SweepSpeed = 0.8f;
         public float Angle { get; private set; }
 
-        private GodotCanvasItem? _canvas;
+        private AxCanvasItem? _canvas;
 
         private void Awake()
         {
-            _canvas = GetComponent<GodotCanvasItem>() ?? gameObject.AddComponent<GodotCanvasItem>();
+            _canvas = GetComponent<AxCanvasItem>() ?? gameObject.AddComponent<AxCanvasItem>();
             _canvas.Draw = c =>
             {
                 float ex = Mathf.Cos(Angle) * SweepLength;

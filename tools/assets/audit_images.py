@@ -10,7 +10,7 @@ Pillow, so it works on regenerated SpriteCook art the same way.
 
 Inputs: PNG/JPG files under ``assets/`` and, with ``--website-root``, under the
 shared site's ``public/``, except inside any
-``.godot``, ``addons``, ``reports`` or ``.validation`` folder. Nothing is modified.
+``Library``, ``Temp``, ``reports`` or ``.validation`` folder. Nothing is modified.
 ``--out`` is resolved against the repository root.
 
 Per image it records:
@@ -37,9 +37,9 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[2] / 'AxiomForce/Assets/AxiomForce/Resources'  # assets/... paths start here
 # Folder names skipped wherever they appear in a path.
-SKIP = ('.godot', 'addons', 'reports', '.validation')
+SKIP = ('Library', 'Temp', 'reports', '.validation')
 
 # Folder or file path prefix -> script that produces it. Longest prefix wins.
 SPRITECOOK = 'SpriteCook (docs/ART_REGENERATION.md)'

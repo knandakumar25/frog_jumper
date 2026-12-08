@@ -10,7 +10,7 @@ using Object = UnityEngine.Object;
 namespace AxiomForce.Tests
 {
     /// <summary>
-    /// Phase 15 port of Godot's <c>test_campaign_results_save.gd</c>: the results screen awaits the campaign save and
+    /// Phase 15 port of the original's <c>test_campaign_results_save</c>: the results screen awaits the campaign save and
     /// enables forward actions only after it is confirmed (or when there is no campaign to save).
     /// </summary>
     public sealed class Phase15ScorecardSaveTests

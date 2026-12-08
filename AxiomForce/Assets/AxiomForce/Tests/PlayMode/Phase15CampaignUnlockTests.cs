@@ -8,7 +8,7 @@ using Object = UnityEngine.Object;
 namespace AxiomForce.Tests
 {
     /// <summary>
-    /// Phase 15 port of Godot's <c>test_campaign_unlock_high_water.gd</c>: runtime Level Select uses the same
+    /// Phase 15 port of the original's <c>test_campaign_unlock_high_water</c>: runtime Level Select uses the same
     /// twelve-mission boundary as persisted progress, replaying an earlier mission never lowers it, and no
     /// thirteenth mission opens.
     /// </summary>

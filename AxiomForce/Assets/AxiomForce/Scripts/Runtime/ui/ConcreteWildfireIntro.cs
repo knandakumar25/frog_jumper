@@ -8,8 +8,8 @@ namespace AxiomForce
     {
         public const double Duration = 60.0;
 
-        public override string SpeechPath { get; set; } = "res://assets/cutscenes/wildfire/dialogue.ogg";
-        public override string ArtPath { get; set; } = "res://assets/cutscenes/wildfire/";
+        public override string SpeechPath { get; set; } = "app://assets/cutscenes/wildfire/dialogue.ogg";
+        public override string ArtPath { get; set; } = "app://assets/cutscenes/wildfire/";
         public override bool EnterMissionOnFinish { get; set; } = false;
         public override double TimelineDuration => Duration;
 

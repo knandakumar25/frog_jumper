@@ -24,7 +24,7 @@ namespace AxiomForce
         private readonly Button _respec;
         private readonly Button[] _trackButtons = new Button[3];
 
-        /// <summary>The first track's Upgrade button, which Godot focuses even while it is disabled.</summary>
+        /// <summary>The first track's Upgrade button, which the original focuses even while it is disabled.</summary>
         internal Selectable FirstTrack => _trackButtons[0];
         private readonly Slider _progress;
         private string _operative = OperativeRoster.Starter;

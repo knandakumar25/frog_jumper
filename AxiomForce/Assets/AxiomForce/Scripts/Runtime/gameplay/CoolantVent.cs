@@ -1,5 +1,5 @@
 #nullable enable
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using UnityEngine;
 
 namespace AxiomForce
@@ -18,9 +18,9 @@ namespace AxiomForce
         public bool IsVenting { get; private set; } = true;
         public bool IsNeutralized { get; private set; }
 
-        private GodotArea2D? _area;
-        private GodotCollisionShape2D? _shape;
-        private GodotCanvasItem? _canvasItem;
+        private AxArea2D? _area;
+        private AxCollisionShape2D? _shape;
+        private AxCanvasItem? _canvasItem;
         private Vector2 _position;
         private float _timer;
         private bool _built;
@@ -39,20 +39,20 @@ namespace AxiomForce
             _built = true;
 
             _timer = StartOffset;
-            _area = GetComponent<GodotArea2D>() ?? gameObject.AddComponent<GodotArea2D>();
+            _area = GetComponent<AxArea2D>() ?? gameObject.AddComponent<AxArea2D>();
             _area.Body.CollisionLayer = 0u;
             _area.Body.CollisionMask = 2u;
             var colGo = transform.Find("CollisionShape2D")?.gameObject ?? new GameObject("CollisionShape2D");
             if (colGo.transform.parent != transform) colGo.transform.SetParent(transform, false);
-            _shape = colGo.GetComponent<GodotCollisionShape2D>() ?? colGo.AddComponent<GodotCollisionShape2D>();
-            _shape.Kind = GodotShapeKind.Rectangle;
+            _shape = colGo.GetComponent<AxCollisionShape2D>() ?? colGo.AddComponent<AxCollisionShape2D>();
+            _shape.Kind = AxShapeKind.Rectangle;
             _shape.Size = new Vector2(VentWidth, VentHeight);
             _shape.Position = new Vector2(0f, -VentHeight / 2f);
             _area.RebuildShapes();
             _area.Position = _position;
             _area.BodyEntered += OnBodyEntered;
 
-            _canvasItem = GetComponent<GodotCanvasItem>() ?? gameObject.AddComponent<GodotCanvasItem>();
+            _canvasItem = GetComponent<AxCanvasItem>() ?? gameObject.AddComponent<AxCanvasItem>();
             _canvasItem.Draw = DrawCanvas;
             _canvasItem.QueueRedraw();
         }
@@ -64,7 +64,7 @@ namespace AxiomForce
             if (_area != null) _area.Position = pos;
         }
 
-        private void FixedUpdate() => StepPhysics(GodotPhysicsWorld.StepSeconds);
+        private void FixedUpdate() => StepPhysics(AxPhysicsWorld.StepSeconds);
 
         public void StepPhysics(float dt)
         {
@@ -99,14 +99,14 @@ namespace AxiomForce
             _canvasItem?.QueueRedraw();
         }
 
-        private void OnBodyEntered(GodotCollisionNode2D? body)
+        private void OnBodyEntered(AxCollisionNode2D? body)
         {
             if (!IsVenting || IsNeutralized || body == null) return;
             var player = body.GetComponent<CyberShogun>();
             if (player != null) player.TakeDamage(Damage);
         }
 
-        private void DrawCanvas(GodotCanvas canvas)
+        private void DrawCanvas(AxCanvas canvas)
         {
             canvas.DrawRect(-VentWidth / 2f - 4f, -10f, VentWidth + 8f, 10f, Phase11Helper.Hex("#14222e"));
             canvas.DrawLine(-VentWidth / 2f, 0f, VentWidth / 2f, 0f, Phase11Helper.ToCanvasColor(VaporColor), 3f);

@@ -1,8 +1,8 @@
-# Opt-in Docker services for the Axiom Force Unity rebuild (Unity conversion, Phase 2).
+# Opt-in Docker services for the Axiom Force game.
 # Nothing here starts with a plain `docker compose up`: every service sits behind a profile.
 #   export  one-shot Unity player build (set GAMECI_IMAGE_TAG per target, see unity-export/README.md); prints usage and exits unless given exactly one target,
 #           and only runs after the owner names that target (see unity-export/README.md)
-#   csharp  standalone .NET tooling (for example the GodotSpace tests) in the SDK container
+#   csharp  standalone .NET tooling (for example the PixelSpace tests) in the SDK container
 # The accounts API and PostgreSQL run from accounts/compose.yaml
 # (project "axiom-force").
 name: axiom-force-unity

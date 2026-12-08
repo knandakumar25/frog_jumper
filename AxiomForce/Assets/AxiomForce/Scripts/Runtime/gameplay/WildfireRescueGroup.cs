@@ -2,7 +2,7 @@
 using System;
 using System.Linq;
 using TMPro;
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using UnityEngine;
 
 namespace AxiomForce
@@ -43,7 +43,7 @@ namespace AxiomForce
         private Vector2 _position;
         private GameObject _family = null!;
         private TMP_Text _instructions = null!;
-        private GodotCanvasItem? _canvasItem;
+        private AxCanvasItem? _canvasItem;
         private float _travel;
 
         public Vector2 Position
@@ -75,12 +75,12 @@ namespace AxiomForce
             _instructions.alignment = TextAlignmentOptions.Center;
             _instructions.color = new Color(0.467f, 0.937f, 1f);
 
-            _canvasItem = gameObject.AddComponent<GodotCanvasItem>();
+            _canvasItem = gameObject.AddComponent<AxCanvasItem>();
             _canvasItem.Draw = DrawCanvas;
             Redraw();
         }
 
-        private void FixedUpdate() => StepPhysics(GodotPhysicsWorld.StepSeconds);
+        private void FixedUpdate() => StepPhysics(AxPhysicsWorld.StepSeconds);
 
         public void StepPhysics(float dt)
         {
@@ -109,7 +109,7 @@ namespace AxiomForce
 
         private void Redraw() => _canvasItem?.QueueRedraw();
 
-        private void DrawCanvas(GodotCanvas _canvas)
+        private void DrawCanvas(AxCanvas _canvas)
         {
             CanvasColor lineC = Phase11Helper.Hex(RouteSecured ? "#77efff" : "#77868f");
             _canvas.DrawLine(-60f, 2f, ShelterOffset.x + 60f, ShelterOffset.y + 2f, lineC, 4f);

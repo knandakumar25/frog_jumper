@@ -72,7 +72,7 @@ namespace AxiomForce
 
             var beamGo = new GameObject("SweepBeam");
             beamGo.transform.SetParent(transform, false);
-            beamGo.transform.localPosition = AxiomForce.Parity.GodotSpace.ToUnity(new Vector2(2400f, 800f));
+            beamGo.transform.localPosition = AxiomForce.Parity.PixelSpace.ToUnity(new Vector2(2400f, 800f));
             _sweepBeam = beamGo.AddComponent<IsometricSweepBeam>();
         }
 

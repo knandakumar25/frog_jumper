@@ -1,5 +1,5 @@
 #nullable enable
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using UnityEngine;
 
 namespace AxiomForce
@@ -10,12 +10,12 @@ namespace AxiomForce
         public string Family = "cyber_grave";
         public float CameraX;
 
-        private GodotCanvasItem? _canvasItem;
+        private AxCanvasItem? _canvasItem;
         private float _seconds;
 
         private void Awake()
         {
-            _canvasItem = gameObject.AddComponent<GodotCanvasItem>();
+            _canvasItem = gameObject.AddComponent<AxCanvasItem>();
             _canvasItem.Draw = DrawCanvas;
         }
 
@@ -25,7 +25,7 @@ namespace AxiomForce
             _canvasItem?.QueueRedraw();
         }
 
-        private void DrawCanvas(GodotCanvas canvas)
+        private void DrawCanvas(AxCanvas canvas)
         {
             CampaignArtwork.DrawEnvironment(canvas, Family, _seconds);
         }

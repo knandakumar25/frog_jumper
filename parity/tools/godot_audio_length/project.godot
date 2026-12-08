@@ -1,6 +1,0 @@
-; Minimal Godot project used only to run measure.gd (see parity/tools/Measure-GodotAudioLengths.ps1).
-config_version=5
-
-[application]
-
-config/name="AudioLengthProbe"

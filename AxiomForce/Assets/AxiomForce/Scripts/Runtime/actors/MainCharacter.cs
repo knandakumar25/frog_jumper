@@ -4,7 +4,7 @@ using UnityEngine;
 namespace AxiomForce
 {
     /// <summary>
-    /// Non-synergy playable character matching Godot's <c>MainCharacter.cs</c> (0.16 sprite scale,
+    /// Non-synergy playable character matching the original's <c>MainCharacter.cs</c> (0.16 sprite scale,
     /// unshaded material, sword/karate attacks locking movement until animation completion).
     /// </summary>
     public sealed class MainCharacter : BaseCharacter
@@ -22,7 +22,7 @@ namespace AxiomForce
             {
                 Sprite2d.SpriteFrames = OperativeVisuals.LoadFrames(character);
                 Sprite2d.transform.localScale = new Vector3(0.16f, 0.16f, 1f);
-                Sprite2d.Item.TextureFilter = GodotTextureFilter.Linear;
+                Sprite2d.Item.TextureFilter = AxTextureFilter.Linear;
                 if (gameObject.activeInHierarchy) Sprite2d.Play("idle");
             }
         }

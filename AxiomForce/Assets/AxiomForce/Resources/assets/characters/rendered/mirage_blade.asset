@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5bbf2e3b7b673fc4a89e0ceb8c0e9859, type: 3}
   m_Name: mirage_blade
   m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.SpriteFramesData
-  sourceResPath: res://assets/characters/rendered/mirage_blade.tres
+  sourceResPath: app://assets/characters/rendered/mirage_blade.frames
   animations:
   - name: idle
     speed: 8

@@ -4,25 +4,20 @@ using System.Text.RegularExpressions;
 
 /// <summary>
 /// Checks the mission music gain table (assets/audio/music_gain.json) against the MusicPath tracks in
-/// scripts/gameplay and the shipped files, and the shared parsing, without initializing Godot.
+/// scripts/gameplay and the shipped files, and the shared parsing.
 /// </summary>
 public class MusicGainTests
 {
-    /// <summary>Finds the repository root from the test output directory.</summary>
-    private static string Root()
-    {
-        var directory = new DirectoryInfo(GodotReference.Root);
-        while (directory != null && !File.Exists(Path.Combine(directory.FullName, "project.godot"))) directory = directory.Parent;
-        return directory?.FullName ?? throw new DirectoryNotFoundException("Project root is required for music gain checks.");
-    }
+    /// <summary>The folder that <c>assets/...</c> paths are relative to.</summary>
+    private static string Root() => ProjectFiles.Resources;
 
     /// <summary>The music limit is wider than the voice limit, because the default track needs a large cut.</summary>
     [Test]
     public void ParseUsesTheMusicLimit()
     {
-        var gains = MusicGain.Parse("""{"files": {"res://a.mp3": {"gain_db": -40}, "res://b.ogg": {"gain_db": -17.7}}}""");
-        Assert.That(gains["res://a.mp3"], Is.EqualTo(-MusicGain.MaxGainDb));
-        Assert.That(gains["res://b.ogg"], Is.EqualTo(-17.7f));
+        var gains = MusicGain.Parse("""{"files": {"app://a.mp3": {"gain_db": -40}, "app://b.ogg": {"gain_db": -17.7}}}""");
+        Assert.That(gains["app://a.mp3"], Is.EqualTo(-MusicGain.MaxGainDb));
+        Assert.That(gains["app://b.ogg"], Is.EqualTo(-17.7f));
     }
 
     /// <summary>
@@ -34,8 +29,8 @@ public class MusicGainTests
     public void TableCoversExactlyTheMissionTracksAndMatchesShippedFiles()
     {
         string root = Root();
-        var pattern = new Regex("MusicPath\\s*=>\\s*\"(res://[^\"]+)\"");
-        var tracks = Directory.GetFiles(Path.Combine(root, "scripts/gameplay"), "*.cs")
+        var pattern = new Regex("MusicPath\\s*=>\\s*\"(app://[^\"]+)\"");
+        var tracks = Directory.GetFiles(Path.Combine(ProjectFiles.Scripts, "Runtime", "gameplay"), "*.cs")
             .SelectMany(file => pattern.Matches(File.ReadAllText(file)).Cast<Match>().Select(match => match.Groups[1].Value))
             .ToHashSet();
         Assert.That(tracks, Has.Count.GreaterThan(1));
@@ -44,7 +39,7 @@ public class MusicGainTests
         Assert.That(files.EnumerateObject().Select(entry => entry.Name).ToHashSet(), Is.EquivalentTo(tracks));
         foreach (string resPath in tracks)
         {
-            string hash = TestCompat.ToHexStringLower(TestCompat.Sha256(File.ReadAllBytes(Path.Combine(root, resPath["res://".Length..]))));
+            string hash = TestCompat.ToHexStringLower(TestCompat.Sha256(File.ReadAllBytes(Path.Combine(root, resPath["app://".Length..]))));
             Assert.That(files.GetProperty(resPath).GetProperty("sha256").GetString(), Is.EqualTo(hash), "stale gain for " + resPath);
         }
     }

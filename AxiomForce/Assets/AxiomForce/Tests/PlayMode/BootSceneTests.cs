@@ -10,7 +10,7 @@ using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 namespace AxiomForce.Tests
 {
     /// <summary>
-    /// Loads the Boot scene in Play Mode and checks its camera shows exactly 1080 Godot px of height
+    /// Loads the Boot scene in Play Mode and checks its camera shows exactly 1080 the original px of height
     /// on a black background, as the parity contract requires.
     /// </summary>
     public class BootSceneTests
@@ -79,7 +79,7 @@ namespace AxiomForce.Tests
             Assert.That(camera.backgroundColor, Is.EqualTo(Color.black));
         }
 
-        /// <summary>Matches Godot's runtime autoload sequence and keeps the same instances across scene loads.</summary>
+        /// <summary>Matches the original's runtime autoload sequence and keeps the same instances across scene loads.</summary>
         [UnityTest]
         public IEnumerator BootRegistersAndKeepsExactlyOneOfEveryManager()
         {

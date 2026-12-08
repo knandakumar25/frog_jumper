@@ -4,7 +4,7 @@ using UnityEngine;
 /// <summary>
 /// Loads art that may be absent: callers get null and leave a gap instead of logging a load error, and an image
 /// remade later at the same path is used with no code change. Port of <c>frog_jumper/scripts/gameplay/OptionalArt.cs</c>
-/// (<c>ResourceLoader.Exists</c> and <c>GD.Load</c> become <see cref="GodotRes.Exists"/> and <see cref="GodotRes.Load{T}"/>).
+/// (<c>ResourceLoader.Exists</c> and <c>GD.Load</c> become <see cref="AssetPaths.Exists"/> and <see cref="AssetPaths.Load{T}"/>).
 /// UNITY PORT (Phase 5).
 /// </summary>
 /// <remarks>
@@ -13,9 +13,9 @@ using UnityEngine;
 /// </remarks>
 public static class OptionalArt
 {
-    /// <summary>Returns the texture at <paramref name="path"/> (<c>res://</c>), or null when the file does not exist.</summary>
-    public static Texture2D? Texture(string path) => GodotRes.Exists(path) ? GodotRes.Load<Texture2D>(path) : null;
+    /// <summary>Returns the texture at <paramref name="path"/> (<c>app://</c>), or null when the file does not exist.</summary>
+    public static Texture2D? Texture(string path) => AssetPaths.Exists(path) ? AssetPaths.Load<Texture2D>(path) : null;
 
     /// <summary>Returns <paramref name="path"/> when the texture exists, else null (for draw calls that take a path).</summary>
-    public static string? Path(string path) => GodotRes.Exists(path) ? path : null;
+    public static string? Path(string path) => AssetPaths.Exists(path) ? path : null;
 }

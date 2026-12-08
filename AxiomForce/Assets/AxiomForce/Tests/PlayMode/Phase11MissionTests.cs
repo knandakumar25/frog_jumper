@@ -12,19 +12,19 @@ namespace AxiomForce.Tests
         public void SetUp()
         {
             Time.timeScale = 1f;
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
         }
 
         [TearDown]
         public void TearDown()
         {
             Time.timeScale = 1f;
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
             CampaignProgress.PrepareMission(1, "Cyber Shogun");
         }
 
         /// <summary>
-        /// Missions 2 to 4 open with an arrival intro that freezes the mission (Godot did the same; its tests call Finish on
+        /// Missions 2 to 4 open with an arrival intro that freezes the mission (the original did the same; its tests call Finish on
         /// the intro node first). Finishing it returns the mission to normal play for the checks below.
         /// </summary>
         private static void FinishArrival(CodeLevel mission, GameObject root)

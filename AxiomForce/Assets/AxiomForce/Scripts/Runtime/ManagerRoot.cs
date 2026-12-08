@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 
 namespace AxiomForce
 {
-    /// <summary>Boots the game's persistent managers in Godot autoload order.</summary>
+    /// <summary>Boots the game's persistent managers in the original autoload order.</summary>
     [DisallowMultipleComponent]
     public sealed class ManagerRoot : MonoBehaviour
     {
@@ -36,8 +36,8 @@ namespace AxiomForce
             var auth = Register<AuthManager>(manager => manager.Initialize());
             Register<UISoundManager>(manager => manager.Initialize());
             var progression = Register<CharacterProgressionService>(manager => manager.Initialize(), "CharacterProgressionManager");
-            // The Phase 5 viewport supplies the camera registry. Godot's AI helper is editor tooling.
-            _ = GodotViewport.Main;
+            // The Phase 5 viewport supplies the camera registry. The original's AI helper is editor tooling.
+            _ = AxViewport.Main;
             _startupOrder.Add("PhantomCameraManager");
 
             gameObject.AddComponent<NeonPulseManager>().Initialize();

@@ -6,7 +6,7 @@ using System.Linq;
 /// Scene-local mission ledger for Mission 7 (The Foundry Forge - Act II Finale).
 /// Tracks volcanic rift ingress, cryo-coolant turbine disruptions, magnetic arc phase-throughs,
 /// radiation containment breaches, the multi-phase IGNIS-COLOSSUS boss encounter,
-/// and sky-shield collapse extraction without Godot engine dependencies.
+/// and sky-shield collapse extraction without the original engine dependencies.
 /// </summary>
 public sealed class FoundryProgress : ILaterMissionProgress
 {

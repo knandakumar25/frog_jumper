@@ -9,7 +9,7 @@ using Object = UnityEngine.Object;
 namespace AxiomForce.Tests
 {
     /// <summary>
-    /// Phase 15 ports of Godot's <c>test_level1_2d_cyber_shogun.gd</c> and <c>test_phase4_hazards_and_audio.gd</c>:
+    /// Phase 15 ports of the original's <c>test_level1_2d_cyber_shogun</c> and <c>test_phase4_hazards_and_audio</c>:
     /// Level 1's platformer world, its parry lesson, shield, checkpoints and chasm recovery, and the hazard defaults.
     /// </summary>
     public sealed class Phase15Level1Tests
@@ -18,7 +18,7 @@ namespace AxiomForce.Tests
         public void SetUp()
         {
             if (ManagerRoot.Instance != null) Object.DestroyImmediate(ManagerRoot.Instance.gameObject);
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
             Time.timeScale = 1f;
         }
 
@@ -26,7 +26,7 @@ namespace AxiomForce.Tests
         public void TearDown()
         {
             Time.timeScale = 1f;
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
             CampaignProgress.PrepareMission(1, "Cyber Shogun");
         }
 
@@ -38,7 +38,7 @@ namespace AxiomForce.Tests
         }
 
         private static void Move(CyberShogun player, Vector2 position) =>
-            player.GetComponent<GodotCharacterBody2D>().Position = position;
+            player.GetComponent<AxCharacterBody2D>().Position = position;
 
         /// <summary>Raises the player's <c>ParryDeflected</c> event, which only the player itself can fire in play.</summary>
         private static void Deflect(CyberShogun player)
@@ -157,7 +157,7 @@ namespace AxiomForce.Tests
             Vector2 checkpoint = mission.CheckpointPosition;
             Move(mission.Player!, new Vector2(1300f, 1200f));
             for (int i = 0; i < 5; i++) yield return new WaitForFixedUpdate();
-            Vector2 now = mission.Player!.GetComponent<GodotCharacterBody2D>().Position;
+            Vector2 now = mission.Player!.GetComponent<AxCharacterBody2D>().Position;
             Assert.That(now.y, Is.LessThan(900f));
             Assert.That(Vector2.Distance(now, checkpoint), Is.LessThan(200f));
             Object.DestroyImmediate(root);

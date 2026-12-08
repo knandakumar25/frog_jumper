@@ -8,7 +8,7 @@ using Object = UnityEngine.Object;
 namespace AxiomForce.Tests
 {
     /// <summary>
-    /// Phase 15 port of the touch checks in Godot's <c>test_touch_controls.gd</c> that <see cref="Phase7InputTests"/> does
+    /// Phase 15 port of the touch checks in the original's <c>test_touch_controls</c> that <see cref="Phase7InputTests"/> does
     /// not already cover: the platformer stick never presses jump, the squad button hides and shows, the joystick presses
     /// and releases its direction with strength, and every button of every layout stays inside the screen without
     /// overlapping another. (Two fingers, pause, focus loss, layout change and teardown release are in Phase7InputTests.)
@@ -125,7 +125,7 @@ namespace AxiomForce.Tests
                 for (int i = 0; i < rects.Count; i++)
                     for (int j = i + 1; j < rects.Count; j++)
                     {
-                        // Buttons and their hit areas are circles: centres must be at least the two radii apart (as in Godot).
+                        // Buttons and their hit areas are circles: centres must be at least the two radii apart (as in the original).
                         float apart = Vector2.Distance(rects[i].Item2.center, rects[j].Item2.center);
                         Assert.That(apart, Is.GreaterThanOrEqualTo((rects[i].Item2.width + rects[j].Item2.width) * .5f), $"{rects[i].Item1} overlaps {rects[j].Item1}");
                     }

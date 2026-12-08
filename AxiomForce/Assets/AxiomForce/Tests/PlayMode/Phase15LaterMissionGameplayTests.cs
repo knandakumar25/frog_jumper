@@ -9,10 +9,10 @@ using Object = UnityEngine.Object;
 namespace AxiomForce.Tests
 {
     /// <summary>
-    /// Phase 15 ports of the objective-ledger tests in Godot's <c>test_neon_rust_gameplay.gd</c> and
-    /// <c>test_aegis_fortress.gd</c> (missions 3 and 4): defended targets, encounter caps and rewards, recruit
+    /// Phase 15 ports of the objective-ledger tests in the original's <c>test_neon_rust_gameplay</c> and
+    /// <c>test_aegis_fortress</c> (missions 3 and 4): defended targets, encounter caps and rewards, recruit
     /// prerequisites, fall recovery, the two gun routes, and checkpoint persistence. Seeded ledger events are diagnostic,
-    /// as in the Godot suites. The aftermath and boss-arena replays are covered by the cutscene and boss suites.
+    /// as in the original suites. The aftermath and boss-arena replays are covered by the cutscene and boss suites.
     /// </summary>
     public sealed class Phase15LaterMissionGameplayTests
     {
@@ -26,7 +26,7 @@ namespace AxiomForce.Tests
         public void SetUp()
         {
             if (ManagerRoot.Instance != null) Object.DestroyImmediate(ManagerRoot.Instance.gameObject);
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
             Time.timeScale = 1f;
         }
 
@@ -34,7 +34,7 @@ namespace AxiomForce.Tests
         public void TearDown()
         {
             Time.timeScale = 1f;
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
             CampaignProgress.PrepareMission(1, "Cyber Shogun");
         }
 
@@ -46,9 +46,9 @@ namespace AxiomForce.Tests
         }
 
         private static void Place(CodeLevel mission, Vector2 position) =>
-            mission.Player.GetComponent<GodotCharacterBody2D>().Position = position;
+            mission.Player.GetComponent<AxCharacterBody2D>().Position = position;
 
-        private static Vector2 Where(CodeLevel mission) => mission.Player.GetComponent<GodotCharacterBody2D>().Position;
+        private static Vector2 Where(CodeLevel mission) => mission.Player.GetComponent<AxCharacterBody2D>().Position;
 
         /// <summary>Starts a mission with its arrival intro finished through the public handoff.</summary>
         private static IEnumerator Begin<T>(int number, System.Action<T, GameObject> ready) where T : CodeLevel

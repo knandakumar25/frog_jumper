@@ -1,6 +1,6 @@
 #nullable enable
 using System.Collections.Generic;
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using UnityEngine;
 
 namespace AxiomForce
@@ -22,12 +22,12 @@ namespace AxiomForce
         private float _clock, _markedX, _strikeCooldown, _exposureX;
         private Vector2 _aim;
         private int _lane;
-        private GodotCanvasItem? _canvasItem;
+        private AxCanvasItem? _canvasItem;
         private Vector2 _lastBossPos;
 
         private void Awake()
         {
-            _canvasItem = gameObject.AddComponent<GodotCanvasItem>();
+            _canvasItem = gameObject.AddComponent<AxCanvasItem>();
             _canvasItem.Draw = DrawCanvas;
         }
 
@@ -36,7 +36,7 @@ namespace AxiomForce
             if (Mission == null || Mission.GameplaySuspended || Boss == null || Boss.IsDying) return;
             float dt = (float)delta;
             _clock += dt;
-            var bossBody = Boss.GetComponent<GodotCharacterBody2D>();
+            var bossBody = Boss.GetComponent<AxCharacterBody2D>();
             Vector2 bossPos = new Vector2(
                 Exposed ? _exposureX : Mathf.Clamp(Mission.Player.GlobalPosition.x + 150f, 21900f, 24100f),
                 Exposed ? 515f : 310f);
@@ -140,7 +140,7 @@ namespace AxiomForce
             if (stage == "recovery" && Boss != null)
             {
                 ClearProjectiles();
-                var body = Boss.GetComponent<GodotCharacterBody2D>();
+                var body = Boss.GetComponent<AxCharacterBody2D>();
                 _exposureX = body != null ? body.Position.x : 23200f;
                 if (body != null) body.Position = new Vector2(_exposureX, 515f);
             }
@@ -169,7 +169,7 @@ namespace AxiomForce
             _canvasItem?.QueueRedraw();
         }
 
-        private void DrawCanvas(GodotCanvas _canvas)
+        private void DrawCanvas(AxCanvas _canvas)
         {
             if (Boss == null || Stage == "offline") return;
             if (Stage == "aim" && Mission?.Player != null)

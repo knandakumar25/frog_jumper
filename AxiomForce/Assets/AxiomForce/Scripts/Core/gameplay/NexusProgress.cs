@@ -7,7 +7,7 @@ using System.Linq;
 /// Tracks interior core ingress, liquid helium manifold dousing, server bracket destruction,
 /// optical laser firewall phasing, biometric scanner defense, neural matrix cipher resonance bypass,
 /// the multi-phase Nexus Overseer boss encounter, quantum processing nodes override, and express ascent lift extraction
-/// without Godot engine dependencies.
+/// without the original engine dependencies.
 /// </summary>
 public sealed class NexusProgress : ILaterMissionProgress
 {

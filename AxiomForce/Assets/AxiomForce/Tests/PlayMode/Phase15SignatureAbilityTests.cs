@@ -8,8 +8,8 @@ using Object = UnityEngine.Object;
 namespace AxiomForce.Tests
 {
     /// <summary>
-    /// Phase 15 port of Godot's <c>test_signature_abilities.gd</c> and the profile checks of
-    /// <c>test_phase6_operative_synergy.gd</c>: each operative's signature ability clears only its own gate, and the
+    /// Phase 15 port of the original's <c>test_signature_abilities</c> and the profile checks of
+    /// <c>test_phase6_operative_synergy</c>: each operative's signature ability clears only its own gate, and the
     /// timed defensive windows (parry, phase, bulwark) change what damage is taken.
     /// </summary>
     public sealed class Phase15SignatureAbilityTests
@@ -20,7 +20,7 @@ namespace AxiomForce.Tests
         public void SetUp()
         {
             if (ManagerRoot.Instance != null) Object.DestroyImmediate(ManagerRoot.Instance.gameObject);
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
             OperativeRoster.BeginLevel(1);
             foreach (string name in new[] { "Oceanus", "Apex Titan", "Aura Phoenicia", "Mirage Blade", "Surya Prime" })
                 OperativeRoster.Current.Unlock(name);
@@ -31,7 +31,7 @@ namespace AxiomForce.Tests
         public void TearDown()
         {
             if (_root != null) Object.DestroyImmediate(_root);
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
             CampaignProgress.PrepareMission(1, "Cyber Shogun");
         }
 
@@ -43,7 +43,7 @@ namespace AxiomForce.Tests
             var go = Object.Instantiate(prefab!, _root.transform);
             var player = go.GetComponent<CyberShogun>();
             player.ApplyOperativeProfile(operative);
-            if (at.HasValue) go.GetComponent<GodotCharacterBody2D>().Position = at.Value;
+            if (at.HasValue) go.GetComponent<AxCharacterBody2D>().Position = at.Value;
             return player;
         }
 
@@ -103,16 +103,16 @@ namespace AxiomForce.Tests
         {
             var away = Spawn("Oceanus");
             yield return null;
-            away.GetComponentInChildren<GodotAnimatedSprite2D>().FlipH = true;   // facing left, the fire is to the right
+            away.GetComponentInChildren<AxAnimatedSprite2D>().FlipH = true;   // facing left, the fire is to the right
             var fire = Gate(away, GateKind.FireVent, new Vector2(300f, 40f));
             away.TriggerSignatureAbility();
             Assert.That(fire.Cleared, Is.False);
 
             var facing = Spawn("Oceanus");
             yield return null;
-            facing.GetComponentInChildren<GodotAnimatedSprite2D>().FlipH = false;
+            facing.GetComponentInChildren<AxAnimatedSprite2D>().FlipH = false;
             // Both fall (there is no floor here); put the second where the first now is, beside the fire.
-            facing.GetComponent<GodotCharacterBody2D>().Position = away.GetComponent<GodotCharacterBody2D>().Position;
+            facing.GetComponent<AxCharacterBody2D>().Position = away.GetComponent<AxCharacterBody2D>().Position;
             facing.TriggerSignatureAbility();
             Assert.That(fire.Cleared, Is.True);
         }

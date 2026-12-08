@@ -5,7 +5,7 @@ using static CharacterProgressionManager;
 
 namespace AxiomForce
 {
-    /// <summary>Owns the runtime operative progression and its Godot-compatible account document.</summary>
+    /// <summary>Owns the runtime operative progression and its original-compatible account document.</summary>
     public sealed class CharacterProgressionService : MonoBehaviour
     {
         private SaveDataModel _data = new();

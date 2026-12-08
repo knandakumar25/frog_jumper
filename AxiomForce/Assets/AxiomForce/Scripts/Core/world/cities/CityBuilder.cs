@@ -77,7 +77,7 @@ public static class CityBuilder
         UrbanRegionIds = spec.Districts.Select((d, i) => (d, i)).Where(x => x.d.Urban).Select(x => x.i).ToHashSet(),
         // High hash bits, because the low ones already set each prop's position.
         PropKind = (region, _, hash) => spec.Districts[region].PropKinds[(hash >> 8) % (uint)spec.Districts[region].PropKinds.Length],
-        ArtFolder = $"res://assets/world/{spec.Id}/",
+        ArtFolder = $"app://assets/world/{spec.Id}/",
         Skyport = HubPoint(spec.SkyportDistrict, 0, 60),
         UnlockOperative = spec.Operative
     };

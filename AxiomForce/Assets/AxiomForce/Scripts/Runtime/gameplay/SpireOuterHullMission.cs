@@ -11,7 +11,7 @@ namespace AxiomForce
         protected override RectInt WorldBounds => new RectInt(0, -1600, 28000, 2400);
         protected override SkylinePalette SkylinePalette => SkylinePalette.Citadel;
         protected override Color PlatformTint => new Color(0.2f, 0.4f, 0.55f);
-        public override string MusicPath => "res://assets/cutscenes/spire_outer_hull_intro/atmosphere.ogg";
+        public override string MusicPath => "app://assets/cutscenes/spire_outer_hull_intro/atmosphere.ogg";
         protected override string TitleCardTitle(string narrativeTitle) => "SPIRE OUTER HULL";
         protected override string IntroLine() => "SECTOR 09 // SPIRE OUTER HULL // ELEVATION 2,500M";
         protected override string CompletionLine => "SPIRE OUTER HULL BREACHED // CYBER-NEXUS AIRLOCK UNLOCKED";
@@ -40,7 +40,7 @@ namespace AxiomForce
             AddPlatform(0f, 600f, 27500f, 900f, PalaceSurface.Concrete, false, "SpireFoundation");
             AddPlatform(27500f, -1600f, 100f, 2600f, PalaceSurface.Wall);
 
-            // Wall-jump columns and one-way catwalks, as in the Godot mission; 160 px stays clear beneath the columns.
+            // Wall-jump columns and one-way catwalks, as in the original mission; 160 px stays clear beneath the columns.
             foreach (float wx in new[] { 1700f, 1880f, 6300f, 8500f, 12300f, 14900f, 19500f, 23900f })
                 AddPlatform(wx, 240f, 24f, 200f, PalaceSurface.Wall, false);
             AddPlatform(800f, 440f, 440f, 22f, PalaceSurface.Steel, true);
@@ -70,7 +70,7 @@ namespace AxiomForce
 
         protected override void BuildObjectives()
         {
-            // Coolant vents at the Godot mission's positions (Godot builds these in BuildObjectives).
+            // Coolant vents at the original mission's positions (the original builds these in BuildObjectives).
             AddCoolantVent("CryoVent1", new Vector2(6500f, 600f), 0.0f);
             AddCoolantVent("CryoVent2", new Vector2(7800f, 600f), 1.6f);
             var laser = AddLaserField(new Vector2(10400f, 360f), 240f, 28f);

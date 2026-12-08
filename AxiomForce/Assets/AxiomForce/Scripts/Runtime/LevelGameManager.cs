@@ -8,11 +8,11 @@ using UnityEngine.SceneManagement;
 
 namespace AxiomForce
 {
-    /// <summary>Scene-local score counter and water kill-plane handler from Godot's gameplay GameManager.</summary>
+    /// <summary>Scene-local score counter and water kill-plane handler from the original's gameplay GameManager.</summary>
     public sealed class LevelGameManager : MonoBehaviour
     {
         [SerializeField] private TMP_Text? pointsLabel;
-        [SerializeField] private GodotArea2D? water;
+        [SerializeField] private AxArea2D? water;
         [SerializeField] private int points;
         private LocaleService? _locale;
         private bool _isReloading;
@@ -53,10 +53,10 @@ namespace AxiomForce
             return sessions.UpdateSessionAsync(id, level, Points, 0);
         }
 
-        /// <summary>Defers one reload of the owning scene when a Godot-compatible character enters water.</summary>
-        public void OnWaterBodyEntered(GodotCollisionNode2D? body)
+        /// <summary>Defers one reload of the owning scene when an original-compatible character enters water.</summary>
+        public void OnWaterBodyEntered(AxCollisionNode2D? body)
         {
-            if (!isActiveAndEnabled || _isReloading || body is not GodotCharacterBody2D) return;
+            if (!isActiveAndEnabled || _isReloading || body is not AxCharacterBody2D) return;
             _isReloading = true;
             StartCoroutine(ReloadScene());
         }

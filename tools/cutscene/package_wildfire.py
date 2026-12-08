@@ -11,7 +11,7 @@ import subprocess
 import wave
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[2] / 'AxiomForce/Assets/AxiomForce/Resources'  # assets/... paths start here
 OUT = ROOT / 'assets/cutscenes/wildfire'
 CACHE = ROOT / '.validation/wildfire/speech'
 STARTS = [0.25, 10.2, 20.2, 30.2, 40.2, 50.2, 57.6]

@@ -84,7 +84,7 @@ public sealed class OperativeRoster
     /// <summary>
     /// Maps any alias ("titan", "Kaito", a civilian name...) to the operative's display name; unknown names become the
     /// starter. Mirrors <c>OperativeRegistry.GetProfile</c>'s matching but stays engine-free: the registry's profiles
-    /// use Godot types that cannot load inside the plain NUnit host.
+    /// use the original types that cannot load inside the plain NUnit host.
     /// </summary>
     public static string Normalize(string? name)
     {

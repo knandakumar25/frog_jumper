@@ -46,7 +46,7 @@ namespace AxiomForce
             if (_id != id)
             {
                 _id = id;
-                _frames = GodotRes.Load<SpriteFramesData>($"res://assets/characters/rendered/{id}.tres");
+                _frames = AssetPaths.Load<SpriteFramesData>($"app://assets/characters/rendered/{id}.frames");
             }
             Play("Idle");
         }

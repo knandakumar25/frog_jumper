@@ -4,7 +4,7 @@ using UnityEngine;
 namespace AxiomForce
 {
     /// <summary>
-    /// Owned, bounded, swept boss missile matching Godot's <c>CyberBossMissile2D.cs</c>:
+    /// Owned, bounded, swept boss missile matching the original's <c>CyberBossMissile2D.cs</c>:
     /// <see cref="Reflect"/> redirects the projectile back to <see cref="OwningBoss"/> for 35 damage.
     /// </summary>
     public sealed class CyberBossMissile2D : MonoBehaviour, ICampaignProjectile
@@ -22,22 +22,22 @@ namespace AxiomForce
         private float _age;
         private bool _cancelled;
         private CyberShogun? _reflector;
-        private GodotCanvasItem? _visual;
+        private AxCanvasItem? _visual;
 
         private void Awake()
         {
-            _visual = GetComponent<GodotCanvasItem>();
+            _visual = GetComponent<AxCanvasItem>();
         }
 
-        /// <summary>Sets the initial world position in Godot pixels.</summary>
-        public void SetInitialPosition(Vector2 godotPos)
+        /// <summary>Sets the initial world position in game pixels.</summary>
+        public void SetInitialPosition(Vector2 pixelPos)
         {
-            _position = godotPos;
-            transform.localPosition = GodotSpace.ToUnity(_position);
+            _position = pixelPos;
+            transform.localPosition = PixelSpace.ToUnity(_position);
             transform.localRotation = Quaternion.Euler(0f, 0f, -Mathf.Atan2(Direction.y, Direction.x) * Mathf.Rad2Deg);
         }
 
-        /// <summary>Current Godot-pixel position.</summary>
+        /// <summary>Current the original-pixel position.</summary>
         public Vector2 Position => _position;
 
         /// <inheritdoc />
@@ -49,7 +49,7 @@ namespace AxiomForce
                 return;
             }
             Reflected = true;
-            var bossBody = OwningBoss.GetComponent<GodotCharacterBody2D>();
+            var bossBody = OwningBoss.GetComponent<AxCharacterBody2D>();
             if (bossBody != null)
             {
                 Vector2 offset = bossBody.Position - _position;
@@ -67,8 +67,8 @@ namespace AxiomForce
             Destroy(gameObject);
         }
 
-        /// <summary>Drives this object in play at Godot's 60 Hz rate. Nothing else calls <c>StepPhysics</c> outside tests.</summary>
-        private void FixedUpdate() => StepPhysics(GodotPhysicsWorld.StepSeconds);
+        /// <summary>Drives this object in play at the original's 60 Hz rate. Nothing else calls <c>StepPhysics</c> outside tests.</summary>
+        private void FixedUpdate() => StepPhysics(AxPhysicsWorld.StepSeconds);
 
         /// <summary>Advances swept ray collision by one fixed physics step.</summary>
         public void StepPhysics(float dt)
@@ -84,7 +84,7 @@ namespace AxiomForce
 
             if (Reflected)
             {
-                var bossBody = OwningBoss.GetComponent<GodotCharacterBody2D>();
+                var bossBody = OwningBoss.GetComponent<AxCharacterBody2D>();
                 if (bossBody != null)
                 {
                     Vector2 offset = bossBody.Position - _position;
@@ -93,11 +93,11 @@ namespace AxiomForce
             }
 
             Vector2 end = _position + Direction * Speed * dt;
-            GodotCollisionNode2D[]? exclude = null;
-            if (Reflected && _reflector != null && _reflector.GetComponent<GodotCharacterBody2D>() is { } refBody)
-                exclude = new GodotCollisionNode2D[] { refBody };
+            AxCollisionNode2D[]? exclude = null;
+            if (Reflected && _reflector != null && _reflector.GetComponent<AxCharacterBody2D>() is { } refBody)
+                exclude = new AxCollisionNode2D[] { refBody };
 
-            var hit = GodotPhysicsWorld.IntersectRay(_position, end, Reflected ? 5u : 1u,
+            var hit = AxPhysicsWorld.IntersectRay(_position, end, Reflected ? 5u : 1u,
                 collideWithBodies: true, collideWithAreas: false, hitFromInside: true, exclude: exclude);
 
             if (hit.HasValue)

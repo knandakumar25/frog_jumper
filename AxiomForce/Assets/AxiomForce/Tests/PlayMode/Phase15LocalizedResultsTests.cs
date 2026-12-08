@@ -9,7 +9,7 @@ using Object = UnityEngine.Object;
 namespace AxiomForce.Tests
 {
     /// <summary>
-    /// Phase 15 ports of Godot's <c>test_written_localization.gd</c> results checks: the scorecard retranslates live,
+    /// Phase 15 ports of the original's <c>test_written_localization</c> results checks: the scorecard retranslates live,
     /// keeps brace-containing data as written, does not replay the fanfare, and upper-cases tactical text in English only.
     /// </summary>
     public sealed class Phase15LocalizedResultsTests

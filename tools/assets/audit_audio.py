@@ -19,7 +19,7 @@ import re
 import subprocess
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[2] / 'AxiomForce/Assets/AxiomForce/Resources'  # assets/... paths start here
 SILENCE_DB = -50
 
 

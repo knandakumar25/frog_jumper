@@ -4,7 +4,7 @@
   "references": [
     "AxiomForce.Runtime",
     "AxiomForce.Core",
-    "AxiomForce.GodotSpace",
+    "AxiomForce.PixelSpace",
     "AxiomForce.Editor",
     "Unity.TextMeshPro",
     "UnityEngine.UI",

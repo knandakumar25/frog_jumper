@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace AxiomForce
 {
-    /// <summary>Procedural combat cues through a twelve-player Master pool, using Godot's durations and gains.</summary>
+    /// <summary>Procedural combat cues through a twelve-player Master pool, using the original's durations and gains.</summary>
     [DisallowMultipleComponent]
     public sealed class CombatSoundManager : MonoBehaviour
     {
@@ -10,11 +10,11 @@ namespace AxiomForce
         public static CombatSoundManager? Instance { get; private set; }
 
         private ProceduralSoundPool? _pool;
-        private GodotAudioStream _hit = null!;
-        private GodotAudioStream _attack = null!;
-        private GodotAudioStream _death = null!;
+        private AxAudioStream _hit = null!;
+        private AxAudioStream _attack = null!;
+        private AxAudioStream _death = null!;
 
-        /// <summary>Registers the auxiliary service after the Godot autoloads and builds its three reusable tones.</summary>
+        /// <summary>Registers the auxiliary service after the original autoloads and builds its three reusable tones.</summary>
         public void Initialize()
         {
             if (Instance != null) return;

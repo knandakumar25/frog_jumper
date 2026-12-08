@@ -22,7 +22,7 @@ namespace AxiomForce
         };
         private FrontEndScreen _screen = null!;
         private FrontEndDeploymentStage _stage = null!;
-        private GodotAudioStreamPlayer _voice = null!;
+        private AxAudioStreamPlayer _voice = null!;
         private Action? _finished;
         private float _elapsed;
         private float _lastAudio = -1;
@@ -36,7 +36,7 @@ namespace AxiomForce
             var deployment = screen.gameObject.AddComponent<FrontEndDeployment>();
             deployment._screen = screen;
             deployment._finished = finished;
-            deployment._voice = screen.gameObject.AddComponent<GodotAudioStreamPlayer>();
+            deployment._voice = screen.gameObject.AddComponent<AxAudioStreamPlayer>();
             deployment._stage = screen.gameObject.AddComponent<FrontEndDeploymentStage>();
             deployment._assetsLoaded = deployment._stage.Build(screen);
             screen.Back = deployment.Finish;
@@ -79,7 +79,7 @@ namespace AxiomForce
             }
         }
 
-        /// <summary>Evaluates Godot's edge-based smoothstep.</summary>
+        /// <summary>Evaluates the original's edge-based smoothstep.</summary>
         internal static float Ease(float start, float end, float value) =>
             Mathf.SmoothStep(0, 1, Mathf.InverseLerp(start, end, value));
 

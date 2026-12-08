@@ -76,7 +76,7 @@ for name, box in (("normal", (81, 61, 1886, 288)), ("hover", (81, 389, 1886, 287
     big.save(images / f"cyber_button_{name}.png", optimize=True)
     print(name, art.size, "x", k)
 
-# Speech frame: logical art at 4x, rebuilt to 512x320 with 48 px corners (Godot patch margin is 40).
+# Speech frame: logical art at 4x, rebuilt to 512x320 with 48 px corners (the original patch margin is 40).
 frame = scale(element(102, 1044, 1148, 492), 4)
 nine_slice(frame, (512, 320), 48).save(root / "assets/textures/cyber_speech_frame.png", optimize=True)
 print("frame", frame.size)

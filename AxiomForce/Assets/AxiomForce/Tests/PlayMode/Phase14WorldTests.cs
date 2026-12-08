@@ -13,7 +13,7 @@ namespace AxiomForce.Tests
         public void SetUp()
         {
             if (ManagerRoot.Instance != null) Object.DestroyImmediate(ManagerRoot.Instance.gameObject);
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
             CampaignProgress.PrepareMission(1, "Cyber Shogun");
         }
 
@@ -21,7 +21,7 @@ namespace AxiomForce.Tests
         public void TearDown()
         {
             if (ManagerRoot.Instance != null) Object.DestroyImmediate(ManagerRoot.Instance.gameObject);
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
             CampaignProgress.PrepareMission(1, "Cyber Shogun");
         }
 

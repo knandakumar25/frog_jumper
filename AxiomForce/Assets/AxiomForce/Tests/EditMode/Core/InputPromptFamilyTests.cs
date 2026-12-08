@@ -1,5 +1,5 @@
 using AxiomForce;
-/// <summary>Controller identity and physical face positions are testable without native Godot objects.</summary>
+/// <summary>Controller identity and physical face positions are testable without native the original objects.</summary>
 public class InputPromptFamilyTests
 {
     [TestCase("Xbox Wireless Controller", PromptControllerFamily.Xbox)]

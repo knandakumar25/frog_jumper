@@ -8,7 +8,7 @@ using System.Linq;
 /// perimeter flak battery neutralization, high-voltage laser curtain phasing, thermal vent absorption,
 /// lower redoubt clearance, acoustic security lock resonance, vertical hydraulic elevator scaling,
 /// the multi-phase Bastion Praetor boss encounter, citadel blast doors breach, and throne room extraction
-/// without Godot engine dependencies.
+/// without the original engine dependencies.
 /// </summary>
 public sealed class ApexBastionProgress : ILaterMissionProgress
 {

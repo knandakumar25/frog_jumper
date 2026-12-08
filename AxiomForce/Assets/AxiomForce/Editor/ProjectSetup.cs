@@ -22,21 +22,21 @@ namespace AxiomForce.Editor
         /// <summary>The scene the player build starts in (the only one until later phases add more).</summary>
         public const string BootScenePath = "Assets/AxiomForce/Scenes/Boot.unity";
 
-        /// <summary>Godot physics/process rate: 60 ticks per second.</summary>
+        /// <summary>The original physics/process rate: 60 ticks per second.</summary>
         public const float FixedDeltaTime = 1f / 60f;
 
-        /// <summary>Orthographic size that shows 1080 Godot px (10.8 units) of height.</summary>
+        /// <summary>Orthographic size that shows 1080 the original px (10.8 units) of height.</summary>
         public const float CameraOrthographicSize = 5.4f;
 
-        /// <summary>Physics layers named after the Godot collision bits they stand for (DRAW_ORDER.md).</summary>
+        /// <summary>Physics layers named after the original collision bits they stand for (DRAW_ORDER.md).</summary>
         public static readonly (int index, string name)[] PhysicsLayers =
         {
-            (8, "GodotL1_World"),
-            (9, "GodotL2_Hurtbox"),
-            (10, "GodotL3_Iso"),
+            (8, "Phys1_World"),
+            (9, "Phys2_Hurtbox"),
+            (10, "Phys3_Iso"),
         };
 
-        /// <summary>Sorting layers in draw order: negative Godot CanvasLayers, Unity's Default and the Godot world layer, then Godot CanvasLayers 0 and above (<c>GodotCanvasLayer</c>).</summary>
+        /// <summary>Sorting layers in draw order: negative the original CanvasLayers, Unity's Default and the original world layer, then the original CanvasLayers 0 and above (<c>AxCanvasLayer</c>).</summary>
         public static readonly string[] SortingLayers = { "Backdrop", "Default", "World", "Screen" };
 
         /// <summary>Applies every setting and saves the assets.</summary>
@@ -50,7 +50,7 @@ namespace AxiomForce.Editor
             Debug.Log("AxiomForce ProjectSetup applied.");
         }
 
-        /// <summary>Gamma colour (Godot's mobile renderer), 1920x1080 windowed, product names.</summary>
+        /// <summary>Gamma colour (the original's mobile renderer), 1920x1080 windowed, product names.</summary>
         private static void ApplyPlayerSettings()
         {
             PlayerSettings.colorSpace = ColorSpace.Gamma;
@@ -63,7 +63,7 @@ namespace AxiomForce.Editor
         }
 
         /// <summary>
-        /// Writes Godot's 60 Hz tick into ProjectSettings/TimeManager.asset. Setting
+        /// Writes the original's 60 Hz tick into ProjectSettings/TimeManager.asset. Setting
         /// Time.fixedDeltaTime from the Editor only changes the in-memory value and is not saved.
         /// In Unity 6 the asset stores "Fixed Timestep" as a RationalTime (a tick count m_Count at a
         /// rate m_Rate = numerator/denominator ticks per second; 0.02 s is 2,352,000 at 117,600,000/s),

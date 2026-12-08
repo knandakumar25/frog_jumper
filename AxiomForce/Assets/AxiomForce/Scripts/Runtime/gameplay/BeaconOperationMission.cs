@@ -32,7 +32,7 @@ namespace AxiomForce
             if (prefab != null)
             {
                 var go = Instantiate(prefab, Actors);
-                go.transform.localPosition = AxiomForce.Parity.GodotSpace.ToUnity(new Vector2(x, floorTop - 176f));
+                go.transform.localPosition = AxiomForce.Parity.PixelSpace.ToUnity(new Vector2(x, floorTop - 176f));
                 if (go.TryGetComponent<CyberLaserGrid2D>(out var laser))
                 {
                     laser.BeamLength = 176f;

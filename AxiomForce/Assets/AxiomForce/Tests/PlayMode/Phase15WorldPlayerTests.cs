@@ -8,8 +8,8 @@ using Object = UnityEngine.Object;
 namespace AxiomForce.Tests
 {
     /// <summary>
-    /// Phase 15 ports of Godot's <c>test_world_expansion_phase1..4.gd</c>: bike and boat mounting rules, top-down
-    /// combat actions and damage mitigation, safehouse vitals, and the endgame/accessibility catalogs. The Godot
+    /// Behaviour checks: bike and boat mounting rules, top-down
+    /// combat actions and damage mitigation, safehouse vitals, and the endgame/accessibility catalogs. The original
     /// <c>InspectionState</c> dictionary has no Unity counterpart, so its fields are asserted on the objects behind them.
     /// </summary>
     public sealed class Phase15WorldPlayerTests
@@ -21,7 +21,7 @@ namespace AxiomForce.Tests
         public void SetUp()
         {
             if (ManagerRoot.Instance != null) Object.DestroyImmediate(ManagerRoot.Instance.gameObject);
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
             CampaignProgress.PrepareMission(1, "Cyber Shogun");
             _go = new GameObject("ExplorationPlayer");
             _player = _go.AddComponent<ExplorationPlayer>();
@@ -31,7 +31,7 @@ namespace AxiomForce.Tests
         public void TearDown()
         {
             Object.DestroyImmediate(_go);
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
         }
 
         /// <summary>The bike mounts on dry ground, dismounts, and is refused inside an interior or in the river.</summary>

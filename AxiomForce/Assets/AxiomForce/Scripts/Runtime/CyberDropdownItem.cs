@@ -6,7 +6,7 @@ using UnityEngine.UI;
 namespace AxiomForce
 {
     /// <summary>
-    /// One option of a converted Godot <c>CyberDropdown</c> list. Godot's <c>OpenPopup</c> builds each option as a
+    /// One option of a converted <c>CyberDropdown</c> list. The original's <c>OpenPopup</c> builds each option as a
     /// Button whose normal style marks the current choice (a translucent blue fill and a 4-pixel magenta bar on the
     /// left); every other option has a plain dark fill. This component, on the dropdown's item template, picks that
     /// normal style from the item's toggle when TMP builds the list.
@@ -17,38 +17,38 @@ namespace AxiomForce
     /// template is off, so only the current option fires the change). The style is read when the canvas next
     /// rebuilds, after <c>Show</c> returns.</para>
     /// <para>The first item, once parented, also does two list-wide jobs that have no later hook inside <c>Show</c>: it shows the
-    /// scrollbar only when the options overflow the 260-pixel view (Godot's ScrollContainer is in auto mode; uGUI's
+    /// scrollbar only when the options overflow the 260-pixel view (the original's ScrollContainer is in auto mode; uGUI's
     /// auto-hide waits for a frame), and it tells <see cref="CyberDropdownBody"/> that the list is open.</para>
-    /// <para>Godot's hover style has an 18-pixel left content margin where the normal style has 14, so the hovered
-    /// option's text moves 4 pixels right. Focus is only an overlay in Godot 4 and keeps the normal margin, so a
+    /// <para>The original's hover style has an 18-pixel left content margin where the normal style has 14, so the hovered
+    /// option's text moves 4 pixels right. Focus is only an overlay in the original engine and keeps the normal margin, so a
     /// keyboard-focused option does not move.</para>
     /// </remarks>
     [RequireComponent(typeof(Toggle))]
     public sealed class CyberDropdownItem : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
-        /// <summary>Godot option height (CustomMinimumSize.y) and the VBox separation below it.</summary>
+        /// <summary>The original option height (CustomMinimumSize.y) and the VBox separation below it.</summary>
         public const float Height = 42f, Gap = 4f;
-        /// <summary>Godot ScrollContainer minimum height inside the popup panel.</summary>
+        /// <summary>The original ScrollContainer minimum height inside the popup panel.</summary>
         public const float ViewHeight = 260f;
 
         /// <summary>The current choice's normal style.</summary>
-        public static readonly GodotControlStyle.Skin Chosen = new()
+        public static readonly AxControlStyle.Skin Chosen = new()
         {
             Background = new Color(0f, .4f, .6f, .4f), Stroke = new Color(1f, 0f, .5f, .95f),
             Border = new Vector4(4, 0, 0, 0), Expand = new Vector4(0, 0, 0, -Gap)
         };
 
-        /// <summary>Extra left content margin of Godot's hover style (18) over the normal style (14).</summary>
+        /// <summary>Extra left content margin of the original's hover style (18) over the normal style (14).</summary>
         public const float HoverShift = 4f;
 
         /// <summary>Every other option's normal style.</summary>
-        public static readonly GodotControlStyle.Skin Plain = new()
+        public static readonly AxControlStyle.Skin Plain = new()
         {
             Background = new Color(.06f, .12f, .22f, .8f), Expand = new Vector4(0, 0, 0, -Gap)
         };
 
         private Toggle _toggle;
-        private GodotControlStyle _style;
+        private AxControlStyle _style;
         private RectTransform _caption;
         private float _captionLeft;
         private bool _shifted;
@@ -57,7 +57,7 @@ namespace AxiomForce
         private void Awake()
         {
             _toggle = GetComponent<Toggle>();
-            _style = GetComponent<GodotControlStyle>();
+            _style = GetComponent<AxControlStyle>();
             var label = GetComponentInChildren<TMP_Text>(true);
             if (label != null)
             {

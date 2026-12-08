@@ -1,6 +1,6 @@
 #nullable enable
 using System;
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using UnityEngine;
 
 namespace AxiomForce
@@ -10,7 +10,7 @@ namespace AxiomForce
     /// </summary>
     public sealed class ActIIStage : CutsceneStageBase
     {
-        public override string ArtPath { get; set; } = "res://assets/cutscenes/act_ii_opening/";
+        public override string ArtPath { get; set; } = "app://assets/cutscenes/act_ii_opening/";
         public override bool ResourcesAvailable =>
             _squad != null && _surya != null && _civilians != null && _civilianLights != null &&
             Array.TrueForAll(_layers, x => x != null);
@@ -28,11 +28,11 @@ namespace AxiomForce
                     _layers[scene * 3 + layer] = LoadTexturePath(ArtPath + scenes[scene] + "_" + layers[layer] + ".png");
             _civilians = LoadTexturePath(ArtPath + "civilians_structure.png");
             _civilianLights = LoadTexturePath(ArtPath + "civilians_lights.png");
-            _squad = LoadTexturePath("res://assets/cutscenes/neon_rust_aftermath/poses.png");
-            _surya = LoadTexturePath("res://assets/cutscenes/shattered_aegis_intro/surya.png");
+            _squad = LoadTexturePath("app://assets/cutscenes/neon_rust_aftermath/poses.png");
+            _surya = LoadTexturePath("app://assets/cutscenes/shattered_aegis_intro/surya.png");
         }
 
-        protected override void DrawStage(GodotCanvas canvas)
+        protected override void DrawStage(AxCanvas canvas)
         {
             DrawBackdrop(canvas, Hex("020509"));
             float t = Mathf.Clamp(Seconds, 0f, 120f);
@@ -230,14 +230,14 @@ namespace AxiomForce
             }
         }
 
-        private static void Title(GodotCanvas canvas, string key, string fallback, float y, int size, CanvasColor color)
+        private static void Title(AxCanvas canvas, string key, string fallback, float y, int size, CanvasColor color)
         {
             string text = LocaleService.Instance != null ? LocaleService.Instance.Translate(key) : fallback;
             if (string.IsNullOrWhiteSpace(text) || text == key) text = fallback;
-            canvas.DrawString(GodotText.Fallback, 0f, y, text, GodotHAlign.Center, 1920f, size, color);
+            canvas.DrawString(AxText.Fallback, 0f, y, text, AxHAlign.Center, 1920f, size, color);
         }
 
-        private static void DrawLayer(GodotCanvas canvas, string? texture, CanvasColor tint, Vector2 offset = default)
+        private static void DrawLayer(AxCanvas canvas, string? texture, CanvasColor tint, Vector2 offset = default)
         {
             if (texture != null) canvas.DrawTextureRect(texture, offset.x, offset.y, 1920f, 1080f, tint);
         }

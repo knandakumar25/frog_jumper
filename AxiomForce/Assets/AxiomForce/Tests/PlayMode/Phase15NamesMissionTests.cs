@@ -10,7 +10,7 @@ using Object = UnityEngine.Object;
 namespace AxiomForce.Tests
 {
     /// <summary>
-    /// Phase 15 port of Godot's <c>test_names_without_numbers.gd</c> (Mission 5 runtime contracts): Surya cannot be fielded,
+    /// Phase 15 port of the original's <c>test_names_without_numbers</c> (Mission 5 runtime contracts): Surya cannot be fielded,
     /// recovery terminals take no damage and need proximity and finished defenders, pause blocks progress, and extraction
     /// reaches the epilogue before the results card.
     /// </summary>
@@ -20,7 +20,7 @@ namespace AxiomForce.Tests
         public void SetUp()
         {
             if (ManagerRoot.Instance != null) Object.DestroyImmediate(ManagerRoot.Instance.gameObject);
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
             Time.timeScale = 1f;
         }
 
@@ -28,7 +28,7 @@ namespace AxiomForce.Tests
         public void TearDown()
         {
             Time.timeScale = 1f;
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
             CampaignProgress.PrepareMission(1, "Cyber Shogun");
         }
 

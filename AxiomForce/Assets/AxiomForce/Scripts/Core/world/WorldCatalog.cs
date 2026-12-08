@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-/// <summary>Stable metre coordinates. Only chunk-relative values are converted to Godot floats.</summary>
+/// <summary>Stable metre coordinates. Only chunk-relative values are converted to the original floats.</summary>
 public readonly record struct WorldPoint(double X, double Y, int Layer = 0)
 {
     /// <summary>Containing 128-metre chunk, using floor so negative expansion also works.</summary>
@@ -33,7 +33,7 @@ public static class WorldCatalog
     public const string Identity = "neo-los-angeles-v1";
     /// <summary>Earlier name of this same Los Angeles world, still present in existing saves. It does not mean the Kyoto city.</summary>
     public const string LegacyIdentity = "neo-kyoto-v1";
-    public const string Scene = "res://scenes/world/neo_kyoto.tscn";
+    public const string Scene = "app://scenes/world/neo_kyoto.scene";
     public static readonly IReadOnlyList<WorldRegion> Regions = new[]
     {
         new WorldRegion(0,"Angeles Crest Highlands","highland"), new(1,"Castaic Aqueduct Reservoir","reservoir"), new(2,"San Gabriel Peaks","mountain"), new(3,"Malibu Coast","coast"),
@@ -76,7 +76,7 @@ public static class WorldCatalog
         RailY = 108000,
         UrbanRegionIds = new HashSet<int> { 5, 6, 7, 9, 10, 13, 14 },
         PropKind = (region, urban, _) => urban ? (region == 5 ? 1 : region is 13 or 14 ? 3 : region == 10 ? 4 : 0) : region is 0 or 2 or 12 ? 6 : region == 8 ? 7 : 5,
-        ArtFolder = "res://assets/world/",
+        ArtFolder = "app://assets/world/",
         Skyport = new WorldPoint(44000, 44060)
     };
 

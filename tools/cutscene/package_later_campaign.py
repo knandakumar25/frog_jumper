@@ -14,7 +14,7 @@ import subprocess
 import wave
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[2] / 'AxiomForce/Assets/AxiomForce/Resources'  # assets/... paths start here
 CACHE = ROOT / '.validation/later-campaign/speech'
 REPORT = ROOT / '.validation/later-campaign/audio'
 FAMILIES = ['cyber_grave', 'foundry_forge', 'stratos_docks', 'spire_outer_hull',

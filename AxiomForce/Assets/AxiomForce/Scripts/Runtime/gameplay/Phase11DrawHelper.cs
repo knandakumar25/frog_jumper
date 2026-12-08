@@ -1,8 +1,8 @@
 #nullable enable
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using TMPro;
 using UnityEngine;
-using UnityGodotSpace = AxiomForce.Parity.GodotSpace;
+using UnityPixelSpace = AxiomForce.Parity.PixelSpace;
 
 namespace AxiomForce
 {
@@ -24,7 +24,7 @@ namespace AxiomForce
             return ToCanvasColor(c);
         }
 
-        public static Vector3 ToUnity(float x, float y) => UnityGodotSpace.ToUnity(new Vector2(x, y));
+        public static Vector3 ToUnity(float x, float y) => UnityPixelSpace.ToUnity(new Vector2(x, y));
 
         public static void SetText(TMP_Text label, string markedText)
         {

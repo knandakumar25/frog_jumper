@@ -12,8 +12,8 @@ using Object = UnityEngine.Object;
 namespace AxiomForce.Tests
 {
     /// <summary>
-    /// Phase 15 ports of the lifecycle checks repeated in Godot's intro and aftermath suites (<c>test_*_intro.gd</c>,
-    /// <c>test_*_aftermath.gd</c>, <c>test_later_cinematic_lifecycle.gd</c>) for every overlay: an early, middle, late or
+    /// Phase 15 ports of the lifecycle checks repeated in the original's intro and aftermath suites (<c>test_*_intro</c>,
+    /// <c>test_*_aftermath</c>, <c>test_later_cinematic_lifecycle</c>) for every overlay: an early, middle, late or
     /// natural finish emits <c>Finished</c> once; the Skip button and the controller or keyboard skip each finish it once;
     /// and removing the overlay never emits a second time.
     /// </summary>
@@ -96,7 +96,7 @@ namespace AxiomForce.Tests
             }
         }
 
-        /// <summary>Clicking inside the Skip button finishes once; its geometry is the Godot top-right box.</summary>
+        /// <summary>Clicking inside the Skip button finishes once; its geometry is the original top-right box.</summary>
         [UnityTest]
         public IEnumerator SkipButtonFinishesOnceAndSitsTopRight()
         {

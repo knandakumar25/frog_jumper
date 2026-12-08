@@ -7,7 +7,7 @@ using UnityEngine.UI;
 namespace AxiomForce
 {
     /// <summary>
-    /// Tactical debrief bridging Act II into Act III. Port of the Godot <c>ActIIEndScreen</c>: it builds the same
+    /// Tactical debrief bridging Act II into Act III. Port of the <c>ActIIEndScreen</c>: it builds the same
     /// node tree (RootControl / MainMargin / VBoxMain with the header, three sector cards, the telemetry panel and
     /// the button row) and raises the same three events. Each visit raises at most one event (<c>_navigating</c>).
     /// With <see cref="AutoNavigate"/> on it also opens the next front-end screen through <see cref="FrontEndHost"/>.
@@ -24,7 +24,7 @@ namespace AxiomForce
         /// <summary>Whether the buttons also navigate; tests turn this off.</summary>
         public bool AutoNavigate = true;
         /// <summary>Scene opened by the proceed button.</summary>
-        public string ActIIIStartScenePath = "res://scenes/ui/act_iii_start_screen.tscn";
+        public string ActIIIStartScenePath = "app://scenes/ui/act_iii_start_screen.scene";
 
         private Button? _proceedBtn;
         private Button? _levelSelectBtn;
@@ -32,7 +32,7 @@ namespace AxiomForce
         private bool _navigating;
         private bool _built;
 
-        /// <summary>Builds the UI on the first frame (mirrors Godot's <c>_Ready</c>).</summary>
+        /// <summary>Builds the UI on the first frame (mirrors the original's <c>_Ready</c>).</summary>
         private void Start() => EnsureBuilt();
 
         /// <summary>Builds the UI once. Public so the parity harness, which ticks without Unity frames, can build it directly.</summary>

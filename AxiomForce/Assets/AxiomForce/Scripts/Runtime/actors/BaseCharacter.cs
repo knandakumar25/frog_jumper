@@ -3,58 +3,58 @@ using UnityEngine;
 namespace AxiomForce
 {
     /// <summary>
-    /// Foundational playable character controller backed by <see cref="GodotCharacterBody2D"/> and
-    /// <see cref="GodotAnimatedSprite2D"/> so movement, gravity, and animation state match Godot tick-for-tick.
+    /// Foundational playable character controller backed by <see cref="AxCharacterBody2D"/> and
+    /// <see cref="AxAnimatedSprite2D"/> so movement, gravity, and animation state match the original tick-for-tick.
     /// </summary>
     public class BaseCharacter : MonoBehaviour
     {
-        /// <summary>Godot <c>project.godot</c> <c>physics/2d/default_gravity</c> (2500 px/s^2, Y down).</summary>
+        /// <summary>Default 2D gravity (2500 px/s^2, Y down).</summary>
         public const float DefaultGravity = 2500.0f;
 
-        /// <summary>Horizontal movement speed in Godot pixels per second.</summary>
+        /// <summary>Horizontal movement speed in game pixels per second.</summary>
         protected float Speed = 400.0f;
 
-        /// <summary>Initial upward jump velocity in Godot pixels per second (negative = up).</summary>
+        /// <summary>Initial upward jump velocity in game pixels per second (negative = up).</summary>
         protected float JumpVelocity = -1000.0f;
 
         /// <summary>False when the character reaches the finish line or is defeated.</summary>
         protected bool IsMoving = true;
 
-        /// <summary>Physics body driving Godot-exact <c>MoveAndSlide</c>.</summary>
-        protected GodotCharacterBody2D? Body;
+        /// <summary>Physics body driving the original-exact <c>MoveAndSlide</c>.</summary>
+        protected AxCharacterBody2D? Body;
 
-        /// <summary>Current body position in Godot pixels.</summary>
+        /// <summary>Current body position in game pixels.</summary>
         public Vector2 GlobalPosition => Body != null ? Body.Position : Vector2.zero;
 
         /// <summary>Animated sprite node for locomotion and combat states.</summary>
-        protected GodotAnimatedSprite2D? Sprite2d;
+        protected AxAnimatedSprite2D? Sprite2d;
 
         /// <summary>Audio player for the jump sound effect.</summary>
-        protected GodotAudioStreamPlayer? JumpSound;
+        protected AxAudioStreamPlayer? JumpSound;
 
-        /// <summary>Serialized body collision size (Godot pixels) applied when <see cref="GodotCharacterBody2D"/> is attached.</summary>
+        /// <summary>Serialized body collision size (game pixels) applied when <see cref="AxCharacterBody2D"/> is attached.</summary>
         public Vector2 BodySize = new(54f, 67f);
-        /// <summary>Serialized body collision offset (Godot pixels).</summary>
+        /// <summary>Serialized body collision offset (game pixels).</summary>
         public Vector2 BodyOffset = new(-2f, 0.5f);
-        /// <summary>Serialized body scale (Godot <c>scale</c>).</summary>
+        /// <summary>Serialized body scale (<c>scale</c>).</summary>
         public Vector2 BodyScale = new(2f, 2f);
-        /// <summary>Serialized attack area size (Godot pixels).</summary>
+        /// <summary>Serialized attack area size (game pixels).</summary>
         public Vector2 AttackSize = new(44f, 56f);
-        /// <summary>Serialized attack area offset (Godot pixels).</summary>
+        /// <summary>Serialized attack area offset (game pixels).</summary>
         public Vector2 AttackOffset = new(26f, 0f);
 
         /// <summary>Resolves child nodes and starts the idle animation.</summary>
         protected virtual void Awake()
         {
-            Body = GetComponent<GodotCharacterBody2D>() ?? gameObject.AddComponent<GodotCharacterBody2D>();
+            Body = GetComponent<AxCharacterBody2D>() ?? gameObject.AddComponent<AxCharacterBody2D>();
             Body.Scale = BodyScale;
 
             var colTransform = transform.Find("CollisionShape2D");
             if (colTransform != null)
             {
-                var col = colTransform.GetComponent<GodotCollisionShape2D>()
-                    ?? colTransform.gameObject.AddComponent<GodotCollisionShape2D>();
-                col.Kind = GodotShapeKind.Rectangle;
+                var col = colTransform.GetComponent<AxCollisionShape2D>()
+                    ?? colTransform.gameObject.AddComponent<AxCollisionShape2D>();
+                col.Kind = AxShapeKind.Rectangle;
                 col.Size = BodySize;
                 col.Position = BodyOffset;
             }
@@ -63,22 +63,22 @@ namespace AxiomForce
             var attackTransform = transform.Find("AttackArea");
             if (attackTransform != null)
             {
-                var area = attackTransform.GetComponent<GodotArea2D>()
-                    ?? attackTransform.gameObject.AddComponent<GodotArea2D>();
+                var area = attackTransform.GetComponent<AxArea2D>()
+                    ?? attackTransform.gameObject.AddComponent<AxArea2D>();
                 area.Position = AttackOffset;
                 var attackColTransform = attackTransform.Find("CollisionShape2D");
                 if (attackColTransform != null)
                 {
-                    var attackCol = attackColTransform.GetComponent<GodotCollisionShape2D>()
-                        ?? attackColTransform.gameObject.AddComponent<GodotCollisionShape2D>();
-                    attackCol.Kind = GodotShapeKind.Rectangle;
+                    var attackCol = attackColTransform.GetComponent<AxCollisionShape2D>()
+                        ?? attackColTransform.gameObject.AddComponent<AxCollisionShape2D>();
+                    attackCol.Kind = AxShapeKind.Rectangle;
                     attackCol.Size = AttackSize;
                 }
                 area.RebuildShapes();
             }
 
-            Sprite2d = transform.Find("Sprite2D")?.GetComponent<GodotAnimatedSprite2D>();
-            JumpSound = transform.Find("JumpSound")?.GetComponent<GodotAudioStreamPlayer>();
+            Sprite2d = transform.Find("Sprite2D")?.GetComponent<AxAnimatedSprite2D>();
+            JumpSound = transform.Find("JumpSound")?.GetComponent<AxAudioStreamPlayer>();
             if (Sprite2d != null)
             {
                 Sprite2d.gameObject.SetActive(true);
@@ -89,10 +89,10 @@ namespace AxiomForce
 
         private bool _jumpBuffered;
 
-        /// <summary>Drives the character in play at Godot's 60 Hz rate. Nothing else calls <c>StepPhysics</c> outside tests.</summary>
+        /// <summary>Drives the character in play at the original's 60 Hz rate. Nothing else calls <c>StepPhysics</c> outside tests.</summary>
         private void FixedUpdate()
         {
-            StepPhysics(GodotPhysicsWorld.StepSeconds);
+            StepPhysics(AxPhysicsWorld.StepSeconds);
             _jumpBuffered = false;
         }
 
@@ -108,7 +108,7 @@ namespace AxiomForce
         /// <summary>True when jump was pressed this frame or since the last physics step.</summary>
         protected bool JumpPressed(GameActions? actions) => _jumpBuffered || actions?.WasPressed("jump") == true;
 
-        /// <summary>Steps movement at Godot's fixed 60 Hz physics rate.</summary>
+        /// <summary>Steps movement at the original's fixed 60 Hz physics rate.</summary>
         public virtual void StepPhysics(float dt)
         {
             if (Body == null) return;
@@ -166,7 +166,7 @@ namespace AxiomForce
                 Sprite2d.FlipH = Body.Velocity.x < 0f;
         }
 
-        /// <summary>Samples Godot's <c>Input.GetAxis("left", "right")</c> equivalent from <see cref="GameActions"/>.</summary>
+        /// <summary>Samples the original's <c>Input.GetAxis("left", "right")</c> equivalent from <see cref="GameActions"/>.</summary>
         protected static float SampleHorizontalAxis(GameActions? actions)
         {
             if (actions == null) return 0f;

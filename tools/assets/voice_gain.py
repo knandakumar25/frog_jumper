@@ -5,22 +5,22 @@ Run inside the cutscene container, which has ffmpeg:
     docker compose --profile cutscene run --rm --entrypoint python3 cutscene tools/assets/voice_gain.py
 
 Voice files are never re-encoded: tests, transcripts and the owner's listening sign-off record
-their hashes. Instead each line gets a gain in dB that ``scripts/managers/VoiceGain.cs`` (and
-``deployment_cutscene.gd`` for the narration) adds to the player's volume at playback.
+their hashes. Instead each line gets a gain in dB that ``Scripts/Core/VoiceGain.cs`` (and
+``deployment_cutscene`` for the narration) adds to the player's volume at playback.
 
 Inputs: exactly the recordings the game plays: the ``audio_path`` of every ``speech`` cue in
 ``assets/audio/english/cues.json`` (mission speech, including the Aegis and Names lines), the
 ``BRIEFING_LINES`` English AXIOM-7 recordings ``StoryIntro`` voices, and the deployment
-narration. Paths follow ``scripts/gameplay/SpeechPaths.cs``. Output:
+narration. Paths follow ``Scripts/Runtime/gameplay/SpeechPaths.cs``. Output:
 ``assets/audio/voice_gain.json``:
 
     {"target_lufs": -18.0, "max_gain_db": 12.0, "ceiling_dbtp": -1.0, "limit_budget_db": 2.0,
-     "files": {"res://<path>": {"gain_db": g, "loudness_lufs": l, "true_peak_dbtp": p,
+     "files": {"app://<path>": {"gain_db": g, "loudness_lufs": l, "true_peak_dbtp": p,
                                 "expected_limiting_db": r, "sha256": h}}}
 
 Gain rule: ``TARGET_LUFS - loudness``, clamped to +/- ``MAX_GAIN_DB`` and capped so the boosted
 true peak exceeds the Voice bus limiter's ceiling (``CEILING_DBTP``, set in
-``default_bus_layout.tres``) by at most ``LIMIT_BUDGET_DB``. Without a cap the narration
+``default_bus_layout.frames``) by at most ``LIMIT_BUDGET_DB``. Without a cap the narration
 (+6.8 dB onto -3.6 dBTP peaks) would be limited by about 4 dB; with it, lines with high peaks
 play somewhat under target and the limiter only trims stray peaks. Capping at the ceiling
 itself (no limiter work at all) would leave lines up to 3.6 LU apart, because a few already
@@ -39,13 +39,16 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from audit_audio import measure  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[2]
+REPO = Path(__file__).resolve().parents[2]
+# assets/... paths are relative to the Unity Resources folder.
+ROOT = REPO / 'AxiomForce/Assets/AxiomForce/Resources'
+SCRIPTS = REPO / 'AxiomForce/Assets/AxiomForce/Scripts'
 # The level the mixed cutscene dialogue tracks already use (-18.1 to -18.5 LUFS).
 TARGET_LUFS = -18.0
 # Largest boost or cut; a line needing more than this has a recording problem to fix instead.
-# Same value as VoiceGain.MaxGainDb (C#) and the clamp in deployment_cutscene.gd.
+# Same value as VoiceGain.MaxGainDb (C#) and the clamp in deployment_cutscene.
 MAX_GAIN_DB = 12.0
-# Ceiling of the Voice bus hard limiter (default_bus_layout.tres; checked by test_voice_bus.gd).
+# Ceiling of the Voice bus hard limiter (default_bus_layout.frames; checked by test_voice_bus).
 CEILING_DBTP = -1.0
 # Most peak overshoot the limiter is asked to remove on any line.
 LIMIT_BUDGET_DB = 2.0
@@ -89,7 +92,7 @@ def main():
             problems.append(f'cannot measure {rel}: {reason}')
             continue
         gain, limiting = plan(loudness, peak)
-        files['res://' + rel] = {'gain_db': gain, 'loudness_lufs': loudness, 'true_peak_dbtp': peak,
+        files['app://' + rel] = {'gain_db': gain, 'loudness_lufs': loudness, 'true_peak_dbtp': peak,
                                  'expected_limiting_db': limiting,
                                  'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}
     if problems:

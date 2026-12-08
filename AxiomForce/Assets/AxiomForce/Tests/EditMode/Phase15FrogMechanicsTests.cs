@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace AxiomForce.Tests
 {
-    /// <summary>Phase 15 port of Godot's <c>test_cyber_frog_mechanics_gdunit4.gd</c>: the plain jump, air time, distance and health clamping formulas.</summary>
+    /// <summary>Behaviour checks: the plain jump, air time, distance and health clamping formulas.</summary>
     public sealed class Phase15FrogMechanicsTests
     {
         /// <summary>Launch speed for a jump of a given height under gravity is sqrt(2gh).</summary>

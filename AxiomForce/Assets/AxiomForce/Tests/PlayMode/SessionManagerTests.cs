@@ -181,7 +181,7 @@ namespace AxiomForce.Tests
             Assert.That(prompts.Binding("escape", false), Is.EqualTo("Shift+Tab"));
             Assert.That(prompts.Actions.Catalog["right"].Bindings, Has.Length.EqualTo(2));
 
-            Assert.That(prompts.RebindKeyboard("left", true, GodotInputCatalog.Keyboard(67, 0, false, true, false, false)!), Is.True);
+            Assert.That(prompts.RebindKeyboard("left", true, AxInputCatalog.Keyboard(67, 0, false, true, false, false)!), Is.True);
             Assert.That(prompts.SetStyle((int)ControllerGlyphStyle.PlayStation), Is.True);
             yield return Await(_session.LoadAccountAsync());
             Assert.That(prompts.Binding("left", false), Is.EqualTo("Ctrl+C"));

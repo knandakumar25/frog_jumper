@@ -1,14 +1,14 @@
 #nullable enable
 using System;
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using AxiomForce.Parity;
 using UnityEngine;
 
 namespace AxiomForce
 {
     /// <summary>
-    /// Shared <see cref="GodotCanvasItem"/>-backed stage base for Phase 13 cutscenes.
-    /// Maps Godot <c>Control.Size</c> and <c>DrawSetTransform</c> onto a screen-locked canvas item.
+    /// Shared <see cref="AxCanvasItem"/>-backed stage base for Phase 13 cutscenes.
+    /// Maps <c>Control.Size</c> and <c>DrawSetTransform</c> onto a screen-locked canvas item.
     /// </summary>
     public abstract class CutsceneStageBase : MonoBehaviour
     {
@@ -16,7 +16,7 @@ namespace AxiomForce
         public virtual string ArtPath { get; set; } = "";
         public virtual bool ResourcesAvailable => true;
 
-        private GodotCanvasItem? _canvasItem;
+        private AxCanvasItem? _canvasItem;
         private Camera? _attachedCamera;
         private bool _initialized;
 
@@ -32,7 +32,7 @@ namespace AxiomForce
             if (_initialized) return;
             _initialized = true;
             LoadResources();
-            _canvasItem = GetComponent<GodotCanvasItem>() ?? gameObject.AddComponent<GodotCanvasItem>();
+            _canvasItem = GetComponent<AxCanvasItem>() ?? gameObject.AddComponent<AxCanvasItem>();
             _canvasItem.Draw = OnDrawCanvas;
             var renderer = GetComponent<MeshRenderer>();
             if (renderer != null) renderer.sortingOrder = 5000;
@@ -84,21 +84,21 @@ namespace AxiomForce
             }
         }
 
-        private void OnDrawCanvas(GodotCanvas canvas)
+        private void OnDrawCanvas(AxCanvas canvas)
         {
             SyncToCamera();
             DrawStage(canvas);
         }
 
-        protected abstract void DrawStage(GodotCanvas canvas);
+        protected abstract void DrawStage(AxCanvas canvas);
 
-        protected void DrawBackdrop(GodotCanvas canvas, CanvasColor color)
+        protected void DrawBackdrop(AxCanvas canvas, CanvasColor color)
         {
             canvas.SetTransform(-Size.x * 0.5f, -Size.y * 0.5f, 0f, 1f, 1f);
             canvas.DrawRect(0f, 0f, Size.x, Size.y, color);
         }
 
-        protected void DrawSetFitTransform(GodotCanvas canvas, Vector2 focus, float zoom)
+        protected void DrawSetFitTransform(AxCanvas canvas, Vector2 focus, float zoom)
         {
             float fit = Mathf.Min(Size.x / 1920f, Size.y / 1080f);
             Vector2 margin = (Size - new Vector2(1920f, 1080f) * fit) * 0.5f;

@@ -7,22 +7,22 @@ using UnityEngine;
 namespace AxiomForce.Tests
 {
     /// <summary>
-    /// Checks the project settings that the parity contract depends on (docs/PARITY_HARNESS.md).
+    /// Checks the project settings that the parity contract depends on.
     /// If one of these fails, a setting was changed by hand; re-run ProjectSetup.Apply() or update
     /// the contract first.
     /// </summary>
     public class ProjectSettingsTests
     {
-        /// <summary>Godot's mobile renderer works in gamma space.</summary>
+        /// <summary>The original's mobile renderer works in gamma space.</summary>
         [Test]
         public void ColourSpaceIsGamma() => Assert.That(PlayerSettings.colorSpace, Is.EqualTo(ColorSpace.Gamma));
 
-        /// <summary>Gameplay ticks at Godot's 60 per second.</summary>
+        /// <summary>Gameplay ticks at the original's 60 per second.</summary>
         [Test]
         public void FixedStepIsOneSixtieth() =>
-            Assert.That(Time.fixedDeltaTime, Is.EqualTo(1f / GodotSpace.TicksPerSecond).Within(1e-6f));
+            Assert.That(Time.fixedDeltaTime, Is.EqualTo(1f / PixelSpace.TicksPerSecond).Within(1e-6f));
 
-        /// <summary>The base resolution matches Godot's 1920x1080 viewport.</summary>
+        /// <summary>The base resolution matches the original's 1920x1080 viewport.</summary>
         [Test]
         public void DefaultResolutionIs1920x1080()
         {
@@ -32,11 +32,11 @@ namespace AxiomForce.Tests
 
         /// <summary>The physics layers named in DRAW_ORDER.md exist at their fixed indices.</summary>
         [Test]
-        public void GodotPhysicsLayersAreNamed()
+        public void AxPhysicsLayersAreNamed()
         {
-            Assert.That(LayerMask.LayerToName(8), Is.EqualTo("GodotL1_World"));
-            Assert.That(LayerMask.LayerToName(9), Is.EqualTo("GodotL2_Hurtbox"));
-            Assert.That(LayerMask.LayerToName(10), Is.EqualTo("GodotL3_Iso"));
+            Assert.That(LayerMask.LayerToName(8), Is.EqualTo("Phys1_World"));
+            Assert.That(LayerMask.LayerToName(9), Is.EqualTo("Phys2_Hurtbox"));
+            Assert.That(LayerMask.LayerToName(10), Is.EqualTo("Phys3_Iso"));
         }
 
         /// <summary>Sorting layers draw Backdrop, then Default, then World.</summary>

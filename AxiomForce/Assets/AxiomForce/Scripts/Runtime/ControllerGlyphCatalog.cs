@@ -9,14 +9,14 @@ namespace AxiomForce
     /// <summary>
     /// Engine-light lookup from a physical controller input to its button image, and from a reported
     /// controller identity to an image set. The images are Kenney "Input Prompts" 1.5A (CC0), copied to
-    /// <c>res://assets/ui/input_prompts/&lt;set&gt;/&lt;button&gt;.png</c> at 128x128; see that folder's README
+    /// <c>app://assets/ui/input_prompts/&lt;set&gt;/&lt;button&gt;.png</c> at 128x128; see that folder's README
     /// for the source-file mapping and the owner's 2026-11-17 exception to the SpriteCook-only art rule.
     /// Nothing here touches the scene tree, so NUnit can call every method.
     /// </summary>
     public static class ControllerGlyphCatalog
     {
         /// <summary>Root folder holding one subfolder per image set.</summary>
-        public const string Root = "res://assets/ui/input_prompts/";
+        public const string Root = "app://assets/ui/input_prompts/";
 
         /// <summary>USB vendor IDs used to pick a set before falling back to the reported name.</summary>
         private const int Microsoft = 0x045E, Sony = 0x054C, Nintendo = 0x057E;
@@ -44,7 +44,7 @@ namespace AxiomForce
         /// <summary>
         /// Returns the image path for one controller binding, or null when the set has no image for it
         /// (keyboard/mouse input, <see cref="ControllerGlyphSet.None"/>, an unmapped button such as PS Home,
-        /// or an unusual axis). Face buttons follow Godot's physical positions (south, east, west, north),
+        /// or an unusual axis). Face buttons follow the original's physical positions (south, east, west, north),
         /// so a Nintendo pad's south button shows "B", matching <see cref="InputPromptService.ButtonLabel"/>.
         /// </summary>
         /// <param name="set">The image set to draw from.</param>
@@ -80,7 +80,7 @@ namespace AxiomForce
             return names.ToArray();
         }
 
-        /// <summary>Maps a Godot button index to its file name; PS5 has no Home image, so Guide stays text there.</summary>
+        /// <summary>Maps an original button index to its file name; PS5 has no Home image, so Guide stays text there.</summary>
         private static string? ButtonName(JoyButton button, ControllerGlyphSet set) => button switch
         {
             JoyButton.A => "face_south", JoyButton.B => "face_east", JoyButton.X => "face_west", JoyButton.Y => "face_north",
@@ -93,7 +93,7 @@ namespace AxiomForce
             _ => null,
         };
 
-        /// <summary>Maps a signed stick direction or a trigger to its file name. Godot's Y axes are negative upward.</summary>
+        /// <summary>Maps a signed stick direction or a trigger to its file name. The original's Y axes are negative upward.</summary>
         private static string? AxisName(JoyAxis axis, float direction) => axis switch
         {
             JoyAxis.LeftX => direction < 0 ? "stick_left_left" : "stick_left_right",

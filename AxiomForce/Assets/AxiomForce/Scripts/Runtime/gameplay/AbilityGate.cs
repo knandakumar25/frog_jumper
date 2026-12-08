@@ -1,7 +1,7 @@
 #nullable enable
 using System;
 using System.Collections;
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using UnityEngine;
 
 namespace AxiomForce
@@ -35,10 +35,10 @@ namespace AxiomForce
 
         public event Action? GateCleared;
 
-        private GodotStaticBody2D? _solid;
-        private GodotArea2D? _hurt;
-        private GodotCollisionShape2D? _shape;
-        private GodotCanvasItem? _canvasItem;
+        private AxStaticBody2D? _solid;
+        private AxArea2D? _hurt;
+        private AxCollisionShape2D? _shape;
+        private AxCanvasItem? _canvasItem;
         private Vector2 _position;
         private float _time, _douseRemaining, _hurtCooldown, _alpha = 1f;
         private bool _built;
@@ -50,7 +50,7 @@ namespace AxiomForce
         }
 
         /// <summary>
-        /// Every live gate, the counterpart of Godot's <c>ability_gates</c> group: <see cref="CyberShogun"/> tells each of
+        /// Every live gate, the counterpart of the original's <c>ability_gates</c> group: <see cref="CyberShogun"/> tells each of
         /// them when a signature ability is used, so no mission has to register its gates by hand.
         /// </summary>
         public static readonly System.Collections.Generic.List<AbilityGate> All = new();
@@ -70,13 +70,13 @@ namespace AxiomForce
 
             var colGo = transform.Find("CollisionShape2D")?.gameObject ?? new GameObject("CollisionShape2D");
             if (colGo.transform.parent != transform) colGo.transform.SetParent(transform, false);
-            _shape = colGo.GetComponent<GodotCollisionShape2D>() ?? colGo.AddComponent<GodotCollisionShape2D>();
-            _shape.Kind = GodotShapeKind.Rectangle;
+            _shape = colGo.GetComponent<AxCollisionShape2D>() ?? colGo.AddComponent<AxCollisionShape2D>();
+            _shape.Kind = AxShapeKind.Rectangle;
             _shape.Position = new Vector2(0f, -Size.y * 0.5f);
 
             if (Kind == GateKind.RubbleWall || Kind == GateKind.SonicLock)
             {
-                _solid = GetComponent<GodotStaticBody2D>() ?? gameObject.AddComponent<GodotStaticBody2D>();
+                _solid = GetComponent<AxStaticBody2D>() ?? gameObject.AddComponent<AxStaticBody2D>();
                 _solid.Body.CollisionLayer = 1u;
                 _solid.Body.CollisionMask = 0u;
                 _shape.Size = Size;
@@ -85,7 +85,7 @@ namespace AxiomForce
             }
             else
             {
-                _hurt = GetComponent<GodotArea2D>() ?? gameObject.AddComponent<GodotArea2D>();
+                _hurt = GetComponent<AxArea2D>() ?? gameObject.AddComponent<AxArea2D>();
                 _hurt.Body.CollisionLayer = 0u;
                 _hurt.Body.CollisionMask = 1u;
                 _shape.Size = Size * 0.9f;
@@ -93,7 +93,7 @@ namespace AxiomForce
                 _hurt.Position = _position;
             }
 
-            _canvasItem = GetComponent<GodotCanvasItem>() ?? gameObject.AddComponent<GodotCanvasItem>();
+            _canvasItem = GetComponent<AxCanvasItem>() ?? gameObject.AddComponent<AxCanvasItem>();
             _canvasItem.Draw = DrawCanvas;
             Redraw();
         }
@@ -105,7 +105,7 @@ namespace AxiomForce
             if (_hurt != null) _hurt.Position = pos;
         }
 
-        private void FixedUpdate() => StepPhysics(GodotPhysicsWorld.StepSeconds);
+        private void FixedUpdate() => StepPhysics(AxPhysicsWorld.StepSeconds);
 
         public void StepPhysics(float dt)
         {
@@ -200,7 +200,7 @@ namespace AxiomForce
 
         private void Redraw() => _canvasItem?.QueueRedraw();
 
-        private void DrawCanvas(GodotCanvas _canvas)
+        private void DrawCanvas(AxCanvas _canvas)
         {
             if (_alpha <= 0.001f) return;
 

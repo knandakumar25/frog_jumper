@@ -1,5 +1,5 @@
 #nullable enable
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using UnityEngine;
 
 namespace AxiomForce
@@ -7,14 +7,14 @@ namespace AxiomForce
     /// <summary>Seekable 2D stage for Mission 3 arrival ("Neon Rust and Data Dust").</summary>
     public sealed class NeonRustStage : CutsceneStageBase
     {
-        public override string ArtPath { get; set; } = "res://assets/cutscenes/neon_rust_intro/";
+        public override string ArtPath { get; set; } = "app://assets/cutscenes/neon_rust_intro/";
         public override bool ResourcesAvailable => _depot != null && _underpass != null && _cargo != null && _walkway != null && _poses != null && _walking != null && _city != null;
 
         private string? _depot, _underpass, _cargo, _walkway, _poses, _walking, _city;
 
         protected override void LoadResources()
         {
-            _city = LoadTexturePath("res://assets/cutscenes/deployment/live/city_base.png");
+            _city = LoadTexturePath("app://assets/cutscenes/deployment/live/city_base.png");
             _depot = LoadTexturePath(ArtPath + "depot_structure.png");
             _underpass = LoadTexturePath(ArtPath + "underpass_structure.png");
             _cargo = LoadTexturePath(ArtPath + "cargo_structure.png");
@@ -23,7 +23,7 @@ namespace AxiomForce
             _walking = LoadTexturePath(ArtPath + "walking.png");
         }
 
-        protected override void DrawStage(GodotCanvas canvas)
+        protected override void DrawStage(AxCanvas canvas)
         {
             DrawBackdrop(canvas, Hex("060a10"));
             if (!ResourcesAvailable) return;

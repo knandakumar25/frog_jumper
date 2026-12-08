@@ -11,20 +11,20 @@ namespace AxiomForce
         /// <summary>Samples the current window and device metrics.</summary>
         public static TouchScreenMetrics Current => new(new(Screen.width, Screen.height), Screen.safeArea, Screen.dpi, Screen.orientation);
 
-        /// <summary>Godot's expand scale retains a logical viewport at least 1920 by 1080.</summary>
+        /// <summary>The original's expand scale retains a logical viewport at least 1920 by 1080.</summary>
         public float Scale => Mathf.Max(.001f, Mathf.Min(Pixels.x / 1920f, Pixels.y / 1080f));
 
-        /// <summary>The visible logical viewport, measured in Godot canvas pixels.</summary>
+        /// <summary>The visible logical viewport, measured in the original canvas pixels.</summary>
         public Vector2 View => (Vector2)Pixels / Scale;
 
-        /// <summary>Maps a screen-space touch to the top-left origin used by the Godot layout.</summary>
+        /// <summary>Maps a screen-space touch to the top-left origin used by the original layout.</summary>
         public Vector2 ToCanvas(Vector2 point) => new Vector2(point.x, Pixels.y - point.y) / Scale;
     }
 
     /// <summary>Touch-control geometry, independent of uGUI and tested at fixed viewport metrics.</summary>
     public sealed record TouchGeometry(Rect Safe, Rect Joystick, float Radius, IReadOnlyDictionary<string, Rect> Buttons)
     {
-        /// <summary>Places the Godot touch controls inside the safe area using the authored arc, row and DPI caps.</summary>
+        /// <summary>Places the original touch controls inside the safe area using the authored arc, row and DPI caps.</summary>
         public static TouchGeometry Calculate(TouchLayout layout, TouchScreenMetrics metrics, IReadOnlyCollection<string> hidden)
         {
             var view = metrics.View;

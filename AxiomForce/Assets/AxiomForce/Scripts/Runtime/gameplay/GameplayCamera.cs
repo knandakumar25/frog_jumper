@@ -5,18 +5,18 @@ using UnityEngine.UI;
 namespace AxiomForce
 {
     /// <summary>
-    /// The world camera of a running mission. It renders the level into a window-sized texture, runs Godot's
-    /// <c>cyber_glow.tres</c> glow, tonemap and colour adjustment over it (<see cref="FrontEndGlow"/>, the same shader the
+    /// The world camera of a running mission. It renders the level into a window-sized texture, runs the original's
+    /// <c>cyber_glow.frames</c> glow, tonemap and colour adjustment over it (<see cref="FrontEndGlow"/>, the same shader the
     /// menus use) and shows the result behind the HUD canvases.
     /// </summary>
     /// <remarks>
     /// Why it exists: a level scene holds only the mission object and nothing creates a Unity camera, and nothing links
-    /// one to <see cref="GodotViewport"/>, so the Godot-style <see cref="GodotCamera2D"/> had no camera to drive.
-    /// Godot levels each add a <c>WorldEnvironment</c> with the shared glow; this is its counterpart.
+    /// one to <see cref="AxViewport"/>, so the original-style <see cref="AxCamera2D"/> had no camera to drive.
+    /// The original levels each add a <c>WorldEnvironment</c> with the shared glow; this is its counterpart.
     /// <para>
     /// Created only when no Unity camera is linked to the viewport already (tests and the parity runner link their own).
     /// Skipped without a graphics device. The HUD (screen-space overlay canvases) is drawn after this output, so it is
-    /// not glowed; Godot glows the whole viewport, HUD included. That difference is known and listed in the Phase 15 report.
+    /// not glowed; the original glows the whole viewport, HUD included. That difference is known and listed in the Phase 15 report.
     /// </para>
     /// </remarks>
     public sealed class GameplayCamera : MonoBehaviour
@@ -25,14 +25,14 @@ namespace AxiomForce
         private RenderTexture? _texture;
         private RawImage _output = null!;
         private bool _glow;
-        /// <summary>Whether the camera being created applies the glow (set by <see cref="EnsureFor"/>; Godot's open world has no WorldEnvironment).</summary>
+        /// <summary>Whether the camera being created applies the glow (set by <see cref="EnsureFor"/>; the original's open world has no WorldEnvironment).</summary>
         private static bool _nextGlow = true;
 
         /// <summary>Adds the camera under <paramref name="parent"/> when the viewport has none; returns it, or null when skipped.</summary>
         public static GameplayCamera? EnsureFor(Transform parent, bool glow = true)
         {
             _nextGlow = glow;
-            if (GodotViewport.UnityCamera != null) return null;
+            if (AxViewport.UnityCamera != null) return null;
             if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null) return null;
             var go = new GameObject("GameplayCamera");
             go.transform.SetParent(parent, false);
@@ -67,14 +67,14 @@ namespace AxiomForce
             _output = imageGo.GetComponent<RawImage>();
             _output.raycastTarget = false;
 
-            GodotViewport.UnityCamera = _camera;
+            AxViewport.UnityCamera = _camera;
             ResizeTexture();
         }
 
         private void Update()
         {
             ResizeTexture();
-            GodotViewport.RefreshVisibleSize();
+            AxViewport.RefreshVisibleSize();
         }
 
         /// <summary>Keeps the render texture at the window's pixel size (the glow and the viewport rules both use it).</summary>
@@ -96,7 +96,7 @@ namespace AxiomForce
 
         private void OnDestroy()
         {
-            if (ReferenceEquals(GodotViewport.UnityCamera, _camera)) GodotViewport.UnityCamera = null;
+            if (ReferenceEquals(AxViewport.UnityCamera, _camera)) AxViewport.UnityCamera = null;
             if (_texture != null) Destroy(_texture);
             _ = _glow;
         }

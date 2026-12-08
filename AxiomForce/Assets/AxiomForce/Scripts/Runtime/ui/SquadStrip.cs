@@ -59,7 +59,7 @@ namespace AxiomForce
             layout.childForceExpandHeight = false;
 
             string active = _player?.ActiveProfile.DisplayName ?? _roster.Active;
-            var font = GodotRes.LoadTmpFont("res://assets/fonts/Orbitron-VariableFont.ttf");
+            var font = AssetPaths.LoadTmpFont("app://assets/fonts/Orbitron-VariableFont.ttf");
 
             for (int i = 0; i < OperativeRoster.RosterOrder.Count; i++)
             {

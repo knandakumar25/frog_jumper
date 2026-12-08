@@ -6,7 +6,7 @@ No existing arrival dialogue or export configuration is changed.
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[2] / 'AxiomForce/Assets/AxiomForce/Resources'  # assets/... paths start here
 OUT = ROOT / 'assets/cutscenes/neon_rust_aftermath'
 CUES = [
     ('AXIOM-7', 'Daniel', 'onwK4e9ZLuTAKqWW03F9', 0, 9, 'Three shipments secured. Both uplinks are down. Regional patrols have lost their shared targeting feed.'),

@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-// LINQ methods added after .NET Standard 2.1 that the Godot sources (net10.0) call.
+// LINQ methods added after .NET Standard 2.1 that the original sources (net10.0) call.
 // They follow the .NET implementations so results and exceptions match:
 //  - null source or selector: ArgumentNullException;
 //  - the first element wins a tie (MinBy keeps the earliest minimum, MaxBy the earliest maximum);

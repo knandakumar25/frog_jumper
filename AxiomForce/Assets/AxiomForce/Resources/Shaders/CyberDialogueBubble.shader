@@ -1,9 +1,9 @@
-// Unity port of assets/shaders/cyber_dialogue_bubble.gdshader (Phase 5b slice 9): the holographic dialogue panel.
-// Uniform names are the Godot names with a leading underscore (SetShaderParameter("transmission_pulse", ...)).
-// TIME is _GodotTime (GodotShaderGlobals); UV is the mesh UV, which for Godot's nine-patch is the texture UV of each patch.
-// In Godot's canvas_item fragment(), COLOR on entry is vertex colour x modulate x texture, and the shader ends with
+// Unity port of assets/shaders/cyber_dialogue_bubble.shader (Phase 5b slice 9): the holographic dialogue panel.
+// Uniform names are the original names with a leading underscore (SetShaderParameter("transmission_pulse", ...)).
+// TIME is _AxTime (AxShaderGlobals); UV is the mesh UV, which for the original's nine-patch is the texture UV of each patch.
+// In the original's canvas_item fragment(), COLOR on entry is vertex colour x modulate x texture, and the shader ends with
 // COLOR = final_color * COLOR, so the texture is multiplied in twice; this port does the same (colour below).
-// Lights are not applied to this shader (Godot's Light2D would add; the panel sits on a UI layer).
+// Lights are not applied to this shader (the original's Light2D would add; the panel sits on a UI layer).
 Shader "AxiomForce/CyberDialogueBubble"
 {
     Properties
@@ -28,7 +28,7 @@ Shader "AxiomForce/CyberDialogueBubble"
         Cull Off
         Lighting Off
         ZWrite Off
-        Blend SrcAlpha OneMinusSrcAlpha, One OneMinusSrcAlpha   // Godot's BLEND_MODE_MIX (straight alpha)
+        Blend SrcAlpha OneMinusSrcAlpha, One OneMinusSrcAlpha   // The original's BLEND_MODE_MIX (straight alpha)
 
         Pass
         {
@@ -37,7 +37,7 @@ Shader "AxiomForce/CyberDialogueBubble"
             #pragma vertex vert
             #pragma fragment frag
             #include "UnityCG.cginc"
-            #include "GodotBlend.cginc"
+            #include "AxBlend.cginc"
 
             struct appdata_t { float4 vertex : POSITION; float4 color : COLOR; float2 texcoord : TEXCOORD0; };
             struct v2f { float4 vertex : SV_POSITION; float4 color : COLOR; float2 texcoord : TEXCOORD0; };
@@ -54,7 +54,7 @@ Shader "AxiomForce/CyberDialogueBubble"
             float _glitch_intensity;
             float _aberration_amount;
             float _sweep_speed;
-            float _GodotTime;
+            float _AxTime;
 
             v2f vert(appdata_t IN)
             {
@@ -76,11 +76,11 @@ Shader "AxiomForce/CyberDialogueBubble"
 
             fixed4 frag(v2f IN) : SV_Target
             {
-                float TIME = _GodotTime;
-                // The mesh UV has v up from the bottom; Godot's UV has v down from the top.
+                float TIME = _AxTime;
+                // The mesh UV has v up from the bottom; the original's UV has v down from the top.
                 float2 uv = float2(IN.texcoord.x, 1.0 - IN.texcoord.y);
 
-                // COLOR on entry: vertex colour x modulate x texture (Godot multiplies the texture in before fragment()).
+                // COLOR on entry: vertex colour x modulate x texture (the original multiplies the texture in before fragment()).
                 float4 COLOR = IN.color * samp(IN.texcoord);
 
                 // Subtle holographic glitch jitter
@@ -91,7 +91,7 @@ Shader "AxiomForce/CyberDialogueBubble"
                         uv.x += glitch_noise;
                 }
 
-                // Chromatic aberration sampling of texture (Godot UV back to Unity UV for the lookups)
+                // Chromatic aberration sampling of texture (the original UV back to Unity UV for the lookups)
                 float ab_offset = _aberration_amount * (1.0 + _transmission_pulse * 0.5);
                 float4 tex_r = samp(float2(uv.x - ab_offset, 1.0 - uv.y));
                 float4 tex_g = samp(float2(uv.x, 1.0 - uv.y));
@@ -123,7 +123,7 @@ Shader "AxiomForce/CyberDialogueBubble"
                     final_color.rgb += _accent_color.rgb * _transmission_pulse * 0.08 * scanline;
 
                 float4 c = final_color * COLOR;
-                return GodotFixedPointOutput(c);   // clamp and convert to 8 bits as Godot's GPU does (GodotBlend.cginc)
+                return AxFixedPointOutput(c);   // clamp and convert to 8 bits as the original's GPU does (AxBlend.cginc)
             }
             ENDCG
         }

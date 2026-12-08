@@ -124,4 +124,4 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cedf5b7c58bfffd40b0376037e4b1df7, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotAudioStreamPlayer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxAudioStreamPlayer

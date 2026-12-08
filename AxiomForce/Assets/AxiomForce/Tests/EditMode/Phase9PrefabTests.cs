@@ -21,7 +21,7 @@ namespace AxiomForce.Tests
         }
 
         [Test]
-        public void ScorecardGradingMatchesGodotThresholds()
+        public void ScorecardGradingMatchesReferenceThresholds()
         {
             Assert.That(CyberVictoryScorecard.ComputeRank(120, 3).RankText, Is.EqualTo("S RANK // FLAWLESS"));
             Assert.That(CyberVictoryScorecard.ComputeRank(50, 1).RankText, Is.EqualTo("A RANK // VANGUARD"));

@@ -23,13 +23,13 @@ namespace AxiomForce.Tests
         public void SetUp()
         {
             if (ManagerRoot.Instance != null) Object.DestroyImmediate(ManagerRoot.Instance.gameObject);
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
         }
 
         [TearDown]
         public void TearDown()
         {
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
             CampaignProgress.PrepareMission(1, "Cyber Shogun");
         }
 
@@ -101,7 +101,7 @@ namespace AxiomForce.Tests
                     failures.Add($"mission {level} stalls at \"{progress.GetType().GetProperty("Current")!.GetValue(progress)}\"");
                 }
                 Object.DestroyImmediate(root);
-                GodotPhysicsWorld.Reset();
+                AxPhysicsWorld.Reset();
                 yield return null;
             }
             Assert.That(failures, Is.Empty, string.Join("\n", failures));

@@ -1,18 +1,13 @@
 using System.Security.Cryptography;
 using System.Text.Json;
 
-/// <summary>Checks shipped media evidence, natural cue delivery and original artwork manifests without initializing Godot.</summary>
+/// <summary>Checks shipped media evidence, natural cue delivery and original artwork manifests.</summary>
 public class LaterCampaignMediaTests
 {
     private static readonly string[] Families = { "cyber_grave", "foundry_forge", "stratos_docks", "spire_outer_hull", "cyber_nexus", "apex_bastion", "judgment_day" };
 
-    /// <summary>Finds the source repository from the test output directory without depending on the process working directory.</summary>
-    private static string Root()
-    {
-        var directory = new DirectoryInfo(GodotReference.Root);
-        while (directory != null && !File.Exists(Path.Combine(directory.FullName, "project.godot"))) directory = directory.Parent;
-        return directory?.FullName ?? throw new DirectoryNotFoundException("Project root is required for media verification.");
-    }
+    /// <summary>The folder that <c>assets/...</c> paths are relative to.</summary>
+    private static string Root() => ProjectFiles.Resources;
 
     /// <summary>Every shipped audio hash must match its complete decoder report; atmosphere tracks cannot be duplicates.</summary>
     [Test]

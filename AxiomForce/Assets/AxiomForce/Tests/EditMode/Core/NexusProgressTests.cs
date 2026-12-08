@@ -85,7 +85,7 @@ public class NexusProgressTests
         var entry = LevelCatalog.Get(10);
         Assert.That(entry.Number, Is.EqualTo(10));
         Assert.That(entry.Title, Is.EqualTo("The Cyber-Nexus"));
-        Assert.That(entry.ScenePath, Is.EqualTo("res://scenes/gameplay/level10.tscn"));
+        Assert.That(entry.ScenePath, Is.EqualTo("app://scenes/gameplay/level10.scene"));
 
         var roster = OperativeRoster.ForLevelStart(10);
         Assert.That(roster.Unlocked.Count, Is.EqualTo(6));

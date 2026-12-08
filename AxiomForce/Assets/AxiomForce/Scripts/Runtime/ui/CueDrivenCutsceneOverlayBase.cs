@@ -2,7 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json;
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using UnityEngine;
 
 namespace AxiomForce
@@ -22,7 +22,7 @@ namespace AxiomForce
             {
                 _cuesLoaded = true;
                 string path = CampaignArtworkRules.CuesPath(ArtPath);
-                string? json = GodotRes.Exists(path) ? GodotRes.LoadText(path) : null;
+                string? json = AssetPaths.Exists(path) ? AssetPaths.LoadText(path) : null;
                 if (!string.IsNullOrEmpty(json))
                 {
                     using var doc = JsonDocument.Parse(json);

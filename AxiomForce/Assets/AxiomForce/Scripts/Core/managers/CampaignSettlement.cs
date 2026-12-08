@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 /// <summary>Explicit extraction persistence result; direct scene play can finish without creating a campaign.</summary>
 public enum CompletionSaveStatus { Saved, Failed, NoActiveCampaign }
 
-/// <summary>Engine-free result safe to return from worker continuations without touching Godot nodes.</summary>
+/// <summary>Engine-free result safe to return from worker continuations without touching the original nodes.</summary>
 public sealed record CompletionSaveResult(CompletionSaveStatus Status, int CurrentLevel = 0, int TotalScore = 0,
     string Error = "");
 

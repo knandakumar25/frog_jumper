@@ -49,8 +49,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/CyberDialogueBubble.tscn::ContentMargin/VBoxContainer/HeaderBar/AudioVisualizer/Bar6
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/CyberDialogueBubble.scene::ContentMargin/VBoxContainer/HeaderBar/AudioVisualizer/Bar6
   MinimumSize: {x: 4, y: 5}
   SizeFlags: {x: 1, y: 8}
   StretchRatio: 1
@@ -154,8 +154,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/CyberDialogueBubble.tscn::ContentMargin/VBoxContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/CyberDialogueBubble.scene::ContentMargin/VBoxContainer
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -180,7 +180,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -245,8 +245,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/CyberDialogueBubble.tscn::ContentMargin/VBoxContainer/FooterBar/TelemetryLabel
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/CyberDialogueBubble.scene::ContentMargin/VBoxContainer/FooterBar/TelemetryLabel
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -409,8 +409,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/CyberDialogueBubble.tscn::ContentMargin/VBoxContainer/HeaderBar/AudioVisualizer/Bar4
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/CyberDialogueBubble.scene::ContentMargin/VBoxContainer/HeaderBar/AudioVisualizer/Bar4
   MinimumSize: {x: 4, y: 16}
   SizeFlags: {x: 1, y: 8}
   StretchRatio: 1
@@ -514,8 +514,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/CyberDialogueBubble.tscn::ContentMargin/VBoxContainer/HeaderBar
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/CyberDialogueBubble.scene::ContentMargin/VBoxContainer/HeaderBar
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -540,7 +540,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -610,8 +610,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/CyberDialogueBubble.tscn::ContentMargin/VBoxContainer/HeaderBar/AudioVisualizer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/CyberDialogueBubble.scene::ContentMargin/VBoxContainer/HeaderBar/AudioVisualizer
   MinimumSize: {x: 40, y: 24}
   SizeFlags: {x: 1, y: 4}
   StretchRatio: 1
@@ -636,7 +636,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -701,8 +701,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/CyberDialogueBubble.tscn::ContentMargin/VBoxContainer/HeaderBar/AvatarIcon
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/CyberDialogueBubble.scene::ContentMargin/VBoxContainer/HeaderBar/AvatarIcon
   MinimumSize: {x: 38, y: 38}
   SizeFlags: {x: 1, y: 4}
   StretchRatio: 1
@@ -735,7 +735,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c865db52d0929fc4e98926ca24d228f5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlTexture
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlTexture
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
@@ -804,8 +804,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/CyberDialogueBubble.tscn::ContentMargin/VBoxContainer/HeaderBar/AudioVisualizer/Bar2
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/CyberDialogueBubble.scene::ContentMargin/VBoxContainer/HeaderBar/AudioVisualizer/Bar2
   MinimumSize: {x: 4, y: 14}
   SizeFlags: {x: 1, y: 8}
   StretchRatio: 1
@@ -906,8 +906,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/CyberDialogueBubble.tscn::ContentMargin/VBoxContainer/FooterBar/PromptIndicator/PromptChevron
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/CyberDialogueBubble.scene::ContentMargin/VBoxContainer/FooterBar/PromptIndicator/PromptChevron
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -1070,8 +1070,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/CyberDialogueBubble.tscn::ContentMargin/VBoxContainer/HeaderBar/HeaderInfoVBox/StatusLineHBox/StatusDot
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/CyberDialogueBubble.scene::ContentMargin/VBoxContainer/HeaderBar/HeaderInfoVBox/StatusLineHBox/StatusDot
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -1234,8 +1234,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/CyberDialogueBubble.tscn::ContentMargin/VBoxContainer/HeaderBar/HeaderInfoVBox/ChannelLabel
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/CyberDialogueBubble.scene::ContentMargin/VBoxContainer/HeaderBar/HeaderInfoVBox/ChannelLabel
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -1398,8 +1398,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/CyberDialogueBubble.tscn::FrameBackground
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/CyberDialogueBubble.scene::FrameBackground
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -1432,7 +1432,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
@@ -1543,8 +1543,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/CyberDialogueBubble.tscn::ContentMargin/VBoxContainer/FooterBar/PromptIndicator/PromptText
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/CyberDialogueBubble.scene::ContentMargin/VBoxContainer/FooterBar/PromptIndicator/PromptText
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -1707,8 +1707,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/CyberDialogueBubble.tscn::ContentMargin/VBoxContainer/HeaderBar/AudioVisualizer/Bar1
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/CyberDialogueBubble.scene::ContentMargin/VBoxContainer/HeaderBar/AudioVisualizer/Bar1
   MinimumSize: {x: 4, y: 6}
   SizeFlags: {x: 1, y: 8}
   StretchRatio: 1
@@ -1809,8 +1809,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/CyberDialogueBubble.tscn::ContentMargin/VBoxContainer/HeaderBar/AudioVisualizer/Bar5
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/CyberDialogueBubble.scene::ContentMargin/VBoxContainer/HeaderBar/AudioVisualizer/Bar5
   MinimumSize: {x: 4, y: 10}
   SizeFlags: {x: 1, y: 8}
   StretchRatio: 1
@@ -1911,8 +1911,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/CyberDialogueBubble.tscn::ContentMargin/VBoxContainer/HeaderSeparator
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/CyberDialogueBubble.scene::ContentMargin/VBoxContainer/HeaderSeparator
   MinimumSize: {x: 0, y: 2}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -2015,8 +2015,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/CyberDialogueBubble.tscn::ContentMargin/VBoxContainer/FooterBar
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/CyberDialogueBubble.scene::ContentMargin/VBoxContainer/FooterBar
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -2041,7 +2041,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -2106,8 +2106,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/CyberDialogueBubble.tscn::ContentMargin/VBoxContainer/HeaderBar/AudioVisualizer/Bar3
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/CyberDialogueBubble.scene::ContentMargin/VBoxContainer/HeaderBar/AudioVisualizer/Bar3
   MinimumSize: {x: 4, y: 20}
   SizeFlags: {x: 1, y: 8}
   StretchRatio: 1
@@ -2209,8 +2209,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/CyberDialogueBubble.tscn::ContentMargin/VBoxContainer/HeaderBar/HeaderInfoVBox
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/CyberDialogueBubble.scene::ContentMargin/VBoxContainer/HeaderBar/HeaderInfoVBox
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 3, y: 1}
   StretchRatio: 1
@@ -2235,7 +2235,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -2298,8 +2298,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/CyberDialogueBubble.tscn::ContentMargin/VBoxContainer/HeaderBar/Spacer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/CyberDialogueBubble.scene::ContentMargin/VBoxContainer/HeaderBar/Spacer
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 3, y: 1}
   StretchRatio: 1
@@ -2364,8 +2364,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/CyberDialogueBubble.tscn::.
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/CyberDialogueBubble.scene::.
   MinimumSize: {x: 580, y: 360}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -2443,8 +2443,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/CyberDialogueBubble.tscn::ContentMargin/VBoxContainer/FooterBar/PromptIndicator
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/CyberDialogueBubble.scene::ContentMargin/VBoxContainer/FooterBar/PromptIndicator
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -2469,7 +2469,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -2535,8 +2535,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/CyberDialogueBubble.tscn::ContentMargin/VBoxContainer/HeaderBar/HeaderInfoVBox/StatusLineHBox
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/CyberDialogueBubble.scene::ContentMargin/VBoxContainer/HeaderBar/HeaderInfoVBox/StatusLineHBox
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -2561,7 +2561,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -2626,8 +2626,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/CyberDialogueBubble.tscn::ContentMargin/VBoxContainer/DialogueLabel
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/CyberDialogueBubble.scene::ContentMargin/VBoxContainer/DialogueLabel
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 3}
   StretchRatio: 1
@@ -2790,8 +2790,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/CyberDialogueBubble.tscn::ContentMargin
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/CyberDialogueBubble.scene::ContentMargin
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -2816,7 +2816,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 34
     m_Right: 34
@@ -2881,8 +2881,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/CyberDialogueBubble.tscn::HoloPointer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/CyberDialogueBubble.scene::HoloPointer
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -2915,7 +2915,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c865db52d0929fc4e98926ca24d228f5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlTexture
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlTexture
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
@@ -2982,8 +2982,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/CyberDialogueBubble.tscn::ContentMargin/VBoxContainer/FooterBar/Spacer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/CyberDialogueBubble.scene::ContentMargin/VBoxContainer/FooterBar/Spacer
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 3, y: 1}
   StretchRatio: 1
@@ -3046,8 +3046,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/CyberDialogueBubble.tscn::ContentMargin/VBoxContainer/HeaderBar/HeaderInfoVBox/StatusLineHBox/SpeakerNameLabel
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/CyberDialogueBubble.scene::ContentMargin/VBoxContainer/HeaderBar/HeaderInfoVBox/StatusLineHBox/SpeakerNameLabel
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1

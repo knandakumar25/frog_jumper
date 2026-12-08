@@ -1,6 +1,6 @@
 #nullable enable
 using System;
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using UnityEngine;
 
 namespace AxiomForce
@@ -19,13 +19,13 @@ namespace AxiomForce
         /// <summary>Raised exactly once after beacon integrity reaches zero.</summary>
         public event Action? Neutralized;
 
-        private GodotArea2D? _hurtbox;
-        private GodotCanvasItem? _canvasItem;
+        private AxArea2D? _hurtbox;
+        private AxCanvasItem? _canvasItem;
         private Vector2 _position;
         private float _time;
         private bool _built;
 
-        /// <summary>Position in Godot pixels.</summary>
+        /// <summary>Position in game pixels.</summary>
         public Vector2 Position
         {
             get => _hurtbox != null ? _hurtbox.Position : _position;
@@ -41,20 +41,20 @@ namespace AxiomForce
 
             if (Kind == "Beacon")
             {
-                _hurtbox = GetComponent<GodotArea2D>() ?? gameObject.AddComponent<GodotArea2D>();
+                _hurtbox = GetComponent<AxArea2D>() ?? gameObject.AddComponent<AxArea2D>();
                 _hurtbox.Body.CollisionLayer = 2u;
                 _hurtbox.Body.CollisionMask = 0u;
                 var colGo = transform.Find("CollisionShape2D")?.gameObject ?? new GameObject("CollisionShape2D");
                 if (colGo.transform.parent != transform) colGo.transform.SetParent(transform, false);
-                var shape = colGo.GetComponent<GodotCollisionShape2D>() ?? colGo.AddComponent<GodotCollisionShape2D>();
-                shape.Kind = GodotShapeKind.Rectangle;
+                var shape = colGo.GetComponent<AxCollisionShape2D>() ?? colGo.AddComponent<AxCollisionShape2D>();
+                shape.Kind = AxShapeKind.Rectangle;
                 shape.Position = new Vector2(0f, -48f);
                 shape.Size = new Vector2(76f, 108f);
                 _hurtbox.RebuildShapes();
                 _hurtbox.Position = _position;
             }
 
-            _canvasItem = GetComponent<GodotCanvasItem>() ?? gameObject.AddComponent<GodotCanvasItem>();
+            _canvasItem = GetComponent<AxCanvasItem>() ?? gameObject.AddComponent<AxCanvasItem>();
             _canvasItem.Draw = DrawCanvas;
             Redraw();
         }
@@ -113,7 +113,7 @@ namespace AxiomForce
 
         public void Redraw() => _canvasItem?.QueueRedraw();
 
-        private void DrawCanvas(GodotCanvas _canvas)
+        private void DrawCanvas(AxCanvas _canvas)
         {
             if (Collected) return;
 

@@ -4,7 +4,7 @@ namespace AxiomForce
 {
     /// <summary>
     /// Instantiates the active player prefab (<c>cyber_shogun</c> or <c>main_character</c>) from
-    /// <see cref="Global.SelectedCharacter"/> and attaches a smoothed <see cref="GodotCamera2D"/>.
+    /// <see cref="Global.SelectedCharacter"/> and attaches a smoothed <see cref="AxCamera2D"/>.
     /// </summary>
     public sealed class CharacterSpawner : MonoBehaviour
     {
@@ -26,7 +26,7 @@ namespace AxiomForce
 
             var camGo = new GameObject("Camera2D");
             camGo.transform.SetParent(instance.transform, false);
-            var cam = camGo.AddComponent<GodotCamera2D>();
+            var cam = camGo.AddComponent<AxCamera2D>();
             cam.Enabled = true;
             cam.Zoom = new Vector2(0.5f, 0.5f);
             cam.PositionSmoothingEnabled = true;

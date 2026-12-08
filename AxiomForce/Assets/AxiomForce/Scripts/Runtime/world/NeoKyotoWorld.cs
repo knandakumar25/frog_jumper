@@ -35,7 +35,7 @@ namespace AxiomForce
         public WorldDefinition Definition => _world;
         public WorldSave State => _state;
         public int Progress => _progress;
-        /// <summary>The player's world position in metres, derived from the player's pixel position and the origin chunk (as Godot does).</summary>
+        /// <summary>The player's world position in metres, derived from the player's pixel position and the origin chunk (as the original does).</summary>
         public WorldPoint PositionMetres => _player == null
             ? _positionMetres
             : new WorldPoint(_origin.X * 128 + _player.Position.x / 16.0, _origin.Y * 128 + _player.Position.y / (16.0 * 0.65), _origin.Layer);
@@ -98,13 +98,13 @@ namespace AxiomForce
             _player.City = _world;
             _player.MovementEnabled = true;
 
-            // Godot's player node carries a Camera2D at (0, -40) with zoom 0.8 and no smoothing. Without a Unity camera
+            // The original's player node carries a Camera2D at (0, -40) with zoom 0.8 and no smoothing. Without a Unity camera
             // linked to the viewport the world drew nothing but an unscaled blank field.
-            GameplayCamera.EnsureFor(transform, glow: false);   // no WorldEnvironment in the Godot world scene
+            GameplayCamera.EnsureFor(transform, glow: false);   // no WorldEnvironment in the original world scene
             var camGo = new GameObject("Camera2D");
             camGo.transform.SetParent(playerGo.transform, false);
-            camGo.transform.localPosition = AxiomForce.Parity.GodotSpace.ToUnity(new Vector2(0f, -40f));
-            var cam = camGo.AddComponent<GodotCamera2D>();
+            camGo.transform.localPosition = AxiomForce.Parity.PixelSpace.ToUnity(new Vector2(0f, -40f));
+            var cam = camGo.AddComponent<AxCamera2D>();
             cam.Zoom = new Vector2(0.8f, 0.8f);
             cam.PositionSmoothingEnabled = false;
             cam.Enabled = true;
@@ -116,7 +116,7 @@ namespace AxiomForce
             _player.Defeated += OnPlayerDefeated;
             OperativeRoster.BeginLevel(_progress);
 
-            // Godot's Place(): the player stands at the saved position measured from the origin chunk's corner.
+            // The original's Place(): the player stands at the saved position measured from the origin chunk's corner.
             _player.Position = ExplorationPlayer.Project(_positionMetres.X - _origin.X * 128, _positionMetres.Y - _origin.Y * 128);
 
             BuildHud();
@@ -168,18 +168,18 @@ namespace AxiomForce
             _questLabel.fontSize = 16f;
             _questLabel.color = new Color(1f, 0.92f, 0.55f, 1f);
 
-            // Godot anchors the minimap to the top right of the HUD layer: 260 x 180 pixels, 24 from the top and right edges.
+            // The original anchors the minimap to the top right of the HUD layer: 260 x 180 pixels, 24 from the top and right edges.
             // A screen-space canvas layer keeps it fixed on screen while the camera follows the player.
             var miniLayerGo = new GameObject("MiniMapLayer");
             miniLayerGo.transform.SetParent(transform, false);
-            miniLayerGo.AddComponent<GodotCanvasLayer>().Layer = 1;
+            miniLayerGo.AddComponent<AxCanvasLayer>().Layer = 1;
             var miniGo = new GameObject("MiniMap");
             miniGo.transform.SetParent(miniLayerGo.transform, false);
             _miniMap = miniGo.AddComponent<WorldMap>();
             _miniMap.World = this;
             _miniMap.Mini = true;
             _miniMap.Size = new Vector2(260f, 180f);
-            miniGo.transform.localPosition = AxiomForce.Parity.GodotSpace.ToUnity(new Vector2(1920f - 284f, 24f));
+            miniGo.transform.localPosition = AxiomForce.Parity.PixelSpace.ToUnity(new Vector2(1920f - 284f, 24f));
 
             _mapPanel = new GameObject("MapPanel");
             _mapPanel.transform.SetParent(hudGo.transform, false);
@@ -222,7 +222,7 @@ namespace AxiomForce
                 var go = new GameObject($"Chunk_{addr.X}_{addr.Y}_{addr.Layer}");
                 go.transform.SetParent(transform, false);
                 Vector2 chunkPx = ExplorationPlayer.Project((addr.X - _origin.X) * 128, (addr.Y - _origin.Y) * 128);
-                go.transform.localPosition = AxiomForce.Parity.GodotSpace.ToUnity(chunkPx);
+                go.transform.localPosition = AxiomForce.Parity.PixelSpace.ToUnity(chunkPx);
                 var view = go.AddComponent<WorldChunkView>();
                 view.Initialize(data, _world);
                 _views[addr] = view;
@@ -350,7 +350,7 @@ namespace AxiomForce
         // ----- Input ---------------------------------------------------------------------------------------------
 
         /// <summary>
-        /// Handles one pressed world action: map, combat, bike, squad swap and interaction (Godot's <c>_UnhandledInput</c>).
+        /// Handles one pressed world action: map, combat, bike, squad swap and interaction (the original's <c>_UnhandledInput</c>).
         /// Public so tests and touch controls can send the same press real input produces.
         /// </summary>
         public void Press(string action)
@@ -592,7 +592,7 @@ namespace AxiomForce
             Place(arrival.Position);
         }
 
-        // ----- Preview and inspection hooks (Godot parity; used by tests and tools) ------------------------------
+        // ----- Preview and inspection hooks (the original parity; used by tests and tools) ------------------------------
 
         /// <summary>Moves the player for automated tests. Refused for a real campaign, so it can never alter a save.</summary>
         public void PreviewPlace(double x, double y)
@@ -631,7 +631,7 @@ namespace AxiomForce
         /// <summary>The conversation panel, so tests can press its buttons by name.</summary>
         public WorldConversationPanel Conversation => _conversation;
 
-        /// <summary>Read-only diagnostic snapshot, the Unity counterpart of Godot's <c>InspectionState</c> dictionary.</summary>
+        /// <summary>Read-only diagnostic snapshot, the Unity counterpart of the original's <c>InspectionState</c> dictionary.</summary>
         public Dictionary<string, object> InspectionState()
         {
             var p = PositionMetres;

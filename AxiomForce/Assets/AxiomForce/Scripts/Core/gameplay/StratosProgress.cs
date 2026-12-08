@@ -7,7 +7,7 @@ using System.Linq;
 /// Tracks high-altitude catwalk infiltration, cryogenic fuel conduit breaches,
 /// dual-phase radar scanner grid disruptions, flak artillery corridor survival,
 /// the multi-phase Aero-Centurion flight-deck mechanoid encounter, and VTOL gunship extraction
-/// without Godot engine dependencies.
+/// without the original engine dependencies.
 /// </summary>
 public sealed class StratosProgress : ILaterMissionProgress
 {

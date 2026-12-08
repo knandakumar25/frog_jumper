@@ -1,6 +1,6 @@
 #nullable enable
 using System;
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using UnityEngine;
 
 namespace AxiomForce
@@ -17,9 +17,9 @@ namespace AxiomForce
         public float WarningDuration = 1.1f;
         public float RecoveryDuration = 2.1f;
 
-        private GodotCharacterBody2D? _body;
-        private GodotCanvasItem? _canvasItem;
-        private GodotAudioStreamPlayer? _roundSound;
+        private AxCharacterBody2D? _body;
+        private AxCanvasItem? _canvasItem;
+        private AxAudioStreamPlayer? _roundSound;
         private Vector2 _position;
         private float _clock = 1.2f;
         private int _shots;
@@ -33,28 +33,28 @@ namespace AxiomForce
 
         private void Awake()
         {
-            _body = GetComponent<GodotCharacterBody2D>() ?? gameObject.AddComponent<GodotCharacterBody2D>();
+            _body = GetComponent<AxCharacterBody2D>() ?? gameObject.AddComponent<AxCharacterBody2D>();
             _body.Body.CollisionLayer = 2u;
             _body.Body.CollisionMask = 0u;
             var colGo = new GameObject("CollisionShape2D");
             colGo.transform.SetParent(transform, false);
-            var shape = colGo.AddComponent<GodotCollisionShape2D>();
-            shape.Kind = GodotShapeKind.Rectangle;
+            var shape = colGo.AddComponent<AxCollisionShape2D>();
+            shape.Kind = AxShapeKind.Rectangle;
             shape.Position = new Vector2(0f, -36f);
             shape.Size = new Vector2(64f, 72f);
             _body.RebuildShapes();
             _body.Position = _position;
 
             WildfireVisual.AddSprite(transform, "gunner", new Vector2(110f, 100f), new Vector2(0f, -44f));
-            _canvasItem = gameObject.AddComponent<GodotCanvasItem>();
+            _canvasItem = gameObject.AddComponent<AxCanvasItem>();
             _canvasItem.Draw = DrawCanvas;
 
-            var stream = GodotAudioStream.Load(StandInAssets.RoundShot);
+            var stream = AxAudioStream.Load(StandInAssets.RoundShot);
             if (stream != null)
             {
                 var sfxGo = new GameObject("RoundSfx");
                 sfxGo.transform.SetParent(transform, false);
-                _roundSound = sfxGo.AddComponent<GodotAudioStreamPlayer>();
+                _roundSound = sfxGo.AddComponent<AxAudioStreamPlayer>();
                 _roundSound.Stream = stream;
                 _roundSound.VolumeDb = -11f;
             }
@@ -67,7 +67,7 @@ namespace AxiomForce
             if (_body != null) _body.Position = pos;
         }
 
-        private void FixedUpdate() => StepPhysics(GodotPhysicsWorld.StepSeconds);
+        private void FixedUpdate() => StepPhysics(AxPhysicsWorld.StepSeconds);
 
         public void StepPhysics(float dt)
         {
@@ -88,7 +88,7 @@ namespace AxiomForce
                 }
                 else if (difference.sqrMagnitude < 650f * 650f && Target.CurrentHealth > 0f)
                 {
-                    var hit = GodotPhysicsWorld.IntersectRay(muzzle, Target.GlobalPosition, 1u);
+                    var hit = AxPhysicsWorld.IntersectRay(muzzle, Target.GlobalPosition, 1u);
                     if (hit.HasValue && hit.Value.Collider != null && hit.Value.Collider.GetComponent<CyberShogun>() == Target)
                     {
                         _aim = difference.sqrMagnitude > 0.001f ? difference.normalized : Vector2.left;
@@ -111,7 +111,7 @@ namespace AxiomForce
 
         private void Redraw() => _canvasItem?.QueueRedraw();
 
-        private void DrawCanvas(GodotCanvas _canvas)
+        private void DrawCanvas(AxCanvas _canvas)
         {
             _canvas.DrawRect(-32f, -12f, 64f, 12f, Phase11Helper.ToCanvasColor(0.149f, 0.216f, 0.282f, 1f));
             _canvas.DrawCircle(0f, -47f, 7f, State == "recovery" ? Phase11Helper.ToCanvasColor(0.514f, 0.573f, 0.62f, 1f) : Phase11Helper.ToCanvasColor(0.467f, 0.937f, 1f, 1f));

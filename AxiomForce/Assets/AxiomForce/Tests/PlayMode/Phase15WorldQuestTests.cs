@@ -10,8 +10,8 @@ using Object = UnityEngine.Object;
 namespace AxiomForce.Tests
 {
     /// <summary>
-    /// Phase 15 ports of Godot's <c>test_world_phase1_play.gd</c>, <c>test_kyoto_city.gd</c>, <c>test_all_cities.gd</c> and
-    /// <c>test_world_exploration.gd</c>: the open-world quest slice is played through the real scene, in unsaved preview
+    /// Phase 15 ports of the original's <c>test_world_phase1_play</c>, <c>test_kyoto_city</c>, <c>test_all_cities</c> and
+    /// <c>test_world_exploration</c>: the open-world quest slice is played through the real scene, in unsaved preview
     /// mode (no campaign selected), by sending the same action presses real input produces.
     /// </summary>
     public sealed class Phase15WorldQuestTests
@@ -25,7 +25,7 @@ namespace AxiomForce.Tests
         public IEnumerator SetUp()
         {
             if (ManagerRoot.Instance != null) Object.DestroyImmediate(ManagerRoot.Instance.gameObject);
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
             _services = new GameObject("Phase 15 world services");
             var locale = _services.AddComponent<LocaleService>();
             var game = _services.AddComponent<GameManager>();
@@ -44,7 +44,7 @@ namespace AxiomForce.Tests
         {
             if (_worldRoot != null) Object.DestroyImmediate(_worldRoot);
             Object.Destroy(_services);
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
             CampaignProgress.PrepareMission(1, "Cyber Shogun");
             yield return null;
         }

@@ -21,7 +21,7 @@ namespace AxiomForce.Tests
         [OneTimeSetUp]
         public void ReadNativeCapture()
         {
-            string file = Path.Combine(Application.dataPath, "..", "..", "parity", "reference", "phase7_native.json.gz");
+            string file = ProjectFiles.Fixture("input_and_locale.json.gz");
             using var compressed = new GZipStream(File.OpenRead(file), CompressionMode.Decompress);
             _reference = JsonDocument.Parse(compressed);
         }
@@ -32,10 +32,10 @@ namespace AxiomForce.Tests
 
         /// <summary>Validates every native binding and its corresponding path in the existing project-wide Unity asset.</summary>
         [Test]
-        public void EffectiveActionCatalogMatchesGodot()
+        public void EffectiveActionCatalogMatchesReference()
         {
             var captured = _reference.RootElement.GetProperty("actions");
-            var catalog = GodotInputCatalog.Defaults;
+            var catalog = AxInputCatalog.Defaults;
             var asset = AssetDatabase.LoadAssetAtPath<InputActionAsset>("Assets/Settings/InputSystem_Actions.inputactions");
             Assert.That(AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(asset)), Is.EqualTo("2bcd2660ca9b64942af0de543d8d7100"));
             Assert.That(InputSystem.actions, Is.SameAs(asset), "project-wide asset reference");
@@ -55,7 +55,7 @@ namespace AxiomForce.Tests
         }
 
         /// <summary>Checks key types, device IDs, axis signs and every chord bit individually.</summary>
-        private static void CompareBinding(GodotInputBinding actual, JsonElement native, string label)
+        private static void CompareBinding(AxInputBinding actual, JsonElement native, string label)
         {
             string String(string key) => native.TryGetProperty(key, out var value) ? value.GetString()! : "";
             int Number(string key) => native.TryGetProperty(key, out var value) ? value.GetInt32() : 0;
@@ -73,7 +73,7 @@ namespace AxiomForce.Tests
 
         /// <summary>Checks every captured string and subtitle in one language using the production service.</summary>
         [TestCaseSource(nameof(Locales))]
-        public void WholeLocaleMatchesGodot(string iso)
+        public void WholeLocaleMatchesReference(string iso)
         {
             var root = new GameObject("Locale comparison");
             try
@@ -96,9 +96,9 @@ namespace AxiomForce.Tests
 
         /// <summary>Verifies every stable cue ID maps to the same authored key, even when two cues display the same string.</summary>
         [Test]
-        public void SubtitleKeyMapMatchesGodot()
+        public void SubtitleKeyMapMatchesReference()
         {
-            using var actual = JsonDocument.Parse(GodotRes.LoadText("res://assets/translations/subtitle_bindings.json")!);
+            using var actual = JsonDocument.Parse(AssetPaths.LoadText("app://assets/translations/subtitle_bindings.json")!);
             var native = _reference.RootElement.GetProperty("cue_bindings");
             Assert.That(actual.RootElement.EnumerateObject().Select(row => row.Name),
                 Is.EquivalentTo(native.EnumerateObject().Select(row => row.Name)));

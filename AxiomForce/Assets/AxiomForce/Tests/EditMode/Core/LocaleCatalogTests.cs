@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 
-/// <summary>Pure locale identities and placeholder contracts, independent of Godot's native runtime.</summary>
+/// <summary>Pure locale identities and placeholder contracts, independent of the original's native runtime.</summary>
 public class LocaleCatalogTests
 {
     /// <summary>Legacy catalog columns and all ISO names resolve to the same stable identities.</summary>

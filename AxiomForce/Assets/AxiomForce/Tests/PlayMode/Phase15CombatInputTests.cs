@@ -10,7 +10,7 @@ using Object = UnityEngine.Object;
 namespace AxiomForce.Tests
 {
     /// <summary>
-    /// Phase 15 port of Godot's <c>test_combat_input_map.gd</c>: the player actions exist, attack answers to the F key and
+    /// Phase 15 port of the original's <c>test_combat_input_map</c>: the player actions exist, attack answers to the F key and
     /// the controller's west (Xbox X) button, and the other combat keys (Q, Shift, C, Escape) never read as attack.
     /// </summary>
     public sealed class Phase15CombatInputTests

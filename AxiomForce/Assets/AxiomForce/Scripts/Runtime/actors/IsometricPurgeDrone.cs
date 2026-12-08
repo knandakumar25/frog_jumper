@@ -1,5 +1,5 @@
 #nullable enable
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using UnityEngine;
 
 namespace AxiomForce
@@ -15,12 +15,12 @@ namespace AxiomForce
 
         private Vector2 _anchor;
         private float _time;
-        private GodotAnimatedSprite2D? _sprite;
+        private AxAnimatedSprite2D? _sprite;
 
         public Vector2 Position
         {
             get => new Vector2(transform.localPosition.x * 100f, -transform.localPosition.y * 100f);
-            set => transform.localPosition = AxiomForce.Parity.GodotSpace.ToUnity(value);
+            set => transform.localPosition = AxiomForce.Parity.PixelSpace.ToUnity(value);
         }
 
         private void Awake()
@@ -28,7 +28,7 @@ namespace AxiomForce
             _anchor = Position;
             var spriteGo = new GameObject("Sprite2D");
             spriteGo.transform.SetParent(transform, false);
-            _sprite = spriteGo.AddComponent<GodotAnimatedSprite2D>();
+            _sprite = spriteGo.AddComponent<AxAnimatedSprite2D>();
             _sprite.SpriteFrames = OperativeVisuals.LoadFrames("drone");
         }
 

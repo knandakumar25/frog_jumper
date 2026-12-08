@@ -1334,7 +1334,7 @@
                 {
                     "name": "",
                     "id": "862057d2-78bc-5ef8-8e41-8f52320add2d",
-                    "path": "GodotAxisBinding(deadzone=0.5)",
+                    "path": "AxAxisBinding(deadzone=0.5)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -1565,7 +1565,7 @@
                 {
                     "name": "",
                     "id": "0ed0d460-166f-56e8-b64d-e340131556dc",
-                    "path": "GodotAxisBinding(deadzone=0.5)",
+                    "path": "AxAxisBinding(deadzone=0.5)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -1642,7 +1642,7 @@
                 {
                     "name": "",
                     "id": "272315cb-89d0-57ad-a073-79363a1f580a",
-                    "path": "GodotAxisBinding(deadzone=0.25)",
+                    "path": "AxAxisBinding(deadzone=0.25)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -1664,7 +1664,7 @@
                 {
                     "name": "",
                     "id": "d8f2df29-9414-5ee1-a870-87123c5ef263",
-                    "path": "GodotAxisBinding(deadzone=0.25)",
+                    "path": "AxAxisBinding(deadzone=0.25)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -1686,7 +1686,7 @@
                 {
                     "name": "",
                     "id": "29697448-ce1c-5898-9cf2-331467b4c0b5",
-                    "path": "GodotAxisBinding(deadzone=0.25)",
+                    "path": "AxAxisBinding(deadzone=0.25)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -1708,7 +1708,7 @@
                 {
                     "name": "",
                     "id": "85cbbcb4-2eb2-519b-89d6-e9d6eb4d3227",
-                    "path": "GodotAxisBinding(deadzone=0.25)",
+                    "path": "AxAxisBinding(deadzone=0.25)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -1785,7 +1785,7 @@
                 {
                     "name": "",
                     "id": "b88b26a6-811e-53ea-8395-205fa8a98c6d",
-                    "path": "GodotAxisBinding(deadzone=0.25)",
+                    "path": "AxAxisBinding(deadzone=0.25)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -1818,7 +1818,7 @@
                 {
                     "name": "",
                     "id": "ac69858b-8da0-5eda-aeb8-3391b5cdaa5c",
-                    "path": "GodotAxisBinding(deadzone=0.25)",
+                    "path": "AxAxisBinding(deadzone=0.25)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -1851,7 +1851,7 @@
                 {
                     "name": "",
                     "id": "77ca0de3-9c66-5b16-9306-388aa0d4c140",
-                    "path": "GodotAxisBinding(deadzone=0.25)",
+                    "path": "AxAxisBinding(deadzone=0.25)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -1884,7 +1884,7 @@
                 {
                     "name": "",
                     "id": "95e30ef0-dac3-59ed-8e60-b54e59a6b00d",
-                    "path": "GodotAxisBinding(deadzone=0.25)",
+                    "path": "AxAxisBinding(deadzone=0.25)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -1950,7 +1950,7 @@
                 {
                     "name": "",
                     "id": "bfccac87-e20f-59f6-91f5-5ad9ccbaa466",
-                    "path": "GodotAxisBinding(deadzone=0.25)",
+                    "path": "AxAxisBinding(deadzone=0.25)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -1994,7 +1994,7 @@
                 {
                     "name": "",
                     "id": "ad0271c7-9713-5726-9941-b105dc1d3df6",
-                    "path": "GodotAxisBinding(deadzone=0.25)",
+                    "path": "AxAxisBinding(deadzone=0.25)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -2038,7 +2038,7 @@
                 {
                     "name": "",
                     "id": "1791f6a2-3f5f-592b-aee0-e9b08284f3f8",
-                    "path": "GodotAxisBinding(deadzone=0.5)",
+                    "path": "AxAxisBinding(deadzone=0.5)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -2137,7 +2137,7 @@
                 {
                     "name": "",
                     "id": "e81cd5e2-a98e-54c4-b64f-1f79d000460c",
-                    "path": "GodotAxisBinding(deadzone=0.5)",
+                    "path": "AxAxisBinding(deadzone=0.5)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -2203,7 +2203,7 @@
                 {
                     "name": "",
                     "id": "be83264e-39bb-5dcb-a106-bb70fa06a6ab",
-                    "path": "GodotAxisBinding(deadzone=0.5)",
+                    "path": "AxAxisBinding(deadzone=0.5)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -2225,7 +2225,7 @@
                 {
                     "name": "",
                     "id": "ff16ac3c-89cc-58a7-933a-adfbfa077feb",
-                    "path": "GodotKeyChord(modifiers=0,exact=0,tab=1,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=0,tab=1,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -2313,7 +2313,7 @@
                 {
                     "name": "",
                     "id": "0fa81545-5582-5d0b-8030-03f0ac68388e",
-                    "path": "GodotKeyChord(modifiers=1,exact=0,tab=1,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=1,exact=0,tab=1,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -2566,7 +2566,7 @@
                 {
                     "name": "",
                     "id": "f5595657-308f-50f8-b511-79a02acf20ea",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -2643,7 +2643,7 @@
                 {
                     "name": "",
                     "id": "bb92e8e3-e311-5ff6-9961-fb705f642e52",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -2731,7 +2731,7 @@
                 {
                     "name": "",
                     "id": "30fe0190-fd6c-58d4-87f1-dbbafdabf083",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -2819,7 +2819,7 @@
                 {
                     "name": "",
                     "id": "71117ed7-cec6-5800-b82a-49d5ef48b2c8",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -2896,7 +2896,7 @@
                 {
                     "name": "",
                     "id": "c9d1d9ab-e37a-5f56-898d-affc735b44ba",
-                    "path": "GodotKeyChord(modifiers=8,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=8,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -2973,7 +2973,7 @@
                 {
                     "name": "",
                     "id": "4485becd-9033-572a-8687-e35d1ea05110",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -3061,7 +3061,7 @@
                 {
                     "name": "",
                     "id": "fbeb51ee-0249-59e9-b655-0f7f4380d5d7",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -3138,7 +3138,7 @@
                 {
                     "name": "",
                     "id": "8aa6ba5b-c4da-5d05-b3bf-860d742c5d8f",
-                    "path": "GodotKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -3215,7 +3215,7 @@
                 {
                     "name": "",
                     "id": "e7d475d1-f3dc-5399-9b77-5bbd6316c7ff",
-                    "path": "GodotKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -3292,7 +3292,7 @@
                 {
                     "name": "",
                     "id": "0ec2b706-a22f-5cf9-a8bb-c401a8c129e5",
-                    "path": "GodotKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -3369,7 +3369,7 @@
                 {
                     "name": "",
                     "id": "6dc86b76-a0fa-53fb-8409-c7a9252f11f6",
-                    "path": "GodotKeyChord(modifiers=1,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=1,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -3446,7 +3446,7 @@
                 {
                     "name": "",
                     "id": "5548096b-cd01-5d09-88da-9277b226675d",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -3534,7 +3534,7 @@
                 {
                     "name": "",
                     "id": "dffed1c2-ec1d-529c-80c3-5f8dda9fde71",
-                    "path": "GodotAxisBinding(deadzone=0.5)",
+                    "path": "AxAxisBinding(deadzone=0.5)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -3556,7 +3556,7 @@
                 {
                     "name": "",
                     "id": "1b9a5ffb-4494-5e5a-96ee-bbf43d125f8a",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -3633,7 +3633,7 @@
                 {
                     "name": "",
                     "id": "98193bca-2b34-5ddb-a253-7614437fe307",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -3710,7 +3710,7 @@
                 {
                     "name": "",
                     "id": "029fac9a-b7e9-5fa7-af25-8b134cbec5e9",
-                    "path": "GodotKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -3787,7 +3787,7 @@
                 {
                     "name": "",
                     "id": "20809ca4-ef88-5650-9b44-1de2b05706ca",
-                    "path": "GodotKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -3864,7 +3864,7 @@
                 {
                     "name": "",
                     "id": "17d5b5a3-5e63-537d-801d-d4b0418d34f2",
-                    "path": "GodotKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -3941,7 +3941,7 @@
                 {
                     "name": "",
                     "id": "df27392a-a980-55a7-80df-8c090449f66f",
-                    "path": "GodotKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -4018,7 +4018,7 @@
                 {
                     "name": "",
                     "id": "13924304-16b4-5244-9496-a44bf43ea232",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -4095,7 +4095,7 @@
                 {
                     "name": "",
                     "id": "d5d7d56e-a39c-5543-a397-8871f897d464",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -4172,7 +4172,7 @@
                 {
                     "name": "",
                     "id": "2cfcc3d2-2eba-5a68-b5b5-efce75805221",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -4249,7 +4249,7 @@
                 {
                     "name": "",
                     "id": "30c68aa6-99df-53cf-a878-02c94c07e294",
-                    "path": "GodotKeyChord(modifiers=2,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=2,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -4326,7 +4326,7 @@
                 {
                     "name": "",
                     "id": "18c445ae-6fe0-5713-85ee-43dd1804ca4d",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=1,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=1,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -4403,7 +4403,7 @@
                 {
                     "name": "",
                     "id": "3dc4d09a-bce7-570a-a038-505cc67ad64f",
-                    "path": "GodotKeyChord(modifiers=1,exact=1,tab=1,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=1,exact=1,tab=1,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -4480,7 +4480,7 @@
                 {
                     "name": "",
                     "id": "5159ed4a-35ac-505f-b2df-16260f2fe9aa",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -4557,7 +4557,7 @@
                 {
                     "name": "",
                     "id": "cad93d12-694b-5ab8-b8e5-281bf35650a5",
-                    "path": "GodotKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -4634,7 +4634,7 @@
                 {
                     "name": "",
                     "id": "3acb4913-a627-516c-ac19-9d3acd744b74",
-                    "path": "GodotKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -4711,7 +4711,7 @@
                 {
                     "name": "",
                     "id": "08186283-7742-57c0-b57d-fe505f69fdae",
-                    "path": "GodotKeyChord(modifiers=4,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=4,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -4788,7 +4788,7 @@
                 {
                     "name": "",
                     "id": "0f159c6f-2051-543b-8f8d-cce8cf711654",
-                    "path": "GodotKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -4865,7 +4865,7 @@
                 {
                     "name": "",
                     "id": "a92d830c-b658-5ff1-b2fd-b544a8033ff0",
-                    "path": "GodotKeyChord(modifiers=4,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=4,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -4942,7 +4942,7 @@
                 {
                     "name": "",
                     "id": "50080b86-623d-59ac-8059-8a56ac46ea1c",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -5019,7 +5019,7 @@
                 {
                     "name": "",
                     "id": "f853df43-870d-5f6b-b405-fb033f36126f",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -5107,7 +5107,7 @@
                 {
                     "name": "",
                     "id": "abc95c09-d804-552a-a7a2-bf362a4d2782",
-                    "path": "GodotAxisBinding(deadzone=0.5)",
+                    "path": "AxAxisBinding(deadzone=0.5)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -5129,7 +5129,7 @@
                 {
                     "name": "",
                     "id": "3285c25f-3514-5aba-b049-9c4a9e62e82e",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -5206,7 +5206,7 @@
                 {
                     "name": "",
                     "id": "4dda3ff4-4df3-5aec-ba47-7d35e382bb51",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -5283,7 +5283,7 @@
                 {
                     "name": "",
                     "id": "8dcc68d3-31cd-53c9-ad8b-024df160ed8c",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -5360,7 +5360,7 @@
                 {
                     "name": "",
                     "id": "97026433-9236-55b4-9210-bd8400f5516e",
-                    "path": "GodotKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -5437,7 +5437,7 @@
                 {
                     "name": "",
                     "id": "8e0a1e68-7a62-5e86-93d8-22bd537ffd44",
-                    "path": "GodotKeyChord(modifiers=1,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=1,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -5514,7 +5514,7 @@
                 {
                     "name": "",
                     "id": "f3b89a31-2cf6-5323-a710-dbe6d68f4ebc",
-                    "path": "GodotKeyChord(modifiers=3,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=3,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -5591,7 +5591,7 @@
                 {
                     "name": "",
                     "id": "f92561ef-7f5a-575d-a8a5-ed9054bb1fd5",
-                    "path": "GodotKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -5668,7 +5668,7 @@
                 {
                     "name": "",
                     "id": "941d56d2-78eb-5f3b-8eff-39199227c29a",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -5756,7 +5756,7 @@
                 {
                     "name": "",
                     "id": "1b1f01ed-008a-5a57-a6ae-bd10d59234cb",
-                    "path": "GodotAxisBinding(deadzone=0.5)",
+                    "path": "AxAxisBinding(deadzone=0.5)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -5789,7 +5789,7 @@
                 {
                     "name": "",
                     "id": "a38d234a-037d-58b3-bce6-ed3d6da13ae6",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -5866,7 +5866,7 @@
                 {
                     "name": "",
                     "id": "713ac75e-b835-5836-a3dd-8ddc24f9160d",
-                    "path": "GodotKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -5943,7 +5943,7 @@
                 {
                     "name": "",
                     "id": "1f091e7c-cb71-5630-820a-4a0b4a4059d9",
-                    "path": "GodotKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -6020,7 +6020,7 @@
                 {
                     "name": "",
                     "id": "80da095b-dc99-537c-a404-f4a1ec9f3a75",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -6097,7 +6097,7 @@
                 {
                     "name": "",
                     "id": "33673154-6553-59d7-9e3e-8fb032d95bc0",
-                    "path": "GodotKeyChord(modifiers=1,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=1,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -6174,7 +6174,7 @@
                 {
                     "name": "",
                     "id": "e6336648-7f32-5d54-8bb8-3ed326359b38",
-                    "path": "GodotKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -6251,7 +6251,7 @@
                 {
                     "name": "",
                     "id": "1d8e3256-7b0a-5578-b893-c2795138ef3d",
-                    "path": "GodotKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -6328,7 +6328,7 @@
                 {
                     "name": "",
                     "id": "203d1740-1fea-576a-8ae9-5a056af0281d",
-                    "path": "GodotKeyChord(modifiers=4,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=4,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -6405,7 +6405,7 @@
                 {
                     "name": "",
                     "id": "f81d86f0-59f7-5005-a56c-dc9547c12166",
-                    "path": "GodotKeyChord(modifiers=3,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=3,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -6482,7 +6482,7 @@
                 {
                     "name": "",
                     "id": "e4caa97c-f38e-54da-81df-503cae6fb513",
-                    "path": "GodotKeyChord(modifiers=3,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=3,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -6559,7 +6559,7 @@
                 {
                     "name": "",
                     "id": "1387729f-fb2a-5582-b6c3-d36ca9753489",
-                    "path": "GodotKeyChord(modifiers=3,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=3,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -6636,7 +6636,7 @@
                 {
                     "name": "",
                     "id": "caf458e7-9dbc-5c36-b679-d27620f19ca9",
-                    "path": "GodotKeyChord(modifiers=3,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=3,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -6713,7 +6713,7 @@
                 {
                     "name": "",
                     "id": "892548ec-0634-5943-9be7-61d8f42dd555",
-                    "path": "GodotKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -6790,7 +6790,7 @@
                 {
                     "name": "",
                     "id": "1f1051dc-9a3e-5bf2-9cfe-fcbd69dabed1",
-                    "path": "GodotKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -6867,7 +6867,7 @@
                 {
                     "name": "",
                     "id": "8e0aaf54-ffaa-5abd-8a0f-57f9d90af9eb",
-                    "path": "GodotKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -6944,7 +6944,7 @@
                 {
                     "name": "",
                     "id": "2a6c9121-b7fc-590b-8ce8-337d00635600",
-                    "path": "GodotKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -7021,7 +7021,7 @@
                 {
                     "name": "",
                     "id": "35bf1b35-bad8-55a8-8c1d-8eca751dc230",
-                    "path": "GodotKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -7098,7 +7098,7 @@
                 {
                     "name": "",
                     "id": "8206e8cb-a6ee-595c-9568-4cdf164fe2c6",
-                    "path": "GodotKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -7175,7 +7175,7 @@
                 {
                     "name": "",
                     "id": "42bac06e-2c5a-531e-96ce-231737f41611",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -7252,7 +7252,7 @@
                 {
                     "name": "",
                     "id": "cecfb4ae-0c3d-57ca-bb1f-4a5363b8d8b1",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -7329,7 +7329,7 @@
                 {
                     "name": "",
                     "id": "357fd654-10ce-54f0-a5d5-2fafa877b0a2",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -7406,7 +7406,7 @@
                 {
                     "name": "",
                     "id": "5232af10-b5ce-5071-8467-a08986f01b17",
-                    "path": "GodotKeyChord(modifiers=2,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=2,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -7483,7 +7483,7 @@
                 {
                     "name": "",
                     "id": "0e7d2ae9-80dd-5fcb-bba3-eb116f09fdb3",
-                    "path": "GodotKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -7560,7 +7560,7 @@
                 {
                     "name": "",
                     "id": "1449b047-2ede-5a6b-b532-acb8bf0ae300",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -7637,7 +7637,7 @@
                 {
                     "name": "",
                     "id": "0bda6865-7418-5941-a69c-6d30fcaa3732",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -7714,7 +7714,7 @@
                 {
                     "name": "",
                     "id": "1673d6fe-10e1-587f-9160-d987055490c3",
-                    "path": "GodotKeyChord(modifiers=2,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=2,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -7791,7 +7791,7 @@
                 {
                     "name": "",
                     "id": "a9c4e91f-565a-5dea-9ba3-9ffa501169d5",
-                    "path": "GodotKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -7868,7 +7868,7 @@
                 {
                     "name": "",
                     "id": "f3ee36fa-9699-5f91-9377-f8a12d175f9b",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -7945,7 +7945,7 @@
                 {
                     "name": "",
                     "id": "860d37cf-c64a-5c62-a4a8-da6d5b2d1bcc",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -8022,7 +8022,7 @@
                 {
                     "name": "",
                     "id": "d9ec50c6-b64b-537d-90d8-91957753521c",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -8099,7 +8099,7 @@
                 {
                     "name": "",
                     "id": "e44d2c9a-7990-5294-8941-9beaeb9d04eb",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -8176,7 +8176,7 @@
                 {
                     "name": "",
                     "id": "8f0e2b4d-d2b3-582e-b7ef-5c03c01b3721",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -8253,7 +8253,7 @@
                 {
                     "name": "",
                     "id": "0370cba3-6ce6-5877-84e8-cd46727438bf",
-                    "path": "GodotKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -8330,7 +8330,7 @@
                 {
                     "name": "",
                     "id": "f5c248ec-8448-599b-84ec-6240d7e3989b",
-                    "path": "GodotKeyChord(modifiers=4,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=4,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -8407,7 +8407,7 @@
                 {
                     "name": "",
                     "id": "f7201c58-9a93-52a3-8f29-ee063bc5fdd1",
-                    "path": "GodotKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -8484,7 +8484,7 @@
                 {
                     "name": "",
                     "id": "10a9f1d9-3df9-568d-a5e1-6d34a747e4ef",
-                    "path": "GodotKeyChord(modifiers=4,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=4,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -8561,7 +8561,7 @@
                 {
                     "name": "",
                     "id": "ca350bf7-8161-5584-bc0c-baf42625a2da",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -8638,7 +8638,7 @@
                 {
                     "name": "",
                     "id": "95b1380c-6d65-54e6-9550-e1eed023d4cb",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=1,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=1,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -8715,7 +8715,7 @@
                 {
                     "name": "",
                     "id": "9862c216-993b-5062-a8c0-59358b453c2a",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -8792,7 +8792,7 @@
                 {
                     "name": "",
                     "id": "1cefa071-f371-5321-b653-b1b8b4ec0992",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -8869,7 +8869,7 @@
                 {
                     "name": "",
                     "id": "57f189e9-ddff-5437-b63a-b00d314d90f4",
-                    "path": "GodotKeyChord(modifiers=2,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=2,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -8946,7 +8946,7 @@
                 {
                     "name": "",
                     "id": "1bf3f60f-636f-52a1-8734-c48ecae8bb38",
-                    "path": "GodotKeyChord(modifiers=1,exact=1,tab=1,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=1,exact=1,tab=1,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -9023,7 +9023,7 @@
                 {
                     "name": "",
                     "id": "088e3b00-9ff5-54cb-a96d-d321b589aeee",
-                    "path": "GodotKeyChord(modifiers=1,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=1,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -9100,7 +9100,7 @@
                 {
                     "name": "",
                     "id": "d1f76d55-09bf-5500-99e2-2a65b9e3c60f",
-                    "path": "GodotKeyChord(modifiers=1,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=1,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -9177,7 +9177,7 @@
                 {
                     "name": "",
                     "id": "75d043fc-4152-5180-95e7-a56a171d217e",
-                    "path": "GodotKeyChord(modifiers=1,exact=1,tab=1,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=1,exact=1,tab=1,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -9254,7 +9254,7 @@
                 {
                     "name": "",
                     "id": "61451f4d-d81d-5bdc-bec2-bcd5f9eb8ca3",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -9331,7 +9331,7 @@
                 {
                     "name": "",
                     "id": "beb62616-d106-57d5-a6d4-dad132ee2005",
-                    "path": "GodotKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -9408,7 +9408,7 @@
                 {
                     "name": "",
                     "id": "642b2bea-6fb7-5ab4-a071-49662629e5f7",
-                    "path": "GodotKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -9485,7 +9485,7 @@
                 {
                     "name": "",
                     "id": "ff6399f6-ab45-5ae1-a1be-b26df22b6487",
-                    "path": "GodotKeyChord(modifiers=4,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=4,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -9562,7 +9562,7 @@
                 {
                     "name": "",
                     "id": "8ac667bf-1579-57f4-8f8f-2a66dd1da54a",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=1,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=1,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -9639,7 +9639,7 @@
                 {
                     "name": "",
                     "id": "c22ce78d-c2f0-525d-aa14-bd95e8baab4b",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -9716,7 +9716,7 @@
                 {
                     "name": "",
                     "id": "d5add14b-041d-5714-9c87-c9f6bb71e5f3",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -9793,7 +9793,7 @@
                 {
                     "name": "",
                     "id": "6c412537-8860-513d-8066-e557efaf4fe8",
-                    "path": "GodotKeyChord(modifiers=1,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=1,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -9870,7 +9870,7 @@
                 {
                     "name": "",
                     "id": "d6004e62-2403-5e43-8b6b-6179089b2fa8",
-                    "path": "GodotKeyChord(modifiers=1,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=1,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -9947,7 +9947,7 @@
                 {
                     "name": "",
                     "id": "292b518d-d806-58d6-aba4-014be0202524",
-                    "path": "GodotKeyChord(modifiers=3,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=3,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -10024,7 +10024,7 @@
                 {
                     "name": "",
                     "id": "45414a97-76a7-5ac1-b756-edd66cf3265b",
-                    "path": "GodotKeyChord(modifiers=3,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=3,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -10101,7 +10101,7 @@
                 {
                     "name": "",
                     "id": "c8458f25-979d-5452-899d-1af4452b71f7",
-                    "path": "GodotKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -10178,7 +10178,7 @@
                 {
                     "name": "",
                     "id": "044187e4-ad84-587d-ae83-ab261aeefdda",
-                    "path": "GodotKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -10255,7 +10255,7 @@
                 {
                     "name": "",
                     "id": "a4566316-99dc-5c9c-9eaf-2af30a2da6c5",
-                    "path": "GodotKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -10332,7 +10332,7 @@
                 {
                     "name": "",
                     "id": "d4f7c0da-3c60-5a54-a029-57f3ac4954f0",
-                    "path": "GodotKeyChord(modifiers=6,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=6,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -10409,7 +10409,7 @@
                 {
                     "name": "",
                     "id": "e79a0ca9-c0cc-549a-9bd9-866ff8f17949",
-                    "path": "GodotKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -10486,7 +10486,7 @@
                 {
                     "name": "",
                     "id": "2a7d51bb-b34b-5d8d-b2de-11c312596efd",
-                    "path": "GodotKeyChord(modifiers=6,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=6,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -10563,7 +10563,7 @@
                 {
                     "name": "",
                     "id": "5445f80e-a338-585b-a0cb-2d16d573fa44",
-                    "path": "GodotKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -10640,7 +10640,7 @@
                 {
                     "name": "",
                     "id": "eb7e0f6d-6545-5c1f-9b6f-32ab360a788c",
-                    "path": "GodotKeyChord(modifiers=4,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=4,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -10717,7 +10717,7 @@
                 {
                     "name": "",
                     "id": "c99a1dff-2c7a-5947-ad94-259a940ab9f3",
-                    "path": "GodotKeyChord(modifiers=10,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=10,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -10794,7 +10794,7 @@
                 {
                     "name": "",
                     "id": "1ff93517-107b-5cb7-bcfd-e1f1c0c7f0a0",
-                    "path": "GodotKeyChord(modifiers=6,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=6,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -10871,7 +10871,7 @@
                 {
                     "name": "",
                     "id": "34f16b9b-91e2-5b57-a559-ac2a591c55ed",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -10948,7 +10948,7 @@
                 {
                     "name": "",
                     "id": "0d70121b-4458-5185-a52e-049c2fa0d806",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -11025,7 +11025,7 @@
                 {
                     "name": "",
                     "id": "a53fa8ab-d047-5eee-9d13-6f66498d89b3",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -11102,7 +11102,7 @@
                 {
                     "name": "",
                     "id": "bdc33c8a-b04f-52af-aaba-221d4b187b47",
-                    "path": "GodotKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
+                    "path": "AxKeyChord(modifiers=2,exact=1,tab=0,autoremap=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -11179,7 +11179,7 @@
                 {
                     "name": "",
                     "id": "18666468-e823-5382-b55c-0bf65333938f",
-                    "path": "GodotKeyChord(modifiers=3,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=3,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -11256,7 +11256,7 @@
                 {
                     "name": "",
                     "id": "f3ef801d-f1d7-5005-8910-76e7a767e6c2",
-                    "path": "GodotKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=1,tab=0,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -11344,7 +11344,7 @@
                 {
                     "name": "",
                     "id": "64818318-961e-5224-8052-f04ac53b2d2b",
-                    "path": "GodotAxisBinding(deadzone=0.5)",
+                    "path": "AxAxisBinding(deadzone=0.5)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -11465,7 +11465,7 @@
                 {
                     "name": "",
                     "id": "136f8737-b8c6-5778-b414-e3b239c582e9",
-                    "path": "GodotAxisBinding(deadzone=0.2)",
+                    "path": "AxAxisBinding(deadzone=0.2)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -11531,7 +11531,7 @@
                 {
                     "name": "",
                     "id": "10fb1acc-dcc6-513f-bde3-afee5bacf961",
-                    "path": "GodotAxisBinding(deadzone=0.2)",
+                    "path": "AxAxisBinding(deadzone=0.2)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -11597,7 +11597,7 @@
                 {
                     "name": "",
                     "id": "b2a1d367-0736-5d62-9019-ab50d525ef58",
-                    "path": "GodotAxisBinding(deadzone=0.2)",
+                    "path": "AxAxisBinding(deadzone=0.2)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -11652,7 +11652,7 @@
                 {
                     "name": "",
                     "id": "1f005eeb-bcb9-525c-ba49-1ef12f7e1c03",
-                    "path": "GodotKeyChord(modifiers=0,exact=0,tab=1,autoremap=0)",
+                    "path": "AxKeyChord(modifiers=0,exact=0,tab=1,autoremap=0)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -11751,7 +11751,7 @@
                 {
                     "name": "",
                     "id": "5a1a3ae2-7b9c-5afb-8dd5-e8b9ed8cc5af",
-                    "path": "GodotAxisBinding(deadzone=0.2)",
+                    "path": "AxAxisBinding(deadzone=0.2)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

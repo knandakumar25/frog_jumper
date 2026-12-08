@@ -4,10 +4,10 @@ using System.Security.Cryptography;
 using System.Text;
 
 /// <summary>
-/// Test-only stand-ins for .NET 5 to 7 helpers that Unity's runtime lacks. The Godot tests call
+/// Test-only stand-ins for .NET 5 to 7 helpers that Unity's runtime lacks. The original tests call
 /// <c>Convert.ToHexString</c>, <c>Convert.ToHexStringLower</c>, <c>SHA256.HashData</c> and
 /// <c>Stream.ReadExactly</c>; the Unity copies call these instead. Results are identical.
-/// UNITY PORT HELPER (Phase 3, new file).
+/// 
 /// </summary>
 public static class TestCompat
 {

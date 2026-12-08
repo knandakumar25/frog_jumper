@@ -14,7 +14,7 @@ namespace AxiomForce
 
         private readonly Queue<EnglishSpeechCatalog.Cue> _pending = new Queue<EnglishSpeechCatalog.Cue>();
         private readonly HashSet<string> _seen = new HashSet<string>(StringComparer.Ordinal);
-        private GodotAudioStreamPlayer? _player;
+        private AxAudioStreamPlayer? _player;
         private EnglishSpeechCatalog.Cue? _current;
         private float _fallbackRemaining;
         private bool _wasPlaying;
@@ -25,7 +25,7 @@ namespace AxiomForce
 
         private void Awake()
         {
-            _player = GetComponent<GodotAudioStreamPlayer>() ?? gameObject.AddComponent<GodotAudioStreamPlayer>();
+            _player = GetComponent<AxAudioStreamPlayer>() ?? gameObject.AddComponent<AxAudioStreamPlayer>();
             _player.Bus = VoiceGain.Bus;
             _player.VolumeDb = BaseVolumeDb;
         }
@@ -76,7 +76,7 @@ namespace AxiomForce
             string path = string.IsNullOrEmpty(AudioDirectoryOverride)
                 ? _current.AudioPath
                 : AudioDirectoryOverride.TrimEnd('/') + "/" + _current.AudioPath.Substring(_current.AudioPath.LastIndexOf('/') + 1);
-            _player.Stream = GodotAudioStream.Load(path);
+            _player.Stream = AxAudioStream.Load(path);
             VoiceGain.Configure(_player, path, BaseVolumeDb);
             _fallbackRemaining = Mathf.Max(4f, _current.Text.Length / 14f);
             float duration = _player.Stream == null ? _fallbackRemaining : (float)_player.Stream.GetLength() + 0.2f;

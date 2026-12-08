@@ -7,7 +7,7 @@ using UnityEngine.UI;
 namespace AxiomForce
 {
     /// <summary>
-    /// Holographic speech terminal for AXIOM-7 matching Godot's <c>CyberDialogueBubble.cs</c>:
+    /// Holographic speech terminal for AXIOM-7 matching the original's <c>CyberDialogueBubble.cs</c>:
     /// optional SpriteCook frame/pointer textures, shader telemetry, audio visualizer bars,
     /// typewriter reveal, and procedural teletype blips.
     /// </summary>
@@ -27,7 +27,7 @@ namespace AxiomForce
         private TMP_Text? _dialogueLabel;
         private GameObject? _advancePrompt;
         private readonly List<RectTransform> _visualizerBars = new();
-        private GodotAudioStreamPlayer? _typewriterAudioPlayer;
+        private AxAudioStreamPlayer? _typewriterAudioPlayer;
         private AudioClip? _blipClip;
 
         private bool _isTyping;
@@ -50,9 +50,9 @@ namespace AxiomForce
             _advancePrompt = transform.Find("ContentMargin/VBoxContainer/FooterBar/PromptIndicator")?.gameObject;
 
             if (_frameBackground != null)
-                _frameBackground.texture = OptionalArt.Texture("res://assets/textures/cyber_speech_frame.png");
+                _frameBackground.texture = OptionalArt.Texture("app://assets/textures/cyber_speech_frame.png");
             if (_holoPointer != null)
-                _holoPointer.texture = OptionalArt.Texture("res://assets/textures/cyber_speech_pointer.png");
+                _holoPointer.texture = OptionalArt.Texture("app://assets/textures/cyber_speech_pointer.png");
 
             var viz = transform.Find("ContentMargin/VBoxContainer/HeaderBar/AudioVisualizer");
             if (viz != null)
@@ -79,17 +79,17 @@ namespace AxiomForce
 
             var go = new GameObject("TypewriterAudio");
             go.transform.SetParent(transform, false);
-            _typewriterAudioPlayer = go.AddComponent<GodotAudioStreamPlayer>();
-            _typewriterAudioPlayer.Stream = GodotAudioStream.FromPcm16(pcm, sampleRate, stereo: false, "typewriter_blip");
+            _typewriterAudioPlayer = go.AddComponent<AxAudioStreamPlayer>();
+            _typewriterAudioPlayer.Stream = AxAudioStream.FromPcm16(pcm, sampleRate, stereo: false, "typewriter_blip");
             _typewriterAudioPlayer.VolumeDb = -16f;
             _typewriterAudioPlayer.Bus = "SFX";
         }
 
-        /// <summary>Godot-compatible alias matching <c>CyberDialogueBubble.SetDialogueLine</c>.</summary>
+        /// <summary>The original-compatible alias matching <c>CyberDialogueBubble.SetDialogueLine</c>.</summary>
         public void SetDialogueLine(string rawText, string speakerName = "AXIOM-7 // TRANSMISSION ONLINE") =>
             ShowLine(speakerName, rawText);
 
-        /// <summary>Godot-compatible alias matching <c>CyberDialogueBubble.CompleteTyping</c>.</summary>
+        /// <summary>The original-compatible alias matching <c>CyberDialogueBubble.CompleteTyping</c>.</summary>
         public void CompleteTyping()
         {
             if (_isTyping) AdvanceOrSkip();

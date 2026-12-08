@@ -10,8 +10,8 @@ using Object = UnityEngine.Object;
 namespace AxiomForce.Tests
 {
     /// <summary>
-    /// Phase 15 ports of Godot's <c>test_mission_readability.gd</c> (rescue status wording, recruited abilities, encounter
-    /// retirement) and <c>test_phase5_boss_and_victory.gd</c> (boss and missile defaults, phase change, rank grades).
+    /// Phase 15 ports of the original's <c>test_mission_readability</c> (rescue status wording, recruited abilities, encounter
+    /// retirement) and <c>test_phase5_boss_and_victory</c> (boss and missile defaults, phase change, rank grades).
     /// </summary>
     public sealed class Phase15ReadabilityAndBossTests
     {
@@ -19,7 +19,7 @@ namespace AxiomForce.Tests
         public void SetUp()
         {
             if (ManagerRoot.Instance != null) Object.DestroyImmediate(ManagerRoot.Instance.gameObject);
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
             Time.timeScale = 1f;
         }
 
@@ -27,7 +27,7 @@ namespace AxiomForce.Tests
         public void TearDown()
         {
             Time.timeScale = 1f;
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
             CampaignProgress.PrepareMission(1, "Cyber Shogun");
         }
 
@@ -128,17 +128,17 @@ namespace AxiomForce.Tests
             Defeat(root, "residential-route");
             group.StepPhysics(0.1f);
             Assert.That(group.RouteSecured, Is.True);
-            p.GetComponent<GodotCharacterBody2D>().Position = new Vector2(200f, 3000f);
+            p.GetComponent<AxCharacterBody2D>().Position = new Vector2(200f, 3000f);
             for (int i = 0; i < 4; i++) yield return new WaitForFixedUpdate();
             Assert.That(fire.PermanentlySafe, Is.True);
 
             Actor<RecruitBeat>(root, "TitanJoins").Trigger();
-            for (int i = 0; i < 400 && p.SwapCooldownTimer > 0f; i++) { p.StepPhysics(GodotPhysicsWorld.StepSeconds); yield return null; }
+            for (int i = 0; i < 400 && p.SwapCooldownTimer > 0f; i++) { p.StepPhysics(AxPhysicsWorld.StepSeconds); yield return null; }
             Assert.That(p.SwapOperative("Apex Titan"), Is.True);
             var wall = Actor<AbilityGate>(root, "TitanPracticeRubble");
             p.ResetAtCheckpoint(wall.Position + new Vector2(-180f, -46f));
             // Cooldown is covered separately; isolate the newly recruited operative's target acceptance here.
-            for (int i = 0; i < 400 && p.AbilityCooldownTimer > 0f; i++) p.StepPhysics(GodotPhysicsWorld.StepSeconds);
+            for (int i = 0; i < 400 && p.AbilityCooldownTimer > 0f; i++) p.StepPhysics(AxPhysicsWorld.StepSeconds);
             p.TriggerSignatureAbility();
             Assert.That(wall.Cleared, Is.True);
             Object.DestroyImmediate(root);
@@ -151,11 +151,11 @@ namespace AxiomForce.Tests
             yield return Wildfire((m, r) =>
             {
                 var e = Actor<WildfireEncounter>(r, "Encounter_road-parry");
-                m.Player.GetComponent<GodotCharacterBody2D>().Position = new Vector2(800f, 554f);
+                m.Player.GetComponent<AxCharacterBody2D>().Position = new Vector2(800f, 554f);
                 e.Activate();
                 e.GetComponentsInChildren<IDamageable>(true)[0].TakeDamage(1000f);
                 int score = r.GetComponentInChildren<LevelGameManager>(true).Points;
-                m.Player.GetComponent<GodotCharacterBody2D>().Position = new Vector2(8000f, 554f);
+                m.Player.GetComponent<AxCharacterBody2D>().Position = new Vector2(8000f, 554f);
                 e.StepPhysics(0.016f);
                 Assert.That(e.Active, Is.False);
                 Assert.That(e.Completed, Is.False);

@@ -51,8 +51,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/gameplay/cyber_combat_hud.tscn::RootControl/ScorePanel
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/gameplay/cyber_combat_hud.scene::RootControl/ScorePanel
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -85,7 +85,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -158,7 +158,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 2
     m_Right: 2
@@ -223,8 +223,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/gameplay/cyber_combat_hud.tscn::RootControl/PlayerStatusContainer/VBox/AbilitiesHBox/KatanaBadge
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/gameplay/cyber_combat_hud.scene::RootControl/PlayerStatusContainer/VBox/AbilitiesHBox/KatanaBadge
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -387,8 +387,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/gameplay/cyber_combat_hud.tscn::RootControl/PlayerStatusContainer/VBox/OperativeLabel
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/gameplay/cyber_combat_hud.scene::RootControl/PlayerStatusContainer/VBox/OperativeLabel
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -553,8 +553,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/gameplay/cyber_combat_hud.tscn::RootControl/PlayerStatusContainer/VBox/ShieldBar
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/gameplay/cyber_combat_hud.scene::RootControl/PlayerStatusContainer/VBox/ShieldBar
   MinimumSize: {x: 0, y: 12}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -587,7 +587,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
@@ -660,7 +660,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 40176e487a2897f4da28d2ba99d4dcf7, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlSlider
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlSlider
   m_Navigation:
     m_Mode: 0
     m_WrapAround: 0
@@ -758,7 +758,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
@@ -869,8 +869,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/gameplay/cyber_combat_hud.tscn::RootControl/PlayerStatusContainer/VBox/StatusLabel
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/gameplay/cyber_combat_hud.scene::RootControl/PlayerStatusContainer/VBox/StatusLabel
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -1033,8 +1033,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/gameplay/cyber_combat_hud.tscn::RootControl/BossStatusContainer/VBox/BossNameLabel
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/gameplay/cyber_combat_hud.scene::RootControl/BossStatusContainer/VBox/BossNameLabel
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -1199,8 +1199,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/gameplay/cyber_combat_hud.tscn::RootControl/ComboContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/gameplay/cyber_combat_hud.scene::RootControl/ComboContainer
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -1233,7 +1233,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -1306,7 +1306,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 2
     m_Right: 2
@@ -1378,7 +1378,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
@@ -1496,7 +1496,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
@@ -1608,8 +1608,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/gameplay/cyber_combat_hud.tscn::RootControl/PlayerStatusContainer/VBox/AbilitiesHBox
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/gameplay/cyber_combat_hud.scene::RootControl/PlayerStatusContainer/VBox/AbilitiesHBox
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -1634,7 +1634,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -1701,8 +1701,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/gameplay/cyber_combat_hud.tscn::RootControl/BossStatusContainer/VBox
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/gameplay/cyber_combat_hud.scene::RootControl/BossStatusContainer/VBox
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -1727,7 +1727,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -1792,8 +1792,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/gameplay/cyber_combat_hud.tscn::RootControl/BossStatusContainer/VBox/PhaseBadge
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/gameplay/cyber_combat_hud.scene::RootControl/BossStatusContainer/VBox/PhaseBadge
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -1957,8 +1957,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/gameplay/cyber_combat_hud.tscn::.
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/gameplay/cyber_combat_hud.scene::.
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -2055,8 +2055,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/gameplay/cyber_combat_hud.tscn::RootControl/ComboContainer/ComboLabel
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/gameplay/cyber_combat_hud.scene::RootControl/ComboContainer/ComboLabel
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -2219,8 +2219,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/gameplay/cyber_combat_hud.tscn::RootControl/ScorePanel/PointsLabel
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/gameplay/cyber_combat_hud.scene::RootControl/ScorePanel/PointsLabel
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -2385,8 +2385,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/gameplay/cyber_combat_hud.tscn::RootControl/BossStatusContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/gameplay/cyber_combat_hud.scene::RootControl/BossStatusContainer
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -2419,7 +2419,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -2492,7 +2492,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 2
     m_Right: 2
@@ -2559,8 +2559,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/gameplay/cyber_combat_hud.tscn::RootControl/BossStatusContainer/VBox/BossHealthBar
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/gameplay/cyber_combat_hud.scene::RootControl/BossStatusContainer/VBox/BossHealthBar
   MinimumSize: {x: 0, y: 12}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -2593,7 +2593,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
@@ -2666,7 +2666,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 40176e487a2897f4da28d2ba99d4dcf7, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlSlider
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlSlider
   m_Navigation:
     m_Mode: 0
     m_WrapAround: 0
@@ -2759,8 +2759,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/gameplay/cyber_combat_hud.tscn::RootControl/PlayerStatusContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/gameplay/cyber_combat_hud.scene::RootControl/PlayerStatusContainer
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -2793,7 +2793,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -2866,7 +2866,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 2
     m_Right: 2
@@ -2935,8 +2935,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/gameplay/cyber_combat_hud.tscn::RootControl/PlayerStatusContainer/VBox
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/gameplay/cyber_combat_hud.scene::RootControl/PlayerStatusContainer/VBox
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -2961,7 +2961,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -3028,8 +3028,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/gameplay/cyber_combat_hud.tscn::RootControl/PlayerStatusContainer/VBox/HealthBar
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/gameplay/cyber_combat_hud.scene::RootControl/PlayerStatusContainer/VBox/HealthBar
   MinimumSize: {x: 0, y: 12}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -3062,7 +3062,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
@@ -3135,7 +3135,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 40176e487a2897f4da28d2ba99d4dcf7, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlSlider
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlSlider
   m_Navigation:
     m_Mode: 0
     m_WrapAround: 0
@@ -3228,8 +3228,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/gameplay/cyber_combat_hud.tscn::RootControl
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/gameplay/cyber_combat_hud.scene::RootControl
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -3292,8 +3292,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/gameplay/cyber_combat_hud.tscn::RootControl/PlayerStatusContainer/VBox/AbilitiesHBox/DashBadge
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/gameplay/cyber_combat_hud.scene::RootControl/PlayerStatusContainer/VBox/AbilitiesHBox/DashBadge
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1

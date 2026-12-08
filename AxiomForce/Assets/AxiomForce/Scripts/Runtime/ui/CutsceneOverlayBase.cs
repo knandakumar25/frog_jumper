@@ -1,6 +1,6 @@
 #nullable enable
 using System;
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -38,8 +38,8 @@ namespace AxiomForce
         protected Button? SkipButton { get; private set; }
 
         private CinematicOwnership? _ownership;
-        private GodotAudioStreamPlayer? _speech;
-        private GodotAudioStreamPlayer? _ambience;
+        private AxAudioStreamPlayer? _speech;
+        private AxAudioStreamPlayer? _ambience;
         private GameObject? _uiRoot;
         private bool _built;
         private bool _navigating;
@@ -129,7 +129,7 @@ namespace AxiomForce
             var skipRect = skipGo.AddComponent<RectTransform>();
             skipRect.anchorMin = new Vector2(1f, 1f);
             skipRect.anchorMax = new Vector2(1f, 1f);
-            // Godot's InputPromptBinding.Cinematic: top right, 396 x 80 pixels, 24 from the edges.
+            // The original's InputPromptBinding.Cinematic: top right, 396 x 80 pixels, 24 from the edges.
             skipRect.offsetMin = new Vector2(-420f, -104f);
             skipRect.offsetMax = new Vector2(-24f, -24f);
             var skipImg = skipGo.AddComponent<Image>();
@@ -154,7 +154,7 @@ namespace AxiomForce
                 : DefaultSkipText;
             if (string.IsNullOrEmpty(skipLabel.text) || skipLabel.text == SkipTranslationKey)
                 skipLabel.text = DefaultSkipText;
-            // Godot shows the live binding with the action: "Escape / Space / Enter: Skip" on a keyboard.
+            // The original shows the live binding with the action: "Escape / Space / Enter: Skip" on a keyboard.
             if (InputPromptService.Instance != null)
             {
                 string binding = InputGlyphText.ToPlain(InputPromptService.Instance.MarkedBinding("cinematic_skip"));
@@ -165,16 +165,16 @@ namespace AxiomForce
             skipLabel.alignment = TextAlignmentOptions.Center;
         }
 
-        private GodotAudioStreamPlayer CreateAudio(string childName, string path, float volumeDb)
+        private AxAudioStreamPlayer CreateAudio(string childName, string path, float volumeDb)
         {
             var go = new GameObject(childName);
             go.transform.SetParent(transform, false);
-            var player = go.AddComponent<GodotAudioStreamPlayer>();
+            var player = go.AddComponent<AxAudioStreamPlayer>();
             player.Bus = "SFX";
             player.VolumeDb = volumeDb;
             if (!string.IsNullOrEmpty(path))
             {
-                var stream = GodotAudioStream.Load(path);
+                var stream = AxAudioStream.Load(path);
                 if (stream != null) player.Stream = stream;
             }
             return player;
@@ -215,7 +215,7 @@ namespace AxiomForce
         {
             if (!_built || HasFinished) return;
 
-            // Godot's cinematic_skip action: Escape, Space, Enter and the controller's south and start buttons.
+            // The original's cinematic_skip action: Escape, Space, Enter and the controller's south and start buttons.
             // The raw keyboard check stays as a fallback for scenes that run without the prompt service.
             var kb = UnityEngine.InputSystem.Keyboard.current;
             bool skip = InputPromptService.Instance?.Actions.WasPressed("cinematic_skip") == true

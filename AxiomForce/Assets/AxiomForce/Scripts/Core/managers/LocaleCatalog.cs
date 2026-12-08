@@ -4,7 +4,7 @@ using System.Collections.Generic;
 /// <summary>Stable language identities shared by Settings, browser handoff, fonts and narrative data; never persisted as operative IDs.</summary>
 public static class LocaleCatalog
 {
-    /// <summary>Catalog column, Godot ISO locale, selector label and script-specific font. RTL applies to written layout only.</summary>
+    /// <summary>Catalog column, the original ISO locale, selector label and script-specific font. RTL applies to written layout only.</summary>
     public sealed record Language(string Key, string Iso, string DisplayName, bool Rtl = false, string Font = "NotoSans-Regular.ttf");
 
     /// <summary>The existing seventeen languages, in catalog order. Native names remain readable before selecting a language.</summary>

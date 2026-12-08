@@ -2,7 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using AxiomForce.GodotCompat.Physics;
+using AxiomForce.Compat.Physics;
 using AxiomForce.Parity;
 using UnityEngine;
 
@@ -70,12 +70,12 @@ namespace AxiomForce
         private readonly HashSet<EntityId> _dashHits = new();
         private readonly List<IAbilityGateReceiver> _abilityGates = new();
 
-        private GodotArea2D? _attackArea;
-        private GodotLight2D? _auraLight;
-        private GodotAudioStreamPlayer? _slashPlayer;
-        private GodotAudioStreamPlayer? _clashPlayer;
-        private GodotAudioStreamPlayer? _dashPlayer;
-        private GodotAudioStreamPlayer? _shieldPlayer;
+        private AxArea2D? _attackArea;
+        private AxLight2D? _auraLight;
+        private AxAudioStreamPlayer? _slashPlayer;
+        private AxAudioStreamPlayer? _clashPlayer;
+        private AxAudioStreamPlayer? _dashPlayer;
+        private AxAudioStreamPlayer? _shieldPlayer;
         private Coroutine? _modulateTween;
 
         /// <summary>Registers an ability gate listener for <see cref="TriggerSignatureAbility"/>.</summary>
@@ -89,7 +89,7 @@ namespace AxiomForce
         {
             base.Awake();
             if (Body != null) Body.FloorBlockOnWall = false;
-            _attackArea = transform.Find("AttackArea")?.GetComponent<GodotArea2D>();
+            _attackArea = transform.Find("AttackArea")?.GetComponent<AxArea2D>();
             SetupAudio();
 
             string selectedOp = Global.Instance?.SelectedCharacter is { Length: > 0 } globalChar
@@ -138,13 +138,13 @@ namespace AxiomForce
             if (_auraLight == null)
             {
                 var existing = transform.Find("OperativeAuraLight");
-                if (existing != null) _auraLight = existing.GetComponent<GodotLight2D>();
+                if (existing != null) _auraLight = existing.GetComponent<AxLight2D>();
                 if (_auraLight == null)
                 {
                     var go = new GameObject("OperativeAuraLight");
                     go.transform.SetParent(transform, false);
-                    go.transform.localPosition = GodotSpace.ToUnity(new Vector2(0f, 10f));
-                    _auraLight = go.AddComponent<GodotLight2D>();
+                    go.transform.localPosition = PixelSpace.ToUnity(new Vector2(0f, 10f));
+                    _auraLight = go.AddComponent<AxLight2D>();
                     _auraLight.Energy = 0.85f;
                     _auraLight.TextureScale = 1.4f;
                 }
@@ -156,19 +156,19 @@ namespace AxiomForce
 
         private void SetupAudio()
         {
-            _slashPlayer = CreateSfxPlayer("SlashSound", "res://assets/audio/sfx/katana_slash.wav", -2.0f);
-            _clashPlayer = CreateSfxPlayer("ClashSound", "res://assets/audio/sfx/blade_clash.wav", 0.0f);
-            _dashPlayer = CreateSfxPlayer("DashSound", "res://assets/audio/sfx/blade_dash.wav", -1.0f);
-            _shieldPlayer = CreateSfxPlayer("ShieldSound", "res://assets/audio/sfx/shield_hit.wav", 0.0f);
+            _slashPlayer = CreateSfxPlayer("SlashSound", "app://assets/audio/sfx/katana_slash.wav", -2.0f);
+            _clashPlayer = CreateSfxPlayer("ClashSound", "app://assets/audio/sfx/blade_clash.wav", 0.0f);
+            _dashPlayer = CreateSfxPlayer("DashSound", "app://assets/audio/sfx/blade_dash.wav", -1.0f);
+            _shieldPlayer = CreateSfxPlayer("ShieldSound", "app://assets/audio/sfx/shield_hit.wav", 0.0f);
         }
 
-        private GodotAudioStreamPlayer? CreateSfxPlayer(string nodeName, string path, float volumeDb)
+        private AxAudioStreamPlayer? CreateSfxPlayer(string nodeName, string path, float volumeDb)
         {
-            var stream = GodotAudioStream.Load(path);
+            var stream = AxAudioStream.Load(path);
             if (stream == null) return null;
             var child = transform.Find(nodeName)?.gameObject ?? new GameObject(nodeName);
             child.transform.SetParent(transform, false);
-            var player = child.GetComponent<GodotAudioStreamPlayer>() ?? child.AddComponent<GodotAudioStreamPlayer>();
+            var player = child.GetComponent<AxAudioStreamPlayer>() ?? child.AddComponent<AxAudioStreamPlayer>();
             player.Stream = stream;
             player.VolumeDb = volumeDb;
             player.Bus = "Master";
@@ -386,7 +386,7 @@ namespace AxiomForce
         {
             if (_attackArea == null || Body == null || !gameObject.activeInHierarchy) return;
             _attackArea.Position = offset;
-            var shapeComp = _attackArea.transform.Find("CollisionShape2D")?.GetComponent<GodotCollisionShape2D>();
+            var shapeComp = _attackArea.transform.Find("CollisionShape2D")?.GetComponent<AxCollisionShape2D>();
             if (shapeComp == null) return;
 
             GTransform2D xf = GTransform2D.From(
@@ -394,17 +394,17 @@ namespace AxiomForce
                 new GVector2(Body.Scale.x, Body.Scale.y),
                 new GVector2(Body.Position.x + offset.x * Body.Scale.x, Body.Position.y + offset.y * Body.Scale.y));
 
-            var results = GodotPhysicsWorld.IntersectShape(
+            var results = AxPhysicsWorld.IntersectShape(
                 shapeComp.Build().Shape, xf, _attackArea.Body.CollisionMask,
                 collideWithBodies: true, collideWithAreas: true,
-                exclude: new GodotCollisionNode2D[] { Body });
+                exclude: new AxCollisionNode2D[] { Body });
 
             var seen = new HashSet<EntityId>();
             bool hit = false;
             foreach (var (collider, _) in results)
             {
                 if (collider == null) continue;
-                GameObject targetGo = collider is GodotArea2D && collider.transform.parent != null
+                GameObject targetGo = collider is AxArea2D && collider.transform.parent != null
                     ? collider.transform.parent.gameObject
                     : collider.gameObject;
                 if (targetGo == gameObject) continue;
@@ -460,7 +460,7 @@ namespace AxiomForce
             {
                 foreach (var gate in _abilityGates)
                     gate.ReceiveAbility(tag, Body.Position, FacingSign);
-                // Godot notifies every node in the "ability_gates" group; AbilityGate.All is that group here.
+                // The original notifies every node in the "ability_gates" group; AbilityGate.All is that group here.
                 foreach (var gate in AbilityGate.All.ToArray())
                     if (gate != null) gate.ReceiveAbility(tag, Body.Position, FacingSign);
             }
@@ -533,8 +533,8 @@ namespace AxiomForce
                 Body.Velocity = Vector2.zero;
                 // Static bodies queue their node moves until the next physics tick, but a level places the player while it is
                 // still being built. Without this flush the slide below meets every platform at the origin and pushes the
-                // player out of them. Godot has no gap: a body enters the physics server at its real transform on entering the tree.
-                GodotPhysicsWorld.Space.FlushTransforms();
+                // player out of them. The original has no gap: a body enters the physics server at its real transform on entering the tree.
+                AxPhysicsWorld.Space.FlushTransforms();
                 Body.MoveAndSlide();
             }
             IsMoving = true;
@@ -646,7 +646,7 @@ namespace AxiomForce
             Sprite2d.Item.Modulate = from;
             while (elapsed < duration)
             {
-                elapsed += GodotPhysicsWorld.StepSeconds;
+                elapsed += AxPhysicsWorld.StepSeconds;
                 if (Sprite2d == null) yield break;
                 Sprite2d.Item.Modulate = Color.Lerp(from, to, Mathf.Clamp01(elapsed / duration));
                 yield return new WaitForFixedUpdate();
@@ -666,17 +666,17 @@ namespace AxiomForce
             if (!gameObject.activeInHierarchy) return;
             var go = new GameObject("SlashVfx");
             go.transform.SetParent(transform, false);
-            go.transform.localPosition = GodotSpace.ToUnity(offset);
-            var particles = go.AddComponent<GodotCpuParticles2D>();
+            go.transform.localPosition = PixelSpace.ToUnity(offset);
+            var particles = go.AddComponent<AxCpuParticles2D>();
             var em = particles.Emitter;
             em.Amount = 14;
             em.Lifetime = 0.25;
             em.OneShot = true;
             em.ExplosivenessRatio = 0.92f;
             em.Spread = 45.0f;
-            em.SetParamMin(AxiomForce.GodotCompat.Particles.GodotParticleParam.InitialLinearVelocity, 140.0f);
-            em.SetParamMax(AxiomForce.GodotCompat.Particles.GodotParticleParam.InitialLinearVelocity, 280.0f);
-            em.Color = new AxiomForce.GodotCompat.Particles.GodotParticleColor(color.r, color.g, color.b, color.a);
+            em.SetParamMin(AxiomForce.Compat.Particles.AxParticleParam.InitialLinearVelocity, 140.0f);
+            em.SetParamMax(AxiomForce.Compat.Particles.AxParticleParam.InitialLinearVelocity, 280.0f);
+            em.Color = new AxiomForce.Compat.Particles.AxParticleColor(color.r, color.g, color.b, color.a);
             em.Gravity = new GVector2(0f, 50f);
             em.Direction = new GVector2(FacingSign, -0.15f);
             particles.Emitting = true;

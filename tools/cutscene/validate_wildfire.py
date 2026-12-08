@@ -5,7 +5,7 @@ from pathlib import Path
 
 from png_pixels import pixels
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[2] / 'AxiomForce/Assets/AxiomForce/Resources'  # assets/... paths start here
 OUT = ROOT / 'assets/cutscenes/wildfire'
 
 

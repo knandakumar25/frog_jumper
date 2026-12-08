@@ -51,8 +51,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::MainLayout/LeftListPanel/VBox/CharacterGrid/CyberShogun
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::MainLayout/LeftListPanel/VBox/CharacterGrid/CyberShogun
   MinimumSize: {x: 0, y: 68}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -85,7 +85,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -246,8 +246,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TracksContainer/TrackCard_0/VBox/HeaderRow
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TracksContainer/TrackCard_0/VBox/HeaderRow
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -272,7 +272,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -337,8 +337,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TopCard/VBox/OperativeClass
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TopCard/VBox/OperativeClass
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -501,8 +501,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TracksContainer/TrackCard_1/VBox/Desc
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TracksContainer/TrackCard_1/VBox/Desc
   MinimumSize: {x: 0, y: 52}
   SizeFlags: {x: 1, y: 3}
   StretchRatio: 1
@@ -666,8 +666,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TracksContainer/TrackCard_2/VBox/HeaderRow
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TracksContainer/TrackCard_2/VBox/HeaderRow
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -692,7 +692,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -757,8 +757,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::Header
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::Header
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -923,8 +923,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::MainLayout/RightShowcasePanel/VBox/AbilitiesBox/AbilityButtonsGrid/DashAbilityBtn
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::MainLayout/RightShowcasePanel/VBox/AbilitiesBox/AbilityButtonsGrid/DashAbilityBtn
   MinimumSize: {x: 0, y: 38}
   SizeFlags: {x: 3, y: 1}
   StretchRatio: 1
@@ -957,7 +957,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -1117,8 +1117,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::MainLayout/LeftListPanel/VBox/ListTitle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::MainLayout/LeftListPanel/VBox/ListTitle
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -1288,7 +1288,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
@@ -1401,8 +1401,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::MainLayout/RightShowcasePanel/VBox/Footer/DeployButton
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::MainLayout/RightShowcasePanel/VBox/Footer/DeployButton
   MinimumSize: {x: 260, y: 46}
   SizeFlags: {x: 4, y: 1}
   StretchRatio: 1
@@ -1435,7 +1435,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -1733,8 +1733,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::OperativeUpgradeScreen|res://scenes/main_menu/operative_upgrade_screen.tscn::.
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::OperativeUpgradeScreen|app://scenes/main_menu/operative_upgrade_screen.scene::.
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -1797,8 +1797,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/StatsPanel/HBox/DamageBox/Value
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/StatsPanel/HBox/DamageBox/Value
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -1963,8 +1963,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::MainLayout/LeftListPanel/VBox/CharacterGrid/Phoenicia
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::MainLayout/LeftListPanel/VBox/CharacterGrid/Phoenicia
   MinimumSize: {x: 0, y: 68}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -1997,7 +1997,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -2159,8 +2159,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::MainLayout/RightShowcasePanel/VBox/AbilitiesBox/AbilityDescPanel/DescVBox
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::MainLayout/RightShowcasePanel/VBox/AbilitiesBox/AbilityDescPanel/DescVBox
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -2185,7 +2185,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -2250,8 +2250,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::Header/Title
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::Header/Title
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 3, y: 1}
   StretchRatio: 1
@@ -2416,8 +2416,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TracksContainer/TrackCard_0/VBox/UpgradeBtn
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TracksContainer/TrackCard_0/VBox/UpgradeBtn
   MinimumSize: {x: 0, y: 44}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -2450,7 +2450,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -2610,8 +2610,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/StatsPanel/HBox/CdrBox/Label
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/StatsPanel/HBox/CdrBox/Label
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -2776,8 +2776,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::MainLayout/LeftListPanel/VBox/CharacterGrid/SuryaPrime
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::MainLayout/LeftListPanel/VBox/CharacterGrid/SuryaPrime
   MinimumSize: {x: 0, y: 68}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -2810,7 +2810,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -2973,8 +2973,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TracksContainer/TrackCard_1/VBox
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TracksContainer/TrackCard_1/VBox
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -2999,7 +2999,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -3201,8 +3201,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TracksContainer/TrackCard_1/VBox/NextRankPreview
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TracksContainer/TrackCard_1/VBox/NextRankPreview
   MinimumSize: {x: 0, y: 40}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -3365,8 +3365,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/StatsPanel/HBox/HealthBox/Value
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/StatsPanel/HBox/HealthBox/Value
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -3527,8 +3527,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::MainLayout/RightShowcasePanel/VBox/StatsBox/SpeedMeter
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::MainLayout/RightShowcasePanel/VBox/StatsBox/SpeedMeter
   MinimumSize: {x: 0, y: 34}
   SizeFlags: {x: 3, y: 1}
   StretchRatio: 1
@@ -3591,8 +3591,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/StatsPanel/HBox/HealthBox/Label
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/StatsPanel/HBox/HealthBox/Label
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -3755,8 +3755,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::Backdrop
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::Backdrop
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -3858,8 +3858,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/StatsPanel/HBox/SpeedBox
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/StatsPanel/HBox/SpeedBox
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -3884,7 +3884,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -3949,8 +3949,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TracksContainer/TrackCard_0/VBox/HeaderRow/Name
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TracksContainer/TrackCard_0/VBox/HeaderRow/Name
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -4115,8 +4115,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::Header/BackBtn
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::Header/BackBtn
   MinimumSize: {x: 220, y: 42}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -4149,7 +4149,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -4311,8 +4311,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::MainLayout/RightShowcasePanel/VBox/Footer/UpgradeOperativeBtn
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::MainLayout/RightShowcasePanel/VBox/Footer/UpgradeOperativeBtn
   MinimumSize: {x: 260, y: 42}
   SizeFlags: {x: 4, y: 1}
   StretchRatio: 1
@@ -4345,7 +4345,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -4505,8 +4505,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::MainLayout/RightShowcasePanel/VBox/CardImage
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::MainLayout/RightShowcasePanel/VBox/CardImage
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 4, y: 3}
   StretchRatio: 1
@@ -4539,7 +4539,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c865db52d0929fc4e98926ca24d228f5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlTexture
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlTexture
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
@@ -4607,8 +4607,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TopCard/VBox/SparksBox/HBox
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TopCard/VBox/SparksBox/HBox
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -4633,7 +4633,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -4700,8 +4700,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TopCard/VBox/SparksBox/SparksProgressBar
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TopCard/VBox/SparksBox/SparksProgressBar
   MinimumSize: {x: 0, y: 16}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -4734,7 +4734,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
@@ -4807,7 +4807,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 40176e487a2897f4da28d2ba99d4dcf7, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlSlider
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlSlider
   m_Navigation:
     m_Mode: 0
     m_WrapAround: 0
@@ -4900,8 +4900,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::MainLayout/RightShowcasePanel/VBox/AbilitiesBox/AbilityDescPanel
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::MainLayout/RightShowcasePanel/VBox/AbilitiesBox/AbilityDescPanel
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -4934,7 +4934,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -5007,7 +5007,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 20
     m_Right: 20
@@ -5211,8 +5211,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::MainLayout/RightShowcasePanel/VBox/AbilitiesBox/AbilityButtonsGrid/PrimaryAbilityBtn
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::MainLayout/RightShowcasePanel/VBox/AbilitiesBox/AbilityButtonsGrid/PrimaryAbilityBtn
   MinimumSize: {x: 0, y: 38}
   SizeFlags: {x: 3, y: 1}
   StretchRatio: 1
@@ -5245,7 +5245,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -5406,8 +5406,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TracksContainer/TrackCard_1/VBox/HeaderRow
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TracksContainer/TrackCard_1/VBox/HeaderRow
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -5432,7 +5432,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -5498,8 +5498,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::MainLayout/RightShowcasePanel/VBox/Footer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::MainLayout/RightShowcasePanel/VBox/Footer
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -5524,7 +5524,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -5726,8 +5726,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TopCard/VBox/LevelRow/LevelBadge
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TopCard/VBox/LevelRow/LevelBadge
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -5890,8 +5890,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/StatsPanel/HBox/DamageBox/Label
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/StatsPanel/HBox/DamageBox/Label
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -6056,8 +6056,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TracksContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TracksContainer
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 3}
   StretchRatio: 1
@@ -6082,7 +6082,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -6148,8 +6148,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::MainLayout/RightShowcasePanel/VBox/StatsBox
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::MainLayout/RightShowcasePanel/VBox/StatsBox
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -6174,7 +6174,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -6238,8 +6238,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::WorldEnvironment
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::WorldEnvironment
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -6326,8 +6326,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TracksContainer/TrackCard_1/VBox/UpgradeBtn
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TracksContainer/TrackCard_1/VBox/UpgradeBtn
   MinimumSize: {x: 0, y: 44}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -6360,7 +6360,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -6657,8 +6657,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::MainLayout/RightShowcasePanel/VBox/AbilitiesBox/AbilitiesHeader
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::MainLayout/RightShowcasePanel/VBox/AbilitiesBox/AbilitiesHeader
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -6823,8 +6823,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::Header
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::Header
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -6849,7 +6849,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -6914,8 +6914,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TracksContainer/TrackCard_0/VBox/HeaderRow/Rank
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TracksContainer/TrackCard_0/VBox/HeaderRow/Rank
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -7354,8 +7354,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::MainLayout/RightShowcasePanel/VBox/AbilitiesBox
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::MainLayout/RightShowcasePanel/VBox/AbilitiesBox
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -7380,7 +7380,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -7447,8 +7447,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -7473,7 +7473,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -7540,8 +7540,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TopCard
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TopCard
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -7574,7 +7574,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -7647,7 +7647,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 16
     m_Right: 16
@@ -7712,8 +7712,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TracksContainer/TrackCard_1/VBox/HeaderRow/Name
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TracksContainer/TrackCard_1/VBox/HeaderRow/Name
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -7876,8 +7876,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TopCard/VBox/OperativeName
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TopCard/VBox/OperativeName
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -8042,8 +8042,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TopCard/VBox/SparksBox
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TopCard/VBox/SparksBox
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -8068,7 +8068,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -8135,8 +8135,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::MainLayout/RightShowcasePanel
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::MainLayout/RightShowcasePanel
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 3, y: 1}
   StretchRatio: 1
@@ -8169,7 +8169,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -8242,7 +8242,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 20
     m_Right: 20
@@ -8307,8 +8307,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::MainLayout/RightShowcasePanel/VBox/CivilianName
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::MainLayout/RightShowcasePanel/VBox/CivilianName
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -8471,8 +8471,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/StatsPanel/HBox/CdrBox/Value
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/StatsPanel/HBox/CdrBox/Value
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -8635,8 +8635,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TopCard/VBox/LevelRow
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TopCard/VBox/LevelRow
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -8661,7 +8661,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -8732,8 +8732,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::MainLayout/RightShowcasePanel/VBox
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::MainLayout/RightShowcasePanel/VBox
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -8758,7 +8758,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -8825,8 +8825,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TopCard/VBox/ActionRow/RespecBtn
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TopCard/VBox/ActionRow/RespecBtn
   MinimumSize: {x: 170, y: 42}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -8859,7 +8859,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -9019,8 +9019,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TopCard/VBox/SparksBox/SparksProgressLabel
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TopCard/VBox/SparksBox/SparksProgressLabel
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -9185,8 +9185,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TracksContainer/TrackCard_0
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TracksContainer/TrackCard_0
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 3, y: 1}
   StretchRatio: 1
@@ -9219,7 +9219,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -9292,7 +9292,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 14
     m_Right: 14
@@ -9357,8 +9357,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TracksContainer/TrackCard_2/VBox/HeaderRow/Rank
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TracksContainer/TrackCard_2/VBox/HeaderRow/Rank
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -9524,8 +9524,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/StatsPanel/HBox
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/StatsPanel/HBox
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -9550,7 +9550,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -9615,8 +9615,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/StatsPanel/HBox/SpeedBox/Value
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/StatsPanel/HBox/SpeedBox/Value
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -9781,8 +9781,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TracksContainer/TrackCard_2
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TracksContainer/TrackCard_2
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 3, y: 1}
   StretchRatio: 1
@@ -9815,7 +9815,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -9888,7 +9888,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 14
     m_Right: 14
@@ -9957,8 +9957,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::.
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::.
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -10023,8 +10023,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::MainLayout/LeftListPanel/VBox/CharacterGrid/Oceanus
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::MainLayout/LeftListPanel/VBox/CharacterGrid/Oceanus
   MinimumSize: {x: 0, y: 68}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -10057,7 +10057,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -10356,8 +10356,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TracksContainer/TrackCard_2/VBox/UpgradeBtn
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TracksContainer/TrackCard_2/VBox/UpgradeBtn
   MinimumSize: {x: 0, y: 44}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -10390,7 +10390,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -10550,8 +10550,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TracksContainer/TrackCard_2/VBox/HeaderRow/Name
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TracksContainer/TrackCard_2/VBox/HeaderRow/Name
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -10714,8 +10714,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TracksContainer/TrackCard_2/VBox/NextRankPreview
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TracksContainer/TrackCard_2/VBox/NextRankPreview
   MinimumSize: {x: 0, y: 40}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -10880,8 +10880,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::MainLayout/LeftListPanel/VBox/CharacterGrid/MirageBlade
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::MainLayout/LeftListPanel/VBox/CharacterGrid/MirageBlade
   MinimumSize: {x: 0, y: 68}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -10914,7 +10914,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -11076,8 +11076,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::MainLayout/RightShowcasePanel/VBox/AbilitiesBox/AbilityButtonsGrid/SlamAbilityBtn
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::MainLayout/RightShowcasePanel/VBox/AbilitiesBox/AbilityButtonsGrid/SlamAbilityBtn
   MinimumSize: {x: 0, y: 38}
   SizeFlags: {x: 3, y: 1}
   StretchRatio: 1
@@ -11110,7 +11110,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -11270,8 +11270,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TracksContainer/TrackCard_0/VBox/NextRankPreview
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TracksContainer/TrackCard_0/VBox/NextRankPreview
   MinimumSize: {x: 0, y: 40}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -11432,8 +11432,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::AnimatedBackdrop
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::AnimatedBackdrop
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -11494,8 +11494,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::MainLayout/RightShowcasePanel/VBox/StatsBox/AgilityMeter
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::MainLayout/RightShowcasePanel/VBox/StatsBox/AgilityMeter
   MinimumSize: {x: 0, y: 34}
   SizeFlags: {x: 3, y: 1}
   StretchRatio: 1
@@ -11697,8 +11697,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TopCard/VBox/ActionRow/LevelUpBtn
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TopCard/VBox/ActionRow/LevelUpBtn
   MinimumSize: {x: 260, y: 42}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -11731,7 +11731,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -11892,8 +11892,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/StatsPanel/HBox/CdrBox
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/StatsPanel/HBox/CdrBox
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -11918,7 +11918,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -11984,8 +11984,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/StatsPanel/HBox/DamageBox
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/StatsPanel/HBox/DamageBox
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -12010,7 +12010,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -12075,8 +12075,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TracksContainer/TrackCard_2/VBox/Desc
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TracksContainer/TrackCard_2/VBox/Desc
   MinimumSize: {x: 0, y: 52}
   SizeFlags: {x: 1, y: 3}
   StretchRatio: 1
@@ -12242,8 +12242,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TopCard/VBox/ActionRow
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TopCard/VBox/ActionRow
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -12268,7 +12268,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -12333,8 +12333,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/StatsPanel/HBox/SpeedBox/Label
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/StatsPanel/HBox/SpeedBox/Label
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -12497,8 +12497,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::MainLayout/RightShowcasePanel/VBox/AbilitiesBox/AbilityDescPanel/DescVBox/AbilityDescLabel
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::MainLayout/RightShowcasePanel/VBox/AbilitiesBox/AbilityDescPanel/DescVBox/AbilityDescLabel
   MinimumSize: {x: 410, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -12664,8 +12664,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::MainLayout/RightShowcasePanel/VBox/AbilitiesBox/AbilityButtonsGrid
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::MainLayout/RightShowcasePanel/VBox/AbilitiesBox/AbilityButtonsGrid
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 3, y: 1}
   StretchRatio: 1
@@ -12690,7 +12690,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -12755,8 +12755,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::DarkOverlay
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::DarkOverlay
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -12857,8 +12857,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::MainLayout/RightShowcasePanel/VBox/SelectedName
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::MainLayout/RightShowcasePanel/VBox/SelectedName
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -13022,8 +13022,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::MainLayout
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::MainLayout
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -13048,7 +13048,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -13251,8 +13251,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/StatsPanel/HBox/HealthBox
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/StatsPanel/HBox/HealthBox
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -13277,7 +13277,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -13344,8 +13344,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TracksContainer/TrackCard_1
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TracksContainer/TrackCard_1
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 3, y: 1}
   StretchRatio: 1
@@ -13378,7 +13378,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -13451,7 +13451,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 14
     m_Right: 14
@@ -13521,8 +13521,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::MainLayout/LeftListPanel/VBox/CharacterGrid
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::MainLayout/LeftListPanel/VBox/CharacterGrid
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -13547,7 +13547,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -13614,8 +13614,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::MainLayout/LeftListPanel
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::MainLayout/LeftListPanel
   MinimumSize: {x: 340, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -13648,7 +13648,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -13721,7 +13721,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 20
     m_Right: 20
@@ -13787,8 +13787,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::MainLayout/LeftListPanel/VBox
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::MainLayout/LeftListPanel/VBox
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -13813,7 +13813,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -13880,8 +13880,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::MainLayout/LeftListPanel/VBox/CharacterGrid/ApexTitan
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::MainLayout/LeftListPanel/VBox/CharacterGrid/ApexTitan
   MinimumSize: {x: 0, y: 68}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -13914,7 +13914,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -14074,8 +14074,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::MainLayout/RightShowcasePanel/VBox/AbilitiesBox/AbilityDescPanel/DescVBox/AbilityBadgeLabel
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::MainLayout/RightShowcasePanel/VBox/AbilitiesBox/AbilityDescPanel/DescVBox/AbilityBadgeLabel
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -14242,8 +14242,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TopCard/VBox
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TopCard/VBox
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -14268,7 +14268,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -14336,8 +14336,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TracksContainer/TrackCard_0/VBox
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TracksContainer/TrackCard_0/VBox
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -14362,7 +14362,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -14701,8 +14701,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::Header/BankSparksLabel
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::Header/BankSparksLabel
   MinimumSize: {x: 220, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -14867,8 +14867,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::MainLayout/RightShowcasePanel/VBox/AbilitiesBox/AbilityButtonsGrid/SecondaryAbilityBtn
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::MainLayout/RightShowcasePanel/VBox/AbilitiesBox/AbilityButtonsGrid/SecondaryAbilityBtn
   MinimumSize: {x: 0, y: 38}
   SizeFlags: {x: 3, y: 1}
   StretchRatio: 1
@@ -14901,7 +14901,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -15061,8 +15061,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::MainLayout/RightShowcasePanel/VBox/ClassTag
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::MainLayout/RightShowcasePanel/VBox/ClassTag
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -15362,8 +15362,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TracksContainer/TrackCard_0/VBox/Desc
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TracksContainer/TrackCard_0/VBox/Desc
   MinimumSize: {x: 0, y: 52}
   SizeFlags: {x: 1, y: 3}
   StretchRatio: 1
@@ -15526,8 +15526,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TracksContainer/TrackCard_1/VBox/HeaderRow/Rank
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TracksContainer/TrackCard_1/VBox/HeaderRow/Rank
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -15690,8 +15690,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/character_selection.tscn::MainLayout/RightShowcasePanel/VBox/AbilitiesBox/AbilityDescPanel/DescVBox/AbilityStatusLabel
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/character_selection.scene::MainLayout/RightShowcasePanel/VBox/AbilitiesBox/AbilityDescPanel/DescVBox/AbilityStatusLabel
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -15854,8 +15854,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TopCard/VBox/ActionRow/SkillPointsLabel
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TopCard/VBox/ActionRow/SkillPointsLabel
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 3, y: 1}
   StretchRatio: 1
@@ -16020,8 +16020,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TopCard/VBox/ActionRow/HarvestSparksBtn
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TopCard/VBox/ActionRow/HarvestSparksBtn
   MinimumSize: {x: 180, y: 42}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -16054,7 +16054,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -16354,8 +16354,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/TracksContainer/TrackCard_2/VBox
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/TracksContainer/TrackCard_2/VBox
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -16380,7 +16380,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -16447,8 +16447,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/operative_upgrade_screen.tscn::MainVBox/StatsPanel
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/operative_upgrade_screen.scene::MainVBox/StatsPanel
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -16481,7 +16481,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -16554,7 +16554,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 14
     m_Right: 14

@@ -10,8 +10,8 @@ namespace AxiomForce
     {
         public const double Duration = 120.0;
 
-        public override string SpeechPath { get; set; } = "res://assets/cutscenes/act_ii_opening/dialogue.ogg";
-        public override string ArtPath { get; set; } = "res://assets/cutscenes/act_ii_opening/";
+        public override string SpeechPath { get; set; } = "app://assets/cutscenes/act_ii_opening/dialogue.ogg";
+        public override string ArtPath { get; set; } = "app://assets/cutscenes/act_ii_opening/";
         public override double TimelineDuration => Duration;
 
         protected override string SkipTranslationKey => "ACT_II_SKIP";

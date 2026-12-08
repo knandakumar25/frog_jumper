@@ -1,5 +1,5 @@
 #nullable enable
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using UnityEngine;
 
 namespace AxiomForce
@@ -16,7 +16,7 @@ namespace AxiomForce
 
         private Vector2 _position;
         private float _holoTimer;
-        private GodotCanvasItem? _canvasItem;
+        private AxCanvasItem? _canvasItem;
 
         public Vector2 Position
         {
@@ -30,7 +30,7 @@ namespace AxiomForce
 
         private void Awake()
         {
-            _canvasItem = GetComponent<GodotCanvasItem>() ?? gameObject.AddComponent<GodotCanvasItem>();
+            _canvasItem = GetComponent<AxCanvasItem>() ?? gameObject.AddComponent<AxCanvasItem>();
             _canvasItem.Draw = DrawCanvas;
             _canvasItem.QueueRedraw();
         }
@@ -42,7 +42,7 @@ namespace AxiomForce
         }
 
         /// <summary>
-        /// Uses the console on the attack action, or on a click or tap on it, while the player is in range. Godot split
+        /// Uses the console on the attack action, or on a click or tap on it, while the player is in range. The original split
         /// this between the mission (attack) and the terminal (pointer and touch).
         /// </summary>
         private void HandleInput()
@@ -62,7 +62,7 @@ namespace AxiomForce
         public bool TryInteract() =>
             Mission != null && !Mission.GameplaySuspended && InRange && Mission.CommitObjective(Objective);
 
-        private void DrawCanvas(GodotCanvas canvas)
+        private void DrawCanvas(AxCanvas canvas)
         {
             bool done = Mission != null && Mission.Progress.Has(Objective);
             bool ready = Mission != null && Mission.Progress.CanComplete(Objective);

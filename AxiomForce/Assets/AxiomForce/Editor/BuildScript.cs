@@ -49,7 +49,7 @@ namespace AxiomForce.Editor
         }
 
         /// <summary>
-        /// Sets the default application icon from <c>Resources/assets/icons/axiom_force.png</c> (the Godot project's
+        /// Sets the default application icon from <c>Resources/assets/icons/axiom_force.png</c> (the original project's
         /// <c>config/icon</c>). Unity derives the Windows .ico, the macOS icon and the mobile launcher icons from it, so no
         /// separate .ico file is kept. Done at build time so the build does not depend on hand-edited player settings.
         /// </summary>

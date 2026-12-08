@@ -8,7 +8,7 @@ using System.Linq;
 /// siphon grid neutralization, high-voltage laser curtain phasing, cosmic radiation vent absorption,
 /// barrier corridor clearance, harmonic acoustic lock resonance, vertical cathedral vault scaling,
 /// the multi-phase Void Commander boss encounter, singularity core containment initiation, and final campaign extraction
-/// without Godot engine dependencies.
+/// without the original engine dependencies.
 /// </summary>
 public sealed class JudgmentDayProgress : ILaterMissionProgress
 {

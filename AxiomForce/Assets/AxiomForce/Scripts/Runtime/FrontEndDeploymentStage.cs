@@ -8,7 +8,7 @@ namespace AxiomForce
     /// <summary>Projects the deployment scene's authored 1920 by 1080 stage into the letterboxed canvas.</summary>
     internal sealed class FrontEndDeploymentStage : MonoBehaviour
     {
-        private const string Art = "res://assets/cutscenes/deployment/live/";
+        private const string Art = "app://assets/cutscenes/deployment/live/";
         private static readonly Vector2 View = new(1920, 1080);
         private RectTransform _stage = null!;
         private RectTransform _roof = null!;
@@ -23,7 +23,7 @@ namespace AxiomForce
         private FrontEndDeploymentEffects _effects = null!;
         private Material? _scan;
 
-        /// <summary>The authored camera rig's pivot in Godot pixels at the current sample.</summary>
+        /// <summary>The authored camera rig's pivot in game pixels at the current sample.</summary>
         internal Vector2 CameraPosition { get; private set; }
         /// <summary>The actual view center, including the offset applied after zoom.</summary>
         internal Vector2 CameraCenter => new(-_stage.anchoredPosition.x / CameraZoom, _stage.anchoredPosition.y / CameraZoom);
@@ -33,15 +33,15 @@ namespace AxiomForce
         /// <summary>Loads the shipped sprite layers and constructs the camera's clipped stage.</summary>
         internal bool Build(FrontEndScreen screen)
         {
-            var far = GodotRes.Load<Texture2D>(Art + "city_base.png");
-            var mid = GodotRes.Load<Texture2D>(Art + "city_structure.png");
-            var lights = GodotRes.Load<Texture2D>(Art + "city_lights.png");
-            var roof = GodotRes.Load<Texture2D>(Art + "roof_structure.png");
-            var roofLights = GodotRes.Load<Texture2D>(Art + "roof_lights.png");
-            var hero = GodotRes.Load<Texture2D>(Art + "shogun.png");
-            var drone = GodotRes.Load<Texture2D>(Art + "drone_structure.png");
-            var droneLights = GodotRes.Load<Texture2D>(Art + "drone_lights.png");
-            var portrait = GodotRes.Load<Texture2D>("res://assets/characters/rendered/axiom7_portrait.png");
+            var far = AssetPaths.Load<Texture2D>(Art + "city_base.png");
+            var mid = AssetPaths.Load<Texture2D>(Art + "city_structure.png");
+            var lights = AssetPaths.Load<Texture2D>(Art + "city_lights.png");
+            var roof = AssetPaths.Load<Texture2D>(Art + "roof_structure.png");
+            var roofLights = AssetPaths.Load<Texture2D>(Art + "roof_lights.png");
+            var hero = AssetPaths.Load<Texture2D>(Art + "shogun.png");
+            var drone = AssetPaths.Load<Texture2D>(Art + "drone_structure.png");
+            var droneLights = AssetPaths.Load<Texture2D>(Art + "drone_lights.png");
+            var portrait = AssetPaths.Load<Texture2D>("app://assets/characters/rendered/axiom7_portrait.png");
             if (far == null || mid == null || lights == null || roof == null || roofLights == null ||
                 hero == null || drone == null || droneLights == null || portrait == null)
                 return false;
@@ -192,14 +192,14 @@ namespace AxiomForce
             rect.sizeDelta = bounds.size;
             Place(rect, bounds.position);
             var label = rect.gameObject.AddComponent<TextMeshProUGUI>();
-            label.font = GodotRes.LoadTmpFont("res://assets/fonts/NotoSans-Regular.ttf");
+            label.font = AssetPaths.LoadTmpFont("app://assets/fonts/NotoSans-Regular.ttf");
             label.fontSize = size;
             label.text = text;
             label.color = tint;
             label.raycastTarget = false;
         }
 
-        /// <summary>Creates a transform with the same top-left origin as the Godot stage.</summary>
+        /// <summary>Creates a transform with the same top-left origin as the original stage.</summary>
         private static RectTransform Rect(string name, Transform parent)
         {
             var rect = (RectTransform)new GameObject(name, typeof(RectTransform)).transform;
@@ -210,7 +210,7 @@ namespace AxiomForce
             return rect;
         }
 
-        /// <summary>Flips the Godot Y coordinate for the canvas transform.</summary>
+        /// <summary>Flips the original Y coordinate for the canvas transform.</summary>
         private static void Place(RectTransform rect, Vector2 point) => rect.anchoredPosition = new Vector2(point.x, -point.y);
 
         /// <summary>Releases the portrait material owned by this stage.</summary>

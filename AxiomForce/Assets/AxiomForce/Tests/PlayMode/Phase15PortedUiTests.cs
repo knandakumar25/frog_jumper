@@ -9,9 +9,9 @@ using Object = UnityEngine.Object;
 namespace AxiomForce.Tests
 {
     /// <summary>
-    /// Phase 15 port of the GdUnit4 suites <c>test_act_ii_end_screen.gd</c> and
-    /// <c>test_act_iii_start_screen.gd</c>. Signals and node layout are both ported: the
-    /// Unity screens were rebuilt on 2026-12-06 to build the same node tree as Godot (see ActScreenBuilder).
+    /// Phase 15 port of the script test suites <c>test_act_ii_end_screen</c> and
+    /// <c>test_act_iii_start_screen</c>. Signals and node layout are both ported: the
+    /// Unity screens were rebuilt on 2026-12-06 to build the same node tree as the original (see ActScreenBuilder).
     /// </summary>
     public sealed class Phase15PortedUiTests
     {
@@ -127,7 +127,7 @@ namespace AxiomForce.Tests
         }
 
         [UnityTest]
-        public IEnumerator ActIIEndScreenHasTheGodotNodeTree()
+        public IEnumerator ActIIEndScreenHasTheReferenceNodeTree()
         {
             var go = new GameObject("ActIIEndScreen");
             go.AddComponent<ActIIEndScreen>().AutoNavigate = false;
@@ -143,7 +143,7 @@ namespace AxiomForce.Tests
         }
 
         [UnityTest]
-        public IEnumerator ActIIIStartScreenHasTheGodotNodeTreeAndSixBadges()
+        public IEnumerator ActIIIStartScreenHasTheReferenceNodeTreeAndSixBadges()
         {
             var go = new GameObject("ActIIIStartScreen");
             go.AddComponent<ActIIIStartScreen>().AutoNavigate = false;

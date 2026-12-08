@@ -1,6 +1,6 @@
 #nullable enable
 using System;
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using UnityEngine;
 
 namespace AxiomForce
@@ -15,8 +15,8 @@ namespace AxiomForce
         public float MaxHealth { get; private set; } = 100f;
         public bool IsDead => Health <= 0f;
 
-        private GodotCharacterBody2D? _body;
-        private GodotAnimatedSprite2D? _sprite;
+        private AxCharacterBody2D? _body;
+        private AxAnimatedSprite2D? _sprite;
 
         public Vector2 Position
         {
@@ -26,21 +26,21 @@ namespace AxiomForce
 
         private void Awake()
         {
-            _body = GetComponent<GodotCharacterBody2D>() ?? gameObject.AddComponent<GodotCharacterBody2D>();
-            _body.MotionMode = AxiomForce.GodotCompat.Physics.GodotMotionMode.Floating;
+            _body = GetComponent<AxCharacterBody2D>() ?? gameObject.AddComponent<AxCharacterBody2D>();
+            _body.MotionMode = AxiomForce.Compat.Physics.AxMotionMode.Floating;
             _body.CollisionLayer = 2u;
             _body.CollisionMask = 1u;
 
             var colGo = new GameObject("CollisionShape2D");
             colGo.transform.SetParent(transform, false);
-            var col = colGo.AddComponent<GodotCollisionShape2D>();
-            col.Kind = GodotShapeKind.Circle;
+            var col = colGo.AddComponent<AxCollisionShape2D>();
+            col.Kind = AxShapeKind.Circle;
             col.Radius = 18f;
             _body.RebuildShapes();
 
             var spriteGo = new GameObject("Sprite2D");
             spriteGo.transform.SetParent(transform, false);
-            _sprite = spriteGo.AddComponent<GodotAnimatedSprite2D>();
+            _sprite = spriteGo.AddComponent<AxAnimatedSprite2D>();
             _sprite.SpriteFrames = OperativeVisuals.LoadFrames(OperativeRoster.Current.Active);
         }
 

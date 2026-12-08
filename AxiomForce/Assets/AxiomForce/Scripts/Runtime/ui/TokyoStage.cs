@@ -1,5 +1,5 @@
 #nullable enable
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using UnityEngine;
 
 namespace AxiomForce
@@ -7,7 +7,7 @@ namespace AxiomForce
     /// <summary>Seekable 2D stage for Mission 1 epilogue ("Tokyo Remembers").</summary>
     public sealed class TokyoStage : CutsceneStageBase
     {
-        public override string ArtPath { get; set; } = "res://assets/cutscenes/tokyo/";
+        public override string ArtPath { get; set; } = "app://assets/cutscenes/tokyo/";
         public override bool ResourcesAvailable => _dojo != null && _poses != null && _blade != null;
 
         private string? _dojo, _poses, _blade;
@@ -19,7 +19,7 @@ namespace AxiomForce
             _blade = LoadTexturePath(ArtPath + "blade_structure.png");
         }
 
-        protected override void DrawStage(GodotCanvas canvas)
+        protected override void DrawStage(AxCanvas canvas)
         {
             DrawBackdrop(canvas, Hex("04070e"));
             if (!ResourcesAvailable) return;

@@ -1,12 +1,12 @@
-using AxiomForce.GodotCompat;
-using AxiomForce.GodotCompat.Particles;
-using AxiomForce.GodotCompat.Physics;
+using AxiomForce.Compat;
+using AxiomForce.Compat.Particles;
+using AxiomForce.Compat.Physics;
 using UnityEngine;
 
 namespace AxiomForce
 {
     /// <summary>
-    /// Electrified floor hazard matching Godot's <c>CyberHazardFloor2D.cs</c>: periodic active/inactive
+    /// Electrified floor hazard matching the original's <c>CyberHazardFloor2D.cs</c>: periodic active/inactive
     /// surge cycle, spark emitter, and upward knockback damage on body entry.
     /// </summary>
     public sealed class CyberHazardFloor2D : MonoBehaviour
@@ -21,25 +21,25 @@ namespace AxiomForce
         public bool IsSurging { get; private set; } = true;
 
         private float _cycleTimer;
-        private GodotArea2D? _hazardArea;
-        private GodotCpuParticles2D? _sparks;
-        private GodotCanvasItem? _floorVisual;
+        private AxArea2D? _hazardArea;
+        private AxCpuParticles2D? _sparks;
+        private AxCanvasItem? _floorVisual;
 
         private float _builtWidth;
-        private GodotCollisionShape2D? _shape;
+        private AxCollisionShape2D? _shape;
 
         private void Awake()
         {
             var areaGo = transform.Find("HazardArea")?.gameObject ?? new GameObject("HazardArea");
             areaGo.transform.SetParent(transform, false);
-            _hazardArea = areaGo.GetComponent<GodotArea2D>() ?? areaGo.AddComponent<GodotArea2D>();
+            _hazardArea = areaGo.GetComponent<AxArea2D>() ?? areaGo.AddComponent<AxArea2D>();
             _hazardArea.Body.CollisionLayer = 4u;
             _hazardArea.Body.CollisionMask = 3u;
 
             var colGo = areaGo.transform.Find("CollisionShape2D")?.gameObject ?? new GameObject("CollisionShape2D");
             colGo.transform.SetParent(areaGo.transform, false);
-            var col = colGo.GetComponent<GodotCollisionShape2D>() ?? colGo.AddComponent<GodotCollisionShape2D>();
-            col.Kind = GodotShapeKind.Rectangle;
+            var col = colGo.GetComponent<AxCollisionShape2D>() ?? colGo.AddComponent<AxCollisionShape2D>();
+            col.Kind = AxShapeKind.Rectangle;
             col.Size = new Vector2(FloorWidth, 14.0f);
             col.Position = new Vector2(FloorWidth * 0.5f, 7.0f);
             _shape = col;
@@ -47,7 +47,7 @@ namespace AxiomForce
             _hazardArea.RebuildShapes();
             _hazardArea.BodyEntered += OnBodyEntered;
 
-            _sparks = transform.Find("Sparks")?.GetComponent<GodotCpuParticles2D>();
+            _sparks = transform.Find("Sparks")?.GetComponent<AxCpuParticles2D>();
             if (_sparks != null)
             {
                 _sparks.Position = new Vector2(FloorWidth * 0.5f, 0f);
@@ -56,7 +56,7 @@ namespace AxiomForce
 
             var visGo = transform.Find("FloorVisual")?.gameObject ?? new GameObject("FloorVisual");
             visGo.transform.SetParent(transform, false);
-            _floorVisual = visGo.GetComponent<GodotCanvasItem>() ?? visGo.AddComponent<GodotCanvasItem>();
+            _floorVisual = visGo.GetComponent<AxCanvasItem>() ?? visGo.AddComponent<AxCanvasItem>();
             _floorVisual.Draw = c => c.DrawRect(0f, 0f, FloorWidth, 10f,
                 IsSurging ? CanvasColor.FromFloat(0f, 0.94f, 1f, 0.9f) : CanvasColor.FromFloat(0.1f, 0.15f, 0.2f, 0.6f));
 
@@ -75,7 +75,7 @@ namespace AxiomForce
             _floorVisual?.QueueRedraw();
         }
 
-        /// <summary>Runs the cycle in play, as Godot's <c>_Process</c> did. Nothing else calls <c>Step</c> outside tests.</summary>
+        /// <summary>Runs the cycle in play, as the original's <c>_Process</c> did. Nothing else calls <c>Step</c> outside tests.</summary>
         private void Update() => Step(Time.deltaTime);
 
         /// <summary>Advances the surge cycle by <paramref name="dt"/> seconds.</summary>
@@ -109,7 +109,7 @@ namespace AxiomForce
             _floorVisual?.QueueRedraw();
         }
 
-        private void OnBodyEntered(GodotCollisionNode2D? body)
+        private void OnBodyEntered(AxCollisionNode2D? body)
         {
             if (!IsSurging || body == null) return;
             if (body.GetComponent<CyberShogun>() is { } shogun)

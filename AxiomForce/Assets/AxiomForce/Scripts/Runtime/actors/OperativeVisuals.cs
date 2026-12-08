@@ -4,7 +4,7 @@ using UnityEngine;
 namespace AxiomForce
 {
     /// <summary>
-    /// Loads operative and enemy <see cref="SpriteFramesData"/> atlases from <c>res://assets/characters/rendered</c>,
+    /// Loads operative and enemy <see cref="SpriteFramesData"/> atlases from <c>app://assets/characters/rendered</c>,
     /// returning an invisible placeholder with all expected animations when an atlas is absent.
     /// </summary>
     public static class OperativeVisuals
@@ -21,11 +21,11 @@ namespace AxiomForce
 
         /// <summary>Path of the SpriteFrames resource for the named operative.</summary>
         public static string ResourcePath(string name) =>
-            $"res://assets/characters/rendered/{OperativeRegistry.GetProfile(name).Id}.tres";
+            $"app://assets/characters/rendered/{OperativeRegistry.GetProfile(name).Id}.frames";
 
         /// <summary>Path of the selection-card portrait for the named operative.</summary>
         public static string PortraitPath(string name) =>
-            $"res://assets/characters/rendered/{OperativeRegistry.GetProfile(name).Id}_portrait.png";
+            $"app://assets/characters/rendered/{OperativeRegistry.GetProfile(name).Id}_portrait.png";
 
         /// <summary>Loads the named operative's animations, or the invisible placeholder when the art is missing.</summary>
         public static SpriteFramesData LoadFrames(string name) => LoadFramesAt(ResourcePath(name));
@@ -42,7 +42,7 @@ namespace AxiomForce
         /// <summary>Shared placeholder defining all 11 animations with no frame textures.</summary>
         public static SpriteFramesData Placeholder => _placeholder ??= BuildPlaceholder();
 
-        private static SpriteFramesData? TryLoadAt(string path) => GodotRes.Load<SpriteFramesData>(path);
+        private static SpriteFramesData? TryLoadAt(string path) => AssetPaths.Load<SpriteFramesData>(path);
 
         private static SpriteFramesData BuildPlaceholder()
         {

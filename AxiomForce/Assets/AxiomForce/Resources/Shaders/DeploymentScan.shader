@@ -45,7 +45,7 @@ Shader "AxiomForce/UI/DeploymentScan"
                 return output;
             }
 
-            // Sample scanlines in Godot's top-left UV coordinates against narration time.
+            // Sample scanlines in the original's top-left UV coordinates against narration time.
             fixed4 frag(Varyings input) : SV_Target
             {
                 fixed4 color = tex2D(_MainTex, input.uv) * input.color;

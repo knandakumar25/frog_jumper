@@ -14,8 +14,8 @@ namespace AxiomForce
         private const string Content = Bubble + "ContentMargin/VBoxContainer/";
         private const float CharacterInterval = .024f;
         private FrontEndScreen _screen = null!;
-        private GodotAudioStreamPlayer _voice = null!;
-        private GodotAudioStreamPlayer _typingAudio = null!;
+        private AxAudioStreamPlayer _voice = null!;
+        private AxAudioStreamPlayer _typingAudio = null!;
         private TMP_Text? _dialogue;
         private Button? _continue;
         private Transform? _advancePrompt;
@@ -41,10 +41,10 @@ namespace AxiomForce
             FrontEndCinematicScope.Acquire(screen, true, "story_advance", "story_skip");
             var briefing = screen.gameObject.AddComponent<FrontEndBriefing>();
             briefing._screen = screen;
-            briefing._voice = screen.gameObject.AddComponent<GodotAudioStreamPlayer>();
+            briefing._voice = screen.gameObject.AddComponent<AxAudioStreamPlayer>();
             var click = new GameObject("TypewriterAudio");
             click.transform.SetParent(screen.transform, false);
-            briefing._typingAudio = click.AddComponent<GodotAudioStreamPlayer>();
+            briefing._typingAudio = click.AddComponent<AxAudioStreamPlayer>();
             briefing._typingAudio.Stream = TypewriterClick();
             briefing._typingAudio.VolumeDb = -22;
             briefing._finished = finished;
@@ -63,7 +63,7 @@ namespace AxiomForce
                 rect.offsetMax = new Vector2(-24, -28);
                 // StoryIntro.UpdateStoryPrompts: 416x90 at the top right, growing leftward. The converted layout
                 // re-applies its stored offsets on every layout pass, so they change with the rect.
-                if (skip.TryGetComponent<GodotControlLayout>(out var layout))
+                if (skip.TryGetComponent<AxControlLayout>(out var layout))
                 {
                     layout.OriginalMinOffset = rect.offsetMin;
                     layout.OriginalMaxOffset = rect.offsetMax;
@@ -89,17 +89,17 @@ namespace AxiomForce
             if (_pointer != null)
             {
                 _pointerPosition = _pointer.rectTransform.anchoredPosition;
-                if (_pointer is RawImage raw) raw.texture = GodotRes.Load<Texture2D>("res://assets/textures/cyber_speech_pointer.png");
+                if (_pointer is RawImage raw) raw.texture = AssetPaths.Load<Texture2D>("app://assets/textures/cyber_speech_pointer.png");
             }
             var frame = _screen.Node(Bubble + "FrameBackground")?.GetComponent<Graphic>();
-            const string framePath = "res://assets/textures/cyber_speech_frame.png";
+            const string framePath = "app://assets/textures/cyber_speech_frame.png";
             if (frame != null) frame.raycastTarget = true;
-            if (frame is Image image && image.sprite == null) image.sprite = GodotRes.Load<Sprite>(framePath);
-            if (frame is RawImage rawFrame) rawFrame.texture = GodotRes.Load<Texture2D>(framePath);
-            if (frame is GodotControlStyle patch)
+            if (frame is Image image && image.sprite == null) image.sprite = AssetPaths.Load<Sprite>(framePath);
+            if (frame is RawImage rawFrame) rawFrame.texture = AssetPaths.Load<Texture2D>(framePath);
+            if (frame is AxControlStyle patch)
             {
                 var skin = patch.Normal;
-                skin.Texture = GodotRes.Load<Texture2D>(framePath);
+                skin.Texture = AssetPaths.Load<Texture2D>(framePath);
                 patch.Normal = skin;
                 if (skin.Texture != null && Resources.Load<Shader>("Shaders/CyberDialogueBubble") is { } shader)
                     patch.material = _frameMaterial = new Material(shader);
@@ -196,7 +196,7 @@ namespace AxiomForce
                 _frameMaterial.SetFloat("_transmission_pulse", Mathf.MoveTowards(pulse, _typing ? 1 : 0, delta * 4));
                 float glitch = Mathf.Clamp01((_glitchUntil - _clock) / .22f);
                 _frameMaterial.SetFloat("_glitch_intensity", .75f * glitch * glitch);
-                GodotShaderGlobals.Upload(null);
+                AxShaderGlobals.Upload(null);
             }
             for (int i = 0; i < _bars.Length; i++)
             {
@@ -263,7 +263,7 @@ namespace AxiomForce
         private static string Tr(string key) => LocaleService.Instance?.Translate(key) ?? key;
 
         /// <summary>Synthesizes the reference's 25-millisecond typing click on the Master bus.</summary>
-        private static GodotAudioStream TypewriterClick()
+        private static AxAudioStream TypewriterClick()
         {
             const int rate = 22050;
             int samples = (int)(rate * .025f);
@@ -276,7 +276,7 @@ namespace AxiomForce
                 pcm[i * 2] = (byte)(value & 255);
                 pcm[i * 2 + 1] = (byte)(value >> 8);
             }
-            return GodotAudioStream.FromPcm16(pcm, rate, false, "BriefingTypewriter");
+            return AxAudioStream.FromPcm16(pcm, rate, false, "BriefingTypewriter");
         }
     }
 }

@@ -80,7 +80,7 @@ public class CyberGraveProgressTests
         var entry = LevelCatalog.Get(6);
         Assert.That(entry.Number, Is.EqualTo(6));
         Assert.That(entry.Title, Is.EqualTo("Cyber-Grave Labs"));
-        Assert.That(entry.ScenePath, Is.EqualTo("res://scenes/gameplay/level6.tscn"));
+        Assert.That(entry.ScenePath, Is.EqualTo("app://scenes/gameplay/level6.scene"));
 
         var roster = OperativeRoster.ForLevelStart(6);
         Assert.That(roster.Unlocked.Count, Is.EqualTo(6));

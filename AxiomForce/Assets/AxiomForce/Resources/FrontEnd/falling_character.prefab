@@ -48,8 +48,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/main_menu/falling_character.tscn::.
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/main_menu/falling_character.scene::.
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1

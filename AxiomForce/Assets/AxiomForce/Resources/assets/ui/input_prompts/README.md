@@ -32,7 +32,7 @@ Unknown controllers and the keyboard keep text labels.
 
 ## File mapping (project name → Kenney file)
 
-The face buttons are named by position (`face_south`, `face_east`, `face_west`, `face_north`), following Godot's `JoyButton.A`, `B`, `X`, `Y`. A Nintendo pad's south button is therefore its **B** button.
+The face buttons are named by position (`face_south`, `face_east`, `face_west`, `face_north`), following the original's `JoyButton.A`, `B`, `X`, `Y`. A Nintendo pad's south button is therefore its **B** button.
 
 | Project file | Xbox 360 | Xbox One / Series | PS5 | Switch 2 |
 |---|---|---|---|---|

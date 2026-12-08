@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace AxiomForce
 {
-    /// <summary>Godot's persistent UI sound service with eight pooled players and three synthesized cues.</summary>
+    /// <summary>The original's persistent UI sound service with eight pooled players and three synthesized cues.</summary>
     [DisallowMultipleComponent]
     public sealed class UISoundManager : MonoBehaviour
     {
@@ -11,9 +11,9 @@ namespace AxiomForce
         public static UISoundManager? Instance { get; private set; }
 
         private ProceduralSoundPool? _pool;
-        private GodotAudioStream _hover = null!;
-        private GodotAudioStream _click = null!;
-        private GodotAudioStream _transition = null!;
+        private AxAudioStream _hover = null!;
+        private AxAudioStream _click = null!;
+        private AxAudioStream _transition = null!;
 
         /// <summary>Registers the service at its autoload position and builds its reusable tones.</summary>
         public void Initialize()
@@ -48,7 +48,7 @@ namespace AxiomForce
                 if (button.transform == root || button.TryGetComponent<UIButtonSoundBinding>(out _)) continue;
                 var binding = button.gameObject.AddComponent<UIButtonSoundBinding>();
                 bool customClick = customButtonsClickTwice &&
-                    button.TryGetComponent<GodotControlStyle>(out var style) && style.IndexCaption != null;
+                    button.TryGetComponent<AxControlStyle>(out var style) && style.IndexCaption != null;
                 binding.Bind(button, ownsHover?.Invoke(button) != true, customClick);
             }
         }

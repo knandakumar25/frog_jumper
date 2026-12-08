@@ -3,27 +3,22 @@ using System.Text.Json;
 
 /// <summary>
 /// Checks the per-line voice gain table (assets/audio/voice_gain.json) against the shipped recordings,
-/// and the pure parsing in <see cref="VoiceGain.Parse"/>, without initializing Godot.
+/// and the pure parsing in <see cref="VoiceGain.Parse"/>.
 /// </summary>
 public class VoiceGainTests
 {
-    /// <summary>Finds the repository root from the test output directory.</summary>
-    private static string Root()
-    {
-        var directory = new DirectoryInfo(GodotReference.Root);
-        while (directory != null && !File.Exists(Path.Combine(directory.FullName, "project.godot"))) directory = directory.Parent;
-        return directory?.FullName ?? throw new DirectoryNotFoundException("Project root is required for voice gain checks.");
-    }
+    /// <summary>The folder that <c>assets/...</c> paths are relative to.</summary>
+    private static string Root() => ProjectFiles.Resources;
 
     /// <summary>Gains are clamped to the generator's range; malformed entries and wrong shapes give no gain.</summary>
     [Test]
     public void ParseClampsGainsAndToleratesWrongShapes()
     {
-        var gains = VoiceGain.Parse("""{"files": {"res://a.mp3": {"gain_db": 30}, "res://b.mp3": {"gain_db": -2.5}, "res://c.mp3": {}, "res://d.mp3": 4}}""");
-        Assert.That(gains["res://a.mp3"], Is.EqualTo(VoiceGain.MaxGainDb));
-        Assert.That(gains["res://b.mp3"], Is.EqualTo(-2.5f));
-        Assert.That(gains.ContainsKey("res://c.mp3"), Is.False);
-        Assert.That(gains.ContainsKey("res://d.mp3"), Is.False);
+        var gains = VoiceGain.Parse("""{"files": {"app://a.mp3": {"gain_db": 30}, "app://b.mp3": {"gain_db": -2.5}, "app://c.mp3": {}, "app://d.mp3": 4}}""");
+        Assert.That(gains["app://a.mp3"], Is.EqualTo(VoiceGain.MaxGainDb));
+        Assert.That(gains["app://b.mp3"], Is.EqualTo(-2.5f));
+        Assert.That(gains.ContainsKey("app://c.mp3"), Is.False);
+        Assert.That(gains.ContainsKey("app://d.mp3"), Is.False);
         Assert.That(VoiceGain.Parse("{}"), Is.Empty);
         Assert.That(VoiceGain.Parse("""{"files": []}"""), Is.Empty);
         Assert.That(VoiceGain.Parse("[]"), Is.Empty);
@@ -50,7 +45,7 @@ public class VoiceGainTests
         Assert.That(files.EnumerateObject().Select(entry => entry.Name).ToHashSet(), Is.EquivalentTo(played));
         foreach (string resPath in played)
         {
-            string hash = TestCompat.ToHexStringLower(TestCompat.Sha256(File.ReadAllBytes(Path.Combine(root, resPath["res://".Length..]))));
+            string hash = TestCompat.ToHexStringLower(TestCompat.Sha256(File.ReadAllBytes(Path.Combine(root, resPath["app://".Length..]))));
             Assert.That(files.GetProperty(resPath).GetProperty("sha256").GetString(), Is.EqualTo(hash), "stale gain for " + resPath);
         }
     }
@@ -68,7 +63,7 @@ public class VoiceGainTests
         double target = root.GetProperty("target_lufs").GetDouble();
         double ceiling = root.GetProperty("ceiling_dbtp").GetDouble();
         double budget = root.GetProperty("limit_budget_db").GetDouble();
-        Assert.That(ceiling, Is.EqualTo(-1.0), "must match the Voice bus limiter in default_bus_layout.tres");
+        Assert.That(ceiling, Is.EqualTo(-1.0), "must match the Voice bus limiter in default_bus_layout.frames");
         foreach (var entry in root.GetProperty("files").EnumerateObject())
         {
             double gain = entry.Value.GetProperty("gain_db").GetDouble();

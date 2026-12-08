@@ -10,7 +10,7 @@ namespace AxiomForce
     /// <summary>Resolves locale aliases and updates fonts and narrative metadata in place when language changes.</summary>
     public sealed class LocaleService : MonoBehaviour
     {
-        private const string FontDirectory = "res://assets/fonts/";
+        private const string FontDirectory = "app://assets/fonts/";
         private const string Cairo = FontDirectory + "Cairo.ttf";
         private const string NotoArabic = FontDirectory + "NotoSansArabic.ttf";
         private static readonly string[] StyledFonts =
@@ -18,20 +18,20 @@ namespace AxiomForce
             "Orbitron-VariableFont.ttf", "Rajdhani-Bold.ttf", "Rajdhani-Medium.ttf", "Rajdhani-Regular.ttf"
         };
         private readonly Dictionary<TMP_FontAsset, List<TMP_FontAsset>> _originalFallbacks = new();
-        private const string TranslationFolder = "res://assets/translations/";
+        private const string TranslationFolder = "app://assets/translations/";
         private TranslationTable _translations = null!;
         private IReadOnlyDictionary<string, string> _subtitleKeys = new Dictionary<string, string>();
 
         /// <summary>The locale component registered by the manager root.</summary>
         public static LocaleService? Instance { get; private set; }
 
-        /// <summary>Current language, initially English like the Godot autoload.</summary>
+        /// <summary>Current language, initially English like the original autoload.</summary>
         public LocaleCatalog.Language Language { get; private set; } = LocaleCatalog.Resolve("en");
 
-        /// <summary>Godot's general theme fallback font for the current locale.</summary>
+        /// <summary>The original's general theme fallback font for the current locale.</summary>
         public TMP_FontAsset? ThemeFallback { get; private set; }
 
-        /// <summary>Godot's default custom theme font, or Cairo in Arabic.</summary>
+        /// <summary>The original's default custom theme font, or Cairo in Arabic.</summary>
         public TMP_FontAsset? ThemeDefaultFont { get; private set; }
 
         /// <summary>The custom theme button font, or Cairo in Arabic.</summary>
@@ -46,8 +46,8 @@ namespace AxiomForce
             Instance = this;
             var aliases = ReadMap("source_aliases.json");
             _translations = new TranslationTable(
-                GodotRes.LoadText(TranslationFolder + "Translations - Sheet1.csv") ?? "",
-                GodotRes.LoadText(TranslationFolder + "InputPrompts.csv") ?? "", aliases);
+                AssetPaths.LoadText(TranslationFolder + "Translations - Sheet1.csv") ?? "",
+                AssetPaths.LoadText(TranslationFolder + "InputPrompts.csv") ?? "", aliases);
             _subtitleKeys = ReadMap("subtitle_bindings.json");
             ApplyLocale("en");
         }
@@ -62,7 +62,7 @@ namespace AxiomForce
         /// <summary>Returns the normalized ISO identity used for locale-sensitive presentation.</summary>
         public string Iso(string? locale) => LocaleCatalog.Resolve(locale).Iso;
 
-        /// <summary>Returns the Godot resource path to the language's selected script font.</summary>
+        /// <summary>Returns the original resource path to the language's selected script font.</summary>
         public string FontPath(string? locale) => FontDirectory + LocaleCatalog.Resolve(locale).Font;
 
         /// <summary>Returns the text direction from the shared catalog.</summary>
@@ -89,9 +89,9 @@ namespace AxiomForce
             return text == key || string.IsNullOrWhiteSpace(text) ? Translate(authoredText) : text;
         }
 
-        /// <summary>Loads a reviewed identity map from the mirrored Godot resources.</summary>
+        /// <summary>Loads a reviewed identity map from the mirrored the original resources.</summary>
         private static Dictionary<string, string> ReadMap(string file) =>
-            JsonSerializer.Deserialize<Dictionary<string, string>>(GodotRes.LoadText(TranslationFolder + file) ?? "{}") ?? new();
+            JsonSerializer.Deserialize<Dictionary<string, string>>(AssetPaths.LoadText(TranslationFolder + file) ?? "{}") ?? new();
 
         /// <summary>Returns the ordered, duplicate-free fallback resource paths used by the styled HUD fonts.</summary>
         public IReadOnlyList<string> FallbackFontPaths(string? locale) =>
@@ -101,14 +101,14 @@ namespace AxiomForce
         public void UpdateFontForLocale(string? locale)
         {
             bool arabic = Canonical(locale) == "arabic";
-            ThemeFallback = GodotRes.LoadTmpFont(arabic ? Cairo : FontPath(locale));
-            ThemeDefaultFont = GodotRes.LoadTmpFont(arabic ? Cairo : FontDirectory + "Rajdhani-Medium.ttf");
-            ThemeButtonFont = GodotRes.LoadTmpFont(arabic ? Cairo : FontDirectory + "Rajdhani-Bold.ttf");
+            ThemeFallback = AssetPaths.LoadTmpFont(arabic ? Cairo : FontPath(locale));
+            ThemeDefaultFont = AssetPaths.LoadTmpFont(arabic ? Cairo : FontDirectory + "Rajdhani-Medium.ttf");
+            ThemeButtonFont = AssetPaths.LoadTmpFont(arabic ? Cairo : FontDirectory + "Rajdhani-Bold.ttf");
 
-            var fallbacks = FallbackFontPaths(locale).Select(GodotRes.LoadTmpFont).OfType<TMP_FontAsset>().ToList();
+            var fallbacks = FallbackFontPaths(locale).Select(AssetPaths.LoadTmpFont).OfType<TMP_FontAsset>().ToList();
             foreach (string source in StyledFonts)
             {
-                TMP_FontAsset? styled = GodotRes.LoadTmpFont(FontDirectory + source);
+                TMP_FontAsset? styled = AssetPaths.LoadTmpFont(FontDirectory + source);
                 if (styled == null) continue;
 
                 // Save each asset's authored chain once so Play Mode restarts restore the original project assets.

@@ -10,8 +10,8 @@ namespace AxiomForce
     {
         /// <summary>Default cyan used by the reference's menu controls and focus feedback.</summary>
         public static readonly Color Cyan = new(0f, .94f, 1f);
-        private const string FontDirectory = "res://assets/fonts/";
-        private const string ButtonPath = "res://assets/images/cyber_button_";
+        private const string FontDirectory = "app://assets/fonts/";
+        private const string ButtonPath = "app://assets/images/cyber_button_";
         private const string Glyphs = "__PromptGlyphs";
 
         /// <summary>Resolves a localized presentation key or uses the authored fallback.</summary>
@@ -39,7 +39,7 @@ namespace AxiomForce
             Color tint, TextAlignmentOptions alignment = TextAlignmentOptions.MidlineLeft, string font = null)
         {
             var label = Rect(parent, name).gameObject.AddComponent<TextMeshProUGUI>();
-            label.font = (font == null ? null : GodotRes.LoadTmpFont(FontDirectory + font))
+            label.font = (font == null ? null : AssetPaths.LoadTmpFont(FontDirectory + font))
                 ?? LocaleService.Instance?.ThemeDefaultFont ?? TMP_Settings.defaultFontAsset;
             label.fontSize = size;
             label.color = tint;
@@ -52,7 +52,7 @@ namespace AxiomForce
 
         /// <summary>Creates a button with focus and hover feedback, optional cyber art, and one callback.</summary>
         public static Button Button(Transform parent, string name, string text, Action pressed, float width = 0f,
-            float height = 42f, string detail = null, bool warning = false, GodotControlStyle theme = null)
+            float height = 42f, string detail = null, bool warning = false, AxControlStyle theme = null)
         {
             var rect = Rect(parent, name);
             var layout = rect.gameObject.AddComponent<LayoutElement>();
@@ -61,10 +61,10 @@ namespace AxiomForce
             layout.flexibleWidth = width == 0f ? 1f : 0f;
 
             var button = rect.gameObject.AddComponent<Button>();
-            GodotControlStyle surface = null;
+            AxControlStyle surface = null;
             if (theme != null)
             {
-                surface = rect.gameObject.AddComponent<GodotControlStyle>();
+                surface = rect.gameObject.AddComponent<AxControlStyle>();
                 surface.Normal = theme.Normal;
                 surface.Hover = theme.Hover;
                 surface.Focus = theme.Focus;
@@ -77,14 +77,14 @@ namespace AxiomForce
             else
             {
                 var image = rect.gameObject.AddComponent<Image>();
-                image.sprite = GodotRes.Load<Sprite>(ButtonPath + "normal.png");
+                image.sprite = AssetPaths.Load<Sprite>(ButtonPath + "normal.png");
                 image.color = image.sprite != null ? Color.white : new Color(.08f, .16f, .26f, .98f);
                 button.targetGraphic = image;
                 if (image.sprite != null)
                 {
-                    var hover = GodotRes.Load<Sprite>(ButtonPath + "hover.png");
+                    var hover = AssetPaths.Load<Sprite>(ButtonPath + "hover.png");
                     button.spriteState = new SpriteState { highlightedSprite = hover, selectedSprite = hover,
-                        pressedSprite = GodotRes.Load<Sprite>(ButtonPath + "pressed.png") };
+                        pressedSprite = AssetPaths.Load<Sprite>(ButtonPath + "pressed.png") };
                     button.transition = Selectable.Transition.SpriteSwap;
                 }
                 else
@@ -165,7 +165,7 @@ namespace AxiomForce
             label.alpha = 0f;
             foreach (var (value, path) in InputGlyphText.Runs(text))
             {
-                var texture = path == null ? null : GodotRes.Load<Texture2D>(path);
+                var texture = path == null ? null : AssetPaths.Load<Texture2D>(path);
                 if (texture != null)
                 {
                     var image = Rect(group.transform, "Glyph").gameObject.AddComponent<RawImage>();

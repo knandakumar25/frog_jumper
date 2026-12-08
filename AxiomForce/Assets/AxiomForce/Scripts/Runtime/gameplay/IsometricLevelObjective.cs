@@ -1,6 +1,6 @@
 #nullable enable
 using System;
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using UnityEngine;
 
 namespace AxiomForce
@@ -14,17 +14,17 @@ namespace AxiomForce
         public bool Completed { get; private set; }
         public event Action<IsometricLevelObjective>? Triggered;
 
-        private GodotCanvasItem? _canvas;
+        private AxCanvasItem? _canvas;
 
         public Vector2 Position
         {
             get => new Vector2(transform.localPosition.x * 100f, -transform.localPosition.y * 100f);
-            set => transform.localPosition = AxiomForce.Parity.GodotSpace.ToUnity(value);
+            set => transform.localPosition = AxiomForce.Parity.PixelSpace.ToUnity(value);
         }
 
         private void Awake()
         {
-            _canvas = GetComponent<GodotCanvasItem>() ?? gameObject.AddComponent<GodotCanvasItem>();
+            _canvas = GetComponent<AxCanvasItem>() ?? gameObject.AddComponent<AxCanvasItem>();
             _canvas.Draw = c =>
             {
                 if (Completed) return;

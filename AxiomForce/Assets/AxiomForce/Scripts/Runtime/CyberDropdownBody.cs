@@ -6,7 +6,7 @@ using UnityEngine.UI;
 namespace AxiomForce
 {
     /// <summary>
-    /// The closed face of a Godot <c>CyberDropdown</c> (frog_jumper/scripts/ui/CyberDropdown.cs <c>_Draw</c>): a
+    /// The closed face of a <c>CyberDropdown</c> (frog_jumper/scripts/ui/CyberDropdown.cs <c>_Draw</c>): a
     /// chamfered octagon whose fill, outline color and outline width follow hover, keyboard focus and the open list,
     /// plus the two short top reticles and the ▼/▲ arrow.
     /// </summary>
@@ -14,13 +14,13 @@ namespace AxiomForce
     /// <para>The component is the dropdown's own graphic, so it also receives the pointer raycast that opens the
     /// list. It sits on the same object as the <see cref="TMP_Dropdown"/> and reads <see cref="TMP_Dropdown.IsExpanded"/>
     /// for the open state.</para>
-    /// <para>Godot sets <c>_isHovered</c> on focus or pointer entry and clears it on focus loss (or pointer exit
+    /// <para>The original sets <c>_isHovered</c> on focus or pointer entry and clears it on focus loss (or pointer exit
     /// without focus). Opening the list moves focus to an item, so the open body shows the normal fill with the
     /// magenta, thicker outline. The state is refreshed by the input callbacks, by <see cref="CyberDropdownItem"/>
     /// when the list is built, and once a frame in case the list closed without an input callback.</para>
-    /// <para>It also places the open list as Godot's <c>OpenPopup</c> does (<see cref="PlaceList"/>). TMP shrinks a
+    /// <para>It also places the open list as the original's <c>OpenPopup</c> does (<see cref="PlaceList"/>). TMP shrinks a
     /// short list to its items and mirrors it about the button when it would leave the canvas, which left the fixed
-    /// 260-pixel panel hanging over the button. Godot's popup is always the full 276 pixels (260 plus the 8-pixel
+    /// 260-pixel panel hanging over the button. The original's popup is always the full 276 pixels (260 plus the 8-pixel
     /// panel margin on each side) and opens 6 pixels below the button, or 6 pixels above it when it does not fit
     /// below but fits above.</para>
     /// </remarks>
@@ -73,7 +73,7 @@ namespace AxiomForce
         }
 
         /// <summary>
-        /// Gives the list TMP has just built Godot's full height and above-or-below placement. Runs once per opened
+        /// Gives the list TMP has just built the original's full height and above-or-below placement. Runs once per opened
         /// list, after <see cref="TMP_Dropdown.Show"/> has finished; tests that capture inside the opening frame call it
         /// directly. Does nothing while the list is closed.
         /// </summary>
@@ -87,9 +87,9 @@ namespace AxiomForce
             var template = _dropdown.template;
             float gap = -template.anchoredPosition.y;          // list top below the button's bottom edge
             float height = template.sizeDelta.y;
-            float needed = gap + height + PanelMargin;          // Godot: 6 + 276 from the button edge
+            float needed = gap + height + PanelMargin;          // The original: 6 + 276 from the button edge
 
-            // Room above and below the button inside the root canvas, in reference pixels (Godot's viewport units).
+            // Room above and below the button inside the root canvas, in reference pixels (the original's viewport units).
             var canvas = GetComponentInParent<Canvas>()?.rootCanvas;
             bool below = true;
             if (canvas != null)
@@ -111,16 +111,16 @@ namespace AxiomForce
             list.anchoredPosition = new Vector2(template.anchoredPosition.x, below ? -gap : gap);
         }
 
-        /// <summary>Godot MouseEntered: hovered.</summary>
+        /// <summary>The original MouseEntered: hovered.</summary>
         public void OnPointerEnter(PointerEventData data) { _pointer = _hovered = true; Refresh(); }
 
-        /// <summary>Godot MouseExited: hovered only while focused.</summary>
+        /// <summary>The original MouseExited: hovered only while focused.</summary>
         public void OnPointerExit(PointerEventData data) { _pointer = false; _hovered = _focused; Refresh(); }
 
-        /// <summary>Godot FocusEntered: hovered.</summary>
+        /// <summary>The original FocusEntered: hovered.</summary>
         public void OnSelect(BaseEventData data) { _focused = _hovered = true; Refresh(); }
 
-        /// <summary>Godot FocusExited: not hovered, even under the pointer.</summary>
+        /// <summary>The original FocusExited: not hovered, even under the pointer.</summary>
         public void OnDeselect(BaseEventData data) { _focused = _hovered = false; Refresh(); }
 
         /// <summary>Re-reads the open state and redraws the body and arrow if anything changed.</summary>
@@ -135,13 +135,13 @@ namespace AxiomForce
             SetVerticesDirty();
         }
 
-        /// <summary>Draws the octagon fill, its outline and the top reticles in Godot's order.</summary>
+        /// <summary>Draws the octagon fill, its outline and the top reticles in the original's order.</summary>
         protected override void OnPopulateMesh(VertexHelper mesh)
         {
             mesh.Clear();
             Rect r = rectTransform.rect;
             if (r.width <= 2 * Cut || r.height <= 2 * Cut) return;
-            // Godot's points, from the top-left cut clockwise, in a y-up local space.
+            // The original's points, from the top-left cut clockwise, in a y-up local space.
             var points = new[]
             {
                 new Vector2(r.xMin + Cut, r.yMax), new Vector2(r.xMax - Cut, r.yMax),

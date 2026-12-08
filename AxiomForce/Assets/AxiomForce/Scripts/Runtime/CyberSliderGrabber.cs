@@ -4,13 +4,13 @@ using UnityEngine.UI;
 namespace AxiomForce
 {
     /// <summary>
-    /// Shows the volume slider's grabber from Godot's <c>MenuSettingsManager.CreateCyberGrabberTexture</c>: a 20 x 28
+    /// Shows the volume slider's grabber from the original's <c>MenuSettingsManager.CreateCyberGrabberTexture</c>: a 20 x 28
     /// diamond with a cyan edge, a dark blue face and a short magenta bar in the middle, built from code rather than
     /// an image file, exactly as the reference builds it.
     /// </summary>
     /// <remarks>
     /// The texture is created once, shared by every grabber, and drawn by the <see cref="RawImage"/> on the same
-    /// object. It is point-filtered because Godot draws it at whole-pixel positions at its own size.
+    /// object. It is point-filtered because the original draws it at whole-pixel positions at its own size.
     /// </remarks>
     [RequireComponent(typeof(RawImage))]
     public sealed class CyberSliderGrabber : MonoBehaviour
@@ -23,7 +23,7 @@ namespace AxiomForce
         /// <summary>Gives the image the shared grabber texture, creating it on first use.</summary>
         private void Awake() => GetComponent<RawImage>().texture = Texture;
 
-        /// <summary>The shared grabber pixels, in Godot's top-down row order flipped to Unity's bottom-up rows.</summary>
+        /// <summary>The shared grabber pixels, in the original's top-down row order flipped to Unity's bottom-up rows.</summary>
         public static Texture2D Texture
         {
             get

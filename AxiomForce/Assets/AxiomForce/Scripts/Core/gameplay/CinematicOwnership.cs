@@ -1,7 +1,7 @@
 using System;
 
-/// <summary>Godot's <c>Input.MouseModeEnum</c>, in Godot's order.</summary>
-public enum GodotMouseMode
+/// <summary>The original's <c>Input.MouseModeEnum</c>, in the original's order.</summary>
+public enum AxMouseMode
 {
     /// <summary>Cursor shown and free.</summary>
     Visible,
@@ -21,8 +21,8 @@ public enum GodotMouseMode
 /// </summary>
 public interface ICinematicUiHost
 {
-    /// <summary>Godot <c>Input.MouseMode</c>.</summary>
-    GodotMouseMode MouseMode { get; set; }
+    /// <summary><c>Input.MouseMode</c>.</summary>
+    AxMouseMode MouseMode { get; set; }
 
     /// <summary>Whether the Global autoload exists (<c>GetNodeOrNull("/root/Global")</c> is not null).</summary>
     bool GlobalPresent { get; }
@@ -39,7 +39,7 @@ public interface ICinematicUiHost
 
 /// <summary>
 /// Captures the cursor and menu-help state for one cinematic and restores it on every exit path.
-/// Port of <c>frog_jumper/scripts/ui/CinematicOwnership.cs</c>, with Godot's engine calls behind
+/// Port of <c>frog_jumper/scripts/ui/CinematicOwnership.cs</c>, with the original's engine calls behind
 /// <see cref="ICinematicUiHost"/>. UNITY PORT (Phase 5).
 /// </summary>
 /// <remarks>
@@ -49,7 +49,7 @@ public interface ICinematicUiHost
 public sealed class CinematicOwnership
 {
     private readonly ICinematicUiHost _host;
-    private readonly GodotMouseMode _mouse;
+    private readonly AxMouseMode _mouse;
     private readonly bool _promptVisible;
     private bool _restored;
 
@@ -58,9 +58,9 @@ public sealed class CinematicOwnership
     {
         _host = host ?? throw new ArgumentNullException(nameof(host));
         _mouse = host.MouseMode;
-        // Godot: prompt?.IsVisibleInTree() ?? true, where prompt is null when Global or its label is missing.
+        // The original: prompt?.IsVisibleInTree() ?? true, where prompt is null when Global or its label is missing.
         _promptVisible = (host.GlobalPresent ? host.PromptVisibleInTree : null) ?? true;
-        host.MouseMode = GodotMouseMode.Visible;
+        host.MouseMode = AxMouseMode.Visible;
         if (host.GlobalPresent) host.SetControlPromptVisible(false);
     }
 
@@ -74,7 +74,7 @@ public sealed class CinematicOwnership
     }
 
     /// <summary>
-    /// The shared subtitle panel bounds (Godot <c>LayoutSubtitles</c>): anchors 0.08 to 0.92 across and 0.77 to 0.96
+    /// The shared subtitle panel bounds (<c>LayoutSubtitles</c>): anchors 0.08 to 0.92 across and 0.77 to 0.96
     /// down, all offsets and the minimum size 0, leaving room for shot composition and letterboxing.
     /// </summary>
     public static readonly (float Left, float Top, float Right, float Bottom) SubtitleAnchors = (.08f, .77f, .92f, .96f);
@@ -89,7 +89,7 @@ public sealed class CinematicOwnership
     {
         float window = Math.Max(1, windowWidth);
         float size = Math.Max(22f, 14 * canvasWidth / window);
-        // Godot's Mathf.RoundToInt is (int)MathF.Round: halves go to the even neighbour.
+        // The original's Mathf.RoundToInt is (int)MathF.Round: halves go to the even neighbour.
         return Math.Clamp((int)MathF.Round(size), 22, 56);
     }
 }

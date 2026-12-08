@@ -8,7 +8,7 @@ using Object = UnityEngine.Object;
 namespace AxiomForce.Tests
 {
     /// <summary>
-    /// Phase 15 port of the catalog and progression checks in <c>test_level_selection_2d.gd</c>:
+    /// Phase 15 port of the catalog and progression checks in <c>test_level_selection_2d</c>:
     /// the campaign has 12 missions with the expected scene paths, launching a mission rebuilds the squad
     /// for that point in the story, and the removed tutorial level stays removed.
     /// Not ported here: the per-button signal wiring and the button enable/disable states, which depend on
@@ -44,7 +44,7 @@ namespace AxiomForce.Tests
             var catalog = new LevelCatalogBridge();
             Assert.That(catalog.Count(), Is.EqualTo(12));
             for (int index = 1; index <= 12; index++)
-                Assert.That(catalog.ScenePath(index), Is.EqualTo($"res://scenes/gameplay/level{index}.tscn"));
+                Assert.That(catalog.ScenePath(index), Is.EqualTo($"app://scenes/gameplay/level{index}.scene"));
         }
 
         [Test]

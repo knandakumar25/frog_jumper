@@ -121,7 +121,7 @@ namespace AxiomForce
             LayoutRebuilder.MarkLayoutForRebuild(_table);
         }
 
-        /// <summary>Builds a 40-pixel row with the same 300-pixel column minimums as the Godot board.</summary>
+        /// <summary>Builds a 40-pixel row with the same 300-pixel column minimums as the original board.</summary>
         private void AddRow(string player, string score, bool header)
         {
             if (_table == null) return;

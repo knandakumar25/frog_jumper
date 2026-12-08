@@ -1,8 +1,8 @@
-// Unity port of assets/shaders/cyber_scanlines.gdshader (Phase 5b slice 9): a screen-wide scanline and vignette overlay.
-// Uniform names are the Godot names with a leading underscore, so game code can call SetShaderParameter("scanline_count", ...).
-// SCREEN_UV is built from the world position and the camera rectangle GodotShaderGlobals publishes (_GodotScreenRect).
-// The Godot shader overwrites COLOR, so the item's own colour and texture do not matter; its modulate does not either.
-// Like Godot's canvas shaders it is unlit by the Godot 2D lights only if the item opts out; this port ignores lights.
+// Unity port of assets/shaders/cyber_scanlines.shader (Phase 5b slice 9): a screen-wide scanline and vignette overlay.
+// Uniform names are the original names with a leading underscore, so game code can call SetShaderParameter("scanline_count", ...).
+// SCREEN_UV is built from the world position and the camera rectangle AxShaderGlobals publishes (_AxScreenRect).
+// The original shader overwrites COLOR, so the item's own colour and texture do not matter; its modulate does not either.
+// Like the original's canvas shaders it is unlit by the original 2D lights only if the item opts out; this port ignores lights.
 Shader "AxiomForce/CyberScanlines"
 {
     Properties
@@ -21,7 +21,7 @@ Shader "AxiomForce/CyberScanlines"
         Cull Off
         Lighting Off
         ZWrite Off
-        Blend SrcAlpha OneMinusSrcAlpha, One OneMinusSrcAlpha   // Godot's BLEND_MODE_MIX (straight alpha)
+        Blend SrcAlpha OneMinusSrcAlpha, One OneMinusSrcAlpha   // The original's BLEND_MODE_MIX (straight alpha)
 
         Pass
         {
@@ -30,7 +30,7 @@ Shader "AxiomForce/CyberScanlines"
             #pragma vertex vert
             #pragma fragment frag
             #include "UnityCG.cginc"
-            #include "GodotBlend.cginc"
+            #include "AxBlend.cginc"
 
             struct appdata_t { float4 vertex : POSITION; float4 color : COLOR; float2 texcoord : TEXCOORD0; };
             struct v2f { float4 vertex : SV_POSITION; float2 world : TEXCOORD1; };
@@ -39,7 +39,7 @@ Shader "AxiomForce/CyberScanlines"
             float _scanline_opacity;
             float _vignette_intensity;
             float4 _scanline_color;
-            float4 _GodotScreenRect;   // left, top, width, height of the camera view in world units
+            float4 _AxScreenRect;   // left, top, width, height of the camera view in world units
 
             v2f vert(appdata_t IN)
             {
@@ -59,8 +59,8 @@ Shader "AxiomForce/CyberScanlines"
             fixed4 frag(v2f IN) : SV_Target
             {
                 // SCREEN_UV: (0, 0) top left, (1, 1) bottom right of the screen.
-                float2 uv = float2((IN.world.x - _GodotScreenRect.x) / _GodotScreenRect.z,
-                                   (_GodotScreenRect.y - IN.world.y) / _GodotScreenRect.w);
+                float2 uv = float2((IN.world.x - _AxScreenRect.x) / _AxScreenRect.z,
+                                   (_AxScreenRect.y - IN.world.y) / _AxScreenRect.w);
 
                 // Scanlines
                 float scanline = sin(uv.y * _scanline_count * 3.14159) * 0.5 + 0.5;
@@ -72,7 +72,7 @@ Shader "AxiomForce/CyberScanlines"
                 float vignette = gl_smoothstep(0.3, 0.75, dist) * _vignette_intensity;
 
                 float4 c = line_color + float4(0.0, 0.0, 0.0, vignette);
-                return GodotFixedPointOutput(c);   // clamp and convert to 8 bits as Godot's GPU does (GodotBlend.cginc)
+                return AxFixedPointOutput(c);   // clamp and convert to 8 bits as the original's GPU does (AxBlend.cginc)
             }
             ENDCG
         }

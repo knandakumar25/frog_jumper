@@ -51,8 +51,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/cyber_victory_scorecard.tscn::RootPanel/MainVBox/ButtonsHBox/MainMenuBtn
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/cyber_victory_scorecard.scene::RootPanel/MainVBox/ButtonsHBox/MainMenuBtn
   MinimumSize: {x: 120, y: 36}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -85,7 +85,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -247,8 +247,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/cyber_victory_scorecard.tscn::RootPanel/MainVBox/ContinueBtn
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/cyber_victory_scorecard.scene::RootPanel/MainVBox/ContinueBtn
   MinimumSize: {x: 0, y: 40}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -281,7 +281,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -443,8 +443,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/cyber_victory_scorecard.tscn::RootPanel/MainVBox/StatsGrid
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/cyber_victory_scorecard.scene::RootPanel/MainVBox/StatsGrid
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -469,7 +469,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -1084,8 +1084,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/cyber_victory_scorecard.tscn::RootPanel/MainVBox/ButtonsHBox/LevelSelectBtn
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/cyber_victory_scorecard.scene::RootPanel/MainVBox/ButtonsHBox/LevelSelectBtn
   MinimumSize: {x: 130, y: 36}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -1118,7 +1118,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -1280,8 +1280,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/cyber_victory_scorecard.tscn::RootPanel/MainVBox/ButtonsHBox
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/cyber_victory_scorecard.scene::RootPanel/MainVBox/ButtonsHBox
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -1306,7 +1306,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -1371,8 +1371,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/cyber_victory_scorecard.tscn::RootPanel/MainVBox/StatsGrid/OperativeLabel
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/cyber_victory_scorecard.scene::RootPanel/MainVBox/StatsGrid/OperativeLabel
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -1534,8 +1534,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/cyber_victory_scorecard.tscn::JinglePlayer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/cyber_victory_scorecard.scene::JinglePlayer
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -1625,8 +1625,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/cyber_victory_scorecard.tscn::RootPanel/MainVBox
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/cyber_victory_scorecard.scene::RootPanel/MainVBox
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -1651,7 +1651,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 0
     m_Right: 0
@@ -1855,8 +1855,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/cyber_victory_scorecard.tscn::RootPanel/MainVBox/PreviewBtn
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/cyber_victory_scorecard.scene::RootPanel/MainVBox/PreviewBtn
   MinimumSize: {x: 0, y: 40}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -1889,7 +1889,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -2049,8 +2049,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/cyber_victory_scorecard.tscn::RootPanel/MainVBox/StatsGrid/ComboLabel
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/cyber_victory_scorecard.scene::RootPanel/MainVBox/StatsGrid/ComboLabel
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -2215,8 +2215,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/cyber_victory_scorecard.tscn::RootPanel
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/cyber_victory_scorecard.scene::RootPanel
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -2249,7 +2249,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -2322,7 +2322,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 2
     m_Right: 2
@@ -2387,8 +2387,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/cyber_victory_scorecard.tscn::RootPanel/MainVBox/TitleLabel
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/cyber_victory_scorecard.scene::RootPanel/MainVBox/TitleLabel
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -2553,8 +2553,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/cyber_victory_scorecard.tscn::.
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/cyber_victory_scorecard.scene::.
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -2651,8 +2651,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/cyber_victory_scorecard.tscn::RootPanel/MainVBox/RankPanel/RankLabel
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/cyber_victory_scorecard.scene::RootPanel/MainVBox/RankPanel/RankLabel
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -2815,8 +2815,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/cyber_victory_scorecard.tscn::RootPanel/MainVBox/StatsGrid/ScoreLabel
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/cyber_victory_scorecard.scene::RootPanel/MainVBox/StatsGrid/ScoreLabel
   MinimumSize: {x: 0, y: 0}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -2981,8 +2981,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/cyber_victory_scorecard.tscn::RootPanel/MainVBox/RankPanel
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/cyber_victory_scorecard.scene::RootPanel/MainVBox/RankPanel
   MinimumSize: {x: 0, y: 56}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -3015,7 +3015,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -3088,7 +3088,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc18a31be7005942ac10b9ba3ea4037, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlContainer
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlContainer
   m_Padding:
     m_Left: 2
     m_Right: 2
@@ -3155,8 +3155,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1839805475ac9749b5991c7be1cd33e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlLayout
-  SourceIdentity: res://scenes/ui/cyber_victory_scorecard.tscn::RootPanel/MainVBox/ButtonsHBox/ReplayBtn
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlLayout
+  SourceIdentity: app://scenes/ui/cyber_victory_scorecard.scene::RootPanel/MainVBox/ButtonsHBox/ReplayBtn
   MinimumSize: {x: 120, y: 36}
   SizeFlags: {x: 1, y: 1}
   StretchRatio: 1
@@ -3189,7 +3189,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41cc9c254fc9d3c489090a61e46466e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotControlStyle
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxControlStyle
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1

@@ -8,8 +8,8 @@ namespace AxiomForce
     {
         public const double Duration = 120.0;
 
-        public override string SpeechPath { get; set; } = "res://assets/cutscenes/shattered_aegis_intro/dialogue.ogg";
-        public override string ArtPath { get; set; } = "res://assets/cutscenes/shattered_aegis_intro/";
+        public override string SpeechPath { get; set; } = "app://assets/cutscenes/shattered_aegis_intro/dialogue.ogg";
+        public override string ArtPath { get; set; } = "app://assets/cutscenes/shattered_aegis_intro/";
         public override bool EnterMissionOnFinish { get; set; } = false;
         public override double TimelineDuration => Duration;
 

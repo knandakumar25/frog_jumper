@@ -12,7 +12,7 @@ namespace AxiomForce
     public sealed class FrontEndHome : MonoBehaviour
     {
         private const string Center = "CenterContainer/VBoxContainer/";
-        private const string Title = "res://assets/images/axiom_force_title_2d";
+        private const string Title = "app://assets/images/axiom_force_title_2d";
         private static readonly Color PromptColor = new(0f, .94f, 1f, .95f);
         private FrontEndScreen _screen;
         private TMP_Text _prompt;
@@ -20,7 +20,7 @@ namespace AxiomForce
         private bool _transitioning;
         private float _elapsed;
 
-        /// <summary>Attaches the presentation to the converted Godot title layout.</summary>
+        /// <summary>Attaches the presentation to the converted the original title layout.</summary>
         public static void Bind(FrontEndScreen screen)
         {
             var home = screen.gameObject.AddComponent<FrontEndHome>();
@@ -46,20 +46,20 @@ namespace AxiomForce
             if (logo != null)
             {
                 string translated = $"{Title}_{locale?.Language.Key}.png";
-                logo.texture = GodotRes.Load<Texture2D>(translated) ?? GodotRes.Load<Texture2D>(Title + ".png");
+                logo.texture = AssetPaths.Load<Texture2D>(translated) ?? AssetPaths.Load<Texture2D>(Title + ".png");
                 logo.enabled = logo.texture != null;
             }
             var version = _screen.Node("BottomMarginContainer/VersionLabel")?.GetComponent<TMP_Text>();
             if (version != null)
             {
-                version.font = GodotRes.LoadTmpFont("res://assets/fonts/Rajdhani-Bold.ttf") ?? version.font;
+                version.font = AssetPaths.LoadTmpFont("app://assets/fonts/Rajdhani-Bold.ttf") ?? version.font;
                 version.fontSize = 14;
                 version.color = new Color(.7f, .8f, .95f, .6f);
                 version.text = $"v1.0.4  |  {FrontEndMenuWidgets.Translate("RESISTANCE PROTOCOL ACTIVE")}  |  {FrontEndMenuWidgets.Translate("AXIOM FORCE")}";
             }
             if (_prompt != null)
             {
-                _prompt.font = GodotRes.LoadTmpFont("res://assets/fonts/Orbitron-VariableFont.ttf") ?? _prompt.font;
+                _prompt.font = AssetPaths.LoadTmpFont("app://assets/fonts/Orbitron-VariableFont.ttf") ?? _prompt.font;
                 _prompt.fontSize = 20;
             }
             RefreshPrompt();

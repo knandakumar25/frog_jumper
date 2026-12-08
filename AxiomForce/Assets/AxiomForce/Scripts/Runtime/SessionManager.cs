@@ -338,7 +338,7 @@ namespace AxiomForce
             CurrentSessionData = new Dictionary<string, object>();
         }
 
-        /// <summary>Preserves the original Godot keys and the integer score clamp in menu summaries.</summary>
+        /// <summary>Preserves the original original keys and the integer score clamp in menu summaries.</summary>
         private static Dictionary<string, object> RowOf(SaveSlot slot) => new()
         {
             ["id"] = slot.Id, ["character"] = slot.Character, ["current_level"] = slot.CurrentLevel,

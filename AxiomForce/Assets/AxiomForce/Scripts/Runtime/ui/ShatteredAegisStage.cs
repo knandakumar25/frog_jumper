@@ -1,26 +1,26 @@
 #nullable enable
 using System;
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using UnityEngine;
 
 namespace AxiomForce
 {
     /// <summary>
-    /// Seekable 2D stage for the Mission 4 arrival ("Shattered Aegis"). A line-for-line port of Godot's
+    /// Seekable 2D stage for the Mission 4 arrival ("Shattered Aegis"). A line-for-line port of the original's
     /// <c>ShatteredAegisStage._Draw</c>: twelve shots over 120 seconds with pans and zooms, sweeping searchlight cones, the
     /// five-operative squad, Surya's shield, rounds stopping on the shield, three presentation-only tactical inserts, and
     /// the closing "LEVEL 4" card. Everything is sampled from <see cref="CutsceneStageBase.Seconds"/>, so seeking is exact.
     /// </summary>
     public sealed class ShatteredAegisStage : CutsceneStageBase
     {
-        public override string ArtPath { get; set; } = "res://assets/cutscenes/shattered_aegis_intro/";
+        public override string ArtPath { get; set; } = "app://assets/cutscenes/shattered_aegis_intro/";
 
         /// <summary>All essential scenery and character sheets must load; otherwise the overlay falls back to gameplay.</summary>
         public override bool ResourcesAvailable => _city != null && _homes != null && _homeLights != null && _squad != null && _surya != null && _voss != null &&
             Array.TrueForAll(_structure, x => x != null) && Array.TrueForAll(_lights, x => x != null);
 
         private string? _city, _homes, _homeLights, _squad, _surya, _voss;
-        // Godot has three sectors: the approach, the shield road and the command arena.
+        // The original has three sectors: the approach, the shield road and the command arena.
         private readonly string?[] _structure = new string?[3];
         private readonly string?[] _lights = new string?[3];
         private static readonly float[] Starts = { 0, 10, 20, 29, 39, 49, 59, 69, 79, 89, 99, 109, 117, 120 };
@@ -28,11 +28,11 @@ namespace AxiomForce
 
         protected override void LoadResources()
         {
-            _city = LoadTexturePath("res://assets/cutscenes/deployment/live/city_base.png");
-            _homes = LoadTexturePath("res://assets/cutscenes/deployment/live/city_structure.png");
-            _homeLights = LoadTexturePath("res://assets/cutscenes/deployment/live/city_lights.png");
-            _squad = LoadTexturePath("res://assets/cutscenes/neon_rust_aftermath/poses.png");
-            _voss = LoadTexturePath("res://assets/characters/rendered/heavy_atlas.png");
+            _city = LoadTexturePath("app://assets/cutscenes/deployment/live/city_base.png");
+            _homes = LoadTexturePath("app://assets/cutscenes/deployment/live/city_structure.png");
+            _homeLights = LoadTexturePath("app://assets/cutscenes/deployment/live/city_lights.png");
+            _squad = LoadTexturePath("app://assets/cutscenes/neon_rust_aftermath/poses.png");
+            _voss = LoadTexturePath("app://assets/characters/rendered/heavy_atlas.png");
             _surya = LoadTexturePath(ArtPath + "surya.png");
             string[] names = { "approach", "shield_road", "command" };
             for (int i = 0; i < names.Length; i++)
@@ -45,7 +45,7 @@ namespace AxiomForce
         private static CanvasColor C(float r, float g, float b, float a = 1f) => CanvasColor.FromFloat(r, g, b, a);
 
         /// <summary>Draws one region of a sheet (pixels in the sheet) into a destination rectangle.</summary>
-        private static void Region(GodotCanvas canvas, string? tex, float dx, float dy, float dw, float dh, float sx, float sy, float sw, float sh)
+        private static void Region(AxCanvas canvas, string? tex, float dx, float dy, float dw, float dh, float sx, float sy, float sw, float sh)
         {
             if (tex == null) return;
             var t = OptionalArt.Texture(tex);
@@ -53,12 +53,12 @@ namespace AxiomForce
             canvas.DrawTextureRectRegion(tex, dx, dy, dw, dh, sx / t.width, sy / t.height, (sx + sw) / t.width, (sy + sh) / t.height, C(1, 1, 1));
         }
 
-        private static void Layer(GodotCanvas canvas, string? tex, CanvasColor tint)
+        private static void Layer(AxCanvas canvas, string? tex, CanvasColor tint)
         {
             if (tex != null) canvas.DrawTextureRect(tex, 0f, 0f, 1920f, 1080f, tint);
         }
 
-        protected override void DrawStage(GodotCanvas canvas)
+        protected override void DrawStage(AxCanvas canvas)
         {
             DrawBackdrop(canvas, Hex("030812"));
             if (!ResourcesAvailable) return;
@@ -68,7 +68,7 @@ namespace AxiomForce
             float u = (t - Starts[shot]) / (Starts[shot + 1] - Starts[shot]);
             float fit = Mathf.Min(Size.x / 1920f, Size.y / 1080f);
             Vector2 margin = (Size - new Vector2(1920f, 1080f) * fit) / 2f;
-            // Godot draws in screen pixels from the top left; the canvas origin here is the middle of the stage.
+            // The original draws in screen pixels from the top left; the canvas origin here is the middle of the stage.
             void Transform(Vector2 origin, float scale) => canvas.SetTransform(-Size.x * 0.5f + origin.x, -Size.y * 0.5f + origin.y, 0f, scale, scale);
 
             Transform(margin, fit);
@@ -158,23 +158,23 @@ namespace AxiomForce
             }
             Transform(margin, fit);
             canvas.DrawRect(0f, 0f, 1920f, 88f, C(0, 0, 0, .88f));
-            canvas.DrawString(GodotText.Fallback, 55f, 57f, WildfireText.Get("UI_SHATTEREDAEGISSTAGE__DRAW_2EA9D1F4", "THE WALL THAT FACES INWARD // BORDER DEFENSE FORTRESS"), GodotHAlign.Left, -1, 24, Gold);
+            canvas.DrawString(AxText.Fallback, 55f, 57f, WildfireText.Get("UI_SHATTEREDAEGISSTAGE__DRAW_2EA9D1F4", "THE WALL THAT FACES INWARD // BORDER DEFENSE FORTRESS"), AxHAlign.Left, -1, 24, Gold);
             if (shot == 12)
             {
                 canvas.DrawRect(0f, 88f, 1920f, 992f, C(.008f, .015f, .03f, Mathf.Clamp01(u * 2f)));
-                canvas.DrawString(GodotText.Fallback, 430f, 450f, WildfireText.Get("UI_SHATTEREDAEGISSTAGE__DRAW_1BCF424C", "LEVEL 4: SHATTERED AEGIS"), GodotHAlign.Left, -1, 48, Gold);
-                canvas.DrawString(GodotText.Fallback, 650f, 515f, WildfireText.Get("UI_SHATTEREDAEGISSTAGE__DRAW_B878D0A4", "BORDER FORTRESS // APPROACH"), GodotHAlign.Left, -1, 26, C(1, 1, 1));
+                canvas.DrawString(AxText.Fallback, 430f, 450f, WildfireText.Get("UI_SHATTEREDAEGISSTAGE__DRAW_1BCF424C", "LEVEL 4: SHATTERED AEGIS"), AxHAlign.Left, -1, 48, Gold);
+                canvas.DrawString(AxText.Fallback, 650f, 515f, WildfireText.Get("UI_SHATTEREDAEGISSTAGE__DRAW_B878D0A4", "BORDER FORTRESS // APPROACH"), AxHAlign.Left, -1, 26, C(1, 1, 1));
             }
             canvas.SetTransform(-Size.x * 0.5f, -Size.y * 0.5f, 0f, 1f, 1f);
         }
 
         /// <summary>Cycles three presentation-only tactical views: vents, inner curtain and remote arena.</summary>
-        private void TacticalInserts(GodotCanvas canvas, float u)
+        private void TacticalInserts(AxCanvas canvas, float u)
         {
             int view = Mathf.Min(2, (int)(u * 3f));
             canvas.DrawRect(180f, 230f, 1560f, 440f, C(.008f, .02f, .035f, .94f));
             string[] labels = { "01 // SUPERHEATED VENTS", "02 // INNER LASER CURTAIN", "03 // COMMAND ARENA" };
-            canvas.DrawString(GodotText.Fallback, 240f, 300f, labels[view], GodotHAlign.Left, -1, 30, Cyan);
+            canvas.DrawString(AxText.Fallback, 240f, 300f, labels[view], AxHAlign.Left, -1, 30, Cyan);
             if (view == 0)
             {
                 for (int i = 0; i < 9; i++)
@@ -188,11 +188,11 @@ namespace AxiomForce
             {
                 canvas.DrawRect(650f, 400f, 620f, 200f, C(.18f, .23f, .29f));
                 canvas.DrawLine(650f, 600f, 1270f, 600f, Gold, 4f);
-                canvas.DrawString(GodotText.Fallback, 790f, 510f, WildfireText.Get("UI_SHATTEREDAEGISSTAGE_TACTICALINSERTS_00E30ECC", "BEYOND THE CURTAIN"), GodotHAlign.Left, -1, 22, Gold);
+                canvas.DrawString(AxText.Fallback, 790f, 510f, WildfireText.Get("UI_SHATTEREDAEGISSTAGE_TACTICALINSERTS_00E30ECC", "BEYOND THE CURTAIN"), AxHAlign.Left, -1, 22, Gold);
             }
         }
 
-        /// <summary>Godot's <c>posmod</c> for floats: the result is always in [0, <paramref name="m"/>).</summary>
+        /// <summary>The original's <c>posmod</c> for floats: the result is always in [0, <paramref name="m"/>).</summary>
         private static float PosMod(float x, float m) => ((x % m) + m) % m;
     }
 }

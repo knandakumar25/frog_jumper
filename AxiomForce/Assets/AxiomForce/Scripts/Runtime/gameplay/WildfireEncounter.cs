@@ -26,7 +26,7 @@ namespace AxiomForce
         private readonly HashSet<int> _dead = new HashSet<int>();
         private int _generation;
 
-        private void FixedUpdate() => StepPhysics(GodotPhysicsWorld.StepSeconds);
+        private void FixedUpdate() => StepPhysics(AxPhysicsWorld.StepSeconds);
 
         public void StepPhysics(float dt)
         {

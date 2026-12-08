@@ -8,8 +8,8 @@ using Object = UnityEngine.Object;
 namespace AxiomForce.Tests
 {
     /// <summary>
-    /// Phase 15 ports of Godot's <c>test_game_manager_gdunit4.gd</c> (state machine and player data) and
-    /// <c>test_operative_swap.gd</c> (squad swapping on the Level 1 platformer).
+    /// Behaviour checks:
+    /// <c>test_operative_swap</c> (squad swapping on the Level 1 platformer).
     /// </summary>
     public sealed class Phase15SquadAndStateTests
     {
@@ -17,7 +17,7 @@ namespace AxiomForce.Tests
         public void SetUp()
         {
             if (ManagerRoot.Instance != null) Object.DestroyImmediate(ManagerRoot.Instance.gameObject);
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
             Time.timeScale = 1f;
         }
 
@@ -25,7 +25,7 @@ namespace AxiomForce.Tests
         public void TearDown()
         {
             Time.timeScale = 1f;
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
             CampaignProgress.PrepareMission(1, "Cyber Shogun");
         }
 
@@ -115,8 +115,8 @@ namespace AxiomForce.Tests
             OperativeRoster.Current.Unlock("Oceanus");
             Assert.That(player.SwapOperative("Oceanus"), Is.True);
             Assert.That(player.SwapOperative("Cyber Shogun"), Is.False);
-            // Godot waited 70 physics frames; wait for the lockout itself so the test does not depend on the step rate.
-            for (int i = 0; i < 400 && player.SwapCooldownTimer > 0f; i++) { player.StepPhysics(GodotPhysicsWorld.StepSeconds); yield return null; }
+            // The original waited 70 physics frames; wait for the lockout itself so the test does not depend on the step rate.
+            for (int i = 0; i < 400 && player.SwapCooldownTimer > 0f; i++) { player.StepPhysics(AxPhysicsWorld.StepSeconds); yield return null; }
             Assert.That(player.SwapCooldownTimer, Is.EqualTo(0f), "the lockout expires");
             Assert.That(player.SwapOperative("Cyber Shogun"), Is.True);
             Object.DestroyImmediate(root);

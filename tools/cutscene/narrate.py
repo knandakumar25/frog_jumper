@@ -11,7 +11,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[2] / 'AxiomForce/Assets/AxiomForce/Resources'  # assets/... paths start here
 VOICE = 'onwK4e9ZLuTAKqWW03F9'
 CUES = [
     (1, 9.5, 'Beyond the neon, the city waits. Every rooftop is watched. Every signal is traced.'),

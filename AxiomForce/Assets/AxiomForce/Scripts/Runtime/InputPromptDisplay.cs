@@ -21,7 +21,7 @@ namespace AxiomForce
         public string GetContextText() => string.Join("   |   ",
             _contextActions.Select(action => $"{ActionLabel(action)}: [ {Binding(action)} ]"));
 
-        /// <summary>Formats one binding as Godot-compatible BBCode for existing rich consumers.</summary>
+        /// <summary>Formats one binding as the original-compatible BBCode for existing rich consumers.</summary>
         public string GetRichBinding(string action, int height) => InputGlyphText.ToBbcode(MarkedBinding(action), height);
 
         /// <summary>Formats the active context, retaining translated text and inline glyph paths.</summary>
@@ -65,7 +65,7 @@ namespace AxiomForce
         }
 
         /// <summary>Converts the engine-neutral binding record to its active hardware language and label.</summary>
-        private InputBindingToken Token(GodotInputBinding input, ControllerGlyphSet glyphs)
+        private InputBindingToken Token(AxInputBinding input, ControllerGlyphSet glyphs)
         {
             var kind = input.Kind switch
             {
@@ -87,7 +87,7 @@ namespace AxiomForce
                 PromptInputKind.ControllerAxis => T(AxisLabel((JoyAxis)code, input.Direction, family)),
                 _ => T(ButtonLabel(code, family))
             };
-            int mask = GodotKeyChord.Remap(input.Modifiers, input.CommandOrControl);
+            int mask = AxKeyChord.Remap(input.Modifiers, input.CommandOrControl);
             var modifiers = new List<string>();
             if ((mask & 2) != 0 && input.Name != "Ctrl") modifiers.Add(T("Ctrl"));
             if ((mask & 4) != 0 && input.Name != "Alt") modifiers.Add(T("Alt"));
@@ -100,10 +100,10 @@ namespace AxiomForce
         }
 
         /// <summary>Uses the active keyboard's character for a physical letter, preserving native labels for named keys.</summary>
-        private static string KeyboardLabel(GodotInputBinding input)
+        private static string KeyboardLabel(AxInputBinding input)
         {
             if (input.Physical == 0 || input.Name.Length != 1 || Keyboard.current is not { } keyboard) return input.Name;
-            string? current = GodotInputCatalog.Resolve(input, keyboard)?.displayName;
+            string? current = AxInputCatalog.Resolve(input, keyboard)?.displayName;
             return current?.Length == 1 ? current.ToUpperInvariant() : input.Name;
         }
 

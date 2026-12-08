@@ -13,7 +13,7 @@ namespace AxiomForce.Tests
         [SetUp]
         public void SetUp()
         {
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
             _root = new GameObject("Phase10TestRoot");
         }
 
@@ -21,7 +21,7 @@ namespace AxiomForce.Tests
         public void TearDown()
         {
             if (_root != null) Object.DestroyImmediate(_root);
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
         }
 
         [UnityTest]

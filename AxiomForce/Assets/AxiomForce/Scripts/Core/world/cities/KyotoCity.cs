@@ -35,7 +35,7 @@ public static class KyotoCity
         RiverHalfWidth = 60,
         UrbanRegionIds = new HashSet<int> { 2, 3 },
         PropKind = ChooseProp,
-        ArtFolder = "res://assets/world/kyoto/",
+        ArtFolder = "app://assets/world/kyoto/",
         Skyport = new WorldPoint(20000, 20060),
         UnlockOperative = OperativeRoster.Starter
     };
@@ -66,7 +66,7 @@ public static class KyotoCity
         BuildResidents(),
         new[] { new InteriorDefinition("safehouse_kyoto_gion", "The Kamo Hearth (Gion Safehouse)", "kyoto_gion_hub", new WorldPoint(20025, 20015), "safehouse", new[] { "rest_heal", "squad_briefing" }) },
         new HashSet<string> { "safehouse_kyoto_gion" },
-        new[] { new SideOperationDefinition("op_kyoto_kamo_locks", "The Kamo Locks", "sabotage", 2, new WorldPoint(12000, 20060), "res://scenes/gameplay/kyoto_kamo_locks.tscn", 250, 60) },
+        new[] { new SideOperationDefinition("op_kyoto_kamo_locks", "The Kamo Locks", "sabotage", 2, new WorldPoint(12000, 20060), "app://scenes/gameplay/kyoto_kamo_locks.scene", 250, 60) },
         Conversations);
 
     /// <summary>Eight residents, two per district, each moving a short way between day and evening.</summary>

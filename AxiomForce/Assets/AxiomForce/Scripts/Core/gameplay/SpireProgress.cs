@@ -7,7 +7,7 @@ using System.Linq;
 /// Tracks high-altitude catwalk infiltration, cryogenic exhaust conduit neutralization,
 /// perimeter laser grid phase-bypass, flak artillery corridor defense, vertical elevator shaft ascent,
 /// the multi-phase Spire Sentinel mechanoid boss encounter, and Cyber-Nexus airlock extraction
-/// without Godot engine dependencies.
+/// without the original engine dependencies.
 /// </summary>
 public sealed class SpireProgress : ILaterMissionProgress
 {

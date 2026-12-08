@@ -52,7 +52,7 @@ public sealed class WorldStream
     public WorldStream(WorldDefinition? world=null) => _world=world??WorldCatalog.Definition;
     public IReadOnlyDictionary<ChunkAddress,WorldChunkData> Cache => _cache;
     public bool Busy => _pending!=null;
-    /// <summary>Starts a worker batch without any Godot API calls; repeated requests wait for the previous bounded batch.</summary>
+    /// <summary>Starts a worker batch without any original API calls; repeated requests wait for the previous bounded batch.</summary>
     public void Request(ChunkAddress center)
     {
         if(_pending!=null) return;

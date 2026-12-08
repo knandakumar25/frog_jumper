@@ -40,7 +40,7 @@ public static class CampaignArtworkRules
     public static string CuesPath(string artPath) => artPath.TrimEnd('/') + "/cues.json";
 
     /// <summary>Resource folder of one later-campaign environment family.</summary>
-    public static string FamilyPath(string family) => $"res://assets/environments/later_campaign/{family}/";
+    public static string FamilyPath(string family) => $"app://assets/environments/later_campaign/{family}/";
 
     /// <summary>Reads a <c>cues.json</c> array (<c>start</c>, <c>end</c>, <c>speaker</c> per entry).</summary>
     public static List<Cue> ParseCues(string json)
@@ -63,10 +63,10 @@ public static class CampaignArtworkRules
     /// <summary>Index of the operative whose name starts the speaker's name, or -1.</summary>
     public static int SpeakerIndex(string speaker) => Array.FindIndex(Names, name => speaker.StartsWith(name, StringComparison.Ordinal));
 
-    /// <summary>Godot's <c>Mathf.SmoothStep</c>.</summary>
+    /// <summary>The original's <c>Mathf.SmoothStep</c>.</summary>
     public static float SmoothStep(float from, float to, float weight)
     {
-        // Godot's IsEqualApprox: equal, or closer than 1e-6 relative to `from` (at least 1e-6 absolute).
+        // The original's IsEqualApprox: equal, or closer than 1e-6 relative to `from` (at least 1e-6 absolute).
         float tolerance = Math.Max(1e-6f * MathF.Abs(from), 1e-6f);
         if (from == to || MathF.Abs(from - to) < tolerance) return from;
         float x = Math.Clamp((weight - from) / (to - from), 0f, 1f);

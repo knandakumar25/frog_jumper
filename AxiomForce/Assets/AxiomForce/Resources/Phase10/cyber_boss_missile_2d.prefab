@@ -103,7 +103,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 14338635f2c598142b120f7daf365a18, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotCanvasItem
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxCanvasItem
   Modulate: {r: 1, g: 1, b: 1, a: 1}
   SelfModulate: {r: 1, g: 1, b: 1, a: 1}
   TextureFilter: 0

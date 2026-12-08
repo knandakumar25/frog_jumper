@@ -95,14 +95,14 @@ public class WorldTests
             var state=WorldSave.AfterMission(i,"Mirage Blade");
             Assert.That(state.Valid(),Is.True); Assert.That(state.Resume,Is.EqualTo("world"));
             Assert.That(JsonSerializer.Deserialize<WorldSave>(JsonSerializer.Serialize(state)),Is.EqualTo(state));
-            Assert.That(WorldMissionRouting.LaunchPath(i),Does.EndWith(".tscn"));
+            Assert.That(WorldMissionRouting.LaunchPath(i),Does.EndWith(".scene"));
         }
         Assert.That((WorldSave.AfterMission(1) with {Version=2}).Valid(),Is.False);
         Assert.That((WorldSave.AfterMission(1) with {World="neo-kyoto-v1"}).Valid(),Is.True);
         Assert.That((WorldSave.AfterMission(1) with {World="invalid-world"}).Valid(),Is.False);
         Assert.That((WorldSave.AfterMission(1) with {Position=new(0,0,3)}).Valid(),Is.False);
-        Assert.That(WorldMissionRouting.LaunchPath(5),Does.EndWith("act_ii_opening.tscn"));
-        Assert.That(WorldMissionRouting.LaunchPath(8),Does.EndWith("act_ii_end_screen.tscn"));
+        Assert.That(WorldMissionRouting.LaunchPath(5),Does.EndWith("act_ii_opening.scene"));
+        Assert.That(WorldMissionRouting.LaunchPath(8),Does.EndWith("act_ii_end_screen.scene"));
     }
 }
 

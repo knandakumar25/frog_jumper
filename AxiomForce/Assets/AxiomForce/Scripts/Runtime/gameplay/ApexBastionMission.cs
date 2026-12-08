@@ -11,7 +11,7 @@ namespace AxiomForce
         protected override RectInt WorldBounds => new RectInt(0, -1600, 28500, 2400);
         protected override SkylinePalette SkylinePalette => SkylinePalette.Citadel;
         protected override Color PlatformTint => new Color(0.18f, 0.22f, 0.32f);
-        public override string MusicPath => "res://assets/cutscenes/apex_bastion_intro/atmosphere.ogg";
+        public override string MusicPath => "app://assets/cutscenes/apex_bastion_intro/atmosphere.ogg";
         protected override string TitleCardTitle(string narrativeTitle) => "THE APEX BASTION";
         protected override string IntroLine() => "SECTOR 11 // THE APEX BASTION // STRATOSPHERIC SUMMIT 4,000M";
         protected override string CompletionLine => "APEX BASTION DEFENSES SHATTERED // CITADEL THRONE ROOM BREACHED";
@@ -41,7 +41,7 @@ namespace AxiomForce
             AddPlatform(0f, 600f, 28500f, 900f, PalaceSurface.Concrete, false, "BastionFoundation");
             AddPlatform(28500f, -1600f, 100f, 2600f, PalaceSurface.Wall);
 
-            // Wall-jump columns and one-way catwalks, as in the Godot mission; 160 px stays clear beneath the columns.
+            // Wall-jump columns and one-way catwalks, as in the original mission; 160 px stays clear beneath the columns.
             foreach (float wx in new[] { 1600f, 1850f, 6500f, 8800f, 12500f, 15000f, 20000f, 24500f })
                 AddPlatform(wx, 240f, 24f, 200f, PalaceSurface.Wall, false);
             AddPlatform(800f, 440f, 450f, 22f, PalaceSurface.Steel, true);
@@ -71,7 +71,7 @@ namespace AxiomForce
 
         protected override void BuildObjectives()
         {
-            // Coolant vents at the Godot mission's positions (Godot builds these in BuildObjectives).
+            // Coolant vents at the original mission's positions (the original builds these in BuildObjectives).
             AddCoolantVent("FlakCoolantVent1", new Vector2(6600f, 600f), 0.0f);
             AddCoolantVent("FlakCoolantVent2", new Vector2(7900f, 600f), 1.5f);
             var laser = AddLaserField(new Vector2(10400f, 360f), 240f, 28f);

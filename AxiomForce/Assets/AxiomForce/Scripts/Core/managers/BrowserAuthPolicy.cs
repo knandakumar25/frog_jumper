@@ -3,7 +3,7 @@ using System.Net.Http;
 using System.Text;
 using System.Text.Json;
 
-/// <summary>Shared desktop handoff transport constraints, independent of Godot's node lifecycle.</summary>
+/// <summary>Shared desktop handoff transport constraints, independent of the original's node lifecycle.</summary>
 public static class BrowserAuthPolicy
 {
     /// <summary>Allow HTTPS and local development HTTP, rejecting shell schemes and remote plaintext transport.</summary>

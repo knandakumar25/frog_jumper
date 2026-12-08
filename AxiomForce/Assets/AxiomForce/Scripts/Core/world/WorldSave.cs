@@ -291,14 +291,14 @@ public static class WorldMissionRouting
     /// <summary>Returns the story entry scene. Act III end/start screens themselves continue into Stratos Docks intro.</summary>
     public static string LaunchPath(int mission) => mission switch
     {
-        5=>"res://scenes/cutscenes/act_ii_opening.tscn",
-        6=>"res://scenes/cutscenes/cyber_grave_intro.tscn",
-        7=>"res://scenes/cutscenes/foundry_forge_intro.tscn",
-        8=>"res://scenes/ui/act_ii_end_screen.tscn",
-        9=>"res://scenes/cutscenes/spire_outer_hull_intro.tscn",
-        10=>"res://scenes/cutscenes/cyber_nexus_intro.tscn",
-        11=>"res://scenes/cutscenes/apex_bastion_intro.tscn",
-        12=>"res://scenes/cutscenes/judgment_day_intro.tscn",
+        5=>"app://scenes/cutscenes/act_ii_opening.scene",
+        6=>"app://scenes/cutscenes/cyber_grave_intro.scene",
+        7=>"app://scenes/cutscenes/foundry_forge_intro.scene",
+        8=>"app://scenes/ui/act_ii_end_screen.scene",
+        9=>"app://scenes/cutscenes/spire_outer_hull_intro.scene",
+        10=>"app://scenes/cutscenes/cyber_nexus_intro.scene",
+        11=>"app://scenes/cutscenes/apex_bastion_intro.scene",
+        12=>"app://scenes/cutscenes/judgment_day_intro.scene",
         _=>LevelCatalog.ScenePath(mission)
     };
 }

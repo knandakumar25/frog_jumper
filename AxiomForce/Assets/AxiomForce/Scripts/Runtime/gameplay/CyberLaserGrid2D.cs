@@ -3,13 +3,13 @@ using UnityEngine;
 namespace AxiomForce
 {
     /// <summary>
-    /// Periodic laser barrier hazard matching Godot's <c>CyberLaserGrid2D.cs</c>:
-    /// segment collision area, <see cref="GodotLine2D"/> beam, and <see cref="GodotLight2D"/> glow.
+    /// Periodic laser barrier hazard matching the original's <c>CyberLaserGrid2D.cs</c>:
+    /// segment collision area, <see cref="AxLine2D"/> beam, and <see cref="AxLight2D"/> glow.
     /// </summary>
     public sealed class CyberLaserGrid2D : MonoBehaviour
     {
         public float BeamLength = 240.0f;
-        public Vector2 Direction = Vector2.up * -1f; // Godot Vector2.Down (0, 1) -> set in Awake
+        public Vector2 Direction = Vector2.up * -1f; // The original Vector2.Down (0, 1) -> set in Awake
         public float ActiveDuration = 2.5f;
         public float InactiveDuration = 1.5f;
         public float StartOffset;
@@ -21,10 +21,10 @@ namespace AxiomForce
 
         private float _cycleTimer;
         private Vector2 _builtEnd;
-        private GodotCollisionShape2D? _shape;
-        private GodotLine2D? _beamLine;
-        private GodotArea2D? _hazardArea;
-        private GodotLight2D? _glowLight;
+        private AxCollisionShape2D? _shape;
+        private AxLine2D? _beamLine;
+        private AxArea2D? _hazardArea;
+        private AxLight2D? _glowLight;
 
         private void Awake()
         {
@@ -33,9 +33,9 @@ namespace AxiomForce
 
             var beamGo = transform.Find("BeamLine")?.gameObject ?? new GameObject("BeamLine");
             beamGo.transform.SetParent(transform, false);
-            beamGo.GetComponent<GodotCanvasItem>();
-            if (beamGo.GetComponent<GodotCanvasItem>() == null) beamGo.AddComponent<GodotCanvasItem>();
-            _beamLine = beamGo.GetComponent<GodotLine2D>() ?? beamGo.AddComponent<GodotLine2D>();
+            beamGo.GetComponent<AxCanvasItem>();
+            if (beamGo.GetComponent<AxCanvasItem>() == null) beamGo.AddComponent<AxCanvasItem>();
+            _beamLine = beamGo.GetComponent<AxLine2D>() ?? beamGo.AddComponent<AxLine2D>();
             _beamLine.DefaultColor = LaserColor;
             _beamLine.Width = 4f;
             _beamLine.ClearPoints();
@@ -44,14 +44,14 @@ namespace AxiomForce
 
             var areaGo = transform.Find("HazardArea")?.gameObject ?? new GameObject("HazardArea");
             areaGo.transform.SetParent(transform, false);
-            _hazardArea = areaGo.GetComponent<GodotArea2D>() ?? areaGo.AddComponent<GodotArea2D>();
+            _hazardArea = areaGo.GetComponent<AxArea2D>() ?? areaGo.AddComponent<AxArea2D>();
             _hazardArea.Body.CollisionLayer = 4u;
             _hazardArea.Body.CollisionMask = 3u;
 
             var colGo = areaGo.transform.Find("CollisionShape2D")?.gameObject ?? new GameObject("CollisionShape2D");
             colGo.transform.SetParent(areaGo.transform, false);
-            var col = colGo.GetComponent<GodotCollisionShape2D>() ?? colGo.AddComponent<GodotCollisionShape2D>();
-            col.Kind = GodotShapeKind.Segment;
+            var col = colGo.GetComponent<AxCollisionShape2D>() ?? colGo.AddComponent<AxCollisionShape2D>();
+            col.Kind = AxShapeKind.Segment;
             col.A = Vector2.zero;
             col.B = end;
             _shape = col;
@@ -59,7 +59,7 @@ namespace AxiomForce
             _hazardArea.RebuildShapes();
             _hazardArea.BodyEntered += OnBodyEntered;
 
-            _glowLight = transform.Find("GlowLight")?.GetComponent<GodotLight2D>();
+            _glowLight = transform.Find("GlowLight")?.GetComponent<AxLight2D>();
             _cycleTimer = StartOffset;
             UpdateLaserState(true);
         }
@@ -78,7 +78,7 @@ namespace AxiomForce
             _beamLine?.AddPoint(end);
         }
 
-        /// <summary>Runs the cycle in play, as Godot's <c>_Process</c> did. Nothing else calls <c>Step</c> outside tests.</summary>
+        /// <summary>Runs the cycle in play, as the original's <c>_Process</c> did. Nothing else calls <c>Step</c> outside tests.</summary>
         private void Update() => Step(Time.deltaTime);
 
         /// <summary>Advances the laser on/off cycle by <paramref name="dt"/> seconds.</summary>
@@ -112,7 +112,7 @@ namespace AxiomForce
             if (_glowLight != null) _glowLight.Enabled = active;
         }
 
-        private void OnBodyEntered(GodotCollisionNode2D? body)
+        private void OnBodyEntered(AxCollisionNode2D? body)
         {
             if (!IsLaserActive || body == null) return;
             if (body.GetComponent<CyberShogun>() is { } shogun)

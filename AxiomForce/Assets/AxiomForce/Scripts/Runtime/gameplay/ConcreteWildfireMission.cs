@@ -233,7 +233,7 @@ namespace AxiomForce
 
         protected override void OnLevelReady()
         {
-            // Godot: BeginArrivalPresentation() with the Concrete Wildfire intro, after the mission is fully built.
+            // The original: BeginArrivalPresentation() with the Concrete Wildfire intro, after the mission is fully built.
             BeginArrivalPresentation(new GameObject("ConcreteWildfireIntro").AddComponent<ConcreteWildfireIntro>().gameObject);
             var oceanusGo = new GameObject("OceanusJoins");
             oceanusGo.transform.SetParent(Actors, false);

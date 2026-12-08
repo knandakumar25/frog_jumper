@@ -7,7 +7,7 @@ using UnityEngine.UI;
 namespace AxiomForce
 {
     /// <summary>
-    /// Act III title screen. Port of the Godot <c>ActIIIStartScreen</c>: it builds the same node tree
+    /// Act III title screen. Port of the <c>ActIIIStartScreen</c>: it builds the same node tree
     /// (RootControl / ContentMargin / MainVBox with the act title, subtitle, scope tag, briefing panel, a row of
     /// six operative badges and the button row) and raises the same two events. Each visit raises at most one event.
     /// With <see cref="AutoNavigate"/> on it also opens the Stratos Docks intro or the mission-select screen.
@@ -20,14 +20,14 @@ namespace AxiomForce
         public event Action? MissionSelectRequested;
 
         /// <summary>Scene opened by the start button (the Pre-Level 8 prologue).</summary>
-        public string StratosDocksIntroScenePath = "res://scenes/cutscenes/stratos_docks_intro.tscn";
+        public string StratosDocksIntroScenePath = "app://scenes/cutscenes/stratos_docks_intro.scene";
         /// <summary>Whether the buttons also navigate; tests turn this off.</summary>
         public bool AutoNavigate = true;
 
         private bool _navigating;
         private bool _built;
 
-        /// <summary>Builds the UI on the first frame (mirrors Godot's <c>_Ready</c>).</summary>
+        /// <summary>Builds the UI on the first frame (mirrors the original's <c>_Ready</c>).</summary>
         private void Start() => EnsureBuilt();
 
         /// <summary>Builds the UI once. Public so the parity harness, which ticks without Unity frames, can build it directly.</summary>

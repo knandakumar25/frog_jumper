@@ -1,13 +1,13 @@
 #nullable enable
 using System;
 using System.Linq;
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using UnityEngine;
 
 namespace AxiomForce
 {
     /// <summary>
-    /// Vector map drawn from playable world geography onto a <see cref="GodotCanvasItem"/>.
+    /// Vector map drawn from playable world geography onto a <see cref="AxCanvasItem"/>.
     /// Supports minimap and full-screen map modes, zoom, layer switching, and waypoints.
     /// </summary>
     public sealed class WorldMap : MonoBehaviour
@@ -23,11 +23,11 @@ namespace AxiomForce
         private WorldPoint Middle => new(City.Size / 2.0, City.Size / 2.0);
         private double MapScale => Mini ? 0.25 : Math.Min(Size.x, Size.y) / (Layer == 0 ? City.Size : 2400.0) * Zoom;
 
-        private GodotCanvasItem? _canvasItem;
+        private AxCanvasItem? _canvasItem;
 
         private void Awake()
         {
-            _canvasItem = GetComponent<GodotCanvasItem>() ?? gameObject.AddComponent<GodotCanvasItem>();
+            _canvasItem = GetComponent<AxCanvasItem>() ?? gameObject.AddComponent<AxCanvasItem>();
             _canvasItem.Draw = DrawMap;
             _canvasItem.QueueRedraw();
         }
@@ -87,17 +87,17 @@ namespace AxiomForce
             }
         }
 
-        public void DrawToCanvas(GodotCanvas canvas) => DrawMap(canvas);
+        public void DrawToCanvas(AxCanvas canvas) => DrawMap(canvas);
 
-        /// <summary>Fills the part of a rectangle that lies inside the map box; Godot clips the control's contents, canvas items here do not.</summary>
-        private void ClipRect(GodotCanvas canvas, float x, float y, float w, float h, CanvasColor color)
+        /// <summary>Fills the part of a rectangle that lies inside the map box; the original clips the control's contents, canvas items here do not.</summary>
+        private void ClipRect(AxCanvas canvas, float x, float y, float w, float h, CanvasColor color)
         {
             float x0 = Math.Max(x, 0f), y0 = Math.Max(y, 0f), x1 = Math.Min(x + w, Size.x), y1 = Math.Min(y + h, Size.y);
             if (x1 > x0 && y1 > y0) canvas.DrawRect(x0, y0, x1 - x0, y1 - y0, color);
         }
 
         /// <summary>Draws the part of a line inside the map box (Liang-Barsky clipping).</summary>
-        private void ClipLine(GodotCanvas canvas, float ax, float ay, float bx, float by, CanvasColor color, float width)
+        private void ClipLine(AxCanvas canvas, float ax, float ay, float bx, float by, CanvasColor color, float width)
         {
             float t0 = 0f, t1 = 1f, dx = bx - ax, dy = by - ay;
             float[] p = { -dx, dx, -dy, dy };
@@ -113,7 +113,7 @@ namespace AxiomForce
         }
 
         /// <summary>Draws a rectangle's outline as four clipped lines.</summary>
-        private void ClipOutline(GodotCanvas canvas, float x, float y, float w, float h, CanvasColor color, float width)
+        private void ClipOutline(AxCanvas canvas, float x, float y, float w, float h, CanvasColor color, float width)
         {
             ClipLine(canvas, x, y, x + w, y, color, width);
             ClipLine(canvas, x + w, y, x + w, y + h, color, width);
@@ -121,7 +121,7 @@ namespace AxiomForce
             ClipLine(canvas, x, y + h, x, y, color, width);
         }
 
-        private void DrawMap(GodotCanvas canvas)
+        private void DrawMap(AxCanvas canvas)
         {
             if (World == null) return;
             ClipRect(canvas, 0f, 0f, Size.x, Size.y, Hex("0b1523"));
@@ -216,7 +216,7 @@ namespace AxiomForce
             canvas.DrawRectOutline(1f, 1f, Size.x - 2f, Size.y - 2f, Hex("458995"), 2f);
         }
 
-        private void Marker(GodotCanvas canvas, WorldPoint p, CanvasColor color, float radius)
+        private void Marker(AxCanvas canvas, WorldPoint p, CanvasColor color, float radius)
         {
             Vector2 at = MapPoint(p);
             if (at.x >= 0f && at.y >= 0f && at.x <= Size.x && at.y <= Size.y)

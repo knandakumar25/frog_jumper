@@ -1,5 +1,4 @@
-# Axiom Force accounts stack: PostgreSQL and the Express accounts API (moved here from the Godot
-# folder on 2026-12-07).
+# Axiom Force accounts stack: PostgreSQL and the Express accounts API.
 #
 # Start:              docker compose up -d
 # Start the site:     ../../axiom_force_website/start.ps1

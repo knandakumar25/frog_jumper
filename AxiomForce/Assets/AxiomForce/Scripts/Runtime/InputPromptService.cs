@@ -125,7 +125,7 @@ namespace AxiomForce
         }
 
         /// <summary>Applies an account keyboard edit and persists all four keyboard arrays when requested.</summary>
-        public bool RebindKeyboard(string action, bool persist, params GodotInputBinding[] keys)
+        public bool RebindKeyboard(string action, bool persist, params AxInputBinding[] keys)
         {
             if (!Actions.RebindKeyboard(action, keys)) return false;
             return SaveRemap(persist);
@@ -202,8 +202,8 @@ namespace AxiomForce
         /// <summary>Shows the pointer for desktop menus, isometric and world use with keyboard and mouse.</summary>
         private void UpdateCursor()
         {
-            if (!Application.isBatchMode) GodotMouse.Mode = UsingController || Context == "platformer"
-                ? GodotMouseMode.Hidden : GodotMouseMode.Visible;
+            if (!Application.isBatchMode) AxMouse.Mode = UsingController || Context == "platformer"
+                ? AxMouseMode.Hidden : AxMouseMode.Visible;
         }
 
         /// <summary>Publishes a complete presentation invalidation to legacy and new widgets.</summary>

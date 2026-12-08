@@ -4,7 +4,7 @@ using UnityEngine.Rendering;
 
 namespace AxiomForce
 {
-    /// <summary>Applies the shared Godot cyber environment to a camera rendering a menu into a texture.</summary>
+    /// <summary>Applies the shared the original cyber environment to a camera rendering a menu into a texture.</summary>
     [RequireComponent(typeof(Camera))]
     internal sealed class FrontEndGlow : MonoBehaviour
     {
@@ -12,7 +12,7 @@ namespace AxiomForce
         private static readonly int LevelWeights = Shader.PropertyToID("_GlowWeights");
         private const int LevelCount = 4;
         private const float LevelSum = .8f + .4f + .1f;
-        // Default Godot levels 1–4, normalized by cyber_glow.tres. Levels 5–7 have zero weight.
+        // Default the original levels 1–4, normalized by cyber_glow.frames. Levels 5–7 have zero weight.
         private static readonly float[] Weights = { 0, .8f / LevelSum, .4f / LevelSum, .1f / LevelSum };
 
         private Camera _camera = null!;
@@ -21,7 +21,7 @@ namespace AxiomForce
 
         internal bool Available => _material != null;
 
-        /// <summary>Routes whose reference scene has a WorldEnvironment using cyber_glow.tres.</summary>
+        /// <summary>Routes whose reference scene has a WorldEnvironment using cyber_glow.frames.</summary>
         internal static bool UsesEnvironment(string route) =>
             route is "main_menu" or "character_selection" or "level_selection" or "leaderboard" or
             "story_intro" or "loading_screen" or "pause_menu";
@@ -58,7 +58,7 @@ namespace AxiomForce
 
         private void Apply(RenderTexture source)
         {
-            // Godot Mobile gathers directly at quarter resolution, then blurs down and back up.
+            // The original Mobile gathers directly at quarter resolution, then blurs down and back up.
             RenderTexture? glow = null;
             RenderTexture? result = null;
             try

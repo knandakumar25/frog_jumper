@@ -9,7 +9,7 @@ using Object = UnityEngine.Object;
 namespace AxiomForce.Tests
 {
     /// <summary>
-    /// Phase 15 port of Godot's <c>test_cyber_combat_hud_and_mechanics.gd</c>: player damage and shield absorption,
+    /// Phase 15 port of the original's <c>test_cyber_combat_hud_and_mechanics</c>: player damage and shield absorption,
     /// healing, the combo counter, airborne attack/dash/secondary actions, and a combat HUD plus live enemies in missions 1 to 4.
     /// </summary>
     public sealed class Phase15CombatMechanicsTests
@@ -18,13 +18,13 @@ namespace AxiomForce.Tests
         public void SetUp()
         {
             if (ManagerRoot.Instance != null) Object.DestroyImmediate(ManagerRoot.Instance.gameObject);
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
         }
 
         [TearDown]
         public void TearDown()
         {
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
             CampaignProgress.PrepareMission(1, "Cyber Shogun");
         }
 
@@ -87,8 +87,8 @@ namespace AxiomForce.Tests
             yield return Begin(1, typeof(PalaceMission), (m, r) =>
             {
                 var p = m.Player;
-                p.ResetAtCheckpoint(new Vector2(p.GetComponent<GodotCharacterBody2D>().Position.x, -400f));
-                Assert.That(p.GetComponent<GodotCharacterBody2D>().IsOnFloor(), Is.False);
+                p.ResetAtCheckpoint(new Vector2(p.GetComponent<AxCharacterBody2D>().Position.x, -400f));
+                Assert.That(p.GetComponent<AxCharacterBody2D>().IsOnFloor(), Is.False);
                 p.PerformPrimaryAttack();
                 Assert.That(p.ActiveAction, Is.EqualTo("primary"));
                 p.StepPhysics(0.4f);
@@ -127,7 +127,7 @@ namespace AxiomForce.Tests
                     Assert.That(r.GetComponentInChildren<CyberCombatHud>(true), Is.Not.Null, "mission " + row.N);
                     Assert.That(r.GetComponentsInChildren<IDamageable>(true).Length, Is.GreaterThanOrEqualTo(2), "mission " + row.N);
                 });
-                GodotPhysicsWorld.Reset();
+                AxPhysicsWorld.Reset();
                 yield return null;
             }
         }

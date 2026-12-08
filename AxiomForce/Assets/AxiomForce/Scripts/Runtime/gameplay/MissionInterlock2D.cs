@@ -1,12 +1,12 @@
 using System;
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using UnityEngine;
 
 namespace AxiomForce
 {
     /// <summary>
-    /// Full-height sector interlock matching Godot's <c>MissionInterlock2D.cs</c>:
-    /// seals a vertical lane with a <see cref="GodotStaticBody2D"/> until <see cref="Accepted"/> returns true.
+    /// Full-height sector interlock matching the original's <c>MissionInterlock2D.cs</c>:
+    /// seals a vertical lane with a <see cref="AxStaticBody2D"/> until <see cref="Accepted"/> returns true.
     /// </summary>
     public sealed class MissionInterlock2D : MonoBehaviour
     {
@@ -16,33 +16,33 @@ namespace AxiomForce
         /// <summary>True once the interlock has opened.</summary>
         public bool IsOpen { get; private set; }
 
-        private GodotStaticBody2D? _body;
-        private GodotCanvasItem? _drawItem;
+        private AxStaticBody2D? _body;
+        private AxCanvasItem? _drawItem;
 
         private void Awake()
         {
-            _body = GetComponent<GodotStaticBody2D>() ?? gameObject.AddComponent<GodotStaticBody2D>();
+            _body = GetComponent<AxStaticBody2D>() ?? gameObject.AddComponent<AxStaticBody2D>();
             _body.Body.CollisionLayer = 1u;
             _body.Body.CollisionMask = 0u;
 
             var colGo = transform.Find("CollisionShape2D")?.gameObject ?? new GameObject("CollisionShape2D");
             colGo.transform.SetParent(transform, false);
-            var col = colGo.GetComponent<GodotCollisionShape2D>() ?? colGo.AddComponent<GodotCollisionShape2D>();
-            col.Kind = GodotShapeKind.Rectangle;
+            var col = colGo.GetComponent<AxCollisionShape2D>() ?? colGo.AddComponent<AxCollisionShape2D>();
+            col.Kind = AxShapeKind.Rectangle;
             col.Size = new Vector2(24f, Height);
             col.Position = new Vector2(0f, -Height * 0.5f);
             _body.RebuildShapes();
 
-            _drawItem = GetComponent<GodotCanvasItem>() ?? gameObject.AddComponent<GodotCanvasItem>();
+            _drawItem = GetComponent<AxCanvasItem>() ?? gameObject.AddComponent<AxCanvasItem>();
             _drawItem.Draw = DrawBarrier;
             _drawItem.QueueRedraw();
         }
 
-        /// <summary>Sets the interlock body position in Godot coordinates.</summary>
+        /// <summary>Sets the interlock body position in the original coordinates.</summary>
         public void SetSpawnPosition(Vector2 pos)
         {
             if (_body != null) _body.Position = pos;
-            else transform.localPosition = AxiomForce.Parity.GodotSpace.ToUnity(pos);
+            else transform.localPosition = AxiomForce.Parity.PixelSpace.ToUnity(pos);
         }
 
         /// <summary>Checks the opening condition in play; nothing else calls <c>StepPhysics</c> outside tests.</summary>
@@ -57,7 +57,7 @@ namespace AxiomForce
             gameObject.SetActive(false);
         }
 
-        private void DrawBarrier(GodotCanvas canvas)
+        private void DrawBarrier(AxCanvas canvas)
         {
             canvas.DrawRect(-12f, -Height, 24f, Height, CanvasColor.FromFloat(1f, 0.733f, 0.267f, 0.22f));
             canvas.DrawLine(0f, -Height, 0f, 0f, CanvasColor.FromFloat(1f, 0.733f, 0.267f, 1f), 3f);

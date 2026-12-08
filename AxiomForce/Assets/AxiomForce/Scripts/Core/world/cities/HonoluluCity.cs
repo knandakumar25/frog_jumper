@@ -68,7 +68,7 @@ public static class HonoluluCity
                 "Drive off the drones at the far shed.")
         },
         "Kapa Hale (Chinatown Safehouse)", 2,
-        "The Pumping Station", "defense", 0, "res://scenes/gameplay/honolulu_pumping_station.tscn",
+        "The Pumping Station", "defense", 0, "app://scenes/gameplay/honolulu_pumping_station.scene",
         new WorldPoint[] { new(15600, 0), new(16400, 11000), new(15600, 22000), new(16200, 32000) },
         new[] { new SeaEdge(SeaSide.South, 3000) }));
 }

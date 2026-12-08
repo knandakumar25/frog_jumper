@@ -10,12 +10,12 @@ using Object = UnityEngine.Object;
 namespace AxiomForce.Tests
 {
     /// <summary>
-    /// Phase 15 port of the templated GdUnit4 cutscene suites (intro and aftermath overlays). The table is generated from
-    /// the Godot tests: overlay class, the longest natural-clock value the Godot test advanced, and each
+    /// Phase 15 port of the templated script test cutscene suites (intro and aftermath overlays). The table is generated from
+    /// The original tests: overlay class, the longest natural-clock value the original test advanced, and each
     /// (seek time, speaker or text fragment) subtitle sample it asserted. Each overlay must (a) show the sampled subtitle
     /// text after <see cref="CutsceneOverlayBase.Seek"/>, and (b) finish exactly once however many times
     /// <see cref="CutsceneOverlayBase.Finish"/> is called, without entering a mission. The per-scene art, audio-stop and
-    /// missing-art fallback checks of the Godot files are not ported here.
+    /// missing-art fallback checks of the original files are not ported here.
     /// </summary>
     public sealed class Phase15CutsceneSuiteTests
     {
@@ -97,7 +97,7 @@ namespace AxiomForce.Tests
         }
 
         /// <summary>
-        /// Godot's "skip and natural finish stop owned audio": once an overlay finishes, its Atmosphere and Speech players
+        /// The original's "skip and natural finish stop owned audio": once an overlay finishes, its Atmosphere and Speech players
         /// are not playing, and a destroyed overlay never raises Finished a second time.
         /// </summary>
         [UnityTest]
@@ -110,7 +110,7 @@ namespace AxiomForce.Tests
                 // An overlay whose art is missing finishes and removes itself during the first frame; nothing is left to check.
                 if (go == null) continue;
                 // Collected first: an overlay with nothing to enter removes its own object when it finishes.
-                var players = go.GetComponentsInChildren<GodotAudioStreamPlayer>(true);
+                var players = go.GetComponentsInChildren<AxAudioStreamPlayer>(true);
                 overlay.Finish();
                 foreach (var player in players)
                     if (player != null) Assert.That(player.Playing, Is.False, $"{row[0]} {player.name} stopped after Finish");
@@ -123,7 +123,7 @@ namespace AxiomForce.Tests
         }
 
         /// <summary>
-        /// Godot's "independent removal stops audio and completes once": tearing an overlay down while it is still
+        /// The original's "independent removal stops audio and completes once": tearing an overlay down while it is still
         /// running leaves no live objects and raises Finished at most once.
         /// </summary>
         [UnityTest]
@@ -146,7 +146,7 @@ namespace AxiomForce.Tests
         }
 
         /// <summary>
-        /// Godot's "missing art uses a safe fallback": with no usable artwork directory the overlay delivers completion
+        /// The original's "missing art uses a safe fallback": with no usable artwork directory the overlay delivers completion
         /// exactly once within a few frames instead of playing an unusable stage.
         /// </summary>
         [UnityTest]
@@ -159,7 +159,7 @@ namespace AxiomForce.Tests
                 var go = new GameObject((string)row[0]);
                 var overlay = (CutsceneOverlayBase)go.AddComponent(type!);
                 overlay.SpeechPath = "";
-                overlay.ArtPath = "res://missing-art-dir/";
+                overlay.ArtPath = "app://missing-art-dir/";
                 overlay.EnterMissionOnFinish = false;
                 int finished = 0;
                 overlay.Finished += () => finished++;

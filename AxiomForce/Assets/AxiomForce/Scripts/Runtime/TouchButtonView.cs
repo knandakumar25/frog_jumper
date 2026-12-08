@@ -19,7 +19,7 @@ namespace AxiomForce
             GetComponent<GoHudGraphic>().SetHeld(held);
             string caption = locale?.Translate(spec.Label) ?? spec.Label;
             bool ascii = caption.All(c => c <= 127);
-            var font = ascii ? GodotRes.LoadTmpFont("res://assets/fonts/Orbitron-VariableFont.ttf")
+            var font = ascii ? AssetPaths.LoadTmpFont("app://assets/fonts/Orbitron-VariableFont.ttf")
                 : locale?.ThemeDefaultFont;
             if (font != null) _label.font = font;
             _label.isRightToLeftText = locale?.Language.Rtl == true && !ascii;

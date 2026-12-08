@@ -8,10 +8,10 @@ using System.Threading.Tasks;
 /// player's bearer token (refreshing an expired token once) and say where the accounts API lives.
 /// </summary>
 /// <remarks>
-/// UNITY PORT SEAM (Phase 3, new file; not in Godot). In Godot, <c>HttpSaveStore</c> calls the
+/// UNITY PORT SEAM (Phase 3, new file; not in the original). In the original, <c>HttpSaveStore</c> calls the
 /// <c>AuthManager</c> singleton directly, but <c>AuthManager</c> is a scene-tree node ported in
 /// Phase 6, so Core cannot name it. Phase 6's <c>AuthManager</c> implements this interface and sets
-/// <see cref="AuthGateway.Sender"/> when it starts, which restores the Godot call path unchanged.
+/// <see cref="AuthGateway.Sender"/> when it starts, which restores the original call path unchanged.
 /// </remarks>
 public interface IAuthorizedSender
 {

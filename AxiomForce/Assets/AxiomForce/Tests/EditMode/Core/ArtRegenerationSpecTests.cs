@@ -12,18 +12,13 @@ using System.Text.Json;
 /// </remarks>
 public class ArtRegenerationSpecTests
 {
-    /// <summary>Finds the repository root from the test output directory.</summary>
-    private static string Root()
-    {
-        var directory = new DirectoryInfo(GodotReference.Root);
-        while (directory != null && !File.Exists(Path.Combine(directory.FullName, "project.godot"))) directory = directory.Parent;
-        return directory?.FullName ?? throw new DirectoryNotFoundException("Project root is required for the art spec.");
-    }
+    /// <summary>The folder that <c>assets/...</c> paths are relative to.</summary>
+    private static string Root() => ProjectFiles.Resources;
 
     /// <summary>Reads every listed image as (relative path, expected width, expected height).</summary>
     private static List<(string Path, int Width, int Height)> Spec()
     {
-        using var document = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root(), "docs/art_regeneration.json")));
+        using var document = JsonDocument.Parse(File.ReadAllText(Path.Combine(ProjectFiles.Repo, "docs/art_regeneration.json")));
         var images = new List<(string, int, int)>();
         foreach (var group in document.RootElement.GetProperty("groups").EnumerateArray())
         foreach (var image in group.GetProperty("images").EnumerateArray())
@@ -52,7 +47,7 @@ public class ArtRegenerationSpecTests
     [Test]
     public void EveryImageHasAValidStatus()
     {
-        using var document = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root(), "docs/art_regeneration.json")));
+        using var document = JsonDocument.Parse(File.ReadAllText(Path.Combine(ProjectFiles.Repo, "docs/art_regeneration.json")));
         var statuses = new Dictionary<string, string>();
         foreach (var group in document.RootElement.GetProperty("groups").EnumerateArray())
         foreach (var image in group.GetProperty("images").EnumerateArray())

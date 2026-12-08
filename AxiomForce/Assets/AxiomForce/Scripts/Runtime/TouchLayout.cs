@@ -70,7 +70,7 @@ namespace AxiomForce
         }
 
         /// <summary>
-        /// Splits a joystick vector (length 0-1, +Y down as in Godot) into action strengths. Each used
+        /// Splits a joystick vector (length 0-1, +Y down as in the original) into action strengths. Each used
         /// direction gets the positive part of its axis; unused directions are left out, so an unused
         /// axis never presses anything. A vector shorter than <paramref name="deadZone"/> releases all.
         /// </summary>
@@ -93,7 +93,7 @@ namespace AxiomForce
     /// <summary>
     /// Show/hide rule for the on-screen controls (owner decision, 2026-11-17): on iOS/Android they start
     /// visible; elsewhere they start hidden. A touch shows them; a deliberate key, controller or real mouse
-    /// press hides them. Mouse events copied from touches (Godot's touch-to-mouse emulation) count as
+    /// press hides them. Mouse events copied from touches (the original's touch-to-mouse emulation) count as
     /// nothing, otherwise every tap would hide the controls it just showed.
     /// </summary>
     public static class TouchVisibility

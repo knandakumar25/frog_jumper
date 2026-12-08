@@ -13,7 +13,7 @@ from pathlib import Path
 
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[2] / 'AxiomForce/Assets/AxiomForce/Resources'  # assets/... paths start here
 SOURCES = {
     "buttons": "90aa8c09-2693-4661-9dcc-2c70d3024ceb",
     "speech": "b33dbb5b-cf02-4d59-a9c5-19a70dc5d6f7",
@@ -35,8 +35,8 @@ def main() -> None:
         crop.resize((800, 140), Image.Resampling.NEAREST).save(ROOT / f"assets/images/cyber_button_{name}.png")
     presets = ROOT / "export_presets.cfg"
     text = presets.read_text(encoding="utf-8")
-    text = text.replace('application/icon=""', 'application/icon="res://assets/icons/axiom_force.ico"')
-    text = text.replace('icons/icon_1024x1024=""', 'icons/icon_1024x1024="res://assets/icons/axiom_force.png"')
+    text = text.replace('application/icon=""', 'application/icon="app://assets/icons/axiom_force.ico"')
+    text = text.replace('icons/icon_1024x1024=""', 'icons/icon_1024x1024="app://assets/icons/axiom_force.png"')
     presets.write_text(text, encoding="utf-8")
     manifest_path = ROOT / "spritecook-assets.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))

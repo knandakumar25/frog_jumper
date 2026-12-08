@@ -1,6 +1,6 @@
 #nullable enable
 using System.Collections;
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using UnityEngine;
 
 namespace AxiomForce
@@ -25,8 +25,8 @@ namespace AxiomForce
     }
 
     /// <summary>
-    /// A rectangular static platform that draws itself procedurally via <see cref="GodotCanvas"/>.
-    /// Position is the rectangle's top-left corner in Godot pixels; collision is on physics layer 1.
+    /// A rectangular static platform that draws itself procedurally via <see cref="AxCanvas"/>.
+    /// Position is the rectangle's top-left corner in game pixels; collision is on physics layer 1.
     /// </summary>
     public sealed class PalacePlatform : MonoBehaviour
     {
@@ -38,9 +38,9 @@ namespace AxiomForce
         /// <summary>True once <see cref="Open"/> has removed a gate's collision.</summary>
         public bool IsOpen { get; private set; }
 
-        private GodotStaticBody2D? _body;
-        private GodotCollisionShape2D? _shape;
-        private GodotCanvasItem? _canvasItem;
+        private AxStaticBody2D? _body;
+        private AxCollisionShape2D? _shape;
+        private AxCanvasItem? _canvasItem;
         private float _time;
         private float _alpha = 1f;
         private bool _built;
@@ -54,14 +54,14 @@ namespace AxiomForce
             if (_built) return;
             _built = true;
 
-            _body = GetComponent<GodotStaticBody2D>() ?? gameObject.AddComponent<GodotStaticBody2D>();
+            _body = GetComponent<AxStaticBody2D>() ?? gameObject.AddComponent<AxStaticBody2D>();
             _body.Body.CollisionLayer = 1u;
             _body.Body.CollisionMask = 0u;
 
             var colGo = transform.Find("CollisionShape2D")?.gameObject ?? new GameObject("CollisionShape2D");
             if (colGo.transform.parent != transform) colGo.transform.SetParent(transform, false);
-            _shape = colGo.GetComponent<GodotCollisionShape2D>() ?? colGo.AddComponent<GodotCollisionShape2D>();
-            _shape.Kind = GodotShapeKind.Rectangle;
+            _shape = colGo.GetComponent<AxCollisionShape2D>() ?? colGo.AddComponent<AxCollisionShape2D>();
+            _shape.Kind = AxShapeKind.Rectangle;
             _shape.Size = Size;
             _shape.Position = Size * 0.5f;
             _shape.OneWayCollision = OneWay;
@@ -69,12 +69,12 @@ namespace AxiomForce
             _shape.Disabled = IsOpen;
             _body.RebuildShapes();
 
-            _canvasItem = GetComponent<GodotCanvasItem>() ?? gameObject.AddComponent<GodotCanvasItem>();
+            _canvasItem = GetComponent<AxCanvasItem>() ?? gameObject.AddComponent<AxCanvasItem>();
             _canvasItem.Draw = DrawCanvas;
             Redraw();
         }
 
-        /// <summary>Sets the top-left corner in Godot pixels.</summary>
+        /// <summary>Sets the top-left corner in game pixels.</summary>
         public void SetSpawnPosition(Vector2 pos)
         {
             EnsureBuilt();
@@ -168,7 +168,7 @@ namespace AxiomForce
             _canvasItem?.QueueRedraw();
         }
 
-        private void DrawCanvas(GodotCanvas canvas)
+        private void DrawCanvas(AxCanvas canvas)
         {
             if (!gameObject.activeSelf || _alpha <= 0.001f) return;
             Color tint = new Color(Modulate.r, Modulate.g, Modulate.b, Modulate.a * _alpha);
@@ -176,7 +176,7 @@ namespace AxiomForce
         }
 
         /// <summary>Shared painter used by static and moving platforms.</summary>
-        public static void DrawSurface(GodotCanvas canvas, Vector2 size, PalaceSurface surface, bool oneWay, float time, Color? tint = null)
+        public static void DrawSurface(AxCanvas canvas, Vector2 size, PalaceSurface surface, bool oneWay, float time, Color? tint = null)
         {
             Color m = tint ?? Color.white;
             switch (surface)
@@ -209,7 +209,7 @@ namespace AxiomForce
             return v - Mathf.Floor(v);
         }
 
-        private static void DrawStone(GodotCanvas c, Vector2 s, Color m)
+        private static void DrawStone(AxCanvas c, Vector2 s, Color m)
         {
             c.DrawRect(0f, 0f, s.x, s.y, Tint(Hex("#2a2e3c"), m));
             c.DrawRect(0f, s.y * 0.45f, s.x, s.y * 0.55f, Tint(new Color(0f, 0f, 0.04f, 0.28f), m));
@@ -243,7 +243,7 @@ namespace AxiomForce
             c.DrawLine(0f, 1f, s.x, 1f, Tint(Hex("#a8eae6", 0.55f), m), 1.5f);
         }
 
-        private static void DrawRoof(GodotCanvas c, Vector2 s, Color m)
+        private static void DrawRoof(AxCanvas c, Vector2 s, Color m)
         {
             c.DrawRect(0f, 0f, s.x, s.y, Tint(Hex("#4b2a36"), m));
             CanvasColor tile = Tint(Hex("#6c3a45"), m);
@@ -266,7 +266,7 @@ namespace AxiomForce
             c.DrawRect(s.x - 8f, 0f, 8f, s.y, shade);
         }
 
-        private static void DrawWood(GodotCanvas c, Vector2 s, Color m)
+        private static void DrawWood(AxCanvas c, Vector2 s, Color m)
         {
             c.DrawRect(0f, 0f, s.x, s.y, Tint(Hex("#5d352f"), m));
             CanvasColor seam = Tint(Hex("#33191b"), m);
@@ -280,7 +280,7 @@ namespace AxiomForce
                 c.DrawRect(x - 2f, 10f, 4f, s.y - 12f, brace);
         }
 
-        private static void DrawWall(GodotCanvas c, Vector2 s, Color m)
+        private static void DrawWall(AxCanvas c, Vector2 s, Color m)
         {
             c.DrawRect(0f, 0f, s.x, s.y, Tint(Hex("#303445"), m));
             CanvasColor edge = Tint(Hex("#161a26"), m);
@@ -300,7 +300,7 @@ namespace AxiomForce
             c.DrawLine(s.x - 1f, 0f, s.x - 1f, s.y, rim, 2f);
         }
 
-        private static void DrawConcrete(GodotCanvas c, Vector2 s, Color m)
+        private static void DrawConcrete(AxCanvas c, Vector2 s, Color m)
         {
             c.DrawRect(0f, 0f, s.x, s.y, Tint(Hex("#3a3d47"), m));
             c.DrawRect(0f, s.y * 0.5f, s.x, s.y * 0.5f, Tint(new Color(0f, 0f, 0.04f, 0.3f), m));
@@ -318,7 +318,7 @@ namespace AxiomForce
             c.DrawLine(0f, 1f, s.x, 1f, Tint(Hex("#a8eae6", 0.5f), m), 1.5f);
         }
 
-        private static void DrawSteel(GodotCanvas c, Vector2 s, Color m)
+        private static void DrawSteel(AxCanvas c, Vector2 s, Color m)
         {
             c.DrawRect(0f, 0f, s.x, s.y, Tint(Hex("#2a3038"), m));
             CanvasColor slot = Tint(Hex("#161a20"), m);
@@ -330,7 +330,7 @@ namespace AxiomForce
             c.DrawRect(0f, s.y - 2f, s.x, 2f, Tint(Hex("#6ff3ff", 0.35f), m));
         }
 
-        private static void DrawGate(GodotCanvas c, Vector2 s, float time, Color m)
+        private static void DrawGate(AxCanvas c, Vector2 s, float time, Color m)
         {
             c.DrawRect(0f, 0f, s.x, s.y, Tint(new Color(0.72f, 0.15f, 0.5f, 0.22f), m));
             CanvasColor frame = Tint(Hex("#b5659c"), m);

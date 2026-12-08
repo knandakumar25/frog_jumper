@@ -9,7 +9,7 @@ using Object = UnityEngine.Object;
 namespace AxiomForce.Tests
 {
     /// <summary>
-    /// Phase 15 port of Godot's <c>test_phase4_hazards_and_audio.gd</c>: hazard defaults match the Godot scenes, and
+    /// Phase 15 port of the original's <c>test_phase4_hazards_and_audio</c>: hazard defaults match the original scenes, and
     /// missions 2 to 4 each build at least two hazards (laser grids, surge floors or operative gates) under Actors.
     /// </summary>
     public sealed class Phase15HazardTests
@@ -18,19 +18,19 @@ namespace AxiomForce.Tests
         public void SetUp()
         {
             if (ManagerRoot.Instance != null) Object.DestroyImmediate(ManagerRoot.Instance.gameObject);
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
         }
 
         [TearDown]
         public void TearDown()
         {
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
             CampaignProgress.PrepareMission(1, "Cyber Shogun");
         }
 
         /// <summary>Laser grid defaults: 240 long, 25 damage, active.</summary>
         [Test]
-        public void LaserGridDefaultsMatchGodot()
+        public void LaserGridDefaultsMatchReference()
         {
             var go = new GameObject("laser");
             var laser = go.AddComponent<CyberLaserGrid2D>();
@@ -42,7 +42,7 @@ namespace AxiomForce.Tests
 
         /// <summary>Hazard floor defaults: 200 wide, 20 damage, surging.</summary>
         [Test]
-        public void HazardFloorDefaultsMatchGodot()
+        public void HazardFloorDefaultsMatchReference()
         {
             var go = new GameObject("floor");
             var floor = go.AddComponent<CyberHazardFloor2D>();
@@ -72,7 +72,7 @@ namespace AxiomForce.Tests
                     t.GetComponent<CyberLaserGrid2D>() != null || t.GetComponent<CyberHazardFloor2D>() != null || t.GetComponent<AbilityGate>() != null);
                 Assert.That(hazards, Is.GreaterThanOrEqualTo(2), "mission " + number);
                 Object.DestroyImmediate(root);
-                GodotPhysicsWorld.Reset();
+                AxPhysicsWorld.Reset();
                 yield return null;
             }
         }

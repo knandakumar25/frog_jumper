@@ -103,7 +103,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 14338635f2c598142b120f7daf365a18, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotCanvasItem
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxCanvasItem
   Modulate: {r: 1, g: 1, b: 1, a: 1}
   SelfModulate: {r: 1, g: 1, b: 1, a: 1}
   TextureFilter: 0
@@ -119,7 +119,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6ae35aaad6a832c4594ba970753c132b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotAnimatedSprite2D
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxAnimatedSprite2D
   Autoplay: 
 --- !u!1 &5582327595920902743
 GameObject:
@@ -247,7 +247,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 20e65df98dd854647b771c10fb01dc85, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.GodotLight2D
+  m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.AxLight2D
   LightColor: {r: 1, g: 1, b: 1, a: 1}
   Energy: 1
   TextureScale: 2.2

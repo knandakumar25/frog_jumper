@@ -17,7 +17,7 @@ namespace AxiomForce.Tests
         public void SetUp()
         {
             if (ManagerRoot.Instance != null) Object.DestroyImmediate(ManagerRoot.Instance.gameObject);
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
             OperativeRoster.BeginLevel(1);
             OperativeRoster.Current.SetActive("Cyber Shogun");
             _root = new GameObject("Phase9TestRoot");
@@ -27,23 +27,23 @@ namespace AxiomForce.Tests
         public void TearDown()
         {
             if (_root != null) Object.DestroyImmediate(_root);
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
             OperativeRoster.BeginLevel(1);
         }
 
         [UnityTest]
-        public IEnumerator GravityMatchesGodot2500AndCheckpointResetsState()
+        public IEnumerator GravityMatchesReference2500AndCheckpointResetsState()
         {
             var prefab = Resources.Load<GameObject>("Phase9/cyber_shogun");
             Assert.That(prefab, Is.Not.Null);
             var go = Object.Instantiate(prefab!, _root!.transform);
             var shogun = go.GetComponent<CyberShogun>();
-            var body = go.GetComponent<GodotCharacterBody2D>();
+            var body = go.GetComponent<AxCharacterBody2D>();
             yield return null;
 
             body.Velocity = Vector2.zero;   // real physics ran during the yield
-            shogun.StepPhysics(GodotPhysicsWorld.StepSeconds);
-            Assert.That(body.Velocity.y, Is.EqualTo(BaseCharacter.DefaultGravity * GodotPhysicsWorld.StepSeconds).Within(0.01f));
+            shogun.StepPhysics(AxPhysicsWorld.StepSeconds);
+            Assert.That(body.Velocity.y, Is.EqualTo(BaseCharacter.DefaultGravity * AxPhysicsWorld.StepSeconds).Within(0.01f));
 
             shogun.TakeDamage(40f);
             Assert.That(shogun.CurrentShield, Is.EqualTo(10f).Within(0.01f));

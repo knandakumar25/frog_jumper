@@ -5,16 +5,16 @@ using UnityEngine;
 namespace AxiomForce
 {
     /// <summary>
-    /// The Unity form of a Godot <c>SpriteFrames</c> resource: named animations, each a list of sprites
+    /// The Unity form of a <c>SpriteFrames</c> resource: named animations, each a list of sprites
     /// with a speed (frames per second), a loop flag and per-frame relative durations.
     /// </summary>
     /// <remarks>
     /// Created by the Editor converter (<c>AxiomForce.Editor.SpriteFramesConverter</c>) from the eight
-    /// <c>assets/characters/rendered/*.tres</c> files and stored next to the atlas at
+    /// <c>assets/characters/rendered/*.frames</c> files and stored next to the atlas at
     /// <c>Resources/assets/characters/rendered/&lt;id&gt;.asset</c>. Load it with
-    /// <c>GodotRes.Load&lt;SpriteFramesData&gt;("res://assets/characters/rendered/&lt;id&gt;.tres")</c>.
-    /// Playback (Godot's <c>AnimatedSprite2D</c> timing) is Phase 5; this type only holds the data,
-    /// with the same names, speeds, loop flags and frame order as the Godot file.
+    /// <c>AssetPaths.Load&lt;SpriteFramesData&gt;("app://assets/characters/rendered/&lt;id&gt;.frames")</c>.
+    /// Playback (the original's <c>AnimatedSprite2D</c> timing) is Phase 5; this type only holds the data,
+    /// with the same names, speeds, loop flags and frame order as the original file.
     /// </remarks>
     public sealed class SpriteFramesData : ScriptableObject
     {
@@ -25,7 +25,7 @@ namespace AxiomForce
             /// <summary>The atlas slice shown by this frame (centre pivot, 100 pixels per unit).</summary>
             public Sprite? sprite;
 
-            /// <summary>Godot's <c>duration</c>: 1.0 means one frame time at the animation's speed.</summary>
+            /// <summary>The original's <c>duration</c>: 1.0 means one frame time at the animation's speed.</summary>
             public float duration = 1f;
         }
 
@@ -36,7 +36,7 @@ namespace AxiomForce
             /// <summary>Animation name, for example <c>running</c> or <c>sword_attack</c>.</summary>
             public string name = "";
 
-            /// <summary>Frames per second (Godot's <c>speed</c>), for example 8, 12 or 26.666667.</summary>
+            /// <summary>Frames per second (the original's <c>speed</c>), for example 8, 12 or 26.666667.</summary>
             public float speed = 5f;
 
             /// <summary>True when the animation repeats.</summary>
@@ -46,10 +46,10 @@ namespace AxiomForce
             public List<Frame> frames = new();
         }
 
-        /// <summary>The Godot file this asset was converted from, for example <c>res://assets/characters/rendered/cyber_shogun.tres</c>.</summary>
+        /// <summary>The original file this asset was converted from, for example <c>app://assets/characters/rendered/cyber_shogun.frames</c>.</summary>
         public string sourceResPath = "";
 
-        /// <summary>All animations, in the order the Godot file lists them.</summary>
+        /// <summary>All animations, in the order the original file lists them.</summary>
         public List<Animation> animations = new();
 
         /// <summary>Returns the animation called <paramref name="animationName"/>, or null when there is none.</summary>

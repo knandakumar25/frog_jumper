@@ -151,7 +151,7 @@ namespace AxiomForce
                 var operative = Dossiers[i];
                 bool owned = _roster.IsUnlocked(operative.Name);
                 Caption(_rosterButtons[i], $"{Text(operative.Name)} [{Text(operative.Civilian)}]{(owned ? "" : $"  {Text("LOCKED")}")}");
-                // Godot: button.Modulate = (.6, .6, .7, .85) when locked. Modulate multiplies the button and its
+                // The original: button.Modulate = (.6, .6, .7, .85) when locked. Modulate multiplies the button and its
                 // children, so the alpha goes on the CanvasGroup and the color on every renderer's own tint, which
                 // uGUI multiplies with the vertex colors (the buttons use no color transition that would reset it).
                 _rosterTints[i].alpha = owned ? 1 : .85f;
@@ -233,19 +233,19 @@ namespace AxiomForce
         /// <summary>Builds the reference scene's runtime-created art stage and movement buttons from its existing button style.</summary>
         private void BuildStudy()
         {
-            var study = Container(transform.Find(Showcase.TrimEnd('/')), "ShogunArtStudy", GodotControlContainer.Kind.Vertical, 0, 4);
+            var study = Container(transform.Find(Showcase.TrimEnd('/')), "ShogunArtStudy", AxControlContainer.Kind.Vertical, 0, 4);
             study.transform.SetSiblingIndex(transform.Find(Abilities.TrimEnd('/')).GetSiblingIndex());
-            study.gameObject.AddComponent<GodotControlLayout>().SizeFlags = new Vector2Int(1, 3);
+            study.gameObject.AddComponent<AxControlLayout>().SizeFlags = new Vector2Int(1, 3);
             var stage = new GameObject("ArtPreview", typeof(RectTransform));
             stage.transform.SetParent(study.transform, false);
-            var stageLayout = stage.AddComponent<GodotControlLayout>();
+            var stageLayout = stage.AddComponent<AxControlLayout>();
             stageLayout.MinimumSize = new Vector2(0, 250);
             stageLayout.SizeFlags = new Vector2Int(1, 3);
             _preview = stage.AddComponent<FrontEndOperativePreview>();
             _preview.Build();
             _previewStatus = MakeLabel(study.transform, "ArtStatus", 16);
-            _previewStatus.GetComponent<GodotControlLayout>().Wrap = true;
-            var actions = Container(study.transform, "Actions", GodotControlContainer.Kind.Grid, 4, 4);
+            _previewStatus.GetComponent<AxControlLayout>().Wrap = true;
+            var actions = Container(study.transform, "Actions", AxControlContainer.Kind.Grid, 4, 4);
             actions.Columns = 7;
             for (int i = 0; i < Moves.Length; i++)
             {
@@ -263,22 +263,22 @@ namespace AxiomForce
                 caption.fontSharedMaterial = themed.fontSharedMaterial;
                 caption.fontStyle = themed.fontStyle;
                 caption.fontSize = 15;
-                var layout = button.GetComponent<GodotControlLayout>();
-                if (layout == null) layout = button.gameObject.AddComponent<GodotControlLayout>();
+                var layout = button.GetComponent<AxControlLayout>();
+                if (layout == null) layout = button.gameObject.AddComponent<AxControlLayout>();
                 layout.MinimumSize = new Vector2(0, 34);
                 layout.SizeFlags = new Vector2Int(3, 1);
                 _motionButtons[i] = button;
             }
             var note = MakeLabel(study.transform, "StudyNote", 13);
             note.text = Text("Arrows / D-pad: choose • Enter / A: preview");
-            note.GetComponent<GodotControlLayout>().Wrap = true;
+            note.GetComponent<AxControlLayout>().Wrap = true;
         }
 
-        /// <summary>Creates a container using the same Godot layout rules as the authored screen.</summary>
-        private static GodotControlContainer Container(Transform parent, string name,
-            GodotControlContainer.Kind arrangement, int horizontalGap, int verticalGap)
+        /// <summary>Creates a container using the same original layout rules as the authored screen.</summary>
+        private static AxControlContainer Container(Transform parent, string name,
+            AxControlContainer.Kind arrangement, int horizontalGap, int verticalGap)
         {
-            var container = new GameObject(name, typeof(RectTransform)).AddComponent<GodotControlContainer>();
+            var container = new GameObject(name, typeof(RectTransform)).AddComponent<AxControlContainer>();
             container.transform.SetParent(parent, false);
             container.Arrangement = arrangement;
             container.HorizontalGap = horizontalGap;
@@ -355,9 +355,9 @@ namespace AxiomForce
             /// <summary>Builds the meter with the original 4-pixel segment gap and 14-pixel bars.</summary>
             internal Segments(Transform owner)
             {
-                // The Godot meter's ready method expands its authored 34-pixel minimum to 42.
-                owner.GetComponent<GodotControlLayout>().MinimumSize = new Vector2(0, 42);
-                var font = GodotRes.LoadTmpFont("res://assets/fonts/Rajdhani-Bold.ttf");
+                // The original meter's ready method expands its authored 34-pixel minimum to 42.
+                owner.GetComponent<AxControlLayout>().MinimumSize = new Vector2(0, 42);
+                var font = AssetPaths.LoadTmpFont("app://assets/fonts/Rajdhani-Bold.ttf");
                 _name = MakeLabel(owner, "StatName", 16, TextAlignmentOptions.MidlineLeft);
                 _value = MakeLabel(owner, "StatValue", 16, TextAlignmentOptions.MidlineRight);
                 if (font != null) _name.font = _value.font = font;
@@ -382,10 +382,10 @@ namespace AxiomForce
             /// <summary>Displays the exact stat and rounds the illuminated segments to the nearest tenth.</summary>
             internal void Set(string name, float value)
             {
-                // Godot draws the stat name in the current language's font (NotoSans Regular for English) and
+                // The original draws the stat name in the current language's font (NotoSans Regular for English) and
                 // only the readout in Rajdhani Bold, so the name follows the locale each time the dossier refreshes.
                 string localeFont = (LocaleService.Instance?.Language ?? LocaleCatalog.Resolve("en")).Font;
-                var nameFont = GodotRes.LoadTmpFont("res://assets/fonts/" + localeFont);
+                var nameFont = AssetPaths.LoadTmpFont("app://assets/fonts/" + localeFont);
                 if (nameFont != null) _name.font = nameFont;
                 _name.text = name;
                 _value.text = $"{(int)value} / 100";
@@ -395,7 +395,7 @@ namespace AxiomForce
             }
         }
 
-        /// <summary>Authored display and roster-only stat values from the Godot operative dossier.</summary>
+        /// <summary>Authored display and roster-only stat values from the original operative dossier.</summary>
         private sealed record Dossier(string Node, string Id, string Name, string Civilian, string Class, int Speed, int Agility, Ability[] Abilities);
 
         /// <summary>Display data for one reference tactical loadout slot.</summary>

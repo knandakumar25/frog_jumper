@@ -9,9 +9,9 @@ using Object = UnityEngine.Object;
 namespace AxiomForce.Tests
 {
     /// <summary>
-    /// Phase 15 port of the core of Godot's <c>test_wildfire_gameplay.gd</c> (mission 2): local encounter activation,
+    /// Phase 15 port of the core of the original's <c>test_wildfire_gameplay</c> (mission 2): local encounter activation,
     /// rescue and fire rules, the shielded siege battery, artillery targeting, recruit ordering and extraction gating.
-    /// The aftermath and scorecard replay of the Godot file is covered by the cutscene and scorecard suites.
+    /// The aftermath and scorecard replay of the original file is covered by the cutscene and scorecard suites.
     /// </summary>
     public sealed class Phase15WildfireGameplayTests
     {
@@ -19,7 +19,7 @@ namespace AxiomForce.Tests
         public void SetUp()
         {
             if (ManagerRoot.Instance != null) Object.DestroyImmediate(ManagerRoot.Instance.gameObject);
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
             Time.timeScale = 1f;
         }
 
@@ -27,11 +27,11 @@ namespace AxiomForce.Tests
         public void TearDown()
         {
             Time.timeScale = 1f;
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
             CampaignProgress.PrepareMission(1, "Cyber Shogun");
         }
 
-        /// <summary>A fresh solo-Shogun mission 2 with its arrival intro skipped, as the Godot suite does.</summary>
+        /// <summary>A fresh solo-Shogun mission 2 with its arrival intro skipped, as the original suite does.</summary>
         private static ConcreteWildfireMission Mission(out GameObject root)
         {
             CampaignProgress.PrepareMission(2, "Cyber Shogun");
@@ -55,7 +55,7 @@ namespace AxiomForce.Tests
         }
 
         private static void Place(ConcreteWildfireMission mission, Vector2 position) =>
-            mission.Player.GetComponent<GodotCharacterBody2D>().Position = position;
+            mission.Player.GetComponent<AxCharacterBody2D>().Position = position;
 
         /// <summary>Defeats every living member of an encounter through their production damage path.</summary>
         private static void Defeat(GameObject root, string id)
@@ -167,7 +167,7 @@ namespace AxiomForce.Tests
             Place(mission, new Vector2(3000f, 3000f));
             for (int i = 0; i < 4; i++) yield return new WaitForFixedUpdate();
             Assert.That(artillery.WarningRemaining, Is.EqualTo(0f));
-            Assert.That(mission.Player.GetComponent<GodotCharacterBody2D>().Position.y, Is.LessThan(1000f));
+            Assert.That(mission.Player.GetComponent<AxCharacterBody2D>().Position.y, Is.LessThan(1000f));
             Object.DestroyImmediate(root);
         }
 

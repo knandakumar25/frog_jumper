@@ -6,7 +6,7 @@ using System.Text;
 
 namespace AxiomForce
 {
-    /// <summary>Reads the original Godot translation sheets and resolves reviewed source aliases.</summary>
+    /// <summary>Reads the original original translation sheets and resolves reviewed source aliases.</summary>
     public sealed class TranslationTable
     {
         private readonly Dictionary<string, Dictionary<string, string>> _direct = new(StringComparer.Ordinal);
@@ -37,7 +37,7 @@ namespace AxiomForce
                    !string.IsNullOrWhiteSpace(alias) ? alias : null;
         }
 
-        /// <summary>Reads complete CSV records, keeping whitespace and decoding Godot CSV translation escapes.</summary>
+        /// <summary>Reads complete CSV records, keeping whitespace and decoding the original CSV translation escapes.</summary>
         private void Load(string csv)
         {
             using var rows = ReadRows(csv.TrimStart('\uFEFF').Replace("\r\n", "\n")).GetEnumerator();
@@ -59,7 +59,7 @@ namespace AxiomForce
             }
         }
 
-        /// <summary>Implements the C-style escapes enabled for translated cells by Godot's CSV import settings.</summary>
+        /// <summary>Implements the C-style escapes enabled for translated cells by the original's CSV import settings.</summary>
         private static string Unescape(string text)
         {
             if (!text.Contains('\\')) return text;

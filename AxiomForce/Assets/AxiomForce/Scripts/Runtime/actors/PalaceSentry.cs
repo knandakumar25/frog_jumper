@@ -1,11 +1,11 @@
 using System;
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using UnityEngine;
 
 namespace AxiomForce
 {
     /// <summary>
-    /// SpriteCook vanguard sentry matching Godot's <c>PalaceSentry.cs</c>: bounded hover lane,
+    /// SpriteCook vanguard sentry matching the original's <c>PalaceSentry.cs</c>: bounded hover lane,
     /// telegraphed locked-aim raycast beam, contact knockback, and health bar overlay.
     /// </summary>
     public sealed class PalaceSentry : MonoBehaviour, IDamageable
@@ -19,10 +19,10 @@ namespace AxiomForce
         public float CurrentHealth { get; private set; }
         public bool IsDead { get; private set; }
 
-        private GodotCharacterBody2D? _body;
-        private GodotAnimatedSprite2D? _sprite;
-        private GodotCanvasItem? _drawItem;
-        private GodotAudioStreamPlayer? _beamSound;
+        private AxCharacterBody2D? _body;
+        private AxAnimatedSprite2D? _sprite;
+        private AxCanvasItem? _drawItem;
+        private AxAudioStreamPlayer? _beamSound;
         private Vector2 _origin;
         private Vector2 _aim;
         private float _time;
@@ -34,7 +34,7 @@ namespace AxiomForce
 
         private void Awake()
         {
-            _body = GetComponent<GodotCharacterBody2D>() ?? gameObject.AddComponent<GodotCharacterBody2D>();
+            _body = GetComponent<AxCharacterBody2D>() ?? gameObject.AddComponent<AxCharacterBody2D>();
             _body.Body.CollisionLayer = 2u;
             _body.Body.CollisionMask = 0u;
             _origin = _body.Position;
@@ -42,53 +42,53 @@ namespace AxiomForce
 
             var colGo = transform.Find("CollisionShape2D")?.gameObject ?? new GameObject("CollisionShape2D");
             colGo.transform.SetParent(transform, false);
-            var col = colGo.GetComponent<GodotCollisionShape2D>() ?? colGo.AddComponent<GodotCollisionShape2D>();
-            col.Kind = GodotShapeKind.Circle;
+            var col = colGo.GetComponent<AxCollisionShape2D>() ?? colGo.AddComponent<AxCollisionShape2D>();
+            col.Kind = AxShapeKind.Circle;
             col.Radius = 34f;
             _body.RebuildShapes();
 
             var spriteGo = transform.Find("SpriteCookBody")?.gameObject ?? new GameObject("SpriteCookBody");
             spriteGo.transform.SetParent(transform, false);
             spriteGo.transform.localScale = new Vector3(0.42f, 0.42f, 1f);
-            spriteGo.AddComponent<GodotCanvasItem>();
-            _sprite = spriteGo.AddComponent<GodotAnimatedSprite2D>();
-            _sprite.SpriteFrames = OperativeVisuals.LoadFramesAt("res://assets/characters/rendered/vanguard.tres");
+            spriteGo.AddComponent<AxCanvasItem>();
+            _sprite = spriteGo.AddComponent<AxAnimatedSprite2D>();
+            _sprite.SpriteFrames = OperativeVisuals.LoadFramesAt("app://assets/characters/rendered/vanguard.frames");
             _sprite.Offset = new Vector2(0f, -16f);
-            _sprite.Item.TextureFilter = GodotTextureFilter.Nearest;
+            _sprite.Item.TextureFilter = AxTextureFilter.Nearest;
             _sprite.Item.SortingOrder = -1;
             if (gameObject.activeInHierarchy) _sprite.Play("idle");
 
             var drawGo = transform.Find("OverlayDraw")?.gameObject ?? new GameObject("OverlayDraw");
             drawGo.transform.SetParent(transform, false);
-            _drawItem = drawGo.AddComponent<GodotCanvasItem>();
+            _drawItem = drawGo.AddComponent<AxCanvasItem>();
             _drawItem.Draw = DrawOverlay;
 
-            var beamStream = GodotAudioStream.Load(StandInAssets.BeamShot);
+            var beamStream = AxAudioStream.Load(StandInAssets.BeamShot);
             if (beamStream != null)
             {
                 var sfxGo = new GameObject("BeamSfx");
                 sfxGo.transform.SetParent(transform, false);
-                _beamSound = sfxGo.AddComponent<GodotAudioStreamPlayer>();
+                _beamSound = sfxGo.AddComponent<AxAudioStreamPlayer>();
                 _beamSound.Stream = beamStream;
                 _beamSound.VolumeDb = -9f;
             }
         }
 
-        /// <summary>Sets the sentry's world position and patrol origin in Godot pixels.</summary>
+        /// <summary>Sets the sentry's world position and patrol origin in game pixels.</summary>
         public void SetSpawnPosition(Vector2 pos)
         {
             _origin = pos;
             if (_body != null) _body.Position = pos;
         }
 
-        /// <summary>Drives this object in play at Godot's 60 Hz rate. Nothing else calls <c>StepPhysics</c> outside tests.</summary>
-        private void FixedUpdate() => StepPhysics(GodotPhysicsWorld.StepSeconds);
+        /// <summary>Drives this object in play at the original's 60 Hz rate. Nothing else calls <c>StepPhysics</c> outside tests.</summary>
+        private void FixedUpdate() => StepPhysics(AxPhysicsWorld.StepSeconds);
 
         /// <summary>Steps sentry patrol, locked-aim telegraph, raycast beam, and contact damage.</summary>
         public void StepPhysics(float dt)
         {
             if (IsDead || _body == null || Target == null) return;
-            var targetBody = Target.GetComponent<GodotCharacterBody2D>();
+            var targetBody = Target.GetComponent<AxCharacterBody2D>();
             if (targetBody == null) return;
 
             _time += dt;
@@ -114,7 +114,7 @@ namespace AxiomForce
                 {
                     _beam = 0.13f;
                     _beamSound?.Play();
-                    var hit = GodotPhysicsWorld.IntersectRay(_body.Position, _body.Position + _aim, 1u);
+                    var hit = AxPhysicsWorld.IntersectRay(_body.Position, _body.Position + _aim, 1u);
                     if (hit?.Collider?.GetComponent<CyberShogun>() is { } player)
                         player.TakeDamageFrom(18f, default, this);
                     _cooldown = 2.8f;
@@ -149,7 +149,7 @@ namespace AxiomForce
             _drawItem?.QueueRedraw();
         }
 
-        private void DrawOverlay(GodotCanvas canvas)
+        private void DrawOverlay(AxCanvas canvas)
         {
             if (_windup > 0f || _beam > 0f)
             {

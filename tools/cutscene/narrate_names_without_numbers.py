@@ -6,7 +6,7 @@ import urllib.request
 from pathlib import Path
 from narrate import api_key
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[2] / 'AxiomForce/Assets/AxiomForce/Resources'  # assets/... paths start here
 OUT = ROOT/'assets/cutscenes/names_without_numbers'
 CACHE = ROOT/'.validation/names-without-numbers/speech'
 SETTINGS = dict(stability=.65, similarity_boost=.75, style=.12, speed=.94, use_speaker_boost=True)

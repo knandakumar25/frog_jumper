@@ -1,62 +1,62 @@
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using UnityEngine;
 
 namespace AxiomForce
 {
     /// <summary>
     /// The owner's listening check for the ported audio players (Phase 5 gap work, 2026-12-03). Every automated audio
-    /// check compares timing against Godot; this screen lets a person hear what timing cannot show. Open it from the
+    /// check compares timing against the original; this screen lets a person hear what timing cannot show. Open it from the
     /// Editor menu <c>Axiom Force &gt; Audio Listening Test</c>, which builds a scene with this component and enters Play
     /// Mode. Not used by the game.
     /// </summary>
     /// <remarks>
     /// Each button exercises one behaviour, and the on-screen text says what to listen for:
     /// <list type="bullet">
-    /// <item>Music loop: the game's music loops from its start (<c>global.gd</c> sets <c>loop</c> on every MP3). "Jump
+    /// <item>Music loop: the game's music loops from its start (<c>Global</c> sets <c>loop</c> on every MP3). "Jump
     /// near the loop" seeks to 4 s before the end, so the seam is heard at once: no gap, no click.</item>
     /// <item>Stop and pause fade: a voice line stopped or paused mid-word fades over one 512-frame mix step (about
-    /// 11 ms), as in Godot, rather than cutting with a click.</item>
+    /// 11 ms), as in the original, rather than cutting with a click.</item>
     /// <item>Voice limiter: the same line at +12 dB (the voice gain table's cap) on the Voice bus, whose -1 dB hard
     /// limiter keeps it loud but undistorted.</item>
     /// <item>2D panning: a blade sound repeats while its player sweeps from the left edge of the screen to the right.</item>
-    /// <item>Master volume: the settings menu's control (<see cref="GodotAudio.SetBusVolumeDb"/> on bus 0).</item>
+    /// <item>Master volume: the settings menu's control (<see cref="AxAudio.SetBusVolumeDb"/> on bus 0).</item>
     /// </list>
     /// </remarks>
     [AddComponentMenu("Axiom Force/Audio Listening Test")]
     public sealed class AudioListeningTest : MonoBehaviour
     {
-        private const string Music = "res://assets/audio/Street_Level_Siege.mp3";
-        private const string VoiceLine = "res://assets/audio/english/m03.fragment3.mp3";
-        private const string Blade = "res://assets/audio/sfx/blade_dash.wav";
+        private const string Music = "app://assets/audio/Street_Level_Siege.mp3";
+        private const string VoiceLine = "app://assets/audio/english/m03.fragment3.mp3";
+        private const string Blade = "app://assets/audio/sfx/blade_dash.wav";
 
-        private GodotAudioStreamPlayer _music = null!, _voice = null!;
-        private GodotAudioStreamPlayer2D _panned = null!;
-        private GodotAudioStream? _musicStream;
+        private AxAudioStreamPlayer _music = null!, _voice = null!;
+        private AxAudioStreamPlayer2D _panned = null!;
+        private AxAudioStream? _musicStream;
         private bool _sweeping;
         private float _sweepTime, _nextBlade;
         private float _masterDb;
         private string _note = "Pick a test. Use headphones for the panning test.";
 
-        /// <summary>Creates the three players (configured before they are enabled, as Godot sets properties before add_child).</summary>
+        /// <summary>Creates the three players (configured before they are enabled, as the original sets properties before add_child).</summary>
         private void Awake()
         {
-            GodotAudio.DriveFromUpdate = true;
-            GodotAudio.Audible = true;
-            _musicStream = GodotAudioStream.Load(Music);
-            if (_musicStream != null) _musicStream.Loop = true;   // as global.gd's load_mp3_stream does
-            _music = MakePlayer<GodotAudioStreamPlayer>("Music", _musicStream, "Music");
-            _voice = MakePlayer<GodotAudioStreamPlayer>("Voice", GodotAudioStream.Load(VoiceLine), "Voice");
-            _panned = MakePlayer<GodotAudioStreamPlayer2D>("Panned", GodotAudioStream.Load(Blade), "SFX");
+            AxAudio.DriveFromUpdate = true;
+            AxAudio.Audible = true;
+            _musicStream = AxAudioStream.Load(Music);
+            if (_musicStream != null) _musicStream.Loop = true;   // as Global's load_mp3_stream does
+            _music = MakePlayer<AxAudioStreamPlayer>("Music", _musicStream, "Music");
+            _voice = MakePlayer<AxAudioStreamPlayer>("Voice", AxAudioStream.Load(VoiceLine), "Voice");
+            _panned = MakePlayer<AxAudioStreamPlayer2D>("Panned", AxAudioStream.Load(Blade), "SFX");
             _panned.GlobalPositionSource = () =>
             {
-                var size = GodotViewport.Main.VisibleSize;
+                var size = AxViewport.Main.VisibleSize;
                 float t = Mathf.PingPong(_sweepTime / 3f, 1f);   // 3 s from edge to edge
                 return new Vector2(t * size.X, size.Y * 0.5f);
             };
         }
 
         /// <summary>A disabled child with a player of type <typeparamref name="T"/>, then enabled once configured.</summary>
-        private T MakePlayer<T>(string name, GodotAudioStream? stream, string bus) where T : GodotAudioStreamPlayerBase
+        private T MakePlayer<T>(string name, AxAudioStream? stream, string bus) where T : AxAudioStreamPlayerBase
         {
             var go = new GameObject(name);
             go.SetActive(false);
@@ -130,7 +130,7 @@ namespace AxiomForce
             if (!Mathf.Approximately(db, _masterDb))
             {
                 _masterDb = db;
-                GodotAudio.SetBusVolumeDb(0, db);
+                AxAudio.SetBusVolumeDb(0, db);
             }
 
             GUILayout.Space(10);
@@ -142,7 +142,7 @@ namespace AxiomForce
         private void OnDestroy()
         {
             if (_musicStream != null) _musicStream.Loop = false;
-            GodotAudio.SetBusVolumeDb(0, 0f);
+            AxAudio.SetBusVolumeDb(0, 0f);
         }
     }
 }

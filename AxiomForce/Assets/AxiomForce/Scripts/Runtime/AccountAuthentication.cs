@@ -354,7 +354,7 @@ namespace AxiomForce
             }
         }
 
-        /// <summary>Polls at Godot's normal cadence with bounded backoff on temporary network errors.</summary>
+        /// <summary>Polls at the original's normal cadence with bounded backoff on temporary network errors.</summary>
         private async Task<bool> PollBrowserAsync(BrowserAttempt attempt, string sessionId, string secret,
             DateTimeOffset expiry, CancellationToken ct)
         {

@@ -10,7 +10,7 @@ using Object = UnityEngine.Object;
 namespace AxiomForce.Tests
 {
     /// <summary>
-    /// Phase 15 port of Godot's <c>test_mission_speech_queue.gd</c>: first-in first-out cue ownership, duplicate
+    /// Phase 15 port of the original's <c>test_mission_speech_queue</c>: first-in first-out cue ownership, duplicate
     /// suppression, pause and cancellation, bounded reading time without audio, fall recovery silencing stale cues, every
     /// later mission's first fragment enqueuing its log, and the Voice bus with its table gain.
     /// </summary>
@@ -20,13 +20,13 @@ namespace AxiomForce.Tests
         public void SetUp()
         {
             if (ManagerRoot.Instance != null) Object.DestroyImmediate(ManagerRoot.Instance.gameObject);
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
         }
 
         [TearDown]
         public void TearDown()
         {
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
             CampaignProgress.PrepareMission(1, "Cyber Shogun");
         }
 
@@ -69,7 +69,7 @@ namespace AxiomForce.Tests
                 m.ShowDialogue("Ordinary status", 1f);
                 Assert.That(m.Speech.CurrentCueId, Is.EqualTo("m05.fragment1"));
                 // The clip ending (the player stops) hands over to the next cue in order, not to a duplicate.
-                m.Speech.GetComponent<GodotAudioStreamPlayer>().Stop();
+                m.Speech.GetComponent<AxAudioStreamPlayer>().Stop();
                 m.Speech.Step(0f);
                 Assert.That(m.Speech.CurrentCueId, Is.EqualTo("m05.fragment2"));
             });
@@ -98,7 +98,7 @@ namespace AxiomForce.Tests
         {
             yield return Begin(5, (m, r) =>
             {
-                m.Speech.AudioDirectoryOverride = "res://missing-speech";
+                m.Speech.AudioDirectoryOverride = "app://missing-speech";
                 m.PlayStoryCue("m05.fragment1");
                 m.PlayStoryCue("m05.fragment2");
                 m.Speech.Step(0f);
@@ -122,7 +122,7 @@ namespace AxiomForce.Tests
                     string own = number == 4 ? "AegisDialogue" : "NamesDialogue";
                     var adapter = r.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == own);
                     if (adapter != null) Assert.That(adapter.Find("Speech"), Is.Null, own + " has no second speech lane");
-                    var speechPlayers = r.GetComponentsInChildren<GodotAudioStreamPlayer>(true)
+                    var speechPlayers = r.GetComponentsInChildren<AxAudioStreamPlayer>(true)
                         .Count(p => p.name == "Speech" || p.name == "EnglishSpeech");
                     Assert.That(speechPlayers, Is.LessThanOrEqualTo(1), "mission " + number);
                 });
@@ -157,10 +157,10 @@ namespace AxiomForce.Tests
                 m.PlayStoryCue("m05.fragment2");
                 m.Speech.Step(0f);
                 Assert.That(m.Speech.Busy, Is.True);
-                m.Player.ResetAtCheckpoint(new Vector2(m.Player.GetComponent<GodotCharacterBody2D>().Position.x, 3000f));
+                m.Player.ResetAtCheckpoint(new Vector2(m.Player.GetComponent<AxCharacterBody2D>().Position.x, 3000f));
                 m.StepPhysics(0.016f);
                 Assert.That(m.Speech.Busy, Is.False);
-                Assert.That(m.Player.GetComponent<GodotCharacterBody2D>().Position.y, Is.LessThan(3000f));
+                Assert.That(m.Player.GetComponent<AxCharacterBody2D>().Position.y, Is.LessThan(3000f));
             });
         }
 
@@ -172,8 +172,8 @@ namespace AxiomForce.Tests
             {
                 m.PlayStoryCue("m05.fragment1");
                 m.Speech.Step(0f);
-                var player = m.Speech.GetComponent<GodotAudioStreamPlayer>();
-                float gain = VoiceGain.GainDb("res://assets/audio/english/m05.fragment1.mp3");
+                var player = m.Speech.GetComponent<AxAudioStreamPlayer>();
+                float gain = VoiceGain.GainDb("app://assets/audio/english/m05.fragment1.mp3");
                 Assert.That(Mathf.Abs(gain), Is.GreaterThan(0.01f), "a nonzero gain distinguishes a table hit from the fallback");
                 Assert.That(player.Bus, Is.EqualTo(VoiceGain.Bus));
                 Assert.That(player.VolumeDb, Is.EqualTo(MissionSpeechQueue.BaseVolumeDb + gain).Within(0.01f));

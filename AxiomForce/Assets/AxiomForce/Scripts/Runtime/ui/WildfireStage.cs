@@ -1,5 +1,5 @@
 #nullable enable
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using UnityEngine;
 
 namespace AxiomForce
@@ -7,7 +7,7 @@ namespace AxiomForce
     /// <summary>Seekable 2D stage for Mission 2 arrival ("Concrete Wildfire").</summary>
     public sealed class WildfireStage : CutsceneStageBase
     {
-        public override string ArtPath { get; set; } = "res://assets/cutscenes/wildfire/";
+        public override string ArtPath { get; set; } = "app://assets/cutscenes/wildfire/";
         public override bool ResourcesAvailable => _checkpoint != null && _poses != null && _civilians != null && _siege != null && _blade != null;
 
         private string? _checkpoint, _poses, _civilians, _siege, _blade;
@@ -22,7 +22,7 @@ namespace AxiomForce
             _blade = LoadTexturePath(ArtPath + "blade_structure.png");
         }
 
-        protected override void DrawStage(GodotCanvas canvas)
+        protected override void DrawStage(AxCanvas canvas)
         {
             DrawBackdrop(canvas, Hex("080d14"));
             if (!ResourcesAvailable) return;

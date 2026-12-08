@@ -11,13 +11,13 @@ using Object = UnityEngine.Object;
 namespace AxiomForce.Tests
 {
     /// <summary>
-    /// Phase 15 port of Godot's <c>test_campaign_levels.gd</c>: all twelve code-built missions load, the squad follows the
+    /// Phase 15 port of the original's <c>test_campaign_levels</c>: all twelve code-built missions load, the squad follows the
     /// story schedule, every shrine and objective stands on a platform reachable with conservative jump limits, gate walls
     /// meet a floor, and the Level 2 to 4 gates only yield to the right ability and prerequisites.
     /// </summary>
     public sealed class Phase15CampaignLevelsTests
     {
-        // Conservative limits from the Godot test: the weakest jump clears about 177 px up and 256 px across.
+        // Conservative limits from the original test: the weakest jump clears about 177 px up and 256 px across.
         private const float MaxUp = 160f;
         private const float MaxGapLevel = 200f;
         private const float MaxGapDrop = 260f;
@@ -33,13 +33,13 @@ namespace AxiomForce.Tests
         public void SetUp()
         {
             if (ManagerRoot.Instance != null) Object.DestroyImmediate(ManagerRoot.Instance.gameObject);
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
         }
 
         [TearDown]
         public void TearDown()
         {
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
             CampaignProgress.PrepareMission(1, "Cyber Shogun");
         }
 
@@ -54,7 +54,7 @@ namespace AxiomForce.Tests
             yield return null;
             body(mission, root);
             Object.DestroyImmediate(root);
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
         }
 
         private struct Surface { public float Left, Right, Top; public string Name; }
@@ -66,7 +66,7 @@ namespace AxiomForce.Tests
             foreach (Transform node in root.transform.Find("PalaceGeometry"))
             {
                 if (node.name == "WorldCeiling") continue;
-                var body = node.GetComponent<GodotStaticBody2D>();
+                var body = node.GetComponent<AxStaticBody2D>();
                 if (body == null) continue;
                 Vector2 pos = body.Position;
                 if (node.TryGetComponent<PalacePlatform>(out var platform))
@@ -107,7 +107,7 @@ namespace AxiomForce.Tests
             return seen;
         }
 
-        /// <summary>The Godot-space position of whichever component on the actor exposes one.</summary>
+        /// <summary>The original-space position of whichever component on the actor exposes one.</summary>
         private static Vector2? PositionOf(Transform node)
         {
             foreach (var component in node.GetComponents<MonoBehaviour>())
@@ -153,7 +153,7 @@ namespace AxiomForce.Tests
                 yield return Begin(level, (m, r) =>
                 {
                     var surfaces = Surfaces(r);
-                    // Godot reads the spawn point before any physics frame, so use the declared start rather than the live body.
+                    // The original reads the spawn point before any physics frame, so use the declared start rather than the live body.
                     var start = (Vector2)typeof(CodeLevel).GetProperty("StartPosition", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.GetValue(m)! + new Vector2(0f, 46f);
                     var reachable = Reachable(surfaces, start);
                     if (reachable.Count == 0) failures.Add($"level {level}: no surface under the start {start}");
@@ -168,8 +168,8 @@ namespace AxiomForce.Tests
                         if (point == null) { failures.Add($"level {level}: {n} has no position"); continue; }
                         checkedTargets++;
                         var p = point.Value;
-                        // Godot's name filter only sees the first fragment (later duplicates get generated names). The others
-                        // float at the Godot positions, so they only need to be within jump reach of a reachable platform.
+                        // The original's name filter only sees the first fragment (later duplicates get generated names). The others
+                        // float at the original positions, so they only need to be within jump reach of a reachable platform.
                         bool floating = n.StartsWith("MemoryFragment") && fragments++ > 0;
                         bool ok = floating
                             ? reachable.Any(i => p.x >= surfaces[i].Left - 80f && p.x <= surfaces[i].Right + 80f && surfaces[i].Top - p.y >= -8f && surfaces[i].Top - p.y <= 200f)
@@ -195,7 +195,7 @@ namespace AxiomForce.Tests
                     foreach (var platform in r.transform.Find("PalaceGeometry").GetComponentsInChildren<PalacePlatform>(true))
                     {
                         if (platform.Surface != PalaceSurface.Gate) continue;
-                        Vector2 pos = platform.GetComponent<GodotStaticBody2D>().Position;
+                        Vector2 pos = platform.GetComponent<AxStaticBody2D>().Position;
                         float bottom = pos.y + platform.Size.y;
                         float x = pos.x + platform.Size.x * 0.5f;
                         if (!surfaces.Any(s => x >= s.Left - 1f && x <= s.Right + 1f && Mathf.Abs(s.Top - bottom) < 8f))

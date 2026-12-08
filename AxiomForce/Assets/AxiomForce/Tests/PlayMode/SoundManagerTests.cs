@@ -12,7 +12,7 @@ namespace AxiomForce.Tests
     {
         /// <summary>Button focus and activation use separate lanes; rewiring the hierarchy never plays a second click.</summary>
         [UnityTest]
-        public IEnumerator UiButtonsUseTheGodotPoolAndKeepOneBinding()
+        public IEnumerator UiButtonsUseTheReferencePoolAndKeepOneBinding()
         {
             yield return SceneManager.LoadSceneAsync("Boot", LoadSceneMode.Single);
             var manager = UISoundManager.Instance;
@@ -48,7 +48,7 @@ namespace AxiomForce.Tests
 
         /// <summary>Combat cues start immediately, overlap in the twelve lanes, and replace only the oldest lane.</summary>
         [UnityTest]
-        public IEnumerator CombatPoolWrapsWithGodotCueLengths()
+        public IEnumerator CombatPoolWrapsWithReferenceCueLengths()
         {
             yield return SceneManager.LoadSceneAsync("Boot", LoadSceneMode.Single);
             var manager = CombatSoundManager.Instance;
@@ -80,12 +80,12 @@ namespace AxiomForce.Tests
         [Test]
         public void ShippedTrackAndLineUseMusicAndVoiceBuses()
         {
-            const string track = "res://assets/audio/names/atmosphere.ogg";
-            const string line = "res://assets/audio/english/m05.fragment1.mp3";
+            const string track = "app://assets/audio/names/atmosphere.ogg";
+            const string line = "app://assets/audio/english/m05.fragment1.mp3";
             var root = new GameObject("Gain players");
             root.SetActive(false);
-            var player = root.AddComponent<GodotAudioStreamPlayer>();
-            var voice = GodotAudio.Buses.Buses[GodotAudio.GetBusIndex(VoiceGain.VoiceBus)];
+            var player = root.AddComponent<AxAudioStreamPlayer>();
+            var voice = AxAudio.Buses.Buses[AxAudio.GetBusIndex(VoiceGain.VoiceBus)];
             try
             {
                 MusicGain.Configure(player, track);
@@ -102,8 +102,8 @@ namespace AxiomForce.Tests
                 VoiceGain.Configure(player, line, -2f);
                 Assert.That(player.Bus, Is.EqualTo("SFX"));
                 Assert.That(player.VolumeDb, Is.EqualTo(-2f));
-                Assert.That(VoiceGain.GainDb("res://assets/audio/aegis/crossing.ogg"), Is.EqualTo(-2.7f));
-                Assert.That(VoiceGain.GainDb("res://missing.ogg"), Is.Zero);
+                Assert.That(VoiceGain.GainDb("app://assets/audio/aegis/crossing.ogg"), Is.EqualTo(-2.7f));
+                Assert.That(VoiceGain.GainDb("app://missing.ogg"), Is.Zero);
             }
             finally
             {
@@ -116,8 +116,8 @@ namespace AxiomForce.Tests
         [Test]
         public void MasterSliderAppliesLinearGainOnlyOnApply()
         {
-            float originalDb = GodotAudio.GetBusVolumeDb(0);
-            GodotAudio.MasterVolumeLinear = 0.5f;
+            float originalDb = AxAudio.GetBusVolumeDb(0);
+            AxAudio.MasterVolumeLinear = 0.5f;
             var root = new GameObject("MasterSlider", typeof(RectTransform), typeof(UnityEngine.UI.Slider));
             var slider = root.GetComponent<UnityEngine.UI.Slider>();
             var binding = root.AddComponent<MasterVolumeSlider>();
@@ -128,27 +128,27 @@ namespace AxiomForce.Tests
                 root.SetActive(false);
                 root.SetActive(true);
                 Assert.That(slider.value, Is.EqualTo(0.25f));
-                Assert.That(GodotAudio.Buses.ChainGain("Music"), Is.EqualTo(0.5f).Within(0.0001f));
+                Assert.That(AxAudio.Buses.ChainGain("Music"), Is.EqualTo(0.5f).Within(0.0001f));
                 binding.Apply();
-                Assert.That(GodotAudio.GetBusVolumeDb(0), Is.EqualTo(-12.0412f).Within(0.0001f));
-                Assert.That(GodotAudio.Buses.ChainGain("Voice"), Is.EqualTo(0.25f).Within(0.0001f));
+                Assert.That(AxAudio.GetBusVolumeDb(0), Is.EqualTo(-12.0412f).Within(0.0001f));
+                Assert.That(AxAudio.Buses.ChainGain("Voice"), Is.EqualTo(0.25f).Within(0.0001f));
                 slider.value = 0;
                 binding.Apply();
-                Assert.That(GodotAudio.Buses.ChainGain("Voice"), Is.Zero);
+                Assert.That(AxAudio.Buses.ChainGain("Voice"), Is.Zero);
             }
             finally
             {
-                GodotAudio.SetBusVolumeDb(0, originalDb);
+                AxAudio.SetBusVolumeDb(0, originalDb);
                 Object.Destroy(root);
             }
         }
 
-        /// <summary>Finds one manager's registered lanes by their Godot node name prefix.</summary>
-        private static GodotAudioStreamPlayerBase[] Pool(string prefix) => GodotAudio.AllPlayers
+        /// <summary>Finds one manager's registered lanes by their original node name prefix.</summary>
+        private static AxAudioStreamPlayerBase[] Pool(string prefix) => AxAudio.AllPlayers
             .Where(player => player != null && player.name.StartsWith(prefix, System.StringComparison.Ordinal)).ToArray();
 
         /// <summary>Counts current playbacks of a generated tone in the selected pool.</summary>
-        private static int PlayingCount(GodotAudioStreamPlayerBase[] pool, string tone) =>
+        private static int PlayingCount(AxAudioStreamPlayerBase[] pool, string tone) =>
             pool.Count(player => player.Playing && player.Stream?.Clip?.name == tone);
 
         /// <summary>Creates a button fixture for direct focus and activation events without a rendered Canvas.</summary>

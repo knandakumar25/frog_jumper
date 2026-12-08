@@ -28,7 +28,7 @@ namespace AxiomForce
             motion._viewport = (RectTransform)viewport;
             motion._image = node.GetComponent<RawImage>();
             motion._image.raycastTarget = false;
-            motion._idle = GodotRes.Load<SpriteFramesData>($"res://assets/characters/rendered/{operativeId}.tres")?.Find("idle");
+            motion._idle = AssetPaths.Load<SpriteFramesData>($"app://assets/characters/rendered/{operativeId}.frames")?.Find("idle");
             motion._speed = speed;
             motion._spin = rotation * (Random.value > .5f ? 1 : -1);
             motion.DrawFrame();

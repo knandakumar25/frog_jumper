@@ -149,7 +149,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.ActIIEndScreen
   AutoNavigate: 1
-  ActIIIStartScenePath: res://scenes/ui/act_iii_start_screen.tscn
+  ActIIIStartScenePath: app://scenes/ui/act_iii_start_screen.scene
 --- !u!4 &844162700
 Transform:
   m_ObjectHideFlags: 0

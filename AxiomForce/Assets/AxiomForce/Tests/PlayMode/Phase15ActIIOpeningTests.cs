@@ -10,8 +10,8 @@ using Object = UnityEngine.Object;
 namespace AxiomForce.Tests
 {
     /// <summary>
-    /// Phase 15 port of the timeline test in Godot's <c>test_act_ii_opening.gd</c>: every authored subtitle window from the
-    /// Godot reference's <c>cues.json</c> shows its "speaker: text" line in Unity, gaps and the ends show nothing, and the
+    /// Phase 15 port of the timeline test in the original's <c>test_act_ii_opening</c>: every authored subtitle window from the
+    /// The original reference's <c>cues.json</c> shows its "speaker: text" line in Unity, gaps and the ends show nothing, and the
     /// overlay finishes at 120 seconds without touching campaign progress.
     /// </summary>
     public sealed class Phase15ActIIOpeningTests
@@ -22,8 +22,7 @@ namespace AxiomForce.Tests
         [UnityTest]
         public IEnumerator EveryAuthoredCueShowsItsSubtitleAndTheEndsAreSilent()
         {
-            string path = Path.GetFullPath(Path.Combine(Application.dataPath, "../../reference/godot/assets/cutscenes/act_ii_opening/cues.json"));
-            if (!File.Exists(path)) Assert.Ignore("The Godot reference is not present beside the Unity project.");
+            string path = Path.GetFullPath(Path.Combine(Application.dataPath, "AxiomForce/Resources/assets/cutscenes/act_ii_opening/cues.json"));
             var cues = JsonUtility.FromJson<Wrapper>("{\"items\":" + File.ReadAllText(path) + "}").items;
             Assert.That(cues.Length, Is.GreaterThan(0));
             var go = new GameObject("ActIIOpening");

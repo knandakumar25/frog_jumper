@@ -6,7 +6,7 @@ import urllib.request
 from pathlib import Path
 from narrate import api_key
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[2] / 'AxiomForce/Assets/AxiomForce/Resources'  # assets/... paths start here
 OUT = ROOT / 'assets/cutscenes/cyber_grave_intro'
 CACHE = ROOT / '.validation/cyber-grave/speech'
 SETTINGS = dict(stability=0.65, similarity_boost=0.75, style=0.12, speed=0.94, use_speaker_boost=True)

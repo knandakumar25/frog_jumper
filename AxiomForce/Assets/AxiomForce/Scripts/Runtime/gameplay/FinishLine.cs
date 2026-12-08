@@ -4,7 +4,7 @@ using UnityEngine;
 namespace AxiomForce
 {
     /// <summary>
-    /// Level goal trigger matching Godot's <c>finish.gd</c>: stops movement, unlocks the next level,
+    /// Level goal trigger matching the original's <c>finish</c>: stops movement, unlocks the next level,
     /// updates <see cref="SessionManager"/>, and opens <see cref="CyberVictoryScorecard"/>.
     /// </summary>
     public sealed class FinishLine : MonoBehaviour
@@ -14,30 +14,30 @@ namespace AxiomForce
         public Vector2 TriggerSize = new(44f, 43f);
         public Vector2 TriggerOffset = new(0f, 10.5f);
 
-        private GodotArea2D? _area;
-        private GodotAudioStreamPlayer? _finishAudio;
+        private AxArea2D? _area;
+        private AxAudioStreamPlayer? _finishAudio;
         private bool _triggered;
 
         private void Awake()
         {
-            _area = GetComponent<GodotArea2D>() ?? gameObject.AddComponent<GodotArea2D>();
+            _area = GetComponent<AxArea2D>() ?? gameObject.AddComponent<AxArea2D>();
             var colTransform = transform.Find("CollisionShape2D");
             if (colTransform != null)
             {
-                var col = colTransform.GetComponent<GodotCollisionShape2D>()
-                    ?? colTransform.gameObject.AddComponent<GodotCollisionShape2D>();
-                col.Kind = GodotShapeKind.Rectangle;
+                var col = colTransform.GetComponent<AxCollisionShape2D>()
+                    ?? colTransform.gameObject.AddComponent<AxCollisionShape2D>();
+                col.Kind = AxShapeKind.Rectangle;
                 col.Size = TriggerSize;
                 col.Position = TriggerOffset;
             }
             _area.RebuildShapes();
-            _finishAudio = transform.Find("FinishAudio")?.GetComponent<GodotAudioStreamPlayer>();
+            _finishAudio = transform.Find("FinishAudio")?.GetComponent<AxAudioStreamPlayer>();
             _area.BodyEntered += OnBodyEntered;
         }
 
-        private void OnBodyEntered(GodotCollisionNode2D? body)
+        private void OnBodyEntered(AxCollisionNode2D? body)
         {
-            if (_triggered || body is not GodotCharacterBody2D) return;
+            if (_triggered || body is not AxCharacterBody2D) return;
             _triggered = true;
 
             if (Global.Instance != null)

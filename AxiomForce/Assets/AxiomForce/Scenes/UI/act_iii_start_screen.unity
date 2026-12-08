@@ -148,7 +148,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73a773bd0d02d9b47810d066af4a3faa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.ActIIIStartScreen
-  StratosDocksIntroScenePath: res://scenes/cutscenes/stratos_docks_intro.tscn
+  StratosDocksIntroScenePath: app://scenes/cutscenes/stratos_docks_intro.scene
   AutoNavigate: 1
 --- !u!4 &657447861
 Transform:

@@ -19,7 +19,7 @@ namespace AxiomForce.Tests
             var host = FrontEndHost.Instance!;
             try
             {
-                host.Load("res://scenes/levels/unavailable_test_scene.tscn");
+                host.Load("app://scenes/levels/unavailable_test_scene.scene");
                 Assert.That(host.CurrentScreenId, Is.EqualTo("loading_screen"));
                 const string recovery = "CenterContainer/MainPanel/VBoxContainer/ReturnToMenu";
                 float deadline = Time.realtimeSinceStartup + 5;
@@ -69,7 +69,7 @@ namespace AxiomForce.Tests
             FrontEndHost.Open("main_menu");
             var host = FrontEndHost.Instance!;
             var previousTime = Time.timeScale;
-            var previousMouse = GodotMouse.Mode;
+            var previousMouse = AxMouse.Mode;
             Time.timeScale = .5f;
             try
             {
@@ -79,7 +79,7 @@ namespace AxiomForce.Tests
                 Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(resume.gameObject));
                 resume.onClick.Invoke();
                 Assert.That(Time.timeScale, Is.EqualTo(.5f));
-                Assert.That(GodotMouse.Mode, Is.EqualTo(previousMouse));
+                Assert.That(AxMouse.Mode, Is.EqualTo(previousMouse));
                 Assert.That(host.CurrentScreenId, Is.Empty);
             }
             finally

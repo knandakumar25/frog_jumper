@@ -212,7 +212,7 @@ namespace AxiomForce.Tests
             var view = node.AddComponent<SubtitleBinding>();
             var audio = node.AddComponent<AudioSource>();
             var cue = EnglishSpeechCatalog.Get("m01.intro")!;
-            audio.clip = GodotRes.Load<AudioClip>(cue.AudioPath);
+            audio.clip = AssetPaths.Load<AudioClip>(cue.AudioPath);
             Assert.That(audio.clip, Is.Not.Null);
             view.SetCue(cue.Id, cue.Text, cue.SubtitleKey);
             _game.SetGameState(GameManager.State.Gameplay);

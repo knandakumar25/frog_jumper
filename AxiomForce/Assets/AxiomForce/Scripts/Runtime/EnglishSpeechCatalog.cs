@@ -19,11 +19,11 @@ namespace AxiomForce
         public static string Subtitle(Cue cue) =>
             LocaleService.Instance?.Subtitle(cue.Id, cue.Text, cue.SubtitleKey) ?? cue.Text;
 
-        /// <summary>Loads the shared production English voice inventory from its imported Godot resource.</summary>
+        /// <summary>Loads the shared production English voice inventory from its imported the original resource.</summary>
         private static Dictionary<string, Cue> Load()
         {
             var result = new Dictionary<string, Cue>(StringComparer.Ordinal);
-            using var document = JsonDocument.Parse(GodotRes.LoadText("res://assets/audio/english/cues.json") ?? "[]");
+            using var document = JsonDocument.Parse(AssetPaths.LoadText("app://assets/audio/english/cues.json") ?? "[]");
             foreach (var row in document.RootElement.EnumerateArray())
             {
                 string id = row.GetProperty("id").GetString()!;

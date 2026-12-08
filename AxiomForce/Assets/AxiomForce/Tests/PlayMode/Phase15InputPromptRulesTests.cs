@@ -9,7 +9,7 @@ using Object = UnityEngine.Object;
 namespace AxiomForce.Tests
 {
     /// <summary>
-    /// Phase 15 ports of the remaining behaviour checks in Godot's <c>test_input_prompts.gd</c>, on Unity's catalog-based
+    /// Phase 15 ports of the remaining behaviour checks in the original's <c>test_input_prompts</c>, on Unity's catalog-based
     /// input layer: face-button names per controller family, keyboard override, stick/trigger thresholds, mouse and
     /// disconnect handling, live change events, keyboard remap capture/reload and malformed saves, rich-text escaping.
     /// </summary>
@@ -56,8 +56,8 @@ namespace AxiomForce.Tests
                 if (device.added) InputSystem.RemoveDevice(device);
         }
 
-        private static GodotInputBinding Key(int code, bool shift = false, bool ctrl = false) =>
-            GodotInputCatalog.Keyboard(code, 0, shift, ctrl, false, false)!;
+        private static AxInputBinding Key(int code, bool shift = false, bool ctrl = false) =>
+            AxInputCatalog.Keyboard(code, 0, shift, ctrl, false, false)!;
 
         /// <summary>The south button is named A on Xbox, Cross on PlayStation, B on Nintendo, and by position when unknown.</summary>
         [Test]

@@ -300,7 +300,7 @@ namespace AxiomForce
             Redraw();
         }
 
-        /// <summary>Feeds the Godot stick and the held buttons into a single coherent action source.</summary>
+        /// <summary>Feeds the original stick and the held buttons into a single coherent action source.</summary>
         private void Publish()
         {
             var vector = _stickOffset / Geometry.Radius;

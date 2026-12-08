@@ -86,7 +86,7 @@ namespace AxiomForce.Editor
         private static TextMeshProUGUI Text(string name, Transform parent, string text, float size, Color color)
         {
             var label = RectNode(name, parent).gameObject.AddComponent<TextMeshProUGUI>();
-            label.font = GodotRes.LoadTmpFont("res://assets/fonts/Orbitron-VariableFont.ttf");
+            label.font = AssetPaths.LoadTmpFont("app://assets/fonts/Orbitron-VariableFont.ttf");
             label.text = text;
             label.fontSize = size;
             label.color = color;

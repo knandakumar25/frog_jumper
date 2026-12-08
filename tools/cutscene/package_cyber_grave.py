@@ -7,7 +7,7 @@ import subprocess
 import wave
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[2] / 'AxiomForce/Assets/AxiomForce/Resources'  # assets/... paths start here
 OUT = ROOT / 'assets/cutscenes/cyber_grave_intro'
 CACHE = ROOT / '.validation/cyber-grave/speech'
 CUES = json.loads((OUT / 'cues.json').read_text(encoding='utf-8'))

@@ -81,7 +81,7 @@ public class SpireProgressTests
         var entry = LevelCatalog.Get(9);
         Assert.That(entry.Number, Is.EqualTo(9));
         Assert.That(entry.Title, Is.EqualTo("Spire Outer Hull"));
-        Assert.That(entry.ScenePath, Is.EqualTo("res://scenes/gameplay/level9.tscn"));
+        Assert.That(entry.ScenePath, Is.EqualTo("app://scenes/gameplay/level9.scene"));
 
         var roster = OperativeRoster.ForLevelStart(9);
         Assert.That(roster.Unlocked.Count, Is.EqualTo(6));

@@ -31,7 +31,7 @@ namespace AxiomForce
         private bool _recovering;
 
         /// <summary>
-        /// Adds a coolant vent hazard under <c>Actors</c> at <paramref name="position"/> (Godot pixels). Godot names these per
+        /// Adds a coolant vent hazard under <c>Actors</c> at <paramref name="position"/> (game pixels). The original names these per
         /// mission (for example <c>CryoVent1</c>), and the second vent of a pair starts later in its cycle through
         /// <paramref name="startOffset"/> so the two never fire together.
         /// </summary>
@@ -88,7 +88,7 @@ namespace AxiomForce
             base.UpdateMission();
             if (GameplaySuspended || Player == null) return;
 
-            // Godot: accepted stages start their next finite wave anywhere within the defense arena.
+            // The original: accepted stages start their next finite wave anywhere within the defense arena.
             if (Player.GlobalPosition.x >= 20400f && Player.GlobalPosition.x <= ArenaExitX)
                 foreach (var encounter in Encounters)
                     if (encounter.ManualActivation) encounter.Activate();

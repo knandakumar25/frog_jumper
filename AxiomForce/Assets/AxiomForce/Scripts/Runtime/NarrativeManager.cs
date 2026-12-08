@@ -10,7 +10,7 @@ namespace AxiomForce
     /// <summary>Loads the localized archival narrative and overlays translated mission-card metadata.</summary>
     public sealed class NarrativeManager : MonoBehaviour
     {
-        private const string Directory = "res://assets/narrative/";
+        private const string Directory = "app://assets/narrative/";
         private const string FallbackLocale = "english";
         private JsonElement _data;
 
@@ -80,7 +80,7 @@ namespace AxiomForce
         public bool IsDialogueReady(object levelNumber) => GetLevelString(levelNumber, "dialogue_status") == "scripted";
 
         /// <summary>Loads the requested resource, with an English fallback when the localized file is absent.</summary>
-        public void ReloadForLocale(string? locale) => LoadForLocale(locale, GodotRes.LoadText);
+        public void ReloadForLocale(string? locale) => LoadForLocale(locale, AssetPaths.LoadText);
 
         /// <summary>Loads through a supplied asset reader so missing and malformed resources can be verified.</summary>
         internal void LoadForLocale(string? locale, Func<string, string?> load)

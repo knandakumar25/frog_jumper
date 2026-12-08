@@ -11,7 +11,7 @@ namespace AxiomForce
         protected override RectInt WorldBounds => new RectInt(0, -1400, 26500, 2200);
         protected override SkylinePalette SkylinePalette => SkylinePalette.Dawn;
         protected override Color PlatformTint => new Color(0.25f, 0.35f, 0.48f);
-        public override string MusicPath => "res://assets/cutscenes/stratos_docks_intro/atmosphere.ogg";
+        public override string MusicPath => "app://assets/cutscenes/stratos_docks_intro/atmosphere.ogg";
         protected override string TitleCardTitle(string narrativeTitle) => WildfireText.Get("STRATOS_DOCKS_TITLE", "STRATOS DOCKS");
         protected override string CompletionLine => "STRATOS DOCKS SECURED // VTOL GUNSHIP COMMANDEERED // ASCENDING TO THE CITADEL SPIRE";
 
@@ -39,7 +39,7 @@ namespace AxiomForce
             AddPlatform(0f, 600f, 26500f, 900f, PalaceSurface.Concrete, false, "StratosFoundation");
             AddPlatform(26500f, -1400f, 100f, 2400f, PalaceSurface.Wall);
 
-            // Wall-jump columns and one-way catwalks, as in the Godot mission; 160 px stays clear beneath the columns.
+            // Wall-jump columns and one-way catwalks, as in the original mission; 160 px stays clear beneath the columns.
             foreach (float wx in new[] { 1600f, 1780f, 6200f, 8400f, 12200f, 14800f, 19400f, 23800f })
                 AddPlatform(wx, 260f, 24f, 180f, PalaceSurface.Wall, false);
             AddPlatform(800f, 440f, 420f, 22f, PalaceSurface.Steel, true);
@@ -69,7 +69,7 @@ namespace AxiomForce
 
         protected override void BuildObjectives()
         {
-            // Coolant vents at the Godot mission's positions (Godot builds these in BuildObjectives).
+            // Coolant vents at the original mission's positions (the original builds these in BuildObjectives).
             AddCoolantVent("CryoVent1", new Vector2(6400f, 600f), 0.0f);
             AddCoolantVent("CryoVent2", new Vector2(7800f, 600f), 1.2f);
             var laser = AddLaserField(new Vector2(13200f, 360f), 240f, 28f);

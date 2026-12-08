@@ -6,7 +6,7 @@ namespace AxiomForce
     public static class VoiceGain
     {
         /// <summary>The generated table of measured recordings.</summary>
-        public const string TablePath = "res://assets/audio/voice_gain.json";
+        public const string TablePath = "app://assets/audio/voice_gain.json";
 
         /// <summary>The dedicated bus with the speech peak limiter. It sends to SFX, then Master.</summary>
         public const string VoiceBus = "Voice";
@@ -20,19 +20,19 @@ namespace AxiomForce
         public static Dictionary<string, float> Parse(string json) => GainTable.Parse(json, MaxGainDb);
 
         /// <summary>Routes to the dedicated Voice bus when present, or to SFX if the layout lacks Voice.</summary>
-        public static string Bus => GodotAudio.GetBusIndex(VoiceBus) >= 0 ? VoiceBus : "SFX";
+        public static string Bus => AxAudio.GetBusIndex(VoiceBus) >= 0 ? VoiceBus : "SFX";
 
         /// <summary>Looks up a line gain. Without the limiter's bus, cuts still apply and boosts are suppressed.</summary>
         public static float GainDb(string resPath)
         {
             float gain = Table.GainDb(resPath);
-            return gain > 0 && GodotAudio.GetBusIndex(VoiceBus) < 0 ? 0f : gain;
+            return gain > 0 && AxAudio.GetBusIndex(VoiceBus) < 0 ? 0f : gain;
         }
 
         /// <summary>Assigns one recording, its voice route, and measured gain added to the caller's base dB.</summary>
-        public static void Configure(GodotAudioStreamPlayerBase player, string resPath, float baseVolumeDb = 0f)
+        public static void Configure(AxAudioStreamPlayerBase player, string resPath, float baseVolumeDb = 0f)
         {
-            player.Stream = GodotAudioStream.Load(resPath);
+            player.Stream = AxAudioStream.Load(resPath);
             player.Bus = Bus;
             player.VolumeDb = baseVolumeDb + GainDb(resPath);
         }

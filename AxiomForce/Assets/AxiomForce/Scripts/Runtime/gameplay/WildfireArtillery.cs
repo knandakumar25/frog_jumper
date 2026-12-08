@@ -1,6 +1,6 @@
 #nullable enable
 using System;
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using UnityEngine;
 
 namespace AxiomForce
@@ -15,15 +15,15 @@ namespace AxiomForce
         public Vector2 LockedTarget { get; private set; }
 
         private float _cooldown = 3f, _flash;
-        private GodotCanvasItem? _canvasItem;
+        private AxCanvasItem? _canvasItem;
 
         private void Awake()
         {
-            _canvasItem = GetComponent<GodotCanvasItem>() ?? gameObject.AddComponent<GodotCanvasItem>();
+            _canvasItem = GetComponent<AxCanvasItem>() ?? gameObject.AddComponent<AxCanvasItem>();
             _canvasItem.Draw = DrawCanvas;
         }
 
-        private void FixedUpdate() => StepPhysics(GodotPhysicsWorld.StepSeconds);
+        private void FixedUpdate() => StepPhysics(AxPhysicsWorld.StepSeconds);
 
         public void StepPhysics(float dt)
         {
@@ -78,7 +78,7 @@ namespace AxiomForce
 
         private void Redraw() => _canvasItem?.QueueRedraw();
 
-        private void DrawCanvas(GodotCanvas _canvas)
+        private void DrawCanvas(AxCanvas _canvas)
         {
             if (WarningRemaining <= 0f && _flash <= 0f) return;
             CanvasColor orange = Phase11Helper.ToCanvasColor(1f, 0.596f, 0.31f, 1f);

@@ -6,7 +6,7 @@ using UnityEngine.UI;
 namespace AxiomForce
 {
     /// <summary>
-    /// Post-mission tactical evaluation terminal matching Godot's <c>CyberVictoryScorecard.cs</c>:
+    /// Post-mission tactical evaluation terminal matching the original's <c>CyberVictoryScorecard.cs</c>:
     /// computes S/A/B combat grade, displays score/combo/operative, and routes Continue/Replay/Menu actions.
     /// </summary>
     public sealed class CyberVictoryScorecard : MonoBehaviour
@@ -22,7 +22,7 @@ namespace AxiomForce
         private Button? _mainMenuBtn;
         private Button? _continueBtn;
         private Button? _previewBtn;
-        private GodotAudioStreamPlayer? _jinglePlayer;
+        private AxAudioStreamPlayer? _jinglePlayer;
         private TMP_Text? _saveLabel;
         private Button? _retrySaveBtn;
 
@@ -39,7 +39,7 @@ namespace AxiomForce
             _mainMenuBtn = transform.Find("RootPanel/MainVBox/ButtonsHBox/MainMenuBtn")?.GetComponent<Button>();
             _continueBtn = transform.Find("RootPanel/MainVBox/ContinueBtn")?.GetComponent<Button>();
             _previewBtn = transform.Find("RootPanel/MainVBox/PreviewBtn")?.GetComponent<Button>();
-            _jinglePlayer = transform.Find("JinglePlayer")?.GetComponent<GodotAudioStreamPlayer>();
+            _jinglePlayer = transform.Find("JinglePlayer")?.GetComponent<AxAudioStreamPlayer>();
 
             if (_continueBtn != null) _continueBtn.onClick.AddListener(() => FrontEndHost.Open(WorldCatalog.Scene));
             if (_replayBtn != null) _replayBtn.onClick.AddListener(() => FrontEndHost.Open("level_selection"));
@@ -51,7 +51,7 @@ namespace AxiomForce
         }
 
         /// <summary>
-        /// Creates the save-status line and the Retry Save button (Godot's <c>SaveStatus</c> and <c>RetrySave</c>) under
+        /// Creates the save-status line and the Retry Save button (the original's <c>SaveStatus</c> and <c>RetrySave</c>) under
         /// <c>MainVBox</c>; the prefab does not carry them. Both stay hidden until a completion is configured.
         /// </summary>
         private void BuildSaveStatus()
@@ -108,7 +108,7 @@ namespace AxiomForce
             _savePending = true;
             RefreshSaveStatus();
             CompletionSaveResult result;
-            // Yield one frame so the pending state is visible even when the store answers at once (as Godot did).
+            // Yield one frame so the pending state is visible even when the store answers at once (as the original did).
             await System.Threading.Tasks.Task.Yield();
             try { result = await CampaignProgress.CompleteMissionAsync(_saveMission, _saveScore, _runToken, _saveSession); }
             catch (Exception) { result = new(CompletionSaveStatus.Failed, Error: "Campaign save could not be confirmed. Retry Save."); }
@@ -145,7 +145,7 @@ namespace AxiomForce
             _missionNumber = missionNumber;
             _completionId = completionId;
             _sessionId = sessionId;
-            // Godot captures one immutable snapshot and starts the awaited save at once; later calls are ignored.
+            // The original captures one immutable snapshot and starts the awaited save at once; later calls are ignored.
             if (_saveConfigured) return;
             _saveConfigured = true;
             _saveMission = missionNumber; _saveScore = score; _runToken = completionId; _saveSession = sessionId;
@@ -185,7 +185,7 @@ namespace AxiomForce
             if (_titleLabel != null) _titleLabel.text = "CAMPAIGN COMPLETE";
         }
 
-        /// <summary>Computes the combat grade and label color matching Godot's grading thresholds.</summary>
+        /// <summary>Computes the combat grade and label color matching the original's grading thresholds.</summary>
         public static (string RankText, Color RankColor) ComputeRank(int score, int maxCombo)
         {
             if (score >= 120 && maxCombo >= 3)

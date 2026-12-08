@@ -1,5 +1,5 @@
 // Compiler-support types that .NET 5+ ships but Unity's .NET Standard 2.1 profile does not.
-// The Godot sources (net10.0) use `init`, `required` and records; the compiler only needs these
+// The original sources (net10.0) use `init`, `required` and records; the compiler only needs these
 // attributes to exist, they have no runtime behaviour. Internal on purpose: each assembly that
 // uses these features compiles its own copy, so no public type collides across assemblies.
 namespace System.Runtime.CompilerServices

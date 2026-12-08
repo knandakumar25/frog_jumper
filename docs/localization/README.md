@@ -51,7 +51,7 @@ raster assets, with proper brand logos retained. Generated-stage/artwork coverag
 and fluent editorial polish are broader release QA, not implied by a green gate.
 
 Python tests preserve original English cells and recording hashes/cue words/order/
-intervals. Godot checks selectors, live speech, result bindings, script glyphs,
+intervals. The original checks selectors, live speech, result bindings, script glyphs,
 roster nested fields and stable preview commands. Final import, full-suite and
 representative screen results are recorded in root HANDOFF.md and MEMORY.MD.
 
@@ -66,7 +66,7 @@ now omits the city to match the spliced recording.
 
 The final gate has 1,492 required entries per locale and 301 subtitle mappings.
 Build passes; import exits 0 with existing editor-addon/shutdown diagnostics.
-Full suites pass Django 104, NUnit 290 and Godot report_514 317, with zero suite
+Full suites pass Django 104, NUnit 290 and the original report_514 317, with zero suite
 failures/errors/orphans. Nineteen offline Python checks pass; the fourteen written
 localization checks also pass under Docker Python 3.15.2.
 

@@ -1,5 +1,5 @@
 #nullable enable
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using UnityEngine;
 
 namespace AxiomForce
@@ -15,19 +15,19 @@ namespace AxiomForce
         Dusk
     }
 
-    /// <summary>A layered parallax city skyline drawn in screen space via <see cref="GodotCanvas"/>.</summary>
+    /// <summary>A layered parallax city skyline drawn in screen space via <see cref="AxCanvas"/>.</summary>
     public sealed class SkylineBackdrop : MonoBehaviour
     {
         public SkylinePalette Palette = SkylinePalette.Night;
         public Vector2 CameraCenter;
         public Vector2 ViewSize = new Vector2(1920f, 1080f);
 
-        private GodotCanvasItem? _canvasItem;
+        private AxCanvasItem? _canvasItem;
         private float _time;
 
         private void Awake()
         {
-            _canvasItem = GetComponent<GodotCanvasItem>() ?? gameObject.AddComponent<GodotCanvasItem>();
+            _canvasItem = GetComponent<AxCanvasItem>() ?? gameObject.AddComponent<AxCanvasItem>();
             _canvasItem.Draw = DrawCanvas;
             Redraw();
         }
@@ -66,7 +66,7 @@ namespace AxiomForce
 
         public void Redraw() => _canvasItem?.QueueRedraw();
 
-        private void DrawCanvas(GodotCanvas _canvas)
+        private void DrawCanvas(AxCanvas _canvas)
         {
             var (top, bottom, far, mid, near, window, glow) = Colours();
             float w = ViewSize.x, h = ViewSize.y;
@@ -85,7 +85,7 @@ namespace AxiomForce
                 DrawLayer(_canvas, layer, colours[layer], factors[layer], baseline[layer], maxHeight[layer], window);
         }
 
-        private void DrawLayer(GodotCanvas _canvas, int layer, Color colour, float factor, float baselineFraction, float maxHeightFraction, Color window)
+        private void DrawLayer(AxCanvas _canvas, int layer, Color colour, float factor, float baselineFraction, float maxHeightFraction, Color window)
         {
             float w = ViewSize.x, h = ViewSize.y;
             float scroll = CameraCenter.x * factor;

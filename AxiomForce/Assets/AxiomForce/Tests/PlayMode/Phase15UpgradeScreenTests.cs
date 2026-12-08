@@ -10,7 +10,7 @@ using Object = UnityEngine.Object;
 namespace AxiomForce.Tests
 {
     /// <summary>
-    /// Phase 15 port of Godot's <c>test_character_upgrade_screen.gd</c> binding tests: the augmentation screen opens for
+    /// Phase 15 port of the original's <c>test_character_upgrade_screen</c> binding tests: the augmentation screen opens for
     /// each of the six operatives and shows that operative's upper-cased name. The roster also hosts the upgrade panel
     /// and keeps it hidden until the Upgrade button is pressed.
     /// </summary>

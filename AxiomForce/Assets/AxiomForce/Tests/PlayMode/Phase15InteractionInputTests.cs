@@ -12,8 +12,8 @@ namespace AxiomForce.Tests
 {
     /// <summary>
     /// The attack key must operate the Mission 5 recovery consoles and the Mission 6 captive pods. Both objects existed in
-    /// Unity but nothing called them, so neither mission could be finished. Godot's pod test in
-    /// <c>test_later_combat_repair.gd</c> covers the same shipped binding.
+    /// Unity but nothing called them, so neither mission could be finished. The original's pod test in
+    /// <c>test_later_combat_repair</c> covers the same shipped binding.
     /// </summary>
     public sealed class Phase15InteractionInputTests
     {
@@ -25,7 +25,7 @@ namespace AxiomForce.Tests
         {
             if (ManagerRoot.Instance != null) Object.Destroy(ManagerRoot.Instance.gameObject);
             yield return null;
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
             _keyboard = InputSystem.AddDevice<Keyboard>();
             _services = new GameObject("Phase 15 interaction services");
             var locale = _services.AddComponent<LocaleService>();
@@ -49,7 +49,7 @@ namespace AxiomForce.Tests
             Object.Destroy(_services);
             yield return null;
             if (_keyboard.added) InputSystem.RemoveDevice(_keyboard);
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
             CampaignProgress.PrepareMission(1, "Cyber Shogun");
         }
 

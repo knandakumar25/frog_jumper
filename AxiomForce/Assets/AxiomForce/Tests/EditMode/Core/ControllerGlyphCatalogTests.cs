@@ -107,7 +107,7 @@ public class ControllerGlyphCatalogTests
         for (int button = 0; button <= (int)JoyButton.DpadRight; button++)
         {
             string? path = ControllerGlyphCatalog.Path(set, PromptInputKind.ControllerButton, button, 0);
-            if (path != null) Assert.That(File.Exists(Path.Combine(UnityAssetRoot(), path.Substring("res://".Length))), Is.True, path);
+            if (path != null) Assert.That(File.Exists(Path.Combine(UnityAssetRoot(), path.Substring("app://".Length))), Is.True, path);
         }
     }
 
@@ -134,10 +134,10 @@ public class ControllerGlyphCatalogTests
     [Test]
     public void MarkersBecomeImagesOrNames()
     {
-        string marked = "Jump: [ " + InputGlyphText.Mark("res://a.png", "A") + " / Space ]";
+        string marked = "Jump: [ " + InputGlyphText.Mark("app://a.png", "A") + " / Space ]";
         Assert.That(InputGlyphText.HasImage(marked), Is.True);
         Assert.That(InputGlyphText.ToPlain(marked), Is.EqualTo("Jump: [ A / Space ]"));
-        Assert.That(InputGlyphText.ToBbcode(marked, 20), Is.EqualTo("Jump: [lb] [img height=20]res://a.png[/img] / Space [rb]"));
+        Assert.That(InputGlyphText.ToBbcode(marked, 20), Is.EqualTo("Jump: [lb] [img height=20]app://a.png[/img] / Space [rb]"));
         Assert.That(InputGlyphText.ToPlain("plain"), Is.EqualTo("plain"));
         Assert.That(InputGlyphText.HasImage("plain"), Is.False);
     }

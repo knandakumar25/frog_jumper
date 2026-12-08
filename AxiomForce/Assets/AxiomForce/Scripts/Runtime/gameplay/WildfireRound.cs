@@ -1,5 +1,5 @@
 #nullable enable
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using UnityEngine;
 
 namespace AxiomForce
@@ -12,7 +12,7 @@ namespace AxiomForce
 
         private Vector2 _position;
         private float _remaining = 2.2f;
-        private GodotCanvasItem? _canvasItem;
+        private AxCanvasItem? _canvasItem;
 
         public Vector2 Position
         {
@@ -26,12 +26,12 @@ namespace AxiomForce
 
         private void Awake()
         {
-            _canvasItem = GetComponent<GodotCanvasItem>() ?? gameObject.AddComponent<GodotCanvasItem>();
+            _canvasItem = GetComponent<AxCanvasItem>() ?? gameObject.AddComponent<AxCanvasItem>();
             _canvasItem.Draw = DrawCanvas;
             Redraw();
         }
 
-        private void FixedUpdate() => StepPhysics(GodotPhysicsWorld.StepSeconds);
+        private void FixedUpdate() => StepPhysics(AxPhysicsWorld.StepSeconds);
 
         public void StepPhysics(float dt)
         {
@@ -42,7 +42,7 @@ namespace AxiomForce
                 return;
             }
             Vector2 end = _position + Heading * 480f * dt;
-            var hit = GodotPhysicsWorld.IntersectRay(_position, end, 1u, true, false, true);
+            var hit = AxPhysicsWorld.IntersectRay(_position, end, 1u, true, false, true);
             if (hit.HasValue)
             {
                 var player = hit.Value.Collider != null ? hit.Value.Collider.GetComponent<CyberShogun>() : null;
@@ -56,7 +56,7 @@ namespace AxiomForce
 
         private void Redraw() => _canvasItem?.QueueRedraw();
 
-        private void DrawCanvas(GodotCanvas _canvas)
+        private void DrawCanvas(AxCanvas _canvas)
         {
             Vector2 p0 = -Heading * 15f;
             Vector2 p1 = Heading * 4f;

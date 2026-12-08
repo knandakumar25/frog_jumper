@@ -5,7 +5,7 @@ using System.Linq;
 /// <summary>
 /// Scene-local mission ledger for Mission 6 (Cyber-Grave Labs - Underground Facility).
 /// Tracks sector progression, stasis pod liberations, coolant overrides, barrier bypasses,
-/// and core security encounters without Godot engine dependencies so it can be verified in pure NUnit.
+/// and core security encounters without the original engine dependencies so it can be verified in pure NUnit.
 /// </summary>
 public sealed class CyberGraveProgress : ILaterMissionProgress
 {

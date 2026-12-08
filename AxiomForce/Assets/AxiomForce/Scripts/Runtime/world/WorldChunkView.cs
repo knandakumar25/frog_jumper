@@ -1,7 +1,7 @@
 #nullable enable
 using System;
 using System.Collections.Generic;
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using UnityEngine;
 
 namespace AxiomForce
@@ -16,7 +16,7 @@ namespace AxiomForce
         private CanvasColor _ground;
         private CanvasColor _route;
         private WorldDefinition _world = WorldCatalog.Definition;
-        private GodotCanvasItem? _canvasItem;
+        private AxCanvasItem? _canvasItem;
 
         public void Initialize(WorldChunkData data, WorldDefinition world)
         {
@@ -42,7 +42,7 @@ namespace AxiomForce
                 ? Hex("465867")
                 : Hex("657266");
 
-            _canvasItem = GetComponent<GodotCanvasItem>() ?? gameObject.AddComponent<GodotCanvasItem>();
+            _canvasItem = GetComponent<AxCanvasItem>() ?? gameObject.AddComponent<AxCanvasItem>();
             _canvasItem.SortingOrder = -10;
             _canvasItem.Draw = DrawChunk;
 
@@ -54,14 +54,14 @@ namespace AxiomForce
                 Vector2 at = ExplorationPlayer.Project(prop.X, prop.Y);
                 var propGo = new GameObject($"Prop_{prop.Kind}");
                 propGo.transform.SetParent(propsGo.transform, false);
-                var body = propGo.AddComponent<GodotStaticBody2D>();
+                var body = propGo.AddComponent<AxStaticBody2D>();
                 body.Body.CollisionLayer = 1u;
                 body.Body.CollisionMask = 2u;
                 body.Position = at;
                 if (prop.Solid)
                 {
-                    var col = propGo.AddComponent<GodotCollisionShape2D>();
-                    col.Kind = GodotShapeKind.Rectangle;
+                    var col = propGo.AddComponent<AxCollisionShape2D>();
+                    col.Kind = AxShapeKind.Rectangle;
                     col.Size = ExplorationPlayer.Project(prop.Width, prop.Depth);
                     body.RebuildShapes();
                 }
@@ -85,12 +85,12 @@ namespace AxiomForce
                     if (data.Terrain[y * 16 + x] < 2) continue;
                     var waterGo = new GameObject($"Water_{x}_{y}");
                     waterGo.transform.SetParent(transform, false);
-                    var body = waterGo.AddComponent<GodotStaticBody2D>();
+                    var body = waterGo.AddComponent<AxStaticBody2D>();
                     body.Body.CollisionLayer = 1u;
                     body.Body.CollisionMask = 2u;
                     body.Position = ExplorationPlayer.Project(x * 8 + 4, y * 8 + 4);
-                    var col = waterGo.AddComponent<GodotCollisionShape2D>();
-                    col.Kind = GodotShapeKind.Rectangle;
+                    var col = waterGo.AddComponent<AxCollisionShape2D>();
+                    col.Kind = AxShapeKind.Rectangle;
                     col.Size = ExplorationPlayer.Project(8, 8);
                     body.RebuildShapes();
                 }
@@ -99,7 +99,7 @@ namespace AxiomForce
             _canvasItem.QueueRedraw();
         }
 
-        private void DrawChunk(GodotCanvas canvas)
+        private void DrawChunk(AxCanvas canvas)
         {
             if (_data == null) return;
             for (int y = 0; y < 16; y++)
@@ -144,13 +144,13 @@ namespace AxiomForce
             }
         }
 
-        public void UpdateRoofs(Vector2 playerGodotPos)
+        public void UpdateRoofs(Vector2 playerPixelPos)
         {
             foreach (var roof in _roofs)
             {
                 if (roof == null) continue;
-                Vector2 roofGodot = new Vector2(roof.transform.position.x * 100f, -roof.transform.position.y * 100f);
-                Vector2 rel = playerGodotPos - roofGodot;
+                Vector2 roofPixels = new Vector2(roof.transform.position.x * 100f, -roof.transform.position.y * 100f);
+                Vector2 rel = playerPixelPos - roofPixels;
                 float target = Math.Abs(rel.x) < 130f && rel.y < 40f && rel.y > -170f ? 0.3f : 1f;
                 Color c = roof.color;
                 c.a = Mathf.Lerp(c.a, target, 0.18f);

@@ -6,7 +6,7 @@ namespace AxiomForce
     /// <summary>The persistent application state. The level-local scoring component is <see cref="LevelGameManager"/>.</summary>
     public sealed class GameManager : MonoBehaviour
     {
-        /// <summary>States use the original Godot numeric values for comparisons and event traces.</summary>
+        /// <summary>States use the original original numeric values for comparisons and event traces.</summary>
         public enum State { MainMenu, StoryIntro, Gameplay, Paused, GameOver }
 
         /// <summary>The component registered by the persistent manager root.</summary>
@@ -24,7 +24,7 @@ namespace AxiomForce
         /// <summary>Fires once for each valid change to a different state.</summary>
         public event Action<State>? StateChanged;
 
-        /// <summary>Registers this component in Godot autoload order.</summary>
+        /// <summary>Registers this component in the original autoload order.</summary>
         public void Initialize() => Instance = this;
 
         /// <summary>Applies a valid state and notifies listeners without changing the simulation clock.</summary>

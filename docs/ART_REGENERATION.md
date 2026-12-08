@@ -5,7 +5,7 @@ Blender was retired on 2026-11-11 and every image it made was deleted. On 2026-1
 ## Rules
 
 **Reset (2026-11-13):** every file made with SpriteCook on 2026-11-12 (the Phase 1
-characters, their `.tres`, the button states, dialogue frame/pointer, application icon,
+characters, their resource file, the button states, dialogue frame/pointer, application icon,
 favicon, city menu base and the 17 localized titles with website copies) was deleted
 at the owner's request, and `spritecook-assets.json` was emptied. Everything is
 `remake` again. The owner is moving to the Adventurer plan for one month to redo
@@ -29,7 +29,7 @@ The Phase 1 notes below describe the deleted attempt and are kept for its lesson
     - for a new image, as `reference_asset_id`;
     - for a layer made as an edit of a new base (`edit_asset_id`), in `style_asset_ids`. SpriteCook accepts `style_asset_ids` with either, but not `reference_asset_id` together with `edit_asset_id`.
   - The "Old sha256" column is the first 12 hex characters of the deleted file's SHA-256, for checking a restored copy.
-- **Also deleted files:** do not recreate the old `manifest.json` or `provenance.json` files; no code reads them. Character `.tres` files are restored from git, not generated (Phase 1).
+- **Also deleted files:** do not recreate the old `manifest.json` or `provenance.json` files; no code reads them. Character resource file files are restored from git, not generated (Phase 1).
 - **Resolution (owner, 2026-11-13): 2K and 4K only, never 1K.** SpriteCook offers the 1:1, 16:9 and 9:16 aspect ratios. Nano Banana 2.1 costs 18 credits at 2K and 30 at 4K (`list_generation_models`, 2026-11-13). Character animation runs cost 20 for the first animation, 14 for each further one, and 12 for each pose prep; a base character is 12 (`list_character_workflows`). Check again before each phase.
 - **Methods and budget.** Each image's production method is in `docs/art_regeneration.json` (`method`) and explained under "Methods". The phase budget is under "Adventurer budget". In an approval request, give the phase's planned credits and its 1.5x stop limit.
 
@@ -127,8 +127,8 @@ SpriteCook returns its own sizes: it trims margins (`smart_crop_mode`), may add 
      - Names without Numbers: `validate_names_without_numbers.py`
      - Act II: `validate_unregistered.py`
    - The deployment cutscene has no validator; use checks 1, 2 and 7.
-5. Background Godot import: each new PNG gets its `.import` file and no errors.
-6. `.\run_tests.ps1`: GdUnit checks the character `.tres` layout, menu layers, city art (all 16 files or none per city) and cutscene playback, which runs once a stage's art is complete.
+5. Background the original import: each new PNG gets its `.import` file and no errors.
+6. `.\run_tests.ps1`: script test checks the character resource file layout, menu layers, city art (all 16 files or none per city) and cutscene playback, which runs once a stage's art is complete.
 7. Look at it in the game: the menus, Level 1, one cutscene of each kind and one city.
 8. **Titles:** compare each title's text with the old image by eye. Have a reader of Arabic, Hebrew, Thai, Japanese, Korean or Chinese check those titles. If SpriteCook cannot draw a script correctly, generate the plate without text and add the text with Pillow, using the font that `LocaleCatalog` lists for that language.
 
@@ -146,9 +146,9 @@ SpriteCook returns its own sizes: it trims margins (`smart_crop_mode`), may add 
   - One custom platformer run per operative: 6 animations with explicit single-character prompts, 90 credits each.
   - One idle run per enemy, 20 credits each.
   - The vanguard idle did not loop, so it was repacked as frames 0-3-0 (free).
-- **Atlases and `.tres`:**
+- **Atlases and resource file:**
   - The atlases are packed at 2x by `pack_spritecook_character.py`.
-  - The 8 `.tres` were restored from `ca92679`.
+  - The 8 resource file were restored from `ca92679`.
   - Asset IDs and hashes are in `spritecook-assets.json`.
 - **Lesson:**
   - Do not trust SpriteCook's pixel snap on multi-figure 2K sheets.
@@ -165,7 +165,7 @@ The notes below record the deleted 2026-11-12 attempt.
   - `cyber_shogun.tres`, restored from `ca92679`.
   - Credits: one animation run of 102, plus a 20-credit run redo.
 - **Phase 1 complete (2026-11-12):**
-  - Atlases, portraits and restored `.tres` for all six operatives, plus `vanguard` and `heavy` idle atlases and `axiom7_portrait.png` (the AXIOM-7 base still, enlarged, free).
+  - Atlases, portraits and restored resource file for all six operatives, plus `vanguard` and `heavy` idle atlases and `axiom7_portrait.png` (the AXIOM-7 base still, enlarged, free).
   - Each operative was one run of six custom animations: 90 credits, plus 12 for the run-pose prep. Each enemy idle was 20.
   - Phase 1 total: **696 credits**:
     - lineup 12;
@@ -184,9 +184,9 @@ The notes below record the deleted 2026-11-12 attempt.
 
 **Portraits:** operative portraits are 768x1024. `axiom7_portrait.png` is 768x768 and is used by the deployment cutscene.
 
-**SpriteFrames `.tres`:** after the atlas exists, restore the old file unchanged with `git show ca92679:assets/characters/rendered/<id>.tres > assets/characters/rendered/<id>.tres`.
-- It is a grid of 256x256 regions over `<id>_atlas.png`. Do not use the `.tres` that `spritecook-use-assets-in-godot` packages: it writes under `res://SpriteCook/` and uses different names.
-- Each operative `.tres` defines 11 animations, all cut from the atlas:
+**SpriteFrames resource file:** after the atlas exists, restore the old file unchanged with `git show ca92679:assets/characters/rendered/<id>.tres > assets/characters/rendered/<id>.tres`.
+- It is a grid of 256x256 regions over `<id>_atlas.png`. Do not use the resource file that `the SpriteCook engine-import guide` packages: it writes under `app://SpriteCook/` and uses different names.
+- Each operative resource file defines 11 animations, all cut from the atlas:
   - `idle`, `default` and `finished`: idle row, 8 fps, looping.
   - `running`: 12 fps, looping.
   - `jumping`, `falling` and `double_jump`: jumping row, 12 fps, looping.
@@ -194,7 +194,7 @@ The notes below record the deleted 2026-11-12 attempt.
   - `sword_attack`: 32 fps, one-shot.
   - `karate_attack`: 26.67 fps, one-shot.
   - `hit`: idle row, 8 fps, one-shot.
-- Enemy `.tres` files (`vanguard`, `heavy`) define only `idle`. Do not restore `axiom7.tres`.
+- Enemy resource file files (`vanguard`, `heavy`) define only `idle`. Do not restore `axiom7.tres`.
 
 **Method:**
 1. **Base characters (2026-11-13):** one 2K 3x3 lineup sheet (`generate_game_art`, pixel art, facing right) holds all nine designs. Cut each cell locally, then upload a clean single-character crop with `spritecook-upload-assets` (free) as that character's base. Portraits and AXIOM-7 come from these crops.
@@ -206,7 +206,7 @@ The notes below record the deleted 2026-11-12 attempt.
 
 The character workflow is built for pixel art. If the owner chooses a non-pixel style, generate each pose with `generate_game_art` from the reference instead, and check the frame-to-frame consistency by eye.
 
-**Tested by:** `tests/test_rendered_character_assets.gd`, when a `.tres` exists. It checks:
+**Tested by:** `tests/test_rendered_character_assets`, when a resource file exists. It checks:
 - the 768x1024 portrait size;
 - 8 frames for each of the six base animations, cut from `<id>_atlas.png` (that exact file name);
 - that the first and last frames differ;
@@ -215,7 +215,7 @@ The character workflow is built for pixel art. If the owner chooses a non-pixel 
 - that the enemies have an 8-frame `idle`.
 
 It does not check the 2048 px width, the row order, the baseline or the extra five animations, so check those by eye.
-**Loaded by:** `scripts/actors/CyberBossMech2D.cs` (58), `scripts/actors/CyberDrone2D.cs` (36), `scripts/actors/OperativeVisuals.cs` (34, 38), `scripts/main_menu/CharacterSelection.cs` (493), `scripts/main_menu/deployment_stage.gd` (20), `scripts/ui/ShatteredAegisStage.cs` (25)
+**Loaded by:** `scripts/actors/CyberBossMech2D.cs` (58), `scripts/actors/CyberDrone2D.cs` (36), `scripts/actors/OperativeVisuals.cs` (34, 38), `scripts/main_menu/CharacterSelection.cs` (493), `scripts/main_menu/deployment_stage` (20), `scripts/ui/ShatteredAegisStage.cs` (25)
 
 **Also deleted (do not regenerate):** `assets/characters/rendered/apex_titan.tres`, `assets/characters/rendered/axiom7.tres`, `assets/characters/rendered/cyber_shogun.tres`, `assets/characters/rendered/heavy.tres`, `assets/characters/rendered/mirage_blade.tres`, `assets/characters/rendered/oceanus.tres`, `assets/characters/rendered/phoenicia.tres`, `assets/characters/rendered/surya_prime.tres`, `assets/characters/rendered/vanguard.tres`, `assets/characters/rendered/provenance.json`
 
@@ -303,7 +303,7 @@ It does not check the 2048 px width, the row order, the baseline or the extra fi
 - Canvas: 1920x1080
 - Atlas: cell 512x512; columns 8; rows idle, running, jumping, blade_dash, settle; pivot 256x448
 
-**Loaded by:** `scripts/main_menu/deployment_stage.gd` (11, 12, 13, 14, 15, 16, 17, 18, 19), `scripts/ui/NeonRustAftermathStage.cs` (20), `scripts/ui/NeonRustStage.cs` (19), `scripts/ui/ShatteredAegisStage.cs` (21, 22, 23), `scripts/ui/TokyoStage.cs` (22, 23, 24), `scripts/ui/WildfireAftermathStage.cs` (19), `scripts/ui/WildfireStage.cs` (18, 19)
+**Loaded by:** `scripts/main_menu/deployment_stage` (11, 12, 13, 14, 15, 16, 17, 18, 19), `scripts/ui/NeonRustAftermathStage.cs` (20), `scripts/ui/NeonRustStage.cs` (19), `scripts/ui/ShatteredAegisStage.cs` (21, 22, 23), `scripts/ui/TokyoStage.cs` (22, 23, 24), `scripts/ui/WildfireAftermathStage.cs` (19), `scripts/ui/WildfireStage.cs` (18, 19)
 
 **Also deleted (do not regenerate):** `assets/cutscenes/deployment/live/manifest.json`
 
@@ -512,7 +512,7 @@ It does not check the 2048 px width, the row order, the baseline or the extra fi
 
 ### Act II opening
 
-**Shows:** Act II opening: a surveillance district with queue, scanner, registry, service and civilians scenes. White scanner geometry, dark glass, amber denial lights. All on-screen text comes from Godot, so the images contain no words.
+**Shows:** Act II opening: a surveillance district with queue, scanner, registry, service and civilians scenes. White scanner geometry, dark glass, amber denial lights. All on-screen text comes from the original, so the images contain no words.
 
 **Needs first:** `neon_rust_aftermath/poses.png` and `shattered_aegis_intro/surya.png`.
 
@@ -673,7 +673,7 @@ source-normalized y808 rather than the wall's first opaque row. Boss placement
 is reviewed at runtime scale over the existing chassis geometry. Judgment's collar
 gap is closed with a sampled source shadow colour; the mask is recorded in the
 manifest. All 53 files have imports; image audit and all seven comparisons pass.
-The final full suites passed: Django 111, NUnit 439, GdUnit 363 with zero errors,
+The final full suites passed: Django 111, NUnit 439, script test 363 with zero errors,
 failures or orphans. Import exits 0 with the previously known editor shutdown
 messages. See HANDOFF and MEMORY for verification details and remaining work.
 
@@ -811,7 +811,7 @@ messages. See HANDOFF and MEMORY for verification details and remaining work.
 - `module_0` to `module_7` are 384x384 buildings and props.
 - Landmarks are 384x384, in each city's own style.
 - Los Angeles has 32 landmarks. Every third ID is a plaza with no image (`WorldCatalog.cs` makes it a plaza and `NeoKyotoWorld.cs` skips it), which is why IDs 0, 3, 6 and so on are missing.
-- **The six home cities** each need all 16 module and landmark files or none: `test_all_cities.gd` fails on a partial set.
+- **The six home cities** each need all 16 module and landmark files or none: `test_all_cities` fails on a partial set.
 - **Los Angeles** has 7 used modules (kind 2 is never placed, so `module_2.png` is skipped), 32 landmarks and the operative sheets.
 - **Route (2026-11-13):** one 2K 4x4 sheet per city (three for Los Angeles), each cell drawn on magenta in the city's style.
 
@@ -1076,7 +1076,7 @@ messages. See HANDOFF and MEMORY for verification details and remaining work.
   - **Buttons:** 5x, then a nine-slice rebuild to 800x140 that keeps the 70 px ends and 16 px rims `CyberButton.cs` uses as patch margins.
   - **Speech frame:** 4x, nine-slice rebuilt to 512x320 with 48 px corners (the bubble's patch margin is 40).
   - **Pointer:** 3x, turned to point left like the old one (it sits on the bubble's left edge), centred in 128x128.
-  - **Icon:** 31x into 1254x1254; `derive_layers.py icon` made `axiom_force.ico` (16–256) and `website/public/favicon.svg`. `project.godot`, `export_presets.cfg` and both `index.html` files reference them again.
+  - **Icon:** 31x into 1254x1254; `derive_layers.py icon` made `axiom_force.ico` (16–256) and `website/public/favicon.svg`. The project settings and both `index.html` files reference them again.
 - **Palace garden (18):** one 2K 16:9 night garden; the 3:1 band (x 131, y 355, 2490x848) was snapped to 430x146 and enlarged to 2149x732. `CodeLevel.cs` now draws it with nearest filtering, the same choice as the Level 1 map.
 - **Checks:** sizes match the originals at `67eab0a` (`compare_images.py`, 0 failures); `audit_images.py` flags none of 342 images.
 
@@ -1086,11 +1086,11 @@ messages. See HANDOFF and MEMORY for verification details and remaining work.
 - **City menu:** a rainy night skyline. The game adds rain and transit lights.
 - **Command bay:** an interior. The game adds scan arcs and data motes.
 
-Each menu has three 1920x1080 layers: `_base` (opaque), `_structure` (drifts for parallax) and `_lights` (pulses). They load by path in `animated_menu_backdrop.gd`.
+Each menu has three 1920x1080 layers: `_base` (opaque), `_structure` (drifts for parallax) and `_lights` (pulses). They load by path in `animated_menu_backdrop`.
 
 **Method (2026-11-13):** the city menu copies the deployment city layers. The command bay base and structure are 2K images; its lights are derived.
 
-**Loaded by:** `scripts/ui/animated_menu_backdrop.gd` (7, 28, 39)
+**Loaded by:** `scripts/ui/animated_menu_backdrop` (7, 28, 39)
 
 | File | Size | Role | Status | Old sha256 (first 12) |
 |---|---|---|---|---|
@@ -1302,7 +1302,7 @@ On the owner's instruction, every image left after the Blender deletion was remo
 | `assets/images/cyber_button_normal.png`, `_hover.png`, `_pressed.png` | 800x140 each | `scripts/ui/CyberButton.cs` (`OptionalArt`) | buttons show text only |
 | `assets/textures/cyber_speech_frame.png`, `cyber_speech_pointer.png` | 512x320 and 128x128 | `scripts/ui/CyberDialogueBubble.cs` (`OptionalArt`) | bubble has no frame or pointer |
 | `assets/images/level1/palace_garden_painted.png` | 2149x732 | `PalaceMission.BackdropPath` | procedural skyline |
-| `assets/icons/axiom_force.png`, `assets/icons/axiom_force.ico` | 1254x1254 PNG; ICO up to 256x256 | Restored `config/icon` and `config/windows_native_icon` in `project.godot`; Windows `application/icon` and iOS `icons/icon_1024x1024` in `export_presets.cfg`. Android and macOS export icons remain unset. | default Godot icon |
+| `assets/icons/axiom_force.png`, `assets/icons/axiom_force.ico` | 1254x1254 PNG; ICO up to 256x256 | Restored `config/icon` and `config/windows_native_icon` in the project settings; Windows `application/icon` and iOS `icons/icon_1024x1024` in `export_presets.cfg`. Android and macOS export icons remain unset. | default the original icon |
 | `website/public/favicon.svg` | SVG, 100x100 viewBox | Restored favicon link in `website/index.html`; the root static page uses the existing website favicon path | browser default icon |
 
 **Skipped (106):**

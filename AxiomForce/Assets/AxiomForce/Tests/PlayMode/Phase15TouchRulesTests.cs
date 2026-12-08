@@ -9,7 +9,7 @@ using Object = UnityEngine.Object;
 namespace AxiomForce.Tests
 {
     /// <summary>
-    /// Phase 15 ports of the rest of Godot's <c>test_touch_controls.gd</c>: a button holds its action until its finger lifts,
+    /// Phase 15 ports of the rest of the original's <c>test_touch_controls</c>: a button holds its action until its finger lifts,
     /// two fingers hold two actions, the show/hide rule (touch shows; keys and real mouse hide; touch-copied mouse does
     /// not), a thumb left on the stick while the controls hide presses nothing and resets, and teardown releases all.
     /// </summary>

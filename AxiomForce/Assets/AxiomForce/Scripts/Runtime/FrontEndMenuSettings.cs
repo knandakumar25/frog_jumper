@@ -38,7 +38,7 @@ namespace AxiomForce
         private TMP_Text _volumeLabel, _captureTitle, _detected;
         private LocaleCatalog.Language[] _languages;
         private string _action, _actionName;
-        private GodotInputBinding _proposed;
+        private AxInputBinding _proposed;
         private int _openedFrame;
 
         /// <summary>Connects the converted settings and keyboard controls to the applied service state.</summary>
@@ -67,11 +67,11 @@ namespace AxiomForce
         /// <summary>Stages the current applied values and opens settings with focus on Apply.</summary>
         internal void OpenSettings()
         {
-            _volume?.SetValueWithoutNotify(GodotAudio.MasterVolumeLinear);
+            _volume?.SetValueWithoutNotify(AxAudio.MasterVolumeLinear);
             SetDropdown(_language, _languages.Select(language => ArabicShaper.Shape(language.DisplayName, reverseArabicRuns: true)).ToArray(),
                 Array.FindIndex(_languages, language => language.Key == LocaleService.Instance?.Language.Key));
             SetDropdown(_display, DisplayModes.Select(Translate).ToArray(), Array.IndexOf(DisplayModes, Global.Instance?.CurrentDisplayMode));
-            RefreshVolume(_volume?.value ?? GodotAudio.MasterVolumeLinear);
+            RefreshVolume(_volume?.value ?? AxAudio.MasterVolumeLinear);
             _menu.Open(Settings, Actions + "ApplyButton");
         }
 
@@ -80,7 +80,7 @@ namespace AxiomForce
         {
             int current = _display?.value ?? 1;
             SetDropdown(_display, DisplayModes.Select(Translate).ToArray(), current);
-            RefreshVolume(_volume?.value ?? GodotAudio.MasterVolumeLinear);
+            RefreshVolume(_volume?.value ?? AxAudio.MasterVolumeLinear);
             if (_menu.CurrentPanel == Controls) BuildBindings();
             if (_menu.CurrentPanel == Remap) RefreshCapture();
         }
@@ -88,7 +88,7 @@ namespace AxiomForce
         /// <summary>Applies audio and locale in place and saves display through the account contract.</summary>
         private void Apply()
         {
-            if (_volume != null) GodotAudio.MasterVolumeLinear = _volume.value;
+            if (_volume != null) AxAudio.MasterVolumeLinear = _volume.value;
             if (_display != null) Global.Instance?.ApplyDisplayMode(DisplayModes[_display.value]);
             if (_language != null && _languages.Length > 0) LocaleService.Instance?.ApplyLocale(_languages[_language.value].Key);
             _menu.Close();
@@ -190,8 +190,8 @@ namespace AxiomForce
                 if (!key.wasPressedThisFrame) continue;
                 int physical = PhysicalCode(key.keyCode);
                 if (physical == 0) continue;
-                int modifiers = GodotInputCatalog.Modifiers(keyboard);
-                _proposed = GodotInputCatalog.Keyboard(physical, 0, (modifiers & 1) != 0, (modifiers & 2) != 0,
+                int modifiers = AxInputCatalog.Modifiers(keyboard);
+                _proposed = AxInputCatalog.Keyboard(physical, 0, (modifiers & 1) != 0, (modifiers & 2) != 0,
                     (modifiers & 4) != 0, (modifiers & 8) != 0);
                 RefreshCapture();
                 if (_proposed != null) _menu.Focus(_accept);
@@ -200,7 +200,7 @@ namespace AxiomForce
             return false;
         }
 
-        /// <summary>Maps Input System key positions to the existing engine-neutral persisted Godot codes.</summary>
+        /// <summary>Maps Input System key positions to the existing engine-neutral persisted the original codes.</summary>
         private static int PhysicalCode(Key key)
         {
             if (key is >= Key.A and <= Key.Z) return 'A' + (int)key - (int)Key.A;

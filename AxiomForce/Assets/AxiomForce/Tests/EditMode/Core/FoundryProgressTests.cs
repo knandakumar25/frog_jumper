@@ -80,7 +80,7 @@ public class FoundryProgressTests
         var entry = LevelCatalog.Get(7);
         Assert.That(entry.Number, Is.EqualTo(7));
         Assert.That(entry.Title, Is.EqualTo("The Foundry Forge"));
-        Assert.That(entry.ScenePath, Is.EqualTo("res://scenes/gameplay/level7.tscn"));
+        Assert.That(entry.ScenePath, Is.EqualTo("app://scenes/gameplay/level7.scene"));
 
         var roster = OperativeRoster.ForLevelStart(7);
         Assert.That(roster.Unlocked.Count, Is.EqualTo(6));

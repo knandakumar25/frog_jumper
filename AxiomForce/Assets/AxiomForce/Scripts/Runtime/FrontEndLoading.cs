@@ -39,19 +39,19 @@ namespace AxiomForce
             loader.StartCoroutine(loader.Load(target));
         }
 
-        /// <summary>Matches a Godot campaign/world path with the sole corresponding enabled Unity scene.</summary>
+        /// <summary>Matches an original campaign/world path with the sole corresponding enabled Unity scene.</summary>
         internal static int BuildIndex(string target)
         {
             if (string.IsNullOrEmpty(target)) return -1;
-            bool godotPath = target == WorldCatalog.Scene;
-            for (int i = 1; !godotPath && i <= LevelCatalog.Count; i++)
-                godotPath = target == LevelCatalog.ScenePath(i);
+            bool sourcePath = target == WorldCatalog.Scene;
+            for (int i = 1; !sourcePath && i <= LevelCatalog.Count; i++)
+                sourcePath = target == LevelCatalog.ScenePath(i);
             int result = -1;
             for (int index = 0; index < SceneManager.sceneCountInBuildSettings; index++)
             {
                 string path = SceneUtility.GetScenePathByBuildIndex(index);
                 bool matches = string.Equals(path, target, StringComparison.Ordinal) ||
-                    (godotPath && string.Equals(Path.GetFileNameWithoutExtension(target),
+                    (sourcePath && string.Equals(Path.GetFileNameWithoutExtension(target),
                         Path.GetFileNameWithoutExtension(path), StringComparison.OrdinalIgnoreCase));
                 if (!matches || !Application.CanStreamedLevelBeLoaded(index)) continue;
                 if (result >= 0) return -1;
@@ -63,9 +63,9 @@ namespace AxiomForce
         /// <summary>Maps the two front-end destinations used by the reference pause loading screen.</summary>
         internal static string? MenuRoute(string target) => target switch
         {
-            "res://scenes/main_menu/main_menu.tscn" => "main_menu",
-            "res://scenes/main_menu/level_selection.tscn" => "level_selection",
-            "res://scenes/main_menu/character_selection.tscn" => "character_selection",
+            "app://scenes/main_menu/main_menu.scene" => "main_menu",
+            "app://scenes/main_menu/level_selection.scene" => "level_selection",
+            "app://scenes/main_menu/character_selection.scene" => "character_selection",
             _ => null
         };
 
@@ -145,7 +145,7 @@ namespace AxiomForce
             {
                 if (SceneManager.GetActiveScene().path == Boot || SceneManager.GetActiveScene().buildIndex < 0)
                     _screen.Host.Show("main_menu");
-                else _screen.Host.Load("res://scenes/main_menu/main_menu.tscn");
+                else _screen.Host.Load("app://scenes/main_menu/main_menu.scene");
             };
             Status("This destination is unavailable.");
             if (_status == null) return;
@@ -169,10 +169,10 @@ namespace AxiomForce
         private void RefreshLogo(string _)
         {
             string key = LocaleService.Instance?.Language.Key ?? "english";
-            const string logo = "res://assets/images/axiom_force_title_2d";
-            var texture = key == "english" ? null : GodotRes.Load<Texture2D>(logo + "_" + key + ".png");
+            const string logo = "app://assets/images/axiom_force_title_2d";
+            var texture = key == "english" ? null : AssetPaths.Load<Texture2D>(logo + "_" + key + ".png");
             var banner = _screen.Node(Content + "TitleLogoBanner")?.GetComponent<RawImage>();
-            if (banner != null) banner.texture = texture ?? GodotRes.Load<Texture2D>(logo + ".png");
+            if (banner != null) banner.texture = texture ?? AssetPaths.Load<Texture2D>(logo + ".png");
             if (_percent is > 0 and < 100) SetProgress(_percent);
         }
 

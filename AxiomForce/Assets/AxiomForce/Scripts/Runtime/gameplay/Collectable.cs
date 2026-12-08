@@ -4,36 +4,36 @@ using UnityEngine;
 namespace AxiomForce
 {
     /// <summary>
-    /// Pickup trigger matching Godot's <c>collectable.gd</c>: plays the pickup sound, waits 0.2 s,
+    /// Pickup trigger matching the original's <c>collectable</c>: plays the pickup sound, waits 0.2 s,
     /// destroys itself, and increments <see cref="LevelGameManager.AddPoint"/>.
     /// </summary>
     public sealed class Collectable : MonoBehaviour
     {
         public float Radius = 16f;
 
-        private GodotArea2D? _area;
-        private GodotAudioStreamPlayer? _coinSound;
+        private AxArea2D? _area;
+        private AxAudioStreamPlayer? _coinSound;
         private bool _collected;
 
         private void Awake()
         {
-            _area = GetComponent<GodotArea2D>() ?? gameObject.AddComponent<GodotArea2D>();
+            _area = GetComponent<AxArea2D>() ?? gameObject.AddComponent<AxArea2D>();
             var colTransform = transform.Find("CollisionShape2D");
             if (colTransform != null)
             {
-                var col = colTransform.GetComponent<GodotCollisionShape2D>()
-                    ?? colTransform.gameObject.AddComponent<GodotCollisionShape2D>();
-                col.Kind = GodotShapeKind.Circle;
+                var col = colTransform.GetComponent<AxCollisionShape2D>()
+                    ?? colTransform.gameObject.AddComponent<AxCollisionShape2D>();
+                col.Kind = AxShapeKind.Circle;
                 col.Radius = Radius;
             }
             _area.RebuildShapes();
-            _coinSound = transform.Find("CoinSound")?.GetComponent<GodotAudioStreamPlayer>();
+            _coinSound = transform.Find("CoinSound")?.GetComponent<AxAudioStreamPlayer>();
             _area.BodyEntered += OnBodyEntered;
         }
 
-        private void OnBodyEntered(GodotCollisionNode2D? body)
+        private void OnBodyEntered(AxCollisionNode2D? body)
         {
-            if (_collected || body is not GodotCharacterBody2D) return;
+            if (_collected || body is not AxCharacterBody2D) return;
             _collected = true;
             _coinSound?.Play();
             StartCoroutine(CollectRoutine());

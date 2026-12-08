@@ -23,7 +23,6 @@ namespace AxiomForce
         protected abstract string OperationId { get; }
         protected override bool IsCityOperation => true;
         protected override int MissionNumber => 0;
-        public override string MusicPath => "res://assets/music/level_theme.mp3";
 
         protected override void OnCityOperationFinished(int score)
         {

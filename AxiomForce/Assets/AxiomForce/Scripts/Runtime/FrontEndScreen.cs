@@ -40,8 +40,8 @@ namespace AxiomForce
         internal void SetVerticalColumn(params Selectable?[] controls) => _verticalColumn = controls;
 
         /// <summary>
-        /// Lets a control keep focus while disabled, as Godot's <c>GrabFocus</c> does on a disabled button: it shows the
-        /// focus box, ignores submit, and arrow keys move on from it. Used where the Godot screen focuses a control
+        /// Lets a control keep focus while disabled, as the original's <c>GrabFocus</c> does on a disabled button: it shows the
+        /// focus box, ignores submit, and arrow keys move on from it. Used where the original screen focuses a control
         /// that can be disabled (the upgrade screen's first track button).
         /// </summary>
         internal void AllowDisabledFocus(Selectable control) => _disabledFocus.Add(control);

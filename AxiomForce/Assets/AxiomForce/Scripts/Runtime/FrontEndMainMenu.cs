@@ -55,7 +55,7 @@ namespace AxiomForce
 
             _play = WirePrimary("Play", () => { if (AccountReady) Open("NewGamePopup", Actions + "ConfirmButton", animate: true); });
             _continue = WirePrimary("ContinueButton", _account.OpenHistory);
-            _roster = WirePrimary("Roster", () => { if (AccountReady) _screen.Host.Load("res://scenes/main_menu/character_selection.tscn"); });
+            _roster = WirePrimary("Roster", () => { if (AccountReady) _screen.Host.Load("app://scenes/main_menu/character_selection.scene"); });
             var instructions = WirePrimary("Instructions", () => Open("InstructionsPopup", Box + "CloseButton"));
             var settings = WirePrimary("Settings", _settings.OpenSettings);
             var quit = WirePrimary("QuitButton", () => Open("QuitPopup", Actions + "NoButton"));
@@ -68,7 +68,7 @@ namespace AxiomForce
             var hintSize = _hint.gameObject.AddComponent<LayoutElement>();
             hintSize.minHeight = 28;
             _footer = Label(transform, "NavPromptFooter", "", 16, Cyan, TextAlignmentOptions.Midline, "Orbitron-VariableFont.ttf");
-            // Godot's MainMenu.SetupNavPromptFooter calls SetAnchorsPreset(BottomWide), which moves the anchors to the
+            // The original's MainMenu.SetupNavPromptFooter calls SetAnchorsPreset(BottomWide), which moves the anchors to the
             // bottom edge but keeps zero offsets; the 48-pixel MarginContainer then grows downward from there, so the
             // reference footer sits just below the screen and is never seen (the banner shows the same prompt at the
             // top). The label keeps its text for locale and binding refreshes but takes the same off-screen place.

@@ -1,16 +1,16 @@
 {
   "name": "Axiom Force / Neon Pulse asset delivery",
-  "godot_target": "4.7.2",
+  "engine_target": "4.7.2",
   "briefs": [
     "docs/ASSET_SPEC.md",
     "docs/CODEX_DELIVERY_GUIDE.md"
   ],
-  "preview_scene": "res://scenes/asset_preview/asset_showcase.tscn",
+  "preview_scene": "app://scenes/asset_preview/asset_showcase.scene",
   "assets": [
     {
       "name": "Cyber Shogun",
       "category": "operative",
-      "path": "res://assets/models/hq/cyber_shogun.glb",
+      "path": "app://assets/models/hq/cyber_shogun.glb",
       "origin": "base",
       "units": "meters",
       "animations": [
@@ -71,14 +71,14 @@
     {
       "name": "Solaria",
       "category": "operative",
-      "path": "res://assets/models/hq/solaria.glb",
+      "path": "app://assets/models/hq/solaria.glb",
       "origin": "base",
       "units": "meters"
     },
     {
       "name": "Oceanus",
       "category": "operative",
-      "path": "res://assets/models/hq/oceanus.glb",
+      "path": "app://assets/models/hq/oceanus.glb",
       "origin": "base",
       "units": "meters",
       "animations": [
@@ -146,7 +146,7 @@
     {
       "name": "Surya Prime",
       "category": "operative",
-      "path": "res://assets/models/hq/surya_prime.glb",
+      "path": "app://assets/models/hq/surya_prime.glb",
       "origin": "base",
       "units": "meters",
       "animations": [
@@ -215,7 +215,7 @@
     {
       "name": "Mirage Blade",
       "category": "operative",
-      "path": "res://assets/models/hq/mirage_blade.glb",
+      "path": "app://assets/models/hq/mirage_blade.glb",
       "origin": "base",
       "units": "meters",
       "animations": [
@@ -270,7 +270,7 @@
     {
       "name": "Apex Titan",
       "category": "operative",
-      "path": "res://assets/models/hq/apex_titan.glb",
+      "path": "app://assets/models/hq/apex_titan.glb",
       "origin": "base",
       "units": "meters",
       "animations": [
@@ -335,7 +335,7 @@
     {
       "name": "Vanguard",
       "category": "enemy",
-      "path": "res://assets/models/enemies/vanguard.glb",
+      "path": "app://assets/models/enemies/vanguard.glb",
       "origin": "base",
       "units": "meters",
       "animations": [
@@ -352,7 +352,7 @@
     {
       "name": "Heavy",
       "category": "enemy",
-      "path": "res://assets/models/enemies/heavy.glb",
+      "path": "app://assets/models/enemies/heavy.glb",
       "origin": "base",
       "units": "meters",
       "animations": [
@@ -370,7 +370,7 @@
     {
       "name": "Stalker",
       "category": "enemy",
-      "path": "res://assets/models/enemies/stalker.glb",
+      "path": "app://assets/models/enemies/stalker.glb",
       "origin": "base",
       "units": "meters",
       "animations": [
@@ -389,7 +389,7 @@
     {
       "name": "Explosive Barrel",
       "category": "tactical prop",
-      "path": "res://assets/models/props/explosive_barrel.glb",
+      "path": "app://assets/models/props/explosive_barrel.glb",
       "origin": "base",
       "units": "meters",
       "animations": [
@@ -402,7 +402,7 @@
     {
       "name": "Hazard Zone Marker",
       "category": "tactical prop",
-      "path": "res://assets/models/props/hazard_zone_marker.glb",
+      "path": "app://assets/models/props/hazard_zone_marker.glb",
       "origin": "base",
       "units": "meters",
       "animations": [
@@ -417,7 +417,7 @@
     {
       "name": "Timed Trap",
       "category": "tactical prop",
-      "path": "res://assets/models/props/timed_trap.glb",
+      "path": "app://assets/models/props/timed_trap.glb",
       "origin": "base",
       "units": "meters",
       "animations": [
@@ -430,7 +430,7 @@
     {
       "name": "Switch Object",
       "category": "tactical prop",
-      "path": "res://assets/models/props/switch_object.glb",
+      "path": "app://assets/models/props/switch_object.glb",
       "origin": "base",
       "units": "meters",
       "animations": [
@@ -443,7 +443,7 @@
     {
       "name": "Destructible Crate",
       "category": "tactical prop",
-      "path": "res://assets/models/props/destructible_crate.glb",
+      "path": "app://assets/models/props/destructible_crate.glb",
       "origin": "base",
       "units": "meters",
       "animations": [
@@ -455,7 +455,7 @@
     {
       "name": "Training Grid Floor",
       "category": "tactical prop",
-      "path": "res://assets/models/props/training_grid_floor.glb",
+      "path": "app://assets/models/props/training_grid_floor.glb",
       "origin": "base",
       "units": "meters",
       "animations": [],
@@ -464,7 +464,7 @@
     {
       "name": "Training Divider Platform",
       "category": "tactical prop",
-      "path": "res://assets/models/props/training_divider_platform.glb",
+      "path": "app://assets/models/props/training_divider_platform.glb",
       "origin": "base",
       "units": "meters",
       "animations": [],
@@ -473,7 +473,7 @@
     {
       "name": "Training Waypoint Beacon",
       "category": "tactical prop",
-      "path": "res://assets/models/props/training_waypoint_beacon.glb",
+      "path": "app://assets/models/props/training_waypoint_beacon.glb",
       "origin": "base",
       "units": "meters",
       "animations": [
@@ -485,7 +485,7 @@
     {
       "name": "Training Calibration Fragment",
       "category": "tactical prop",
-      "path": "res://assets/models/props/training_calibration_fragment.glb",
+      "path": "app://assets/models/props/training_calibration_fragment.glb",
       "origin": "base",
       "units": "meters",
       "animations": [
@@ -497,7 +497,7 @@
     {
       "name": "Training Drone",
       "category": "tactical prop",
-      "path": "res://assets/models/props/training_drone.glb",
+      "path": "app://assets/models/props/training_drone.glb",
       "origin": "base",
       "units": "meters",
       "animations": [
@@ -512,7 +512,7 @@
     {
       "name": "Modular Wall Panel",
       "category": "architecture",
-      "path": "res://assets/models/props/modular_wall_panel.glb",
+      "path": "app://assets/models/props/modular_wall_panel.glb",
       "origin": "base",
       "units": "meters",
       "animations": [],
@@ -521,7 +521,7 @@
     {
       "name": "Modular Floor Tile",
       "category": "architecture",
-      "path": "res://assets/models/props/modular_floor_tile.glb",
+      "path": "app://assets/models/props/modular_floor_tile.glb",
       "origin": "base",
       "units": "meters",
       "animations": [],
@@ -530,7 +530,7 @@
     {
       "name": "Modular Ceiling Panel",
       "category": "architecture",
-      "path": "res://assets/models/props/modular_ceiling_panel.glb",
+      "path": "app://assets/models/props/modular_ceiling_panel.glb",
       "origin": "base",
       "units": "meters",
       "animations": [],
@@ -539,7 +539,7 @@
     {
       "name": "Virtual Forge",
       "category": "architecture",
-      "path": "res://assets/models/props/virtual_forge.glb",
+      "path": "app://assets/models/props/virtual_forge.glb",
       "origin": "base",
       "units": "meters",
       "animations": [],
@@ -548,7 +548,7 @@
     {
       "name": "Extraction Point",
       "category": "architecture",
-      "path": "res://assets/models/props/extraction_point.glb",
+      "path": "app://assets/models/props/extraction_point.glb",
       "origin": "base",
       "units": "meters",
       "animations": [],
@@ -557,7 +557,7 @@
     {
       "name": "Corporate Hub",
       "category": "architecture",
-      "path": "res://assets/models/props/corporate_hub.glb",
+      "path": "app://assets/models/props/corporate_hub.glb",
       "origin": "base",
       "units": "meters",
       "animations": [],

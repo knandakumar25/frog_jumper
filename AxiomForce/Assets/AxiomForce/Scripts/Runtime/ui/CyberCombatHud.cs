@@ -5,7 +5,7 @@ using UnityEngine.UI;
 namespace AxiomForce
 {
     /// <summary>
-    /// 2D cybernetic combat HUD matching Godot's <c>CyberCombatHud.cs</c>: health/shield sliders,
+    /// 2D cybernetic combat HUD matching the original's <c>CyberCombatHud.cs</c>: health/shield sliders,
     /// operative status, dash/primary badges, combo streak notifications, and boss telemetry.
     /// </summary>
     public sealed class CyberCombatHud : MonoBehaviour

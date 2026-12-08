@@ -13,9 +13,9 @@ TagManager:
   - UI
   - 
   - 
-  - GodotL1_World
-  - GodotL2_Hurtbox
-  - GodotL3_Iso
+  - Phys1_World
+  - Phys2_Hurtbox
+  - Phys3_Iso
   - 
   - 
   - 

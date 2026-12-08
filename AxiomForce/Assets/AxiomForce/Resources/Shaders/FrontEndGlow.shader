@@ -20,8 +20,8 @@ Shader "Hidden/AxiomForce/FrontEndGlow"
         sampler2D _BlendTex;
         float2 _GlowWeights;
 
-        // The authored settings come from assets/themes/cyber_glow.tres. The remaining
-        // constants are Godot's Mobile defaults and its blur_raster/tonemap_mobile kernels.
+        // The authored settings come from assets/themes/cyber_glow.frames. The remaining
+        // constants are the original's Mobile defaults and its blur_raster/tonemap_mobile kernels.
         static const float Exposure = 1.08;
         static const float Strength = 1.05;
         static const float Intensity = 1.15;
@@ -91,7 +91,7 @@ Shader "Hidden/AxiomForce/FrontEndGlow"
                 (value * (0.983729 * value + 0.432951) + 0.238081);
         }
 
-        // ACES fit by Stephen Hill, from TheRealMJP/BakingLab (MIT), as used by Godot Mobile.
+        // ACES fit by Stephen Hill, from TheRealMJP/BakingLab (MIT), as used by the original Mobile.
         float3 Aces(float3 color)
         {
             const float3x3 toReference = float3x3(

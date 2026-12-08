@@ -69,7 +69,7 @@ public static class BeirutCity
                 "Destroy the survey drones by the nursery.")
         },
         "Beit Yasmine (Hamra Safehouse)", 2,
-        "The Broadcast Tower", "recovery", 0, "res://scenes/gameplay/beirut_broadcast_tower.tscn",
+        "The Broadcast Tower", "recovery", 0, "app://scenes/gameplay/beirut_broadcast_tower.scene",
         new WorldPoint[] { new(16300, 0), new(15700, 12000), new(16300, 21000), new(15800, 32000) },
         new[] { new SeaEdge(SeaSide.West, 3000) }));
 }

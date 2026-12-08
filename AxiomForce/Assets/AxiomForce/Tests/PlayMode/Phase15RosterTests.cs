@@ -10,8 +10,8 @@ using Object = UnityEngine.Object;
 namespace AxiomForce.Tests
 {
     /// <summary>
-    /// Phase 15 port of the loadable parts of Godot's <c>test_character_selection_abilities.gd</c>: the roster opens, every
-    /// operative can be selected in turn without error, and the dossier is not 3D. Node-path checks of the Godot scene
+    /// Phase 15 port of the loadable parts of the original's <c>test_character_selection_abilities</c>: the roster opens, every
+    /// operative can be selected in turn without error, and the dossier is not 3D. Node-path checks of the original scene
     /// (specific Label/Button nodes, mouse filters) have no Unity equivalent and are not ported.
     /// </summary>
     public sealed class Phase15RosterTests

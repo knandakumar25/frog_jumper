@@ -29,7 +29,7 @@ namespace AxiomForce
         /// <summary>The currently displayed prefab route, or empty during gameplay.</summary>
         public string CurrentScreenId { get; private set; } = "";
 
-        /// <summary>Returns the active menu canvas scale for a Godot canvas_items expand viewport.</summary>
+        /// <summary>Returns the active menu canvas scale for an original canvas_items expand viewport.</summary>
         internal static float ViewScale(int width, int height) => Mathf.Min(width / 1920f, height / 1080f);
 
         /// <summary>Creates the host once and displays a front-end route.</summary>
@@ -68,11 +68,11 @@ namespace AxiomForce
         }
 
         /// <summary>
-        /// True for the routes whose buttons the host gives automatic focus and click cues. Godot calls
+        /// True for the routes whose buttons the host gives automatic focus and click cues. The original calls
         /// <c>UISoundManager.AutoWireButtons</c> only in MainMenu, CharacterSelection and OperativeUpgradeScreen; the
         /// main menu and roster controllers wire themselves, so only the upgrade screen is left to the host. Every
         /// other screen (title, missions, leaderboard, briefing, deployment, pause, loading) stays silent on focus,
-        /// as in Godot, apart from the cues its own controller plays.
+        /// as in the original, apart from the cues its own controller plays.
         /// </summary>
         internal static bool WiresButtonSounds(string screenId) => screenId == "operative_upgrade_screen";
 

@@ -115,7 +115,7 @@ namespace AxiomForce.Tests
             Assert.That(continueButton.gameObject.activeSelf, Is.True);
         }
 
-        /// <summary>Port of Godot's sign-in gate: signed out, New Game is disabled, Continue hidden, a hint explains why, and Play opens nothing.</summary>
+        /// <summary>Port of the original's sign-in gate: signed out, New Game is disabled, Continue hidden, a hint explains why, and Play opens nothing.</summary>
         [UnityTest]
         public IEnumerator MainMenuRequiresSignIn()
         {
@@ -138,7 +138,7 @@ namespace AxiomForce.Tests
             yield return Until(() => _sessions.AccountReady);
         }
 
-        /// <summary>Port of Godot's empty-history focus test: deleting the last save closes the popups, hides Continue and focuses Play.</summary>
+        /// <summary>Port of the original's empty-history focus test: deleting the last save closes the popups, hides Continue and focuses Play.</summary>
         [UnityTest]
         public IEnumerator DeletingTheLastSaveReturnsFocusToPlay()
         {
@@ -157,7 +157,7 @@ namespace AxiomForce.Tests
             Assert.That(EventSystem.current.currentSelectedGameObject, Is.EqualTo(FindButton("ButtonContainer/Play").gameObject));
         }
 
-        /// <summary>Port of Godot's cancel-deletion focus test: cancelling a confirmation returns to the history list and focuses its first action.</summary>
+        /// <summary>Port of the original's cancel-deletion focus test: cancelling a confirmation returns to the history list and focuses its first action.</summary>
         [UnityTest]
         public IEnumerator CancellingDeletionReturnsFocusToTheHistoryList()
         {
@@ -176,7 +176,7 @@ namespace AxiomForce.Tests
             Assert.That(EventSystem.current.currentSelectedGameObject, Is.EqualTo(purge.gameObject));
         }
 
-        /// <summary>Port of Godot's settings guard: nothing is written, and nothing read back, while no account is signed in.</summary>
+        /// <summary>Port of the original's settings guard: nothing is written, and nothing read back, while no account is signed in.</summary>
         [UnityTest]
         public IEnumerator SettingsAreNotSavedWithoutAnAccount()
         {
@@ -185,7 +185,7 @@ namespace AxiomForce.Tests
             yield return null;
         }
 
-        /// <summary>Port of Godot's account-deletion button test: the button sits in the profile row and guests never see it.</summary>
+        /// <summary>Port of the original's account-deletion button test: the button sits in the profile row and guests never see it.</summary>
         [UnityTest]
         public IEnumerator DeleteAccountButtonLivesInTheSignedInRowAndGuestsNeverSeeIt()
         {
@@ -197,7 +197,7 @@ namespace AxiomForce.Tests
             yield return null;
         }
 
-        /// <summary>Port of Godot's pending-work test: leaving the menu while a browser attempt is pending ends it cleanly.</summary>
+        /// <summary>Port of the original's pending-work test: leaving the menu while a browser attempt is pending ends it cleanly.</summary>
         [UnityTest]
         public IEnumerator LeavingTheMenuCancelsPendingBrowserWork()
         {
@@ -273,15 +273,15 @@ namespace AxiomForce.Tests
         public IEnumerator ReturningToMenuReleasesCapturedPointer()
         {
             if (Application.isBatchMode) yield break;
-            var prior = GodotMouse.Mode;
+            var prior = AxMouse.Mode;
             try
             {
-                GodotMouse.Mode = GodotMouseMode.Captured;
+                AxMouse.Mode = AxMouseMode.Captured;
                 FrontEndHost.Instance.Show("main_menu");
                 Assert.That(Cursor.lockState, Is.EqualTo(CursorLockMode.None));
                 yield return null;
             }
-            finally { GodotMouse.Mode = prior; }
+            finally { AxMouse.Mode = prior; }
         }
 
         /// <summary>Waits for a test approval or a browser cancellation before releasing the synthetic poll.</summary>

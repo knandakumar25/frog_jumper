@@ -25,9 +25,9 @@ namespace AxiomForce
         }
 
         private static readonly string[] Remappable = { "left", "right", "jump", "escape" };
-        private readonly Dictionary<string, GodotInputAction> _catalog = new(StringComparer.Ordinal);
+        private readonly Dictionary<string, AxInputAction> _catalog = new(StringComparer.Ordinal);
         private readonly Dictionary<string, State> _states = new(StringComparer.Ordinal);
-        private readonly Dictionary<string, List<(GodotInputBinding Binding, AxisControl Control)>> _controls = new();
+        private readonly Dictionary<string, List<(AxInputBinding Binding, AxisControl Control)>> _controls = new();
         private readonly Dictionary<object, IReadOnlyDictionary<string, float>> _virtual = new();
         private readonly List<HardwareInput> _pending = new();
 
@@ -40,7 +40,7 @@ namespace AxiomForce
         /// <summary>Starts observing Unity's input events and populates the effective default actions.</summary>
         public GameActions()
         {
-            foreach (var (action, definition) in GodotInputCatalog.Defaults)
+            foreach (var (action, definition) in AxInputCatalog.Defaults)
             {
                 _catalog.Add(action, definition);
                 _states.Add(action, new State());
@@ -53,7 +53,7 @@ namespace AxiomForce
         }
 
         /// <summary>The current catalog, including the signed-in account's keyboard entries.</summary>
-        public IReadOnlyDictionary<string, GodotInputAction> Catalog => _catalog;
+        public IReadOnlyDictionary<string, AxInputAction> Catalog => _catalog;
 
         /// <summary>Whether any source holds an action. A controller at the deadzone boundary can hold with zero strength.</summary>
         public bool IsHeld(string action) => _states.TryGetValue(action, out var state) && state.Held;
@@ -78,7 +78,7 @@ namespace AxiomForce
         /// <summary>Starts from shipped keyboard defaults on each account load, then applies valid overrides.</summary>
         public void RestoreKeyboard(string json)
         {
-            foreach (string action in Remappable) _catalog[action] = GodotInputCatalog.Defaults[action];
+            foreach (string action in Remappable) _catalog[action] = AxInputCatalog.Defaults[action];
             try
             {
                 using var document = JsonDocument.Parse(json);
@@ -87,7 +87,7 @@ namespace AxiomForce
                     foreach (string action in Remappable)
                     {
                         if (!document.RootElement.TryGetProperty(action, out var row) || row.ValueKind != JsonValueKind.Array) continue;
-                        var keys = row.EnumerateArray().Select(ReadKey).OfType<GodotInputBinding>().Distinct().ToArray();
+                        var keys = row.EnumerateArray().Select(ReadKey).OfType<AxInputBinding>().Distinct().ToArray();
                         if (keys.Length != 0 || row.GetArrayLength() == 0) ReplaceKeyboard(action, keys);
                     }
                 }
@@ -98,11 +98,11 @@ namespace AxiomForce
         }
 
         /// <summary>Updates a supported action's keyboard entries while keeping every mouse or controller entry.</summary>
-        public bool RebindKeyboard(string action, params GodotInputBinding[] keys)
+        public bool RebindKeyboard(string action, params AxInputBinding[] keys)
         {
             if (!Remappable.Contains(action) || keys.Any(key => key.Kind != "key")) return false;
-            var valid = keys.Select(key => GodotInputCatalog.Keyboard(key.Physical, key.Keycode,
-                key.Shift, key.Ctrl, key.Alt, key.Meta)).OfType<GodotInputBinding>().ToArray();
+            var valid = keys.Select(key => AxInputCatalog.Keyboard(key.Physical, key.Keycode,
+                key.Shift, key.Ctrl, key.Alt, key.Meta)).OfType<AxInputBinding>().ToArray();
             if (valid.Length != keys.Length) return false;
             ReplaceKeyboard(action, valid.Distinct());
             ResolveControls();
@@ -118,22 +118,22 @@ namespace AxiomForce
                 alt = input.Alt, meta = input.Meta
             })));
 
-        /// <summary>Changes only keyboard entries, using Godot's original append order for overrides.</summary>
-        private void ReplaceKeyboard(string action, IEnumerable<GodotInputBinding> keys)
+        /// <summary>Changes only keyboard entries, using the original's original append order for overrides.</summary>
+        private void ReplaceKeyboard(string action, IEnumerable<AxInputBinding> keys)
         {
             var current = _catalog[action];
             _catalog[action] = current with { Bindings = current.Bindings.Where(input => input.Kind != "key").Concat(keys).ToArray() };
         }
 
         /// <summary>Reads a legacy numeric physical key or a structured chord. Unsupported or malformed keys are ignored.</summary>
-        private static GodotInputBinding? ReadKey(JsonElement input)
+        private static AxInputBinding? ReadKey(JsonElement input)
         {
             if (input.ValueKind == JsonValueKind.Number)
-                return GodotInputCatalog.Keyboard(ReadNumber(input), 0, false, false, false, false);
+                return AxInputCatalog.Keyboard(ReadNumber(input), 0, false, false, false, false);
             if (input.ValueKind != JsonValueKind.Object) return null;
             int Number(string name) => input.TryGetProperty(name, out var value) ? ReadNumber(value) : 0;
             bool Flag(string name) => input.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.True;
-            return GodotInputCatalog.Keyboard(Number("physical"), Number("keycode"), Flag("shift"),
+            return AxInputCatalog.Keyboard(Number("physical"), Number("keycode"), Flag("shift"),
                 Flag("ctrl"), Flag("alt"), Flag("meta"));
         }
 
@@ -148,11 +148,11 @@ namespace AxiomForce
             _controls.Clear();
             foreach (var (action, definition) in _catalog)
             {
-                var resolved = new List<(GodotInputBinding, AxisControl)>();
+                var resolved = new List<(AxInputBinding, AxisControl)>();
                 _controls.Add(action, resolved);
                 foreach (var input in definition.Bindings)
                 foreach (var device in InputSystem.devices)
-                    if (device.enabled && GodotInputCatalog.Resolve(input, device) is { } control) resolved.Add((input, control));
+                    if (device.enabled && AxInputCatalog.Resolve(input, device) is { } control) resolved.Add((input, control));
             }
         }
 
@@ -196,7 +196,7 @@ namespace AxiomForce
             return false;
         }
 
-        /// <summary>Queues changed pad axes in Godot's sign convention for prompt and touch policies.</summary>
+        /// <summary>Queues changed pad axes in the original's sign convention for prompt and touch policies.</summary>
         private void InspectAxis(Gamepad pad, AxisControl control, JoyAxis axis, int sign, InputEventPtr input)
         {
             if (control.ReadUnprocessedValueFromEvent(input, out float value) &&
@@ -233,7 +233,7 @@ namespace AxiomForce
                     {
                         float deadzone = _catalog[action].Deadzone;
                         held |= raw >= deadzone;
-                        strength = Mathf.Max(strength, GodotAxisBinding.Strength(raw, deadzone));
+                        strength = Mathf.Max(strength, AxAxisBinding.Strength(raw, deadzone));
                     }
                     else if (raw >= .5f && MatchesChord(action, binding, control.device))
                     {
@@ -255,11 +255,11 @@ namespace AxiomForce
         }
 
         /// <summary>Allows extra modifiers for gameplay except Shift+Tab, while built-in UI commands use specific chords.</summary>
-        private static bool MatchesChord(string action, GodotInputBinding binding, InputDevice device)
+        private static bool MatchesChord(string action, AxInputBinding binding, InputDevice device)
         {
             if (device is not Keyboard keyboard) return true;
-            return GodotInputCatalog.MatchesModifiers(GodotInputCatalog.Modifiers(keyboard),
-                GodotKeyChord.Remap(binding.Modifiers, binding.CommandOrControl),
+            return AxInputCatalog.MatchesModifiers(AxInputCatalog.Modifiers(keyboard),
+                AxKeyChord.Remap(binding.Modifiers, binding.CommandOrControl),
                 action.StartsWith("ui_", StringComparison.Ordinal), binding.Name == "Tab");
         }
 

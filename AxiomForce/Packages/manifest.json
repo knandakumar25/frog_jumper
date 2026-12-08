@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "com.axiomforce.godotspace": "file:../../shared/GodotSpace",
+    "com.axiomforce.pixelspace": "file:../../shared/PixelSpace",
     "com.unity.2d.animation": "16.0.1",
     "com.unity.2d.aseprite": "6.0.0",
     "com.unity.2d.psdimporter": "15.0.1",
@@ -53,6 +53,6 @@
     "com.unity.modules.xr": "1.0.0"
   },
   "testables": [
-    "com.axiomforce.godotspace"
+    "com.axiomforce.pixelspace"
   ]
 }

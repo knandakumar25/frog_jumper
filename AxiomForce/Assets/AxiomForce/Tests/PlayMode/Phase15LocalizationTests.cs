@@ -10,7 +10,7 @@ using Object = UnityEngine.Object;
 namespace AxiomForce.Tests
 {
     /// <summary>
-    /// Phase 15 port of the language-service checks in <c>test_written_localization.gd</c>:
+    /// Phase 15 port of the language-service checks in <c>test_written_localization</c>:
     /// the selector lists all 17 languages, the bundled script fonts contain representative glyphs,
     /// right-to-left is reported only for Arabic and Hebrew, and every language can be applied and
     /// round-tripped back to English. Not ported here (tracked in docs/PHASE15_PARITY_REPORT.md): the
@@ -52,7 +52,7 @@ namespace AxiomForce.Tests
             foreach (string key in _locale!.GetLanguages().Values)
             {
                 Assert.That(_locale.Canonical(key), Is.EqualTo(key), key);
-                Assert.That(GodotRes.Exists(_locale.FontPath(key)), Is.True, $"font for {key}");
+                Assert.That(AssetPaths.Exists(_locale.FontPath(key)), Is.True, $"font for {key}");
             }
         }
 
@@ -73,7 +73,7 @@ namespace AxiomForce.Tests
             };
             foreach ((string language, string text) in samples)
             {
-                TMP_FontAsset? font = GodotRes.LoadTmpFont(_locale!.FontPath(language));
+                TMP_FontAsset? font = AssetPaths.LoadTmpFont(_locale!.FontPath(language));
                 Assert.That(font, Is.Not.Null, language);
                 foreach (char character in text)
                     Assert.That(font!.HasCharacter(character, searchFallbacks: true, tryAddCharacter: true), Is.True, $"{language}: U+{(int)character:X4}");

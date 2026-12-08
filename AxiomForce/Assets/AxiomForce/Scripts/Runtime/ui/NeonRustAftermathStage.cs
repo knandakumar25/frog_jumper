@@ -1,5 +1,5 @@
 #nullable enable
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using UnityEngine;
 
 namespace AxiomForce
@@ -7,24 +7,24 @@ namespace AxiomForce
     /// <summary>Seekable 2D stage for Mission 3 aftermath ("Neon Rust Aftermath").</summary>
     public sealed class NeonRustAftermathStage : CutsceneStageBase
     {
-        public override string ArtPath { get; set; } = "res://assets/cutscenes/neon_rust_aftermath/";
+        public override string ArtPath { get; set; } = "app://assets/cutscenes/neon_rust_aftermath/";
         public override bool ResourcesAvailable => _city != null && _depot != null && _lights != null && _cargo != null && _cargoLights != null && _poses != null && _fortress != null && _fortressLights != null;
 
         private string? _city, _depot, _lights, _cargo, _cargoLights, _poses, _fortress, _fortressLights;
 
         protected override void LoadResources()
         {
-            _city = LoadTexturePath("res://assets/cutscenes/deployment/live/city_base.png");
-            _depot = LoadTexturePath("res://assets/cutscenes/neon_rust_intro/depot_structure.png");
-            _lights = LoadTexturePath("res://assets/cutscenes/neon_rust_intro/depot_lights.png");
-            _cargo = LoadTexturePath("res://assets/cutscenes/neon_rust_intro/cargo_structure.png");
-            _cargoLights = LoadTexturePath("res://assets/cutscenes/neon_rust_intro/cargo_lights.png");
+            _city = LoadTexturePath("app://assets/cutscenes/deployment/live/city_base.png");
+            _depot = LoadTexturePath("app://assets/cutscenes/neon_rust_intro/depot_structure.png");
+            _lights = LoadTexturePath("app://assets/cutscenes/neon_rust_intro/depot_lights.png");
+            _cargo = LoadTexturePath("app://assets/cutscenes/neon_rust_intro/cargo_structure.png");
+            _cargoLights = LoadTexturePath("app://assets/cutscenes/neon_rust_intro/cargo_lights.png");
             _poses = LoadTexturePath(ArtPath + "poses.png");
             _fortress = LoadTexturePath(ArtPath + "fortress_structure.png");
             _fortressLights = LoadTexturePath(ArtPath + "fortress_lights.png");
         }
 
-        protected override void DrawStage(GodotCanvas canvas)
+        protected override void DrawStage(AxCanvas canvas)
         {
             DrawBackdrop(canvas, Hex("050910"));
             if (!ResourcesAvailable) return;

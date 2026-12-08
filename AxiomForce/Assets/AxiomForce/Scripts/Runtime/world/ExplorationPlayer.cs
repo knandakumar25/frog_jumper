@@ -1,6 +1,6 @@
 #nullable enable
 using System;
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using UnityEngine;
 
 namespace AxiomForce
@@ -36,8 +36,8 @@ namespace AxiomForce
 
         public event Action? Defeated;
 
-        private GodotCharacterBody2D? _body;
-        private GodotSprite2D? _sprite;
+        private AxCharacterBody2D? _body;
+        private AxSprite2D? _sprite;
         private string _operative = "";
         private double _dodgeTimer;
         private Vector2 _dodgeDirection;
@@ -51,22 +51,22 @@ namespace AxiomForce
 
         private void Awake()
         {
-            _body = GetComponent<GodotCharacterBody2D>() ?? gameObject.AddComponent<GodotCharacterBody2D>();
-            _body.MotionMode = AxiomForce.GodotCompat.Physics.GodotMotionMode.Floating;
+            _body = GetComponent<AxCharacterBody2D>() ?? gameObject.AddComponent<AxCharacterBody2D>();
+            _body.MotionMode = AxiomForce.Compat.Physics.AxMotionMode.Floating;
             _body.CollisionLayer = 2u;
             _body.CollisionMask = 1u;
 
             var colGo = new GameObject("FootCollider");
             colGo.transform.SetParent(transform, false);
-            var col = colGo.AddComponent<GodotCollisionShape2D>();
-            col.Kind = GodotShapeKind.Circle;
+            var col = colGo.AddComponent<AxCollisionShape2D>();
+            col.Kind = AxShapeKind.Circle;
             col.Radius = 5f;
             _body.RebuildShapes();
 
             var spriteGo = new GameObject("Sprite2D");
             spriteGo.transform.SetParent(transform, false);
-            // Godot: a Sprite2D over a 4 x 8 sheet (8 facings, 4 frames each), offset up 23 pixels and drawn at 0.65.
-            _sprite = spriteGo.AddComponent<GodotSprite2D>();
+            // The original: a Sprite2D over a 4 x 8 sheet (8 facings, 4 frames each), offset up 23 pixels and drawn at 0.65.
+            _sprite = spriteGo.AddComponent<AxSprite2D>();
             _sprite.Hframes = 4;
             _sprite.Vframes = 8;
             _sprite.Offset = new Vector2(0f, -23f);
@@ -81,9 +81,9 @@ namespace AxiomForce
             _operative = active;
             if (_sprite != null)
             {
-                // Same atlas order as Godot: index of the operative in this list picks operative_N.png.
+                // Same atlas order as the original: index of the operative in this list picks operative_N.png.
                 int index = Array.IndexOf(new[] { "Cyber Shogun", "Oceanus", "Apex Titan", "Aura Phoenicia", "Mirage Blade", "Surya Prime" }, active);
-                _sprite.Texture = $"res://assets/world/operative_{Math.Max(0, index)}.png";
+                _sprite.Texture = $"app://assets/world/operative_{Math.Max(0, index)}.png";
             }
         }
 
@@ -137,17 +137,17 @@ namespace AxiomForce
             _body.Velocity = vel;
             _body.MoveAndSlide((float)delta);
 
-            // Godot picks the sheet frame as facing * 4 + (standing 0, else 1 to 3 cycling with the stride).
+            // The original picks the sheet frame as facing * 4 + (standing 0, else 1 to 3 cycling with the stride).
             bool moving = inputDir.sqrMagnitude > 0.01f;
             if (moving) _stride += delta * (IsRidingBike || IsRidingBoat ? 12.0 : 7.0);
             if (_sprite != null) _sprite.Frame = Facing * 4 + (moving ? 1 + (int)_stride % 3 : 0);
         }
 
-        /// <summary>Walk-cycle clock; advances while moving so the frame cycles (Godot <c>_stride</c>).</summary>
+        /// <summary>Walk-cycle clock; advances while moving so the frame cycles (<c>_stride</c>).</summary>
         private double _stride;
 
         /// <summary>
-        /// Applies damage as Godot does: ignored while dodging or defeated, reduced by the operative's armour, halved
+        /// Applies damage as the original does: ignored while dodging or defeated, reduced by the operative's armour, halved
         /// by the guard, absorbed by the shield first, with a four-second shield-regen delay.
         /// </summary>
         public void TakeDamage(float amount)
@@ -178,7 +178,7 @@ namespace AxiomForce
         }
 
 
-        /// <summary>Toggles the electric bike at the player's current position (Godot <c>ToggleBike()</c>).</summary>
+        /// <summary>Toggles the electric bike at the player's current position (<c>ToggleBike()</c>).</summary>
         public bool ToggleBike() => ToggleBike(new WorldPoint(0, 0));
 
         /// <summary>Toggles the electric bike at the given world coordinates in metres.</summary>
@@ -186,7 +186,7 @@ namespace AxiomForce
 
         /// <summary>
         /// Mounts or dismounts the bike. Dismounting always works; mounting is refused inside interiors, on a boat or
-        /// in water, as in Godot.
+        /// in water, as in the original.
         /// </summary>
         public bool ToggleBike(WorldPoint metres)
         {
@@ -197,7 +197,7 @@ namespace AxiomForce
             return true;
         }
 
-        /// <summary>Toggles the utility boat at the player's current position (Godot <c>ToggleBoat()</c>).</summary>
+        /// <summary>Toggles the utility boat at the player's current position (<c>ToggleBoat()</c>).</summary>
         public bool ToggleBoat() => ToggleBoat(new WorldPoint(0, 0));
 
         /// <summary>Toggles the utility boat at the given world coordinates in metres.</summary>
@@ -240,12 +240,12 @@ namespace AxiomForce
             return true;
         }
 
-        /// <summary>Godot name for <see cref="RestoreVitals"/>: full health and shield, and re-arms <see cref="Defeated"/>.</summary>
+        /// <summary>The original name for <see cref="RestoreVitals"/>: full health and shield, and re-arms <see cref="Defeated"/>.</summary>
         public void RestoreFullVitals() => RestoreVitals();
 
         /// <summary>
         /// Advances the cooldowns and the dodge timer without moving, for callers that have no input to feed
-        /// <see cref="Step"/> (Godot's <c>_PhysicsProcess</c> cooldown block).
+        /// <see cref="Step"/> (the original's <c>_PhysicsProcess</c> cooldown block).
         /// </summary>
         public void TickTimers(double delta)
         {

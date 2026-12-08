@@ -10,7 +10,7 @@ import urllib.error
 from pathlib import Path
 from narrate import api_key
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[2] / 'AxiomForce/Assets/AxiomForce/Resources'  # assets/... paths start here
 OUT = ROOT/'assets/cutscenes/shattered_aegis_intro'
 CACHE = ROOT/'.validation/inward-wall/speech'
 

@@ -68,7 +68,7 @@ public static class DubaiCity
                 "Drive off the drones on the far quay.")
         },
         "The Barjeel House (Creekside Safehouse)", 3,
-        "The Salt Plant", "infiltration", 0, "res://scenes/gameplay/dubai_salt_plant.tscn",
+        "The Salt Plant", "infiltration", 0, "app://scenes/gameplay/dubai_salt_plant.scene",
         new WorldPoint[] { new(16300, 0), new(15700, 10000), new(16400, 21000), new(15700, 32000) },
         new[] { new SeaEdge(SeaSide.North, 3000) }));
 }

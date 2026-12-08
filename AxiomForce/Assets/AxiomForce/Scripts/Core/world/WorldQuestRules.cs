@@ -7,7 +7,7 @@ public sealed record QuestAction(QuestDefinition Quest, int ObjectiveIndex, Ques
 
 /// <summary>
 /// Engine-free rules for the playable quest slice (Little Tokyo and Concrete Wards).
-/// Keeping them free of Godot types lets NUnit prove every slice quest can be reached.
+/// Keeping them free of the original types lets NUnit prove every slice quest can be reached.
 /// Quests outside <see cref="PlayableQuestIds"/> remain catalog data and are never offered.
 /// </summary>
 public static class WorldQuestRules

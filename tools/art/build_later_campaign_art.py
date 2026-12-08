@@ -18,7 +18,7 @@ from PIL import Image, ImageDraw
 from snap_pixels import snap
 from derive_layers import aftermath, lights
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[2] / 'AxiomForce/Assets/AxiomForce/Resources'  # assets/... paths start here
 FAMILIES = ["cyber_grave", "foundry_forge", "stratos_docks", "spire_outer_hull",
             "cyber_nexus", "apex_bastion", "judgment_day"]
 

@@ -1,5 +1,5 @@
 #nullable enable
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using UnityEngine;
 
 namespace AxiomForce
@@ -14,9 +14,9 @@ namespace AxiomForce
         public float Period = 5f;
         public float PhaseOffset;
 
-        private GodotStaticBody2D? _body;
-        private GodotCollisionShape2D? _shape;
-        private GodotCanvasItem? _canvasItem;
+        private AxStaticBody2D? _body;
+        private AxCollisionShape2D? _shape;
+        private AxCanvasItem? _canvasItem;
         private Vector2 _origin;
         private float _time;
         private bool _built;
@@ -28,15 +28,15 @@ namespace AxiomForce
             if (_built) return;
             _built = true;
 
-            _body = GetComponent<GodotStaticBody2D>() ?? gameObject.AddComponent<GodotStaticBody2D>();
+            _body = GetComponent<AxStaticBody2D>() ?? gameObject.AddComponent<AxStaticBody2D>();
             _body.Body.CollisionLayer = 1u;
             _body.Body.CollisionMask = 0u;
             _body.Body.ConstantLinearVelocity = default;
 
             var colGo = transform.Find("CollisionShape2D")?.gameObject ?? new GameObject("CollisionShape2D");
             if (colGo.transform.parent != transform) colGo.transform.SetParent(transform, false);
-            _shape = colGo.GetComponent<GodotCollisionShape2D>() ?? colGo.AddComponent<GodotCollisionShape2D>();
-            _shape.Kind = GodotShapeKind.Rectangle;
+            _shape = colGo.GetComponent<AxCollisionShape2D>() ?? colGo.AddComponent<AxCollisionShape2D>();
+            _shape.Kind = AxShapeKind.Rectangle;
             _shape.Size = Size;
             _shape.Position = Size * 0.5f;
             _shape.OneWayCollision = true;
@@ -46,7 +46,7 @@ namespace AxiomForce
             _origin = _body.Position;
             _time = PhaseOffset;
 
-            _canvasItem = GetComponent<GodotCanvasItem>() ?? gameObject.AddComponent<GodotCanvasItem>();
+            _canvasItem = GetComponent<AxCanvasItem>() ?? gameObject.AddComponent<AxCanvasItem>();
             _canvasItem.Draw = DrawCanvas;
             Redraw();
         }
@@ -59,7 +59,7 @@ namespace AxiomForce
             if (_body != null) _body.Position = pos;
         }
 
-        private void FixedUpdate() => StepPhysics(GodotPhysicsWorld.StepSeconds);
+        private void FixedUpdate() => StepPhysics(AxPhysicsWorld.StepSeconds);
 
         /// <summary>Eases between the two route ends (cosine easing).</summary>
         public void StepPhysics(float dt)
@@ -73,7 +73,7 @@ namespace AxiomForce
 
         private void Redraw() => _canvasItem?.QueueRedraw();
 
-        private void DrawCanvas(GodotCanvas canvas)
+        private void DrawCanvas(AxCanvas canvas)
         {
             PalacePlatform.DrawSurface(canvas, Size, PalaceSurface.Wood, true, 0f);
             CanvasColor thrust = Phase11Helper.ToCanvasColor(0.506f, 0.89f, 0.902f, 1f);

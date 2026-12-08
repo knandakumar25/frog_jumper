@@ -1,13 +1,13 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using AxiomForce.GodotCompat.Particles;
+using AxiomForce.Compat.Particles;
 using UnityEngine;
 
 namespace AxiomForce
 {
     /// <summary>
-    /// Multi-phase 2D boss encounter ("Vanguard-X") matching Godot's <c>CyberBossMech2D.cs</c>:
+    /// Multi-phase 2D boss encounter ("Vanguard-X") matching the original's <c>CyberBossMech2D.cs</c>:
     /// hover patrol, plasma missile barrages, Overdrive Rage phase shift at 50% HP, and defeat bursts.
     /// </summary>
     public sealed class CyberBossMech2D : MonoBehaviour, IDamageable
@@ -26,11 +26,11 @@ namespace AxiomForce
         public bool IsDying { get; private set; }
         public IFortressBossController? FortressController { get; set; }
 
-        private GodotCharacterBody2D? _body;
-        private GodotAnimatedSprite2D? _sprite;
-        private GodotLight2D? _eyeLight;
-        private GodotAudioStreamPlayer? _cannonAudio;
-        private GodotAudioStreamPlayer? _alarmAudio;
+        private AxCharacterBody2D? _body;
+        private AxAnimatedSprite2D? _sprite;
+        private AxLight2D? _eyeLight;
+        private AxAudioStreamPlayer? _cannonAudio;
+        private AxAudioStreamPlayer? _alarmAudio;
         private readonly List<CyberBossMissile2D> _ownedMissiles = new();
 
         private Vector2 _originPosition;
@@ -40,16 +40,16 @@ namespace AxiomForce
 
         private void Awake()
         {
-            _body = GetComponent<GodotCharacterBody2D>() ?? gameObject.AddComponent<GodotCharacterBody2D>();
+            _body = GetComponent<AxCharacterBody2D>() ?? gameObject.AddComponent<AxCharacterBody2D>();
             _body.Body.CollisionLayer = 4u;
             _body.Body.CollisionMask = 3u;
 
             var colTransform = transform.Find("CollisionShape2D");
             if (colTransform != null)
             {
-                var col = colTransform.GetComponent<GodotCollisionShape2D>()
-                    ?? colTransform.gameObject.AddComponent<GodotCollisionShape2D>();
-                col.Kind = GodotShapeKind.Rectangle;
+                var col = colTransform.GetComponent<AxCollisionShape2D>()
+                    ?? colTransform.gameObject.AddComponent<AxCollisionShape2D>();
+                col.Kind = AxShapeKind.Rectangle;
                 col.Size = CollisionSize;
             }
             _body.RebuildShapes();
@@ -57,41 +57,41 @@ namespace AxiomForce
             _originPosition = _body.Position;
             CurrentHealth = MaxHealth;
 
-            _sprite = transform.Find("Sprite2D")?.GetComponent<GodotAnimatedSprite2D>();
-            _eyeLight = transform.Find("EyeLight")?.GetComponent<GodotLight2D>();
+            _sprite = transform.Find("Sprite2D")?.GetComponent<AxAnimatedSprite2D>();
+            _eyeLight = transform.Find("EyeLight")?.GetComponent<AxLight2D>();
             if (_sprite != null)
             {
-                _sprite.SpriteFrames = OperativeVisuals.LoadFramesAt("res://assets/characters/rendered/heavy.tres");
+                _sprite.SpriteFrames = OperativeVisuals.LoadFramesAt("app://assets/characters/rendered/heavy.frames");
                 if (gameObject.activeInHierarchy) _sprite.Play("idle");
             }
 
-            _cannonAudio = CreateAudioPlayer("CannonAudio", "res://assets/audio/sfx/boss_cannon.wav", 0f);
-            _alarmAudio = CreateAudioPlayer("AlarmAudio", "res://assets/audio/sfx/boss_alarm.wav", 2f);
+            _cannonAudio = CreateAudioPlayer("CannonAudio", "app://assets/audio/sfx/boss_cannon.wav", 0f);
+            _alarmAudio = CreateAudioPlayer("AlarmAudio", "app://assets/audio/sfx/boss_alarm.wav", 2f);
             BossHealthChanged?.Invoke(CurrentHealth, MaxHealth, CurrentPhase);
         }
 
-        /// <summary>Sets the boss's position and hover origin in Godot pixels.</summary>
+        /// <summary>Sets the boss's position and hover origin in game pixels.</summary>
         public void SetSpawnPosition(Vector2 pos)
         {
             if (_body != null) _body.Position = pos;
             _originPosition = pos;
         }
 
-        private GodotAudioStreamPlayer? CreateAudioPlayer(string nodeName, string path, float volumeDb)
+        private AxAudioStreamPlayer? CreateAudioPlayer(string nodeName, string path, float volumeDb)
         {
-            var stream = GodotAudioStream.Load(path);
+            var stream = AxAudioStream.Load(path);
             if (stream == null) return null;
             var go = transform.Find(nodeName)?.gameObject ?? new GameObject(nodeName);
             go.transform.SetParent(transform, false);
-            var player = go.AddComponent<GodotAudioStreamPlayer>();
+            var player = go.AddComponent<AxAudioStreamPlayer>();
             player.Stream = stream;
             player.VolumeDb = volumeDb;
             player.Bus = "Master";
             return player;
         }
 
-        /// <summary>Drives this object in play at Godot's 60 Hz rate. Nothing else calls <c>StepPhysics</c> outside tests.</summary>
-        private void FixedUpdate() => StepPhysics(GodotPhysicsWorld.StepSeconds);
+        /// <summary>Drives this object in play at the original's 60 Hz rate. Nothing else calls <c>StepPhysics</c> outside tests.</summary>
+        private void FixedUpdate() => StepPhysics(AxPhysicsWorld.StepSeconds);
 
         /// <summary>Advances boss hover patrol, missile barrages, or opt-in fortress controller.</summary>
         public void StepPhysics(float dt)
@@ -127,7 +127,7 @@ namespace AxiomForce
             if (_body == null || !gameObject.activeInHierarchy) return;
             _cannonAudio?.Play();
 
-            var player = FindAnyObjectByType<CyberShogun>()?.GetComponent<GodotCharacterBody2D>();
+            var player = FindAnyObjectByType<CyberShogun>()?.GetComponent<AxCharacterBody2D>();
             Vector2 offset = player != null ? player.Position - _body.Position : Vector2.left;
             Vector2 toPlayer = offset.sqrMagnitude > 0f ? offset.normalized : Vector2.left;
 
@@ -225,7 +225,7 @@ namespace AxiomForce
             float elapsed = 0f;
             while (elapsed < 0.12f)
             {
-                elapsed += GodotPhysicsWorld.StepSeconds;
+                elapsed += AxPhysicsWorld.StepSeconds;
                 if (_sprite == null) yield break;
                 _sprite.Item.Modulate = Color.Lerp(flash, orig, Mathf.Clamp01(elapsed / 0.12f));
                 yield return new WaitForFixedUpdate();
@@ -262,16 +262,16 @@ namespace AxiomForce
             var go = new GameObject("BossExplosion");
             go.transform.SetParent(transform.parent, false);
             go.transform.localPosition = transform.localPosition;
-            var particles = go.AddComponent<GodotCpuParticles2D>();
+            var particles = go.AddComponent<AxCpuParticles2D>();
             var em = particles.Emitter;
             em.Amount = 28;
             em.Lifetime = 0.45;
             em.OneShot = true;
             em.ExplosivenessRatio = 0.95f;
             em.Spread = 180f;
-            em.SetParamMin(GodotParticleParam.InitialLinearVelocity, 100f);
-            em.SetParamMax(GodotParticleParam.InitialLinearVelocity, 220f);
-            em.Color = new GodotParticleColor(1f, 0.3f, 0.1f, 1f);
+            em.SetParamMin(AxParticleParam.InitialLinearVelocity, 100f);
+            em.SetParamMax(AxParticleParam.InitialLinearVelocity, 220f);
+            em.Color = new AxParticleColor(1f, 0.3f, 0.1f, 1f);
             particles.Emitting = true;
             Destroy(go, 0.6f);
         }

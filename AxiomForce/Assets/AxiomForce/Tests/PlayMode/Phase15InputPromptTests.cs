@@ -9,10 +9,10 @@ using Object = UnityEngine.Object;
 namespace AxiomForce.Tests
 {
     /// <summary>
-    /// Phase 15 port of a first group of <c>test_input_prompts.gd</c> checks, on the Unity input layer:
+    /// Phase 15 port of a first group of <c>test_input_prompts</c> checks, on the Unity input layer:
     /// out-of-range style numbers fall back to automatic, every console style draws from its own glyph
     /// folder, the keyboard style keeps the controller active but shows text, and a missing action reads
-    /// "Unbound". The Godot suite has 25 tests; the rest are listed in docs/PHASE15_PARITY_REPORT.md.
+    /// "Unbound". The original suite has 25 tests; the rest are listed in docs/PHASE15_PARITY_REPORT.md.
     /// The fixture mirrors <c>Phase7InputTests</c>: virtual devices, no accounts backend.
     /// </summary>
     public sealed class Phase15InputPromptTests
@@ -82,7 +82,7 @@ namespace AxiomForce.Tests
                 _prompts.SetStyle((int)style, false);
                 string path = _prompts.Tokens("ui_accept")[0].GlyphPath;
                 Assert.That(path, Does.Contain("/" + folder + "/"), style.ToString());
-                Assert.That(GodotRes.Exists(path), Is.True, path);
+                Assert.That(AssetPaths.Exists(path), Is.True, path);
             }
         }
 

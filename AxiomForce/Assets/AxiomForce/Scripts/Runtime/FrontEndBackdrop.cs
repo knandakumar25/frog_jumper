@@ -32,7 +32,7 @@ namespace AxiomForce
             var group = FrontEndMenuWidgets.Rect(backdrop, "BackdropArt");
             group.anchorMin = group.anchorMax = new Vector2(.5f, .5f);
             group.sizeDelta = ArtSize;
-            string prefix = "res://assets/images/menu_backdrops/" + (commandBay ? "command_bay" : "city");
+            string prefix = "app://assets/images/menu_backdrops/" + (commandBay ? "command_bay" : "city");
             MakeLayer(group, "Foundation", prefix + "_base.png");
             var structure = MakeLayer(group, "Architecture", prefix + "_structure.png");
             var lights = MakeLayer(group, "Illumination", prefix + "_lights.png");
@@ -48,13 +48,13 @@ namespace AxiomForce
             return motion;
         }
 
-        /// <summary>Loads a layer from the mirrored Godot resources and preserves empty missing slots.</summary>
+        /// <summary>Loads a layer from the mirrored the original resources and preserves empty missing slots.</summary>
         private static RawImage MakeLayer(Transform parent, string name, string path)
         {
             var rect = FrontEndMenuWidgets.Rect(parent, name);
             FrontEndMenuWidgets.Bounds(rect, Vector2.zero, Vector2.one, 0, 0, 0, 0);
             var image = rect.gameObject.AddComponent<RawImage>();
-            image.texture = GodotRes.Load<Texture2D>(path);
+            image.texture = AssetPaths.Load<Texture2D>(path);
             image.raycastTarget = false;
             image.enabled = image.texture != null;
             return image;

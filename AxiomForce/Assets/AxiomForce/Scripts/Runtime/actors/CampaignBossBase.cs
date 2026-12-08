@@ -5,7 +5,7 @@ namespace AxiomForce
 {
     /// <summary>
     /// Shared base for the six later-campaign 3-phase bosses (Missions 7–12):
-    /// handles <see cref="GodotCharacterBody2D"/> setup, phase-floor clamping with
+    /// handles <see cref="AxCharacterBody2D"/> setup, phase-floor clamping with
     /// <see cref="PhaseAcceptance"/> defender gating, hover patrol, and defeat signaling.
     /// </summary>
     public abstract class CampaignBossBase : MonoBehaviour, IDamageable
@@ -25,14 +25,14 @@ namespace AxiomForce
         public Func<int, bool>? PhaseAcceptance { get; set; }
         public bool PhaseBlocked { get; private set; }
 
-        /// <summary>Sets the boss's world position and patrol origin in Godot pixels.</summary>
+        /// <summary>Sets the boss's world position and patrol origin in game pixels.</summary>
         public void SetSpawnPosition(Vector2 pos)
         {
             _originPosition = pos;
             if (Body != null) Body.Position = pos;
         }
 
-        protected GodotCharacterBody2D? Body;
+        protected AxCharacterBody2D? Body;
         private Vector2 _originPosition;
         private float _hoverTimer;
         private float _attackCooldown;
@@ -51,14 +51,14 @@ namespace AxiomForce
 
         protected virtual void Awake()
         {
-            Body = GetComponent<GodotCharacterBody2D>() ?? gameObject.AddComponent<GodotCharacterBody2D>();
+            Body = GetComponent<AxCharacterBody2D>() ?? gameObject.AddComponent<AxCharacterBody2D>();
             Body.Body.CollisionLayer = 2u;
             Body.Body.CollisionMask = 1u;
 
             var colGo = transform.Find("CollisionShape2D")?.gameObject ?? new GameObject("CollisionShape2D");
             colGo.transform.SetParent(transform, false);
-            var col = colGo.GetComponent<GodotCollisionShape2D>() ?? colGo.AddComponent<GodotCollisionShape2D>();
-            col.Kind = GodotShapeKind.Rectangle;
+            var col = colGo.GetComponent<AxCollisionShape2D>() ?? colGo.AddComponent<AxCollisionShape2D>();
+            col.Kind = AxShapeKind.Rectangle;
             col.Size = new Vector2(80f, 100f);
             Body.RebuildShapes();
 
@@ -67,8 +67,8 @@ namespace AxiomForce
             BossHealthChanged?.Invoke(CurrentHealth, MaxHealth, CurrentPhase);
         }
 
-        /// <summary>Drives this object in play at Godot's 60 Hz rate. Nothing else calls <c>StepPhysics</c> outside tests.</summary>
-        private void FixedUpdate() => StepPhysics(GodotPhysicsWorld.StepSeconds);
+        /// <summary>Drives this object in play at the original's 60 Hz rate. Nothing else calls <c>StepPhysics</c> outside tests.</summary>
+        private void FixedUpdate() => StepPhysics(AxPhysicsWorld.StepSeconds);
 
         /// <summary>Advances phase gate checks, hover patrol, and attack cadence.</summary>
         public void StepPhysics(float dt)
@@ -87,7 +87,7 @@ namespace AxiomForce
             if (_attackCooldown >= AttackInterval)
             {
                 _attackCooldown = 0f;
-                Vector2 targetPos = Target?.GetComponent<GodotCharacterBody2D>()?.Position
+                Vector2 targetPos = Target?.GetComponent<AxCharacterBody2D>()?.Position
                     ?? _originPosition + Vector2.left * 200f;
                 Vector2 diff = targetPos - Body.Position;
                 Vector2 dir = diff.sqrMagnitude > 0f ? diff.normalized : Vector2.left;

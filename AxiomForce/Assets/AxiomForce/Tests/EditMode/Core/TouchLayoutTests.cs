@@ -5,7 +5,7 @@ using System.Linq;
 /// <summary>
 /// On-screen touch layouts: every action they press exists, the joystick splits into the right
 /// action strengths, and the show/hide rule follows the owner's 2026-11-17 decision.
-/// Engine-free: no native Godot objects are created.
+/// Engine-free: no native the original objects are created.
 /// </summary>
 public class TouchLayoutTests
 {
@@ -17,7 +17,7 @@ public class TouchLayoutTests
     {
         foreach (var layout in Layouts)
             foreach (string action in layout.Actions())
-                Assert.That(GodotInputCatalog.Defaults.ContainsKey(action), Is.True, $"{layout.Name}: {action}");
+                Assert.That(AxInputCatalog.Defaults.ContainsKey(action), Is.True, $"{layout.Name}: {action}");
     }
 
     /// <summary>Each layout has buttons, no duplicate actions, and the expected main controls.</summary>
@@ -41,7 +41,7 @@ public class TouchLayoutTests
         Assert.That(strengths["right"], Is.EqualTo(0f));
     }
 
-    /// <summary>A diagonal mixes two directions; Godot's Y axis grows downward.</summary>
+    /// <summary>A diagonal mixes two directions; the original's Y axis grows downward.</summary>
     [Test]
     public void DiagonalStickMixesTwoDirections()
     {

@@ -85,7 +85,7 @@ public class JudgmentDayProgressTests
         var entry = LevelCatalog.Get(12);
         Assert.That(entry.Number, Is.EqualTo(12));
         Assert.That(entry.Title, Is.EqualTo("Judgment Day"));
-        Assert.That(entry.ScenePath, Is.EqualTo("res://scenes/gameplay/level12.tscn"));
+        Assert.That(entry.ScenePath, Is.EqualTo("app://scenes/gameplay/level12.scene"));
 
         var roster = OperativeRoster.ForLevelStart(12);
         Assert.That(roster.Unlocked.Count, Is.EqualTo(6));

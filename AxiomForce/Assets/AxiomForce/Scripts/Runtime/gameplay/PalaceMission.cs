@@ -29,7 +29,7 @@ namespace AxiomForce
 
         protected override int MissionNumber => 1;
         protected override Vector2 StartPosition => new Vector2(200f, 600f - FeetOffset);
-        protected override string? BackdropPath => "res://assets/images/level1/palace_garden_painted.png";
+        protected override string? BackdropPath => "app://assets/images/level1/palace_garden_painted.png";
         protected override string CompletionLine => "MISSION COMPLETE  /  THE ETERNAL MEMORY";
         protected override string IntroLine() => "KAITO: They do not just take our land; they delete our soul. We will save the story.";
 
@@ -181,11 +181,11 @@ namespace AxiomForce
             };
         }
 
-        private static TMP_Text CreateWorldText(Transform parent, string name, Vector2 godotOffset, float size)
+        private static TMP_Text CreateWorldText(Transform parent, string name, Vector2 pixelOffset, float size)
         {
             var go = new GameObject(name);
             go.transform.SetParent(parent, false);
-            go.transform.localPosition = Phase11Helper.ToUnity(godotOffset.x, godotOffset.y);
+            go.transform.localPosition = Phase11Helper.ToUnity(pixelOffset.x, pixelOffset.y);
             var tmp = go.AddComponent<TextMeshPro>();
             tmp.fontSize = size;
             tmp.alignment = TextAlignmentOptions.Center;

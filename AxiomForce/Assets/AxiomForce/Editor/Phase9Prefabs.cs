@@ -9,7 +9,7 @@ namespace AxiomForce.Editor
     {
         private const string Output = "Assets/AxiomForce/Resources/Phase9";
 
-        /// <summary>Generates all Phase 9 prefabs from Godot's authored geometry and control documents.</summary>
+        /// <summary>Generates all Phase 9 prefabs from the original's authored geometry and control documents.</summary>
         [MenuItem("Axiom Force/Phase 9/Build prefabs")]
         public static void Apply()
         {
@@ -23,30 +23,8 @@ namespace AxiomForce.Editor
             BuildCollectablePrefab();
             BuildFinishPrefab();
 
-            string project = Path.GetDirectoryName(Application.dataPath);
-            string reference = Path.GetFullPath(Path.Combine(project, "..", "reference", "godot"));
-            if (File.Exists(Path.Combine(reference, "project.godot")))
-            {
-                var converter = new Phase8Prefabs.Converter(reference);
-                BuildUiPrefab<CyberCombatHud>(converter, "res://scenes/gameplay/cyber_combat_hud.tscn", "cyber_combat_hud");
-                BuildUiPrefab<CyberVictoryScorecard>(converter, "res://scenes/ui/cyber_victory_scorecard.tscn", "cyber_victory_scorecard");
-                BuildUiPrefab<CyberDialogueBubble>(converter, "res://scenes/ui/CyberDialogueBubble.tscn", "CyberDialogueBubble");
-            }
-
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
-        }
-
-        private static void BuildUiPrefab<T>(Phase8Prefabs.Converter converter, string scenePath, string prefabName)
-            where T : Component
-        {
-            GameObject root = converter.Build(scenePath);
-            try
-            {
-                if (root.GetComponent<T>() == null) root.AddComponent<T>();
-                PrefabUtility.SaveAsPrefabAsset(root, $"{Output}/{prefabName}.prefab");
-            }
-            finally { Object.DestroyImmediate(root); }
         }
 
         private static void BuildPlayerPrefab<T>(string name, Vector2 bodySize, Vector2 bodyOffset,
@@ -63,17 +41,17 @@ namespace AxiomForce.Editor
             var spriteGo = new GameObject("Sprite2D");
             spriteGo.transform.SetParent(root.transform, false);
             spriteGo.transform.localScale = new Vector3(spriteScale, spriteScale, 1f);
-            spriteGo.AddComponent<GodotCanvasItem>();
-            spriteGo.AddComponent<GodotAnimatedSprite2D>();
+            spriteGo.AddComponent<AxCanvasItem>();
+            spriteGo.AddComponent<AxAnimatedSprite2D>();
 
             var colGo = new GameObject("CollisionShape2D");
             colGo.transform.SetParent(root.transform, false);
 
             var jumpGo = new GameObject("JumpSound");
             jumpGo.transform.SetParent(root.transform, false);
-            var jump = jumpGo.AddComponent<GodotAudioStreamPlayer>();
-            const string jumpPath = "res://assets/music/arcade-game-jump-epic-stock-media-1-00-00.mp3";
-            var stream = GodotAudioStream.Load(jumpPath);
+            var jump = jumpGo.AddComponent<AxAudioStreamPlayer>();
+            const string jumpPath = "app://assets/music/arcade-game-jump-epic-stock-media-1-00-00.mp3";
+            var stream = AxAudioStream.Load(jumpPath);
             if (stream != null) jump.Stream = stream;
             jump.VolumeDb = 24f;
 
@@ -96,7 +74,7 @@ namespace AxiomForce.Editor
 
             var soundGo = new GameObject("CoinSound");
             soundGo.transform.SetParent(root.transform, false);
-            soundGo.AddComponent<GodotAudioStreamPlayer>();
+            soundGo.AddComponent<AxAudioStreamPlayer>();
 
             SavePrefab(root, $"{Output}/collectable.prefab");
         }
@@ -113,7 +91,7 @@ namespace AxiomForce.Editor
 
             var soundGo = new GameObject("FinishAudio");
             soundGo.transform.SetParent(root.transform, false);
-            soundGo.AddComponent<GodotAudioStreamPlayer>();
+            soundGo.AddComponent<AxAudioStreamPlayer>();
 
             SavePrefab(root, $"{Output}/finish.prefab");
         }

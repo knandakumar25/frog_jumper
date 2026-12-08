@@ -1,7 +1,7 @@
 {
   "dependencies": {
-    "com.axiomforce.godotspace": {
-      "version": "file:../../shared/GodotSpace",
+    "com.axiomforce.pixelspace": {
+      "version": "file:../../shared/PixelSpace",
       "depth": 0,
       "source": "local",
       "dependencies": {}

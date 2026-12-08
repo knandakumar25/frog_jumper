@@ -6,7 +6,7 @@ using NUnit.Framework;
 /// Phase 5: the four shared helpers (<see cref="OptionalArt"/>, <see cref="StandInAssets"/>,
 /// <see cref="CinematicOwnership"/>, <see cref="CampaignArtwork"/> with <see cref="CampaignArtworkRules"/>). The drawing
 /// itself is gated by the p5_campaign_art parity job; these tests pin the rules the picture cannot show.
-/// UNITY PORT TEST (Phase 5, new).
+/// 
 /// </summary>
 [TestFixture]
 public class SharedHelpersPortTests
@@ -14,7 +14,7 @@ public class SharedHelpersPortTests
     /// <summary>A recording stand-in for the engine side of <see cref="CinematicOwnership"/>.</summary>
     private sealed class FakeHost : ICinematicUiHost
     {
-        public GodotMouseMode MouseMode { get; set; } = GodotMouseMode.Captured;
+        public AxMouseMode MouseMode { get; set; } = AxMouseMode.Captured;
         public bool GlobalPresent { get; set; } = true;
         public bool? PromptVisibleInTree { get; set; } = true;
         public bool OwnerInTree { get; set; } = true;
@@ -28,14 +28,14 @@ public class SharedHelpersPortTests
     {
         var host = new FakeHost();
         var owner = new CinematicOwnership(host);
-        Assert.That(host.MouseMode, Is.EqualTo(GodotMouseMode.Visible));
+        Assert.That(host.MouseMode, Is.EqualTo(AxMouseMode.Visible));
         Assert.That(host.PromptCalls, Is.EqualTo(new[] { false }));
         owner.Restore();
-        Assert.That(host.MouseMode, Is.EqualTo(GodotMouseMode.Captured));
+        Assert.That(host.MouseMode, Is.EqualTo(AxMouseMode.Captured));
         Assert.That(host.PromptCalls, Is.EqualTo(new[] { false, true }));
-        host.MouseMode = GodotMouseMode.Hidden;   // a later owner
+        host.MouseMode = AxMouseMode.Hidden;   // a later owner
         owner.Restore();
-        Assert.That(host.MouseMode, Is.EqualTo(GodotMouseMode.Hidden), "a second restore must not overwrite a later owner");
+        Assert.That(host.MouseMode, Is.EqualTo(AxMouseMode.Hidden), "a second restore must not overwrite a later owner");
         Assert.That(host.PromptCalls, Has.Count.EqualTo(2));
     }
 
@@ -52,10 +52,10 @@ public class SharedHelpersPortTests
         gone.OwnerInTree = false;
         owner.Restore();
         Assert.That(gone.PromptCalls, Is.EqualTo(new[] { false }));
-        Assert.That(gone.MouseMode, Is.EqualTo(GodotMouseMode.Captured), "the cursor is restored regardless");
+        Assert.That(gone.MouseMode, Is.EqualTo(AxMouseMode.Captured), "the cursor is restored regardless");
     }
 
-    /// <summary>With no Global autoload the prompt is never touched (Godot's null-conditional calls).</summary>
+    /// <summary>With no Global autoload the prompt is never touched (the original's null-conditional calls).</summary>
     [Test]
     public void CinematicWithoutGlobalLeavesThePromptAlone()
     {
@@ -104,9 +104,9 @@ public class SharedHelpersPortTests
     [Test]
     public void MissingArtAndSoundsLeaveGaps()
     {
-        Assert.That(OptionalArt.Texture("res://assets/characters/rendered/surya_prime_atlas.png"), Is.Not.Null);
-        Assert.That(OptionalArt.Texture("res://assets/no/such.png"), Is.Null);
-        Assert.That(OptionalArt.Path("res://assets/no/such.png"), Is.Null);
+        Assert.That(OptionalArt.Texture("app://assets/characters/rendered/surya_prime_atlas.png"), Is.Not.Null);
+        Assert.That(OptionalArt.Texture("app://assets/no/such.png"), Is.Null);
+        Assert.That(OptionalArt.Path("app://assets/no/such.png"), Is.Null);
         Assert.That(StandInAssets.Texture(StandInAssets.BikeTexture), Is.Null, "the stand-in files were retired");
         var go = new UnityEngine.GameObject("Owner");
         try
@@ -115,7 +115,7 @@ public class SharedHelpersPortTests
             Assert.That(go.transform.childCount, Is.Zero);
         }
         finally { UnityEngine.Object.DestroyImmediate(go); }
-        Assert.That(CampaignArtwork.Available("judgment_day", "res://assets/cutscenes/judgment_day_intro/"), Is.True);
-        Assert.That(CampaignArtwork.Available("no_such_family", "res://assets/cutscenes/judgment_day_intro/"), Is.False);
+        Assert.That(CampaignArtwork.Available("judgment_day", "app://assets/cutscenes/judgment_day_intro/"), Is.True);
+        Assert.That(CampaignArtwork.Available("no_such_family", "app://assets/cutscenes/judgment_day_intro/"), Is.False);
     }
 }

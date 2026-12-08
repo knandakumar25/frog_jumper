@@ -5,7 +5,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.TestTools;
 
-/// <summary>Exercises the ported Godot manager contracts against the imported Unity resources.</summary>
+/// <summary>Exercises the ported the original manager contracts against the imported Unity resources.</summary>
 public sealed class Phase6StateTests
 {
     private GameObject _root;
@@ -52,7 +52,7 @@ public sealed class Phase6StateTests
         Assert.That(game.PlayerLevel, Is.EqualTo(9));
     }
 
-    /// <summary>Ports the runtime replay and final-mission boundary checks from Godot.</summary>
+    /// <summary>Ports the runtime replay and final-mission boundary checks from the original.</summary>
     [Test]
     public void CampaignReplayKeepsHighWaterAndFinalMissionStaysTwelve()
     {
@@ -103,24 +103,24 @@ public sealed class Phase6StateTests
         var narrative = _root.AddComponent<NarrativeManager>();
         LogAssert.Expect(LogType.Warning, "NarrativeManager: No narrative file for locale 'eurofrench', falling back to 'english'.");
         narrative.LoadForLocale("fr-CA", path => path.EndsWith("english.json", System.StringComparison.Ordinal)
-            ? GodotRes.LoadText(path) : null);
+            ? AssetPaths.LoadText(path) : null);
         Assert.That(narrative.LoadedLocale, Is.EqualTo("english"));
         Assert.That(narrative.GetLevel(1), Is.Not.Empty);
     }
 
-    /// <summary>Compares actual TMP asset references in each fallback chain with the planned Godot order.</summary>
+    /// <summary>Compares actual TMP asset references in each fallback chain with the planned the original order.</summary>
     [Test]
     public void LanguageUpdatesStyledFontsInOrderAndUsesCairoForArabic()
     {
         var locale = _root.AddComponent<LocaleService>();
         locale.Initialize();
-        string folder = "res://assets/fonts/";
-        TMP_FontAsset orbitron = GodotRes.LoadTmpFont(folder + "Orbitron-VariableFont.ttf");
-        TMP_FontAsset cairo = GodotRes.LoadTmpFont(folder + "Cairo.ttf");
-        TMP_FontAsset notoArabic = GodotRes.LoadTmpFont(folder + "NotoSansArabic.ttf");
+        string folder = "app://assets/fonts/";
+        TMP_FontAsset orbitron = AssetPaths.LoadTmpFont(folder + "Orbitron-VariableFont.ttf");
+        TMP_FontAsset cairo = AssetPaths.LoadTmpFont(folder + "Cairo.ttf");
+        TMP_FontAsset notoArabic = AssetPaths.LoadTmpFont(folder + "NotoSansArabic.ttf");
 
         locale.ApplyLocale("zh-Hant-HK");
-        var cjk = GodotRes.LoadTmpFont(folder + "NotoSansCJKtc-Regular.otf");
+        var cjk = AssetPaths.LoadTmpFont(folder + "NotoSansCJKtc-Regular.otf");
         Assert.That(new[] { orbitron, cairo, notoArabic, cjk }.All(font => font != null), Is.True);
         Assert.That(orbitron.fallbackFontAssetTable, Is.EqualTo(new[] { cjk, notoArabic, cairo }));
         Assert.That(locale.ThemeFallback, Is.SameAs(cjk));
@@ -158,7 +158,7 @@ public sealed class Phase6StateTests
         Assert.That(WorldStorage.Read(selected), Is.EqualTo(progressed with { Waypoint = WorldCatalog.Entrances[1].Position }));
     }
 
-    /// <summary>Preserves the Godot sparks curve, alias, upgrade purchase, and respec behavior.</summary>
+    /// <summary>Preserves the original sparks curve, alias, upgrade purchase, and respec behavior.</summary>
     [Test]
     public void ProgressionSpendsTheSameSparksAndRefundsTheSameRanks()
     {

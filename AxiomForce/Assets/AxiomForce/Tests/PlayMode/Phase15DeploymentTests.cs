@@ -10,7 +10,7 @@ using Object = UnityEngine.Object;
 namespace AxiomForce.Tests
 {
     /// <summary>
-    /// Phase 15 port of Godot's <c>test_deployment_cutscene.gd</c>: the forty-second film's subtitle cues are ordered with
+    /// Phase 15 port of the original's <c>test_deployment_cutscene</c>: the forty-second film's subtitle cues are ordered with
     /// half-open boundaries, the shots are readable at the sampled times, and skipping (once or repeatedly) leaves exactly one
     /// transition. The cue table is private to the front-end class, so it is read by reflection.
     /// </summary>

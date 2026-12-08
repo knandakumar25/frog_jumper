@@ -21,7 +21,7 @@ namespace AxiomForce
         /// <summary>Registers the shared pulse source.</summary>
         public void Initialize() => Instance = this;
 
-        /// <summary>Advances a frame of the same scaled clock as Godot's visual process.</summary>
+        /// <summary>Advances a frame of the same scaled clock as the original's visual process.</summary>
         private void Update() => Advance(Time.deltaTime);
 
         /// <summary>Advances the phase by a supplied frame duration in seconds.</summary>

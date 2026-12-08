@@ -1,6 +1,6 @@
 #nullable enable
 using System;
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using UnityEngine;
 
 namespace AxiomForce
@@ -22,13 +22,13 @@ namespace AxiomForce
         public Awareness State { get; private set; } = Awareness.Unaware;
 
         private double _windup, _recovery;
-        private GodotAnimatedSprite2D? _body;
+        private AxAnimatedSprite2D? _body;
 
         private void Awake()
         {
             var bodyGo = new GameObject("SpriteCookBody");
             bodyGo.transform.SetParent(transform, false);
-            _body = bodyGo.AddComponent<GodotAnimatedSprite2D>();
+            _body = bodyGo.AddComponent<AxAnimatedSprite2D>();
             _body.SpriteFrames = OperativeVisuals.LoadFrames("vanguard");
             _body.Animation = "idle";
             bodyGo.transform.localScale = Vector3.one * 0.28f;
@@ -87,7 +87,7 @@ namespace AxiomForce
             }
 
             Vector2 localPx = ExplorationPlayer.Project(XMetres - origin.X * 128, YMetres - origin.Y * 128);
-            transform.localPosition = AxiomForce.Parity.GodotSpace.ToUnity(localPx);
+            transform.localPosition = AxiomForce.Parity.PixelSpace.ToUnity(localPx);
             if (_body != null) _body.FlipH = dx < 0;
         }
     }

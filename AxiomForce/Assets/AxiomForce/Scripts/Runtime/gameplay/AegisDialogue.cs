@@ -7,7 +7,7 @@ namespace AxiomForce
     public sealed class AegisDialogue : MonoBehaviour
     {
         public ShatteredAegisMission Mission = null!;
-        public string VoiceDirectory = "res://assets/audio/aegis/";
+        public string VoiceDirectory = "app://assets/audio/aegis/";
 
         public void Enqueue(string id) => Mission?.PlayStoryCue("aegis." + id);
 

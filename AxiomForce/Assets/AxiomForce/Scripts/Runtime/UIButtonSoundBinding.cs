@@ -21,7 +21,7 @@ namespace AxiomForce
             button.onClick.AddListener(OnClick);
         }
 
-        /// <summary>Ordinary buttons play a hover cue on selection, the uGUI equivalent of Godot's focus-entered signal.</summary>
+        /// <summary>Ordinary buttons play a hover cue on selection, the uGUI equivalent of the original's focus-entered signal.</summary>
         public void OnSelect(BaseEventData eventData)
         {
             if (_playOnFocus && _button != null &&

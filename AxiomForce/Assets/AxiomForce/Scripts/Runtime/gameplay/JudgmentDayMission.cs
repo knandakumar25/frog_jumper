@@ -11,7 +11,7 @@ namespace AxiomForce
         protected override RectInt WorldBounds => new RectInt(0, -1800, 28500, 2600);
         protected override SkylinePalette SkylinePalette => SkylinePalette.Citadel;
         protected override Color PlatformTint => new Color(0.14f, 0.08f, 0.24f);
-        public override string MusicPath => "res://assets/cutscenes/judgment_day_intro/atmosphere.ogg";
+        public override string MusicPath => "app://assets/cutscenes/judgment_day_intro/atmosphere.ogg";
         protected override string TitleCardTitle(string narrativeTitle) => "JUDGMENT DAY";
         protected override string IntroLine() => "SECTOR 12 // JUDGMENT DAY // CITADEL THRONE ROOM";
         protected override string CompletionLine => "VOID-COMMANDER SHATTERED // AXIOM FORCE LIBERATION COMPLETE";
@@ -41,7 +41,7 @@ namespace AxiomForce
             AddPlatform(0f, 600f, 28500f, 900f, PalaceSurface.Concrete, false, "CitadelSummitFoundation");
             AddPlatform(28500f, -1800f, 100f, 2800f, PalaceSurface.Wall);
 
-            // Wall-jump columns and one-way catwalks, as in the Godot mission; 160 px stays clear beneath the columns.
+            // Wall-jump columns and one-way catwalks, as in the original mission; 160 px stays clear beneath the columns.
             foreach (float wx in new[] { 1600f, 1850f, 6500f, 8800f, 12500f, 15000f, 20000f, 24500f })
                 AddPlatform(wx, 240f, 24f, 200f, PalaceSurface.Wall, false);
             AddPlatform(800f, 440f, 450f, 22f, PalaceSurface.Steel, true);
@@ -74,7 +74,7 @@ namespace AxiomForce
 
         protected override void BuildObjectives()
         {
-            // Coolant vents at the Godot mission's positions (Godot builds these in BuildObjectives).
+            // Coolant vents at the original mission's positions (the original builds these in BuildObjectives).
             AddCoolantVent("SiphonCoolantVent1", new Vector2(6600f, 600f), 0.0f);
             AddCoolantVent("SiphonCoolantVent2", new Vector2(7900f, 600f), 1.5f);
             var laser = AddLaserField(new Vector2(11800f, 360f), 240f, 28f);

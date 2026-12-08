@@ -86,7 +86,7 @@ namespace AxiomForce
             _panel.gameObject.SetActive(_global?.ControlPromptVisible != false);
             string marked = _prompts.MarkedContextText();
             PlainText = InputGlyphText.ToPlain(marked);
-            var font = GodotRes.LoadTmpFont("res://assets/fonts/Orbitron-VariableFont.ttf");
+            var font = AssetPaths.LoadTmpFont("app://assets/fonts/Orbitron-VariableFont.ttf");
             if (font != null) _tag.font = font;
             float tagWidth = Mathf.Ceil(_tag.GetPreferredValues(_tag.text).x);
             float panelWidth = Mathf.Max(1, _metrics.View.x - 56);
@@ -96,7 +96,7 @@ namespace AxiomForce
             int labelCount = 0, glyphCount = 0;
             foreach (var run in InputGlyphText.Runs(marked))
             {
-                if (run.Path != null && GodotRes.Load<Texture2D>(run.Path) is { } texture)
+                if (run.Path != null && AssetPaths.Load<Texture2D>(run.Path) is { } texture)
                 {
                     var glyph = Glyph(glyphCount++);
                     glyph.texture = texture;

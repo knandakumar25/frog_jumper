@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 
-// UNITY PORT NOTE (Phase 3): this file is the engine-free half of the Godot class
+// UNITY PORT NOTE (Phase 3): this file is the engine-free half of the original class
 // `CharacterProgressionManager` (frog_jumper/scripts/managers/CharacterProgressionManager.cs).
-// The Godot class is a `Node` singleton that also loads and saves progression; that half is
-// Phase 6 work. Everything below is copied verbatim from the Godot file (constants, the three
+// The original class is a `Node` singleton that also loads and saves progression; that half is
+// Phase 6 work. Everything below is copied verbatim from the original file (constants, the three
 // serializable models, the augmentation table and the two static lookups) because Phase 3 code
 // (CampaignProgressionState, the NUnit tests) reads them without a scene tree.
 // When Phase 6 ports the manager, it must keep this static class and add its runtime part under
@@ -12,7 +12,7 @@ using System.Collections.Generic;
 
 /// <summary>
 /// Engine-free progression rules: level and upgrade limits, the account-document key, the serializable
-/// models and the per-operative augmentation definitions. The Godot singleton that persists them is
+/// models and the per-operative augmentation definitions. The original singleton that persists them is
 /// ported in Phase 6.
 /// </summary>
 public static class CharacterProgressionManager

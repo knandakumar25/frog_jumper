@@ -639,22 +639,22 @@ public static class WorldContentCatalog
     {
         return new SideOperationDefinition[]
         {
-            new("side_op_highland_monastery", "Highland Monastery Breach", "Infiltration & Defense", 0, new WorldPoint(12020, 12015), "res://scenes/world/side_ops/highland_monastery_op.tscn", 150, 200),
-            new("side_op_floodgate_sluice", "Reservoir Sluice Defense", "Sabotage & Defense", 1, new WorldPoint(44025, 12020), "res://scenes/world/side_ops/floodgate_sluice_op.tscn", 150, 200),
-            new("side_op_storm_observatory", "Storm Observatory Raid", "High-Altitude Assault", 2, new WorldPoint(76020, 12015), "res://scenes/world/side_ops/storm_observatory_op.tscn", 150, 200),
-            new("side_op_beacon_shoals", "Beacon Shoals Intercept", "Coastal Amphibious Assault", 3, new WorldPoint(108025, 12020), "res://scenes/world/side_ops/beacon_shoals_op.tscn", 150, 200),
-            new("side_op_canopy_ambush", "Preserve Canopy Ambush", "Wilderness Guerrilla Strike", 4, new WorldPoint(12020, 44015), "res://scenes/world/side_ops/canopy_ambush_op.tscn", 150, 200),
-            new("side_op_palace_vault", "Palace Vault Reclamation", "Infiltration & Recovery", 5, new WorldPoint(44270, 43930), "res://scenes/world/side_ops/palace_vault_op.tscn", 150, 200),
-            new("side_op_data_haven", "Data Haven Infiltration", "Cyber-Infiltration & Data Extraction", 6, new WorldPoint(75870, 43910), "res://scenes/world/side_ops/data_haven_op.tscn", 175, 250),
-            new("side_op_harbor_slipway", "Harbor Slipway Sabotage", "Amphibious Assault & Demolition", 7, new WorldPoint(107920, 44220), "res://scenes/world/side_ops/harbor_slipway_op.tscn", 175, 250),
-            new("side_op_solar_station_purge", "Solar Substation Purge", "Automated Drone Defense", 8, new WorldPoint(12020, 76015), "res://scenes/world/side_ops/solar_station_purge_op.tscn", 150, 200),
-            new("side_op_viaduct_defense", "Viaduct Grid Defense", "Sabotage & Defense", 9, new WorldPoint(43780, 76240), "res://scenes/world/side_ops/viaduct_defense_op.tscn", 150, 200),
-            new("side_op_citadel_perimeter", "Citadel Perimeter Breach", "Heavy Assault & Radar Sabotage", 10, new WorldPoint(76170, 76320), "res://scenes/world/side_ops/citadel_perimeter_op.tscn", 175, 250),
-            new("side_op_tideglass_salvage", "Tideglass Salvage Extraction", "Marine Wreckage Scramble", 11, new WorldPoint(108025, 76020), "res://scenes/world/side_ops/tideglass_salvage_op.tscn", 150, 200),
-            new("side_op_escarpment_blade_test", "Escarpment Trial of Steel", "Martial Duel & Trial", 12, new WorldPoint(12020, 108015), "res://scenes/world/side_ops/escarpment_blade_test_op.tscn", 150, 200),
-            new("side_op_freight_intercept", "Freight Line Interception", "Moving Locomotive Battle & Recovery", 13, new WorldPoint(44200, 107920), "res://scenes/world/side_ops/freight_intercept_op.tscn", 175, 250),
-            new("side_op_smelting_core", "Smelting Core Shutdown", "Hazard Navigation & Drone Factory Sabotage", 14, new WorldPoint(76220, 108170), "res://scenes/world/side_ops/smelting_core_op.tscn", 175, 250),
-            new("side_op_marsh_filtration_defense", "Wetlands Filter Station Defense", "Ecological Defense & Swarm Repulsion", 15, new WorldPoint(108020, 108015), "res://scenes/world/side_ops/marsh_filtration_defense_op.tscn", 150, 200)
+            new("side_op_highland_monastery", "Highland Monastery Breach", "Infiltration & Defense", 0, new WorldPoint(12020, 12015), "app://scenes/world/side_ops/highland_monastery_op.scene", 150, 200),
+            new("side_op_floodgate_sluice", "Reservoir Sluice Defense", "Sabotage & Defense", 1, new WorldPoint(44025, 12020), "app://scenes/world/side_ops/floodgate_sluice_op.scene", 150, 200),
+            new("side_op_storm_observatory", "Storm Observatory Raid", "High-Altitude Assault", 2, new WorldPoint(76020, 12015), "app://scenes/world/side_ops/storm_observatory_op.scene", 150, 200),
+            new("side_op_beacon_shoals", "Beacon Shoals Intercept", "Coastal Amphibious Assault", 3, new WorldPoint(108025, 12020), "app://scenes/world/side_ops/beacon_shoals_op.scene", 150, 200),
+            new("side_op_canopy_ambush", "Preserve Canopy Ambush", "Wilderness Guerrilla Strike", 4, new WorldPoint(12020, 44015), "app://scenes/world/side_ops/canopy_ambush_op.scene", 150, 200),
+            new("side_op_palace_vault", "Palace Vault Reclamation", "Infiltration & Recovery", 5, new WorldPoint(44270, 43930), "app://scenes/world/side_ops/palace_vault_op.scene", 150, 200),
+            new("side_op_data_haven", "Data Haven Infiltration", "Cyber-Infiltration & Data Extraction", 6, new WorldPoint(75870, 43910), "app://scenes/world/side_ops/data_haven_op.scene", 175, 250),
+            new("side_op_harbor_slipway", "Harbor Slipway Sabotage", "Amphibious Assault & Demolition", 7, new WorldPoint(107920, 44220), "app://scenes/world/side_ops/harbor_slipway_op.scene", 175, 250),
+            new("side_op_solar_station_purge", "Solar Substation Purge", "Automated Drone Defense", 8, new WorldPoint(12020, 76015), "app://scenes/world/side_ops/solar_station_purge_op.scene", 150, 200),
+            new("side_op_viaduct_defense", "Viaduct Grid Defense", "Sabotage & Defense", 9, new WorldPoint(43780, 76240), "app://scenes/world/side_ops/viaduct_defense_op.scene", 150, 200),
+            new("side_op_citadel_perimeter", "Citadel Perimeter Breach", "Heavy Assault & Radar Sabotage", 10, new WorldPoint(76170, 76320), "app://scenes/world/side_ops/citadel_perimeter_op.scene", 175, 250),
+            new("side_op_tideglass_salvage", "Tideglass Salvage Extraction", "Marine Wreckage Scramble", 11, new WorldPoint(108025, 76020), "app://scenes/world/side_ops/tideglass_salvage_op.scene", 150, 200),
+            new("side_op_escarpment_blade_test", "Escarpment Trial of Steel", "Martial Duel & Trial", 12, new WorldPoint(12020, 108015), "app://scenes/world/side_ops/escarpment_blade_test_op.scene", 150, 200),
+            new("side_op_freight_intercept", "Freight Line Interception", "Moving Locomotive Battle & Recovery", 13, new WorldPoint(44200, 107920), "app://scenes/world/side_ops/freight_intercept_op.scene", 175, 250),
+            new("side_op_smelting_core", "Smelting Core Shutdown", "Hazard Navigation & Drone Factory Sabotage", 14, new WorldPoint(76220, 108170), "app://scenes/world/side_ops/smelting_core_op.scene", 175, 250),
+            new("side_op_marsh_filtration_defense", "Wetlands Filter Station Defense", "Ecological Defense & Swarm Repulsion", 15, new WorldPoint(108020, 108015), "app://scenes/world/side_ops/marsh_filtration_defense_op.scene", 150, 200)
         };
     }
 }

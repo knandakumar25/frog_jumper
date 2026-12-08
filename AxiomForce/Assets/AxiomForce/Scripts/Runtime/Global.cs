@@ -32,7 +32,7 @@ namespace AxiomForce
         public string CurrentDisplayMode { get; private set; } = DefaultDisplayMode;
 
         /// <summary>Legacy menu music player reference, left available to scene owners.</summary>
-        public GodotAudioStreamPlayer? MenuMusicPlayer { get; set; }
+        public AxAudioStreamPlayer? MenuMusicPlayer { get; set; }
 
         /// <summary>Whether the active prompt presentation uses gamepad controls.</summary>
         public bool IsGamepadMode { get; private set; }
@@ -190,10 +190,10 @@ namespace AxiomForce
         /// <summary>Publishes a toast request for the prompt UI.</summary>
         public void ShowGamepadToast(string message) => GamepadToastRequested?.Invoke(message);
 
-        /// <summary>Loads a Godot audio stream and turns looping on for MP3 menu tracks.</summary>
-        public GodotAudioStream? LoadMp3Stream(string resPath)
+        /// <summary>Loads an original audio stream and turns looping on for MP3 menu tracks.</summary>
+        public AxAudioStream? LoadMp3Stream(string resPath)
         {
-            var stream = GodotAudioStream.Load(resPath);
+            var stream = AxAudioStream.Load(resPath);
             if (stream != null && resPath.EndsWith(".mp3", StringComparison.OrdinalIgnoreCase)) stream.Loop = true;
             return stream;
         }
@@ -233,7 +233,7 @@ namespace AxiomForce
             Application.isPlaying && !Application.isEditor && !Application.isBatchMode &&
             SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null;
 
-        /// <summary>Implements the three Godot window modes after preferences are selected or restored.</summary>
+        /// <summary>Implements the three the original window modes after preferences are selected or restored.</summary>
         private void ApplyWindowPresentation(string mode)
         {
             if (!HasPlayerDisplay) return;

@@ -1,9 +1,0 @@
-{
-  "id": "p8_input",
-  "scene": "res://tools/parity/tests/p8_input.tscn",
-  "mode": "scene",
-  "seed": 1157,
-  "frames": 47,
-  "screenshots": [1, 26, 38],
-  "timeline_steps": []
-}

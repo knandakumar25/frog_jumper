@@ -3,7 +3,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -32,7 +32,7 @@ namespace AxiomForce
         protected virtual string? BackdropPath => null;
         protected virtual SkylinePalette SkylinePalette => SkylinePalette.Night;
         protected virtual Color PlatformTint => Color.white;
-        public virtual string MusicPath => "res://assets/music/Sakura-Girl-Yay-chosic.com_.mp3";
+        public virtual string MusicPath => "app://assets/music/Sakura-Girl-Yay-chosic.com_.mp3";
         protected virtual IEnumerable<(string Name, Vector2 Position)> Shrines => Array.Empty<(string, Vector2)>();
         protected virtual IEnumerable<Vector2> FragmentPositions => Array.Empty<Vector2>();
         protected abstract void BuildGeometry();
@@ -58,7 +58,7 @@ namespace AxiomForce
         public string CurrentObjective { get; protected set; } = "";
         public Vector2 CheckpointPosition => _checkpoint;
         protected LevelGameManager Score => _gameManager;
-        protected GodotCamera2D Camera => _camera;
+        protected AxCamera2D Camera => _camera;
         public MissionSpeechQueue Speech { get; private set; } = null!;
         public bool ArrivalActive { get; private set; }
 
@@ -69,13 +69,13 @@ namespace AxiomForce
         private const float KillMargin = 130f;
 
         private PalaceOperative _player = null!;
-        private GodotCamera2D _camera = null!;
+        private AxCamera2D _camera = null!;
         protected Transform World = null!;
         protected Transform Actors = null!;
         private LevelGameManager _gameManager = null!;
         private SkylineBackdrop? _skyline;
         private PaintedBackdrop? _painted;
-        private GodotAudioStreamPlayer? _musicPlayer;
+        private AxAudioStreamPlayer? _musicPlayer;
         private TMP_Text? _objectiveLabel;
         private TMP_Text? _fragmentLabel;
         private TMP_Text? _dialogueLabel;
@@ -144,7 +144,7 @@ namespace AxiomForce
                 var hudGo = Instantiate(hudPrefab, transform, false);
                 hudGo.name = "CyberCombatHud";
                 // The prefab is a bare RectTransform tree with no Canvas of its own, so under a mission (not a canvas) nothing
-                // of it drew: no operative panel, points or combo. Godot parents it to a CanvasLayer; give it the same here.
+                // of it drew: no operative panel, points or combo. The original parents it to a CanvasLayer; give it the same here.
                 if (hudGo.GetComponentInParent<Canvas>() == null)
                 {
                     var hudCanvas = hudGo.AddComponent<Canvas>();
@@ -195,7 +195,7 @@ namespace AxiomForce
             if (_dialoguePanel != null) _dialoguePanel.SetActive(_dialogueRemaining > 0f);
         }
 
-        protected virtual void FixedUpdate() => StepPhysics(GodotPhysicsWorld.StepSeconds);
+        protected virtual void FixedUpdate() => StepPhysics(AxPhysicsWorld.StepSeconds);
 
         public void StepPhysics(float dt)
         {
@@ -223,7 +223,7 @@ namespace AxiomForce
         // ─── Arrival presentation ────────────────────────────────────────────────
 
         /// <summary>
-        /// Freezes the mission and shows an arrival overlay (Godot <c>BeginArrivalPresentation</c>): game time stops (the
+        /// Freezes the mission and shows an arrival overlay (<c>BeginArrivalPresentation</c>): game time stops (the
         /// overlay runs on unscaled time and audio position, as the pause menu's screens do), the mission HUD is hidden, and
         /// the stage music pauses. Everything is restored exactly once when the overlay finishes. A second call while one is
         /// active discards the new overlay.
@@ -279,7 +279,7 @@ namespace AxiomForce
             var bounds = WorldBounds;
             var ceiling = AddPlatform(bounds.x - 200f, bounds.y - 40f, bounds.width + 400f, 40f, PalaceSurface.Wall, false, "WorldCeiling");
             ceiling.gameObject.SetActive(true);
-            var canvas = ceiling.GetComponent<GodotCanvasItem>();
+            var canvas = ceiling.GetComponent<AxCanvasItem>();
             if (canvas != null) canvas.Draw = null;
         }
 
@@ -338,10 +338,10 @@ namespace AxiomForce
         {
             var layer = new GameObject("BackdropLayer");
             layer.transform.SetParent(transform, false);
-            // Godot puts the backdrop on CanvasLayer -10: screen space, behind the world, unaffected by the camera.
-            layer.AddComponent<GodotCanvasLayer>().Layer = -10;
-            // A declared and present painted backdrop replaces the procedural skyline, as in Godot.
-            if (BackdropPath != null && GodotRes.Exists(BackdropPath))
+            // The original puts the backdrop on CanvasLayer -10: screen space, behind the world, unaffected by the camera.
+            layer.AddComponent<AxCanvasLayer>().Layer = -10;
+            // A declared and present painted backdrop replaces the procedural skyline, as in the original.
+            if (BackdropPath != null && AssetPaths.Exists(BackdropPath))
             {
                 _painted = layer.AddComponent<PaintedBackdrop>();
                 _painted.TexturePath = BackdropPath;
@@ -383,7 +383,7 @@ namespace AxiomForce
 
             var camGo = new GameObject("Camera2D");
             camGo.transform.SetParent(go.transform, false);
-            _camera = camGo.AddComponent<GodotCamera2D>();
+            _camera = camGo.AddComponent<AxCamera2D>();
             var bounds = WorldBounds;
             _camera.LimitLeft = bounds.x;
             _camera.LimitRight = bounds.xMax;
@@ -555,7 +555,7 @@ namespace AxiomForce
 
             var squadGo = new GameObject("SquadStrip");
             squadGo.transform.SetParent(hudGo.transform, false);
-            // Godot anchors the strip bottom right: 600 x 26 pixels, 20 from the right edge and 8 from the bottom (800 wide in mission 5).
+            // The original anchors the strip bottom right: 600 x 26 pixels, 20 from the right edge and 8 from the bottom (800 wide in mission 5).
             var squadRect = squadGo.AddComponent<RectTransform>();
             squadRect.anchorMin = squadRect.anchorMax = new Vector2(1f, 0f);
             squadRect.pivot = new Vector2(1f, 0f);
@@ -587,7 +587,7 @@ namespace AxiomForce
         }
 
         /// <summary>
-        /// Shows "MISSION N: TITLE" and the story's objective for a few seconds, then fades it out (Godot
+        /// Shows "MISSION N: TITLE" and the story's objective for a few seconds, then fades it out (the original
         /// <c>CodeLevel.BuildTitleCard</c>). Title and objective come from <see cref="NarrativeManager"/> when it is loaded,
         /// else from <see cref="LevelCatalog"/>; each mission's <see cref="TitleCardTitle"/> and
         /// <see cref="TitleCardObjective"/> overrides and the localized <c>MISSION_nn_TITLE</c> and <c>MISSION_nn_BRIEFING</c>
@@ -599,7 +599,7 @@ namespace AxiomForce
             var cardGo = new GameObject("TitleCard", typeof(RectTransform), typeof(CanvasGroup));
             cardGo.transform.SetParent(hud, false);
             var rect = (RectTransform)cardGo.transform;
-            // Godot offsets (-560, -120) to (560, 40) from the screen centre, y down; Unity's y is up.
+            // The original offsets (-560, -120) to (560, 40) from the screen centre, y down; Unity's y is up.
             rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
             rect.offsetMin = new Vector2(-560f, -40f);
             rect.offsetMax = new Vector2(560f, 120f);
@@ -646,7 +646,7 @@ namespace AxiomForce
             StartCoroutine(FadeAndRemove(cardGo));
         }
 
-        /// <summary>Holds the title card for 3.2 seconds, fades it over 1.2 seconds, then destroys it (Godot's tween).</summary>
+        /// <summary>Holds the title card for 3.2 seconds, fades it over 1.2 seconds, then destroys it (the original's tween).</summary>
         private IEnumerator FadeAndRemove(GameObject card)
         {
             yield return new WaitForSeconds(3.2f);
@@ -691,12 +691,12 @@ namespace AxiomForce
 
         private void BuildAudioAndPause()
         {
-            var stream = GodotAudioStream.Load(MusicPath);
+            var stream = AxAudioStream.Load(MusicPath);
             if (stream != null)
             {
                 var musicGo = new GameObject("AudioStreamPlayer");
                 musicGo.transform.SetParent(transform, false);
-                _musicPlayer = musicGo.AddComponent<GodotAudioStreamPlayer>();
+                _musicPlayer = musicGo.AddComponent<AxAudioStreamPlayer>();
                 _musicPlayer.Stream = stream;
                 _musicPlayer.Bus = MusicGain.Bus;
                 _musicPlayer.VolumeDb = MusicGain.GainDb(MusicPath);

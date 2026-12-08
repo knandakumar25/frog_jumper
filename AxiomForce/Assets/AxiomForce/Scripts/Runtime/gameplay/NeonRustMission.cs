@@ -170,7 +170,7 @@ namespace AxiomForce
                 foreach (var platform in World.GetComponentsInChildren<PalacePlatform>())
                 {
                     if (platform.Surface == PalaceSurface.Gate || platform.Surface == PalaceSurface.Wall) continue;
-                    var body = platform.GetComponent<GodotStaticBody2D>();
+                    var body = platform.GetComponent<AxStaticBody2D>();
                     float px = body != null ? body.Position.x : 0f;
                     float py = body != null ? body.Position.y : 0f;
                     if (x >= px && x <= px + platform.Size.x) floor = Mathf.Min(floor, py);

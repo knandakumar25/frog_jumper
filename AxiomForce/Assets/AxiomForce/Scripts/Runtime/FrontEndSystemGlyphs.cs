@@ -14,7 +14,7 @@ namespace AxiomForce
     internal static class FrontEndSystemGlyphs
     {
         private const string Emoji = "⚡💥💨🛡";
-        // ⚔ is the Plasma Nanite Edge icon; Godot draws it from the monochrome system symbol font as well.
+        // ⚔ is the Plasma Nanite Edge icon; the original draws it from the monochrome system symbol font as well.
         private const string Symbols = "■□◆▶✔✕⚔" + Emoji;
         private static readonly List<TMP_FontAsset> Fonts = new();
 

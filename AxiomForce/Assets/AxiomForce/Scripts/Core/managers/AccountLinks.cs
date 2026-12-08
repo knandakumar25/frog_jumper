@@ -1,6 +1,6 @@
 /// <summary>
 /// Website addresses the game opens for account tasks it does not handle itself.
-/// Engine-free (no Godot calls), so NUnit can test it.
+/// Engine-free (no original calls), so NUnit can test it.
 ///
 /// Account deletion (2026-11-18): the game's "Delete account" button opens the website's
 /// deletion page, which handles sign-in, the emailed code and the confirmation. Apple and Google

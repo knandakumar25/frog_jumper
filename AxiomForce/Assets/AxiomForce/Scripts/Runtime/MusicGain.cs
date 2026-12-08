@@ -6,8 +6,8 @@ namespace AxiomForce
     /// <summary>Mission music level matching, using the measured gains and the Phase 5 Music bus.</summary>
     public static class MusicGain
     {
-        /// <summary>The table generated from every Godot mission's MusicPath.</summary>
-        public const string TablePath = "res://assets/audio/music_gain.json";
+        /// <summary>The table generated from every original mission's MusicPath.</summary>
+        public const string TablePath = "app://assets/audio/music_gain.json";
 
         /// <summary>The bus that routes mission music into Master.</summary>
         public const string Bus = "Music";
@@ -29,9 +29,9 @@ namespace AxiomForce
         }
 
         /// <summary>Assigns a mission track, its Music route, and measured gain before the caller starts playback.</summary>
-        public static void Configure(GodotAudioStreamPlayerBase player, string resPath)
+        public static void Configure(AxAudioStreamPlayerBase player, string resPath)
         {
-            player.Stream = GodotAudioStream.Load(resPath);
+            player.Stream = AxAudioStream.Load(resPath);
             player.Bus = Bus;
             player.VolumeDb = GainDb(resPath);
         }

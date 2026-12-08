@@ -10,9 +10,9 @@ using Object = UnityEngine.Object;
 namespace AxiomForce.Tests
 {
     /// <summary>
-    /// Phase 15 port of the seven templated Godot mission suites (levels 6 to 12). The table is generated from those
+    /// Phase 15 port of the seven templated the original mission suites (levels 6 to 12). The table is generated from those
     /// tests: mission class, level number, the mission heading the title card must show, and every
-    /// <c>Actors/...</c> node the Godot test fetched. Each mission must (a) deploy the full six-operative squad,
+    /// <c>Actors/...</c> node the original test fetched. Each mission must (a) deploy the full six-operative squad,
     /// (b) report three memory fragments, (c) show its heading, (d) contain each named actor, and (e) start with
     /// extraction blocked. Milestone sequences (encounter-by-encounter gating) are not ported here.
     /// </summary>
@@ -35,26 +35,26 @@ namespace AxiomForce.Tests
         public void SetUp()
         {
             if (ManagerRoot.Instance != null) Object.DestroyImmediate(ManagerRoot.Instance.gameObject);
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
         }
 
         [TearDown]
         public void TearDown()
         {
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
             CampaignProgress.PrepareMission(1, "Cyber Shogun");
         }
 
         /// <summary>
-        /// True when the mission has the Godot actor, by name or by kind. Unity's later missions share one base class
+        /// True when the mission has the original actor, by name or by kind. Unity's later missions share one base class
         /// (<see cref="StandardLaterMission{TProgress, TBoss}"/>) that names actors differently (for example
-        /// <c>Vent_6400</c> for Godot's <c>Vent1</c>), so a vent, laser, terminal or exit is matched by what it is.
+        /// <c>Vent_6400</c> for the original's <c>Vent1</c>), so a vent, laser, terminal or exit is matched by what it is.
         /// Triggers, pods and nodes have no kind to match and are checked by name only.
         /// </summary>
-        private static bool HasActor(GameObject root, string godotName)
+        private static bool HasActor(GameObject root, string sourceName)
         {
-            if (root.transform.Find("Actors/" + godotName) != null) return true;
-            string lower = godotName.ToLowerInvariant();
+            if (root.transform.Find("Actors/" + sourceName) != null) return true;
+            string lower = sourceName.ToLowerInvariant();
             if (lower.Contains("vent")) return root.GetComponentsInChildren<CoolantVent>(true).Length > 0;
             if (lower.Contains("laser"))
             {
@@ -89,7 +89,7 @@ namespace AxiomForce.Tests
         [UnityTest]
         public IEnumerator EveryLaterMissionDeploysTheSquadShowsItsHeadingAndHoldsExtraction()
         {
-            // Every difference from the Godot tests is collected so a single run lists them all.
+            // Every difference from the original tests is collected so a single run lists them all.
             var missing = new System.Collections.Generic.List<string>();
             foreach (object[] row in Missions)
             {
@@ -120,23 +120,23 @@ namespace AxiomForce.Tests
                 }
                 foreach (string actor in actors)
                     if (!HasActor(root, actor))
-                        missing.Add(className + ": nothing like Godot's Actors/" + actor + " (has: " + ActorNames(root) + ")");
+                        missing.Add(className + ": nothing like the original's Actors/" + actor + " (has: " + ActorNames(root) + ")");
                 var canExtract = type!.GetProperty("CanExtract");
                 Assert.That(canExtract, Is.Not.Null, className + " exposes CanExtract");
                 Assert.That((bool)canExtract!.GetValue(mission)!, Is.False, className + " starts with extraction blocked");
 
                 Object.DestroyImmediate(root);
-                GodotPhysicsWorld.Reset();
+                AxPhysicsWorld.Reset();
                 yield return null;
             }
-            // No gaps remain: the vents, exits and the three Cyber-Nexus nodes are built at the Godot positions. The test pins an empty
+            // No gaps remain: the vents, exits and the three Cyber-Nexus nodes are built at the original positions. The test pins an empty
             // list so any new missing actor fails it.
-            string[] expected = System.Array.Empty<string>();   // every Godot actor now exists in Unity
+            string[] expected = System.Array.Empty<string>();   // every original actor now exists in Unity
             var found = new System.Collections.Generic.List<string>();
             foreach (string gap in missing)
             {
-                int cut = gap.IndexOf(": nothing like Godot's ", StringComparison.Ordinal);
-                found.Add(cut < 0 ? gap : gap.Substring(0, cut) + ": " + gap.Substring(cut + ": nothing like Godot's ".Length).Split(' ')[0]);
+                int cut = gap.IndexOf(": nothing like the original's ", StringComparison.Ordinal);
+                found.Add(cut < 0 ? gap : gap.Substring(0, cut) + ": " + gap.Substring(cut + ": nothing like the original's ".Length).Split(' ')[0]);
             }
             found.Sort(StringComparer.Ordinal);
             Array.Sort(expected, StringComparer.Ordinal);

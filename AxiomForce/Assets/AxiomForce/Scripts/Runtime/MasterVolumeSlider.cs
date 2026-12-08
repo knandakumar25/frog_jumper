@@ -13,10 +13,10 @@ namespace AxiomForce
         private void Awake()
         {
             _slider = GetComponent<UnityEngine.UI.Slider>();
-            _slider.SetValueWithoutNotify(GodotAudio.MasterVolumeLinear);
+            _slider.SetValueWithoutNotify(AxAudio.MasterVolumeLinear);
         }
 
         /// <summary>Writes the draft slider value to the bus. Wire this to the settings Apply action.</summary>
-        public void Apply() => GodotAudio.MasterVolumeLinear = _slider.value;
+        public void Apply() => AxAudio.MasterVolumeLinear = _slider.value;
     }
 }

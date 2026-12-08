@@ -130,9 +130,9 @@ namespace AxiomForce
             laser.BeamLength = 600f - WorldBounds.y;
             laser.AlwaysActive = true;
             laser.Damage = 999f;
-            float godotX = laser.transform.localPosition.x * 100f;
-            _crossings.Add((objective, LevelCatalog.Phase, new ProtectedCrossing(godotX - 30f,
-                godotX + 30f, WorldBounds.y + 46f, 570f, 240f)));
+            float pixelX = laser.transform.localPosition.x * 100f;
+            _crossings.Add((objective, LevelCatalog.Phase, new ProtectedCrossing(pixelX - 30f,
+                pixelX + 30f, WorldBounds.y + 46f, 570f, 240f)));
         }
 
         protected override void UpdateMission()

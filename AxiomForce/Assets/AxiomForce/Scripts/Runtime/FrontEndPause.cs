@@ -20,14 +20,14 @@ namespace AxiomForce
             var pause = screen.gameObject.AddComponent<FrontEndPause>();
             pause._screen = screen;
             float timeScale = Time.timeScale;
-            var mouse = GodotMouse.Mode;
+            var mouse = AxMouse.Mode;
             var prompt = InputPromptService.Instance;
             string context = prompt?.Context ?? "platformer";
             string[] actions = prompt?.ContextActions.ToArray() ?? Array.Empty<string>();
             var manager = GameManager.Instance;
             var state = manager?.CurrentState ?? GameManager.State.Gameplay;
             Time.timeScale = 0;
-            GodotMouse.Mode = GodotMouseMode.Visible;
+            AxMouse.Mode = AxMouseMode.Visible;
             manager?.SetGameState(GameManager.State.Paused);
             prompt?.SetContext("menu", "ui_up", "ui_down", "ui_accept", "escape");
             screen.Node("ColorRect2")?.gameObject.SetActive(true);
@@ -40,8 +40,8 @@ namespace AxiomForce
             screen.Back = () => screen.Host.Resume();
             pause.Wire("Resume", () => screen.Host.Resume());
             pause.Wire("Restart", () => screen.Host.Load(SceneManager.GetActiveScene().path));
-            pause.Wire("LevelSelection", () => screen.Host.Load("res://scenes/main_menu/level_selection.tscn"));
-            pause.Wire("MainMenu", () => screen.Host.Load("res://scenes/main_menu/main_menu.tscn"));
+            pause.Wire("LevelSelection", () => screen.Host.Load("app://scenes/main_menu/level_selection.scene"));
+            pause.Wire("MainMenu", () => screen.Host.Load("app://scenes/main_menu/main_menu.scene"));
             screen.Focus(screen.Node(Panel + "Resume")?.GetComponent<Button>());
             if (LocaleService.Instance is { } locale) locale.LanguageChanged += pause.Localize;
             pause.Localize("");
@@ -51,7 +51,7 @@ namespace AxiomForce
             void Restore()
             {
                 Time.timeScale = timeScale;
-                GodotMouse.Mode = mouse;
+                AxMouse.Mode = mouse;
                 prompt?.SetContext(context, actions);
                 manager?.SetGameState(state);
             }
@@ -71,7 +71,7 @@ namespace AxiomForce
             Set("MainMenu", "Return to Main Menu");
         }
 
-        /// <summary>Translates one caption using its Godot key.</summary>
+        /// <summary>Translates one caption using its original key.</summary>
         private void Set(string name, string source)
         {
             var caption = _screen.Label(Panel + name);

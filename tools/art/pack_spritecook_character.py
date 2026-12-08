@@ -1,17 +1,17 @@
 """Pack SpriteCook pixel-art animation strips into the game's character atlas.
 
-The game's SpriteFrames resources (``assets/characters/rendered/<id>.tres``,
+The game's SpriteFrames resources (``assets/characters/rendered/<id>.frames``,
 restored unchanged from git commit ``ca92679``) cut 256x256 regions from
 ``<id>_atlas.png``: one row per animation, eight frames per row, feet on a
 shared baseline at y=224 (see ``docs/ART_REGENERATION.md``, Phase 1). SpriteCook
 returns one horizontal strip per animation, on its own canvas and frame count.
 This script turns those strips into that atlas layout without changing the game
-code or the ``.tres`` files.
+code or the ``.frames`` files.
 
 How the packing works:
 - Each strip is cut into square frames (frame size = strip height unless
   ``--frame-size`` is given), and the frame count is checked against the strip
-  width, as ``spritecook-use-assets-in-godot`` requires.
+  width, as the SpriteCook engine-import guide requires.
 - Each row is resampled to exactly eight frames. Extra frames are dropped
   evenly (a 10-frame run keeps 8 spread across the cycle); a short row repeats
   frames evenly.
@@ -38,7 +38,7 @@ Run from the project root, for example:
         --portrait assets/characters/rendered/cyber_shogun_portrait.png --portrait-size 768x1024
 
 Rows are written top to bottom in the order given, so give them in the order the
-``.tres`` expects: idle, running, jumping, blade_dash, sword_attack,
+``.frames`` expects: idle, running, jumping, blade_dash, sword_attack,
 karate_attack for operatives, or idle alone for the enemies.
 """
 from __future__ import annotations

@@ -39,7 +39,7 @@ Each `dialogue` entry:
 
 ## Locale → File Mapping
 
-| Locale string (used in Godot)  | File              |
+| Locale string (used in the original)  | File              |
 |-------------------------------|-------------------|
 | `en`                          | `en.json` ✅      |
 | `english`                     | `english.json` *  |
@@ -47,10 +47,10 @@ Each `dialogue` entry:
 | `fr` / `eurofrench`           | `fr.json`         |
 | *(add more as translated)*    |                   |
 
-> **Note:** This project's `global.gd` sets `TranslationServer` locale to the full word
-> `"english"` rather than the ISO code `"en"`. `NarrativeManager.gd` will first look for
+> **Note:** This project's `Global` sets `TranslationServer` locale to the full word
+> `"english"` rather than the ISO code `"en"`. `NarrativeManager` will first look for
 > `english.json`; if not found, it falls back to `en.json`.  
-> To use standard ISO locale codes everywhere, update `global.gd`'s locale string.
+> To use standard ISO locale codes everywhere, update `Global`'s locale string.
 
 ## Adding a New Language
 

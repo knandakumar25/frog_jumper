@@ -6,7 +6,7 @@ using UnityEngine;
 namespace AxiomForce
 {
     /// <summary>
-    /// A generated table of per-file playback gains keyed by Godot resource path. Loaded lazily so a missing table
+    /// A generated table of per-file playback gains keyed by the original resource path. Loaded lazily so a missing table
     /// or entry leaves playback at the player's base gain.
     /// </summary>
     public sealed class GainTable
@@ -50,15 +50,15 @@ namespace AxiomForce
         /// <summary>The clamped gain for a path, or 0 dB when the table does not list it.</summary>
         public float GainDb(string resPath) => (_gains ??= Load()).GetValueOrDefault(resPath, 0f);
 
-        /// <summary>Whether the table lists this Godot resource path.</summary>
+        /// <summary>Whether the table lists this original resource path.</summary>
         public bool Contains(string resPath) => (_gains ??= Load()).ContainsKey(resPath);
 
-        /// <summary>Reads the imported JSON through GodotRes. An absent or malformed resource produces an empty table.</summary>
+        /// <summary>Reads the imported JSON through AssetPaths. An absent or malformed resource produces an empty table.</summary>
         private Dictionary<string, float> Load()
         {
             try
             {
-                string? json = GodotRes.LoadText(_path);
+                string? json = AssetPaths.LoadText(_path);
                 return json == null ? new() : Parse(json, _limit);
             }
             catch (Exception error) when (error is JsonException or InvalidOperationException)

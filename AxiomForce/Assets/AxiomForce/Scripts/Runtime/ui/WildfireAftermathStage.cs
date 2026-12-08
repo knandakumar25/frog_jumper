@@ -1,5 +1,5 @@
 #nullable enable
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using UnityEngine;
 
 namespace AxiomForce
@@ -7,7 +7,7 @@ namespace AxiomForce
     /// <summary>Seekable 2D stage for Mission 2 aftermath ("Wildfire Aftermath").</summary>
     public sealed class WildfireAftermathStage : CutsceneStageBase
     {
-        public override string ArtPath { get; set; } = "res://assets/cutscenes/wildfire_aftermath/";
+        public override string ArtPath { get; set; } = "app://assets/cutscenes/wildfire_aftermath/";
         public override bool ResourcesAvailable => _reunion != null && _poses != null && _terminal != null && _city != null && _checkpoint != null && _battery != null;
 
         private string? _reunion, _poses, _terminal, _city, _checkpoint, _battery;
@@ -17,12 +17,12 @@ namespace AxiomForce
             _reunion = LoadTexturePath(ArtPath + "reunion_base.png");
             _poses = LoadTexturePath(ArtPath + "poses.png");
             _terminal = LoadTexturePath(ArtPath + "terminal_structure.png");
-            _city = LoadTexturePath("res://assets/cutscenes/deployment/live/city_base.png");
-            _checkpoint = LoadTexturePath("res://assets/cutscenes/wildfire/checkpoint_base.png");
-            _battery = LoadTexturePath("res://assets/cutscenes/wildfire/siege_structure.png");
+            _city = LoadTexturePath("app://assets/cutscenes/deployment/live/city_base.png");
+            _checkpoint = LoadTexturePath("app://assets/cutscenes/wildfire/checkpoint_base.png");
+            _battery = LoadTexturePath("app://assets/cutscenes/wildfire/siege_structure.png");
         }
 
-        protected override void DrawStage(GodotCanvas canvas)
+        protected override void DrawStage(AxCanvas canvas)
         {
             DrawBackdrop(canvas, Hex("070c14"));
             if (!ResourcesAvailable) return;

@@ -28,7 +28,7 @@ namespace AxiomForce
         private TMP_Text _message, _newMessage, _status, _username, _online, _header;
         private RectTransform _profileFrame, _securityBadge, _guest, _profile, _browserActions, _waitingActions;
         private RawImage _avatar;
-        // The menu's converted QuitButton, cloned for every code-built Godot CyberButton.
+        // The menu's converted QuitButton, cloned for every code-built the original CyberButton.
         private Button _cyberSource;
         private Texture2D _avatarTexture;
         private string _avatarData, _browserStatus = "", _confirmationCopy;
@@ -42,7 +42,7 @@ namespace AxiomForce
         /// <summary>True while a confirmation or list read is running for the visible account.</summary>
         internal bool ActionBusy => _pending != null;
 
-        /// <summary>Wires authored panels and creates the account frame supplied by the Godot reference's script.</summary>
+        /// <summary>Wires authored panels and creates the account frame supplied by the original reference's script.</summary>
         internal void Initialize(FrontEndMainMenu menu)
         {
             _menu = menu;
@@ -67,16 +67,16 @@ namespace AxiomForce
         /// The profile frame mirrors <c>MenuAuthUI.Initialize</c> node for node: a GoHUD panel (content margins 14 and
         /// 10) holding a 6-pixel VBox of the header row, the signed-in row and the guest rows. The frame sits at the
         /// ProfileContainer's top-left and, like a Control under a plain Control, takes its minimum size, growing right
-        /// and down. Godot's CyberButton sets its own 240 x 68 minimum in <c>_Ready</c>, so the signed-in row is
+        /// and down. The original's CyberButton sets its own 240 x 68 minimum in <c>_Ready</c>, so the signed-in row is
         /// wider than the container and runs past the right edge of a 1920-pixel screen, as in the reference.
         /// </remarks>
         private void BuildProfile()
         {
             var parent = _menu.Node("ProfileContainer") ?? transform;
-            var browserTheme = _menu.GetButton("QuitPopup" + Actions + "YesButton")?.GetComponent<GodotControlStyle>();
+            var browserTheme = _menu.GetButton("QuitPopup" + Actions + "YesButton")?.GetComponent<AxControlStyle>();
             var cyberSource = _cyberSource = _menu.GetButton("ButtonContainer/QuitButton");
 
-            var frameBox = Container(parent, "ProfileFrame", GodotControlContainer.Kind.Margin, 0);
+            var frameBox = Container(parent, "ProfileFrame", AxControlContainer.Kind.Margin, 0);
             frameBox.padding = new RectOffset(14, 14, 10, 10);
             var frame = _profileFrame = (RectTransform)frameBox.transform;
             Place(frame, 0, 0, 0, 0);
@@ -87,24 +87,24 @@ namespace AxiomForce
             var background = frame.gameObject.AddComponent<GoHudGraphic>();
             background.Widget = GoHudGraphic.Shape.Panel;
             background.raycastTarget = false;
-            var root = Container(frame, "VBox", GodotControlContainer.Kind.Vertical, 6).transform;
+            var root = Container(frame, "VBox", AxControlContainer.Kind.Vertical, 6).transform;
             Sized(root, 0, 0, 3, 3);
 
-            var headerRow = Container(root, "HeaderRow", GodotControlContainer.Kind.Horizontal, 4).transform;
+            var headerRow = Container(root, "HeaderRow", AxControlContainer.Kind.Horizontal, 4).transform;
             Sized(headerRow, 0, 0, 3, 1);
             _header = Text(headerRow, "Identification", "", 11, new Color(0f, .94f, 1f, .78f), "Orbitron-VariableFont.ttf", 3);
             var badge = Text(headerRow, "Security", "[SEC: OMEGA]", 10, new Color(1f, .16f, .58f, .85f), "Orbitron-VariableFont.ttf");
             badge.alignment = TextAlignmentOptions.TopRight;
             _securityBadge = badge.rectTransform;
 
-            var profile = Container(root, "UserProfile", GodotControlContainer.Kind.Horizontal, 10);
+            var profile = Container(root, "UserProfile", AxControlContainer.Kind.Horizontal, 10);
             _profile = (RectTransform)profile.transform;
             Sized(_profile, 0, 0, 3, 1);
-            var avatarBorder = Container(_profile, "AvatarBorder", GodotControlContainer.Kind.Margin, 0);
+            var avatarBorder = Container(_profile, "AvatarBorder", AxControlContainer.Kind.Margin, 0);
             avatarBorder.padding = new RectOffset(2, 2, 2, 2);   // StyleBoxFlat content margins default to its borders
             Sized(avatarBorder, 48, 48, 1, 4);
-            var border = avatarBorder.gameObject.AddComponent<GodotControlStyle>();
-            border.Normal = new GodotControlStyle.Skin
+            var border = avatarBorder.gameObject.AddComponent<AxControlStyle>();
+            border.Normal = new AxControlStyle.Skin
             {
                 Background = new Color(0, 0, 0, .5f), Stroke = new Color(.96f, .08f, .56f, 1f), Border = Vector4.one * 2
             };
@@ -114,9 +114,9 @@ namespace AxiomForce
             _avatar.raycastTarget = false;
             Sized(_avatar, 44, 44, 1, 4);
 
-            var info = Container(_profile, "Info", GodotControlContainer.Kind.Vertical, 4, 1).transform;
+            var info = Container(_profile, "Info", AxControlContainer.Kind.Vertical, 4, 1).transform;
             Sized(info, 0, 0, 3, 1);
-            var statusRow = Container(info, "StatusRow", GodotControlContainer.Kind.Horizontal, 4).transform;
+            var statusRow = Container(info, "StatusRow", AxControlContainer.Kind.Horizontal, 4).transform;
             Sized(statusRow, 0, 0, 1, 1);
             var light = Rect(statusRow, "OnlineLight").gameObject.AddComponent<Image>();
             light.color = new Color(0, 1, .5f, 1);
@@ -124,16 +124,16 @@ namespace AxiomForce
             Sized(light, 8, 8, 0, 4);
             _online = Text(statusRow, "Status", "", 11, new Color(0, 1, .5f, .9f), "Rajdhani-Bold.ttf", 3);
             _username = Text(info, "Username", "", 18, new Color(0, .95f, 1f, 1f), "Rajdhani-Bold.ttf");
-            _username.GetComponent<GodotControlLayout>().MinimumSize = new Vector2(100, 20);
+            _username.GetComponent<AxControlLayout>().MinimumSize = new Vector2(100, 20);
             _logout = CyberButton(cyberSource, _profile, "Logout", "LOGOUT", "00", "// TERMINATE SESSION",
                 _auth == null ? () => { } : _auth.Logout);
             _deleteAccount = CyberButton(cyberSource, _profile, "DeleteAccountButton", "DELETE ACCOUNT", "01", "// OPENS WEBSITE",
                 OpenDeletionPage);
 
-            var guest = Container(root, "Guest", GodotControlContainer.Kind.Vertical, 2);
+            var guest = Container(root, "Guest", AxControlContainer.Kind.Vertical, 2);
             _guest = (RectTransform)guest.transform;
             Sized(_guest, 0, 0, 3, 1);
-            var guestRow = Container(_guest, "GuestRow", GodotControlContainer.Kind.Horizontal, 8).transform;
+            var guestRow = Container(_guest, "GuestRow", AxControlContainer.Kind.Horizontal, 8).transform;
             var pulse = Rect(guestRow, "PulseDot").gameObject.AddComponent<Image>();
             pulse.color = new Color(0f, .95f, 1f, .95f);
             pulse.raycastTarget = false;
@@ -162,15 +162,15 @@ namespace AxiomForce
             Place((RectTransform)_retry.transform, 0, 188, 148, 42);
         }
 
-        /// <summary>Positions one runtime-built widget in Godot top-left pixels.</summary>
+        /// <summary>Positions one runtime-built widget in the original top-left pixels.</summary>
         private static void Place(RectTransform rect, float x, float y, float width, float height) =>
             Bounds(rect, Vector2.up, Vector2.up, x, y, x + width, y + height);
 
-        /// <summary>Creates a Godot box or margin container with the given separation and Godot alignment (0 begin, 1 center).</summary>
-        private static GodotControlContainer Container(Transform parent, string name, GodotControlContainer.Kind kind, int gap,
+        /// <summary>Creates an original box or margin container with the given separation and the original alignment (0 begin, 1 center).</summary>
+        private static AxControlContainer Container(Transform parent, string name, AxControlContainer.Kind kind, int gap,
             int alignment = 0)
         {
-            var box = Rect(parent, name).gameObject.AddComponent<GodotControlContainer>();
+            var box = Rect(parent, name).gameObject.AddComponent<AxControlContainer>();
             box.Arrangement = kind;
             box.HorizontalGap = box.VerticalGap = gap;
             box.Alignment = alignment;
@@ -178,19 +178,19 @@ namespace AxiomForce
         }
 
         /// <summary>
-        /// Gives a control its Godot custom minimum size and size flags (Godot values: 0 shrink begin, 1 fill,
+        /// Gives a control its original custom minimum size and size flags (the original values: 0 shrink begin, 1 fill,
         /// 3 expand fill, 4 shrink center), adding the layout element if needed.
         /// </summary>
-        private static GodotControlLayout Sized(Component control, float width, float height, int horizontal, int vertical)
+        private static AxControlLayout Sized(Component control, float width, float height, int horizontal, int vertical)
         {
-            if (!control.TryGetComponent<GodotControlLayout>(out var layout))
-                layout = control.gameObject.AddComponent<GodotControlLayout>();
+            if (!control.TryGetComponent<AxControlLayout>(out var layout))
+                layout = control.gameObject.AddComponent<AxControlLayout>();
             layout.MinimumSize = new Vector2(width, height);
             layout.SizeFlags = new Vector2Int(horizontal, vertical);
             return layout;
         }
 
-        /// <summary>A Godot Label inside a container: top-left text whose minimum size is its text size.</summary>
+        /// <summary>An original Label inside a container: top-left text whose minimum size is its text size.</summary>
         private static TMP_Text Text(Transform parent, string name, string value, float size, Color tint, string font,
             int horizontal = 1)
         {
@@ -232,7 +232,7 @@ namespace AxiomForce
         }
 
         /// <summary>
-        /// A CyberButton title: the translated text. Despite its name, Godot's <c>CyberButton.SafeToUpper</c> returns
+        /// A CyberButton title: the translated text. Despite its name, the original's <c>CyberButton.SafeToUpper</c> returns
         /// the text unchanged, so mixed-case titles such as "[01] Cyber Shogun" keep their case.
         /// </summary>
         private static string CyberTitle(string key) => Translate(key);
@@ -259,7 +259,7 @@ namespace AxiomForce
         {
             var user = _auth?.CurrentUser;
             bool waiting = _auth?.IsWaiting == true;
-            // The frame resizes itself to its visible rows (GodotControlLayout growth), as the Godot PanelContainer does.
+            // The frame resizes itself to its visible rows (AxControlLayout growth), as the original PanelContainer does.
             _profile.gameObject.SetActive(user != null);
             _guest.gameObject.SetActive(user == null);
             _waitingActions.gameObject.SetActive(waiting && user == null);
@@ -485,7 +485,7 @@ namespace AxiomForce
                 _menu.Focus(_historyBack);
                 return;
             }
-            var actions = Container(_rows, "PurgeActions", GodotControlContainer.Kind.Horizontal, 4, 2);
+            var actions = Container(_rows, "PurgeActions", AxControlContainer.Kind.Horizontal, 4, 2);
             Sized(actions, 0, 0, 1, 1);
             var purge = CyberButton(_cyberSource, actions.transform, "PurgeAll", "// PURGE ALL RECORDS", "!!", "// SYSTEM PURGE",
                 () => OpenConfirmation(Operation.DeleteAll, 0, null), vertical: 1);
@@ -494,7 +494,7 @@ namespace AxiomForce
             {
                 var record = sessions[i];
                 int id = (int)record["id"];
-                var row = Container(_rows, "Campaign" + id, GodotControlContainer.Kind.Horizontal, 12);
+                var row = Container(_rows, "Campaign" + id, AxControlContainer.Kind.Horizontal, 12);
                 Sized(row, 0, 0, 1, 1);
                 string character = Translate((string)record["character"]);
                 string lastPlayed = _sessions.FormatDatetime((string)record["last_played"]);

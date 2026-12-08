@@ -1,6 +1,6 @@
 namespace AxiomForce.Tests;
 
-/// <summary>Exact dependency, idempotency and fresh-run tests without a running Godot engine.</summary>
+/// <summary>Exact dependency, idempotency and fresh-run tests without a running the original engine.</summary>
 [TestFixture]
 public sealed class NeonRustProgressTests
 {

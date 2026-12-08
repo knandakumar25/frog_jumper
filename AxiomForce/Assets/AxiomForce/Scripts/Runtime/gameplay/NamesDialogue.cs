@@ -7,7 +7,7 @@ namespace AxiomForce
     public sealed class NamesDialogue : MonoBehaviour
     {
         public NamesWithoutNumbersMission Mission = null!;
-        public string VoiceDirectory = "res://assets/audio/names/";
+        public string VoiceDirectory = "app://assets/audio/names/";
 
         public void Enqueue(string id) => Mission?.PlayStoryCue("names." + id);
         public void EnqueueText(string id, string text) => Mission?.PlayStoryCue("m05.fragment" + id.Replace("testimony", ""));

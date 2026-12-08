@@ -1,5 +1,5 @@
 #nullable enable
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using UnityEngine;
 
 namespace AxiomForce
@@ -33,7 +33,7 @@ namespace AxiomForce
             1.04f, 1.15f, 1.18f, 1.18f, 1.16f, 1.16f, 1.14f, 1.18f, 1.06f
         };
 
-        protected override void DrawStage(GodotCanvas canvas)
+        protected override void DrawStage(AxCanvas canvas)
         {
             DrawBackdrop(canvas, Hex(BackdropHex));
             float t = Mathf.Clamp(Seconds, 0f, TimelineLength);
@@ -59,6 +59,6 @@ namespace AxiomForce
             CampaignArtwork.DrawSquad(canvas, ArtPath, Seconds);
         }
 
-        protected virtual void DrawMidground(GodotCanvas canvas, float t, int shot) { }
+        protected virtual void DrawMidground(AxCanvas canvas, float t, int shot) { }
     }
 }

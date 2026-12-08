@@ -1,13 +1,13 @@
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using UnityEngine;
 
 namespace AxiomForce
 {
     /// <summary>
-    /// Custom LED-segment stat meter matching Godot's <c>SegmentedStatBar.cs</c> via <see cref="GodotCanvas"/>
-    /// and <see cref="GodotText"/>.
+    /// Custom LED-segment stat meter matching the original's <c>SegmentedStatBar.cs</c> via <see cref="AxCanvas"/>
+    /// and <see cref="AxText"/>.
     /// </summary>
-    [RequireComponent(typeof(GodotCanvasItem))]
+    [RequireComponent(typeof(AxCanvasItem))]
     public sealed class SegmentedStatBar : MonoBehaviour
     {
         public string StatName = "SPEED";
@@ -15,12 +15,12 @@ namespace AxiomForce
         public int SegmentCount = 10;
         public Vector2 Size = new(240f, 42f);
 
-        private GodotCanvasItem? _item;
-        private GodotFont? _rajdhani;
+        private AxCanvasItem? _item;
+        private AxFont? _rajdhani;
 
         private void Awake()
         {
-            _item = GetComponent<GodotCanvasItem>();
+            _item = GetComponent<AxCanvasItem>();
             _item.Draw = DrawBar;
             _item.QueueRedraw();
         }
@@ -33,18 +33,18 @@ namespace AxiomForce
             _item?.QueueRedraw();
         }
 
-        private void DrawBar(GodotCanvas canvas)
+        private void DrawBar(AxCanvas canvas)
         {
             if (Size.x <= 0f || Size.y <= 0f) return;
 
-            _rajdhani ??= GodotText.Load("Rajdhani-Bold");
+            _rajdhani ??= AxText.Load("Rajdhani-Bold");
 
             var textColor = CanvasColor.FromFloat(0.85f, 0.92f, 1f, 0.95f);
             var cyanColor = CanvasColor.FromFloat(0f, 0.94f, 1f, 1f);
 
             string translated = LocaleService.Instance?.Translate(StatName) ?? StatName;
-            canvas.DrawString(_rajdhani, 0f, 16f, translated, GodotHAlign.Left, Size.x, 16, textColor);
-            canvas.DrawString(_rajdhani, 0f, 16f, $"{(int)Value} / 100", GodotHAlign.Right, Size.x, 16, cyanColor);
+            canvas.DrawString(_rajdhani, 0f, 16f, translated, AxHAlign.Left, Size.x, 16, textColor);
+            canvas.DrawString(_rajdhani, 0f, 16f, $"{(int)Value} / 100", AxHAlign.Right, Size.x, 16, cyanColor);
 
             const float startY = 22f;
             const float barHeight = 14f;

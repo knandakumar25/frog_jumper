@@ -3,24 +3,24 @@ using UnityEngine;
 
 namespace AxiomForce
 {
-    /// <summary>The shared Godot procedural tone generator and round-robin player pool for UI and combat.</summary>
+    /// <summary>The shared the original procedural tone generator and round-robin player pool for UI and combat.</summary>
     internal sealed class ProceduralSoundPool
     {
         private const int SampleRate = 44100;
-        private readonly GodotAudioStreamPlayer[] _players;
+        private readonly AxAudioStreamPlayer[] _players;
         private readonly List<AudioClip> _clips = new();
         private int _nextPlayer;
 
         /// <summary>Registers bounded, non-positional players on Master in the owner's hierarchy.</summary>
         internal ProceduralSoundPool(Transform owner, string playerPrefix, int size, float gainDb)
         {
-            _players = new GodotAudioStreamPlayer[size];
+            _players = new AxAudioStreamPlayer[size];
             for (int i = 0; i < size; i++)
             {
                 var child = new GameObject(playerPrefix + i);
                 child.SetActive(false);
                 child.transform.SetParent(owner, false);
-                var player = child.AddComponent<GodotAudioStreamPlayer>();
+                var player = child.AddComponent<AxAudioStreamPlayer>();
                 player.Bus = "Master";
                 player.VolumeDb = gainDb;
                 _players[i] = player;
@@ -29,7 +29,7 @@ namespace AxiomForce
         }
 
         /// <summary>Builds one mono PCM16 tone with a linear frequency sweep and a sine amplitude envelope.</summary>
-        internal GodotAudioStream CreateTone(string name, float fromHz, float toHz, float seconds, float amplitude)
+        internal AxAudioStream CreateTone(string name, float fromHz, float toHz, float seconds, float amplitude)
         {
             int frames = (int)(SampleRate * seconds);
             var samples = new byte[frames * 2];
@@ -46,13 +46,13 @@ namespace AxiomForce
                 samples[2 * i + 1] = (byte)(pcm >> 8);
             }
 
-            var stream = GodotAudioStream.FromPcm16(samples, SampleRate, false, name);
+            var stream = AxAudioStream.FromPcm16(samples, SampleRate, false, name);
             _clips.Add(stream.Clip!);
             return stream;
         }
 
         /// <summary>Plays at once on the next lane. Reusing a lane cuts only the tone already on that lane.</summary>
-        internal void Play(GodotAudioStream stream)
+        internal void Play(AxAudioStream stream)
         {
             var player = _players[_nextPlayer];
             if (!player.isActiveAndEnabled) return;

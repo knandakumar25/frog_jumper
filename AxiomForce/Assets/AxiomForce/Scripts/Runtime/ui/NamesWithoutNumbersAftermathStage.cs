@@ -1,5 +1,5 @@
 #nullable enable
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using UnityEngine;
 
 namespace AxiomForce
@@ -7,7 +7,7 @@ namespace AxiomForce
     /// <summary>Seekable 2D stage for Mission 5 aftermath ("Names Without Numbers Aftermath").</summary>
     public sealed class NamesWithoutNumbersAftermathStage : CutsceneStageBase
     {
-        public override string ArtPath { get; set; } = "res://assets/cutscenes/names_without_numbers/";
+        public override string ArtPath { get; set; } = "app://assets/cutscenes/names_without_numbers/";
         public override bool ResourcesAvailable => _district != null && _lights != null;
 
         private string? _district, _lights;
@@ -18,7 +18,7 @@ namespace AxiomForce
             _lights = LoadTexturePath(ArtPath + "district_lights.png");
         }
 
-        protected override void DrawStage(GodotCanvas canvas)
+        protected override void DrawStage(AxCanvas canvas)
         {
             DrawBackdrop(canvas, Hex("040810"));
             if (!ResourcesAvailable) return;

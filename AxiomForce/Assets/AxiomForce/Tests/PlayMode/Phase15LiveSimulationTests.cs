@@ -23,7 +23,7 @@ namespace AxiomForce.Tests
         {
             if (ManagerRoot.Instance != null) Object.Destroy(ManagerRoot.Instance.gameObject);
             yield return null;
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
             _keyboard = InputSystem.AddDevice<Keyboard>();
             _services = new GameObject("Phase 15 live services");
             var locale = _services.AddComponent<LocaleService>();
@@ -47,7 +47,7 @@ namespace AxiomForce.Tests
             Object.Destroy(_services);
             yield return null;
             if (_keyboard.added) InputSystem.RemoveDevice(_keyboard);
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
             CampaignProgress.PrepareMission(1, "Cyber Shogun");
         }
 
@@ -62,7 +62,7 @@ namespace AxiomForce.Tests
             var intro = root.GetComponentInChildren<CutsceneOverlayBase>(true);
             if (mission.ArrivalActive && intro != null) intro.Finish();
             for (int i = 0; i < 30; i++) yield return new WaitForFixedUpdate();
-            var body = mission.Player.GetComponent<GodotCharacterBody2D>();
+            var body = mission.Player.GetComponent<AxCharacterBody2D>();
             float before = body.Position.x;
             InputSystem.QueueStateEvent(_keyboard, new KeyboardState(Key.D));
             for (int i = 0; i < 60; i++) yield return new WaitForFixedUpdate();
@@ -85,9 +85,9 @@ namespace AxiomForce.Tests
             for (int i = 0; i < 30; i++) yield return new WaitForFixedUpdate();
             var hazardObject = new GameObject("LiveHazard");
             hazardObject.transform.SetParent(root.transform, false);
-            var body = mission.Player.GetComponent<GodotCharacterBody2D>();
+            var body = mission.Player.GetComponent<AxCharacterBody2D>();
             // The floor spans 200 px to the right of its origin and the operative's feet are 46 px below the body.
-            hazardObject.transform.position = AxiomForce.Parity.GodotSpace.ToUnity(body.Position + new Vector2(-100f, 40f));
+            hazardObject.transform.position = AxiomForce.Parity.PixelSpace.ToUnity(body.Position + new Vector2(-100f, 40f));
             hazardObject.AddComponent<CyberHazardFloor2D>().AlwaysActive = true;
             float before = mission.Player.CurrentHealth + mission.Player.CurrentShield;
             for (int i = 0; i < 90; i++) yield return new WaitForFixedUpdate();
@@ -109,14 +109,14 @@ namespace AxiomForce.Tests
             var problems = new System.Collections.Generic.List<string>();
             for (int number = 1; number <= types.Length; number++)
             {
-                GodotPhysicsWorld.Reset();
+                AxPhysicsWorld.Reset();
                 CampaignProgress.PrepareMission(number, "Cyber Shogun");
                 var root = new GameObject("level" + number);
                 var mission = (CodeLevel)root.AddComponent(types[number - 1]);
                 yield return null;
                 var intro = root.GetComponentInChildren<CutsceneOverlayBase>(true);
                 if (mission.ArrivalActive && intro != null) intro.Finish();
-                var body = mission.Player.GetComponent<GodotCharacterBody2D>();
+                var body = mission.Player.GetComponent<AxCharacterBody2D>();
                 Vector2 start = body.Position;
                 float health = mission.Player.CurrentHealth, shield = mission.Player.CurrentShield;
                 for (int i = 0; i < 120; i++) yield return new WaitForFixedUpdate();
@@ -146,7 +146,7 @@ namespace AxiomForce.Tests
                 if (!laser.IsLaserActive) wentOff = true;
                 else if (wentOff) cameBack = true;
             }
-            var beam = go.GetComponentInChildren<GodotCollisionShape2D>(true);
+            var beam = go.GetComponentInChildren<AxCollisionShape2D>(true);
             float length = beam.B.magnitude;
             Object.DestroyImmediate(go);
             Assert.That(wentOff, Is.True, "never switched off");

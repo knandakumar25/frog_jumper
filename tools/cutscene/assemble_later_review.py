@@ -1,4 +1,4 @@
-"""Create aspect-preserving contact sheets from the native Godot MCP review captures.
+"""Create aspect-preserving contact sheets from the native the original MCP review captures.
 
 Runs inside the media container using FFmpeg; originals remain available for text
 and fine-detail inspection. Every authored cue is included in its overlay sheet.

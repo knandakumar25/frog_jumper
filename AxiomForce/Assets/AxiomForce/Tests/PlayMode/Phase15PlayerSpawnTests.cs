@@ -17,7 +17,7 @@ namespace AxiomForce.Tests
         [TearDown]
         public void TearDown()
         {
-            GodotPhysicsWorld.Reset();
+            AxPhysicsWorld.Reset();
             CampaignProgress.PrepareMission(1, "Cyber Shogun");
         }
 
@@ -32,7 +32,7 @@ namespace AxiomForce.Tests
             Vector2 p = mission.Player.GlobalPosition;
             Assert.That(p.x, Is.EqualTo(200f).Within(1f), "the player keeps the mission's start x");
             Assert.That(p.y, Is.EqualTo(554f).Within(20f), "the player rests on the ground near the start y");
-            Assert.That(mission.Player.GetComponent<GodotCharacterBody2D>().IsOnFloor(), Is.True);
+            Assert.That(mission.Player.GetComponent<AxCharacterBody2D>().IsOnFloor(), Is.True);
             Object.DestroyImmediate(root);
         }
     }

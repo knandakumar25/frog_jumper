@@ -1,5 +1,5 @@
 #nullable enable
-using AxiomForce.GodotCompat;
+using AxiomForce.Compat;
 using UnityEngine;
 
 namespace AxiomForce
@@ -18,7 +18,7 @@ namespace AxiomForce
 
         private Vector2 _position;
         private float _clock, _hurt;
-        private GodotCanvasItem? _canvasItem;
+        private AxCanvasItem? _canvasItem;
 
         public Vector2 Position
         {
@@ -32,12 +32,12 @@ namespace AxiomForce
 
         private void Awake()
         {
-            _canvasItem = gameObject.AddComponent<GodotCanvasItem>();
+            _canvasItem = gameObject.AddComponent<AxCanvasItem>();
             _canvasItem.Draw = DrawCanvas;
             Redraw();
         }
 
-        private void FixedUpdate() => StepPhysics(GodotPhysicsWorld.StepSeconds);
+        private void FixedUpdate() => StepPhysics(AxPhysicsWorld.StepSeconds);
 
         public void StepPhysics(float dt)
         {
@@ -55,7 +55,7 @@ namespace AxiomForce
 
         private void Redraw() => _canvasItem?.QueueRedraw();
 
-        private void DrawCanvas(GodotCanvas _canvas)
+        private void DrawCanvas(AxCanvas _canvas)
         {
             _canvas.DrawRect(-Width * 0.5f, -8f, Width, 8f, Phase11Helper.Hex(Offline ? "#77efff" : "#ffbc69"));
             if (Hot)

@@ -1,14 +1,14 @@
 using System;
 using System.Collections;
-using AxiomForce.GodotCompat.Particles;
-using AxiomForce.GodotCompat.Physics;
+using AxiomForce.Compat.Particles;
+using AxiomForce.Compat.Physics;
 using AxiomForce.Parity;
 using UnityEngine;
 
 namespace AxiomForce
 {
     /// <summary>
-    /// Airborne patrol drone enemy matching Godot's <c>CyberDrone2D.cs</c>: horizontal patrol,
+    /// Airborne patrol drone enemy matching the original's <c>CyberDrone2D.cs</c>: horizontal patrol,
     /// deterministic hover bob, contact damage with knockback, hit flash/sparks, and point award on defeat.
     /// </summary>
     public sealed class CyberDrone2D : MonoBehaviour, IDamageable
@@ -26,32 +26,32 @@ namespace AxiomForce
         /// <summary>True once defeat sequence has begun.</summary>
         public bool IsDying { get; private set; }
 
-        private GodotCharacterBody2D? _body;
-        private GodotAnimatedSprite2D? _sprite;
+        private AxCharacterBody2D? _body;
+        private AxAnimatedSprite2D? _sprite;
         private Vector2 _startPosition;
         private int _direction = 1;
         private float _elapsed;
 
         private void Awake()
         {
-            _body = GetComponent<GodotCharacterBody2D>() ?? gameObject.AddComponent<GodotCharacterBody2D>();
+            _body = GetComponent<AxCharacterBody2D>() ?? gameObject.AddComponent<AxCharacterBody2D>();
             _body.Body.CollisionLayer = 4u;
             _body.Body.CollisionMask = 3u;
 
             var colTransform = transform.Find("CollisionShape2D");
             if (colTransform != null)
             {
-                var col = colTransform.GetComponent<GodotCollisionShape2D>()
-                    ?? colTransform.gameObject.AddComponent<GodotCollisionShape2D>();
-                col.Kind = GodotShapeKind.Circle;
+                var col = colTransform.GetComponent<AxCollisionShape2D>()
+                    ?? colTransform.gameObject.AddComponent<AxCollisionShape2D>();
+                col.Kind = AxShapeKind.Circle;
                 col.Radius = CollisionRadius;
             }
             _body.RebuildShapes();
 
-            _sprite = transform.Find("Sprite2D")?.GetComponent<GodotAnimatedSprite2D>();
+            _sprite = transform.Find("Sprite2D")?.GetComponent<AxAnimatedSprite2D>();
             if (_sprite != null)
             {
-                _sprite.SpriteFrames = OperativeVisuals.LoadFramesAt("res://assets/characters/rendered/vanguard.tres");
+                _sprite.SpriteFrames = OperativeVisuals.LoadFramesAt("app://assets/characters/rendered/vanguard.frames");
                 if (gameObject.activeInHierarchy) _sprite.Play("idle");
             }
 
@@ -59,15 +59,15 @@ namespace AxiomForce
             _startPosition = _body.Position;
         }
 
-        /// <summary>Sets the drone's position and patrol origin in Godot pixels.</summary>
+        /// <summary>Sets the drone's position and patrol origin in game pixels.</summary>
         public void SetSpawnPosition(Vector2 pos)
         {
             if (_body != null) _body.Position = pos;
             _startPosition = pos;
         }
 
-        /// <summary>Drives this object in play at Godot's 60 Hz rate. Nothing else calls <c>StepPhysics</c> outside tests.</summary>
-        private void FixedUpdate() => StepPhysics(GodotPhysicsWorld.StepSeconds);
+        /// <summary>Drives this object in play at the original's 60 Hz rate. Nothing else calls <c>StepPhysics</c> outside tests.</summary>
+        private void FixedUpdate() => StepPhysics(AxPhysicsWorld.StepSeconds);
 
         /// <summary>Advances patrol, hover bob, and contact-damage checks by one fixed physics step.</summary>
         public void StepPhysics(float dt)
@@ -89,10 +89,10 @@ namespace AxiomForce
             for (int i = 0; i < _body.GetSlideCollisionCount(); i++)
             {
                 var col = _body.Core.SlideCollisions[i];
-                var player = (col.Collider?.Owner as GodotCollisionNode2D)?.GetComponent<CyberShogun>();
+                var player = (col.Collider?.Owner as AxCollisionNode2D)?.GetComponent<CyberShogun>();
                 if (player != null)
                 {
-                    Vector2 diff = player.GetComponent<GodotCharacterBody2D>().Position - _body.Position;
+                    Vector2 diff = player.GetComponent<AxCharacterBody2D>().Position - _body.Position;
                     Vector2 knockback = (diff.sqrMagnitude > 0.001f ? diff.normalized : Vector2.right) * 220f;
                     player.TakeDamage(ContactDamage, knockback);
                 }
@@ -107,7 +107,7 @@ namespace AxiomForce
             if (gameObject.activeInHierarchy)
             {
                 StartCoroutine(FlashHitRoutine());
-                SpawnParticles(16, 0.3, 0.95f, 80f, 180f, new GodotParticleColor(0f, 0.94f, 1f, 1f), 120f);
+                SpawnParticles(16, 0.3, 0.95f, 80f, 180f, new AxParticleColor(0f, 0.94f, 1f, 1f), 120f);
             }
             if (CurrentHealth <= 0f) Die();
         }
@@ -120,7 +120,7 @@ namespace AxiomForce
             float elapsed = 0f;
             while (elapsed < 0.18f)
             {
-                elapsed += GodotPhysicsWorld.StepSeconds;
+                elapsed += AxPhysicsWorld.StepSeconds;
                 if (_sprite == null) yield break;
                 _sprite.Item.Modulate = Color.Lerp(from, Color.white, Mathf.Clamp01(elapsed / 0.18f));
                 yield return new WaitForFixedUpdate();
@@ -129,20 +129,20 @@ namespace AxiomForce
         }
 
         private void SpawnParticles(int amount, double lifetime, float explosiveness,
-            float vMin, float vMax, GodotParticleColor color, float gravityY)
+            float vMin, float vMax, AxParticleColor color, float gravityY)
         {
             var go = new GameObject("DroneSparks");
             go.transform.SetParent(transform.parent, false);
             go.transform.localPosition = transform.localPosition;
-            var particles = go.AddComponent<GodotCpuParticles2D>();
+            var particles = go.AddComponent<AxCpuParticles2D>();
             var em = particles.Emitter;
             em.Amount = amount;
             em.Lifetime = lifetime;
             em.OneShot = true;
             em.ExplosivenessRatio = explosiveness;
             em.Spread = 180f;
-            em.SetParamMin(GodotParticleParam.InitialLinearVelocity, vMin);
-            em.SetParamMax(GodotParticleParam.InitialLinearVelocity, vMax);
+            em.SetParamMin(AxParticleParam.InitialLinearVelocity, vMin);
+            em.SetParamMax(AxParticleParam.InitialLinearVelocity, vMax);
             em.Color = color;
             em.Gravity = new GVector2(0f, gravityY);
             particles.Emitting = true;
@@ -158,14 +158,14 @@ namespace AxiomForce
 
             if (gameObject.activeInHierarchy)
             {
-                SpawnParticles(32, 0.5, 0.98f, 120f, 260f, new GodotParticleColor(1f, 0.3f, 0.1f, 1f), 150f);
-                var stream = GodotAudioStream.Load("res://assets/audio/sfx/drone_explosion.wav");
+                SpawnParticles(32, 0.5, 0.98f, 120f, 260f, new AxParticleColor(1f, 0.3f, 0.1f, 1f), 150f);
+                var stream = AxAudioStream.Load("app://assets/audio/sfx/drone_explosion.wav");
                 if (stream != null)
                 {
                     var sfxGo = new GameObject("DroneExplosionSfx");
                     sfxGo.transform.SetParent(transform.parent, false);
                     sfxGo.transform.localPosition = transform.localPosition;
-                    var player = sfxGo.AddComponent<GodotAudioStreamPlayer>();
+                    var player = sfxGo.AddComponent<AxAudioStreamPlayer>();
                     player.Stream = stream;
                     player.Bus = "Master";
                     player.Play();
