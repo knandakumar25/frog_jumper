@@ -16,3 +16,13 @@ A 2D cyber-action platformer in Unity with an Express accounts API. Project fact
 - When this repository sits inside the shared workspace, also follow `../AGENTS.md` and update `../HANDOFF.md` and `../MEMORY.MD`.
 
 - `reference/screenshots/` cannot be recreated. Never delete or overwrite it.
+
+## Project facts (every agent)
+
+The files in `.kiro/steering/` are plain Markdown and are the single source of project facts for all agents, not only Kiro.
+
+- Read `product.md`, `tech.md` and `structure.md` there before starting work.
+- `.kiro/steering/accounts.md` before changing `accounts/**/*`
+- `.kiro/steering/art.md` before changing `AxiomForce/Assets/AxiomForce/Resources/assets/**/*.png`, `docs/ART_REGENERATION.md`, `docs/art_regeneration.json`, `spritecook-assets.json`, `tools/art/**/*`
+- `.kiro/steering/store.md` before changing `AxiomForce/ProjectSettings/**/*`, `AxiomForce/Assets/AxiomForce/Editor/ProjectSetup.cs`, `unity-export/**/*`, `compose.yaml`, `accounts/backend/src/**/*`, `AxiomForce/Assets/AxiomForce/Scripts/Runtime/*Auth*.cs`, `AxiomForce/Assets/AxiomForce/Scripts/Runtime/Touch*.cs`
+- `.kiro/steering/unity.md` before changing `AxiomForce/**/*.cs`, `AxiomForce/**/*.shader`, `shared/**/*.cs`

@@ -3,7 +3,8 @@
 .vscode/
 .vs/
 .fake
-.codex/
+.codex/*
+!.codex/config.toml
 .validation/
 .skill-install-staging/
 scratch/
