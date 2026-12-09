@@ -25,6 +25,7 @@ Skills are in your agent's user folder (`~/.claude/skills`, `~/.agents/skills`, 
 - After editing code or assets, run the tests in `docs/agents/tech.md` and report failures honestly.
 - Use plain English. Say what is wrong or unverified before what works.
 - Follow the skill rule above before every edit.
+- **Python packages:** run `pip-review --auto` (installed globally) every time, before starting work, and also in the backend venv: `accounts/backend/.venv/Scripts/python -m pip_review --auto`, so installed packages are up to date. Re-run the tests afterwards if it upgraded anything a project uses.
 - When this repository sits inside the shared workspace, also follow `../AGENTS.md` and update `../HANDOFF.md` and `../MEMORY.MD`.
 
 - `reference/screenshots/` cannot be recreated. Never delete or overwrite it.
