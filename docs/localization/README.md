@@ -46,7 +46,7 @@ Bindings retain canonical display names, semantic category keys and nested damag
 templates; arbitrary user/API data remains literal. Locale changes retain active
 missions, preview state, recording streams and speech position. Picker fonts cover
 all displayed scripts; Arabic/Hebrew direction is explicit. The loading tagline
-is a native translated label. A Blender/Docker audit covered 40 directly referenced
+is a native translated label. A Blender-era audit covered 40 directly referenced
 raster assets, with proper brand logos retained. Generated-stage/artwork coverage
 and fluent editorial polish are broader release QA, not implied by a green gate.
 
@@ -68,7 +68,7 @@ The final gate has 1,492 required entries per locale and 301 subtitle mappings.
 Build passes; import exits 0 with existing editor-addon/shutdown diagnostics.
 Full suites pass Django 104, NUnit 290 and the original report_514 317, with zero suite
 failures/errors/orphans. Nineteen offline Python checks pass; the fourteen written
-localization checks also pass under Docker Python 3.15.2.
+localization checks also passed under Python 3.15.2 (run in a container at that time).
 
 MCP captured all seventeen login locales and checked selection, direction, picker
 bounds and mirrored frame styles. Representative visual inspection covered Latin,

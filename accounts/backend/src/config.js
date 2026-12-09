@@ -2,7 +2,7 @@
  * Runtime settings for the accounts API, read once from environment variables.
  *
  * Every value the Django `core/settings.py` read is kept under the same variable name, so the
- * existing `.env` and `docker-compose.yml` keep working. Two things changed on purpose
+ * existing `.env` keeps working. Two things changed on purpose
  * (owner decision, 2026-11-15):
  *
  * - The token signing key comes from `JWT_SIGNING_KEY`. Django used a key written into the
@@ -73,7 +73,7 @@ export function secondsToMs(raw, fallbackSeconds) {
  * @property {number} gameWritesPerUserPerMinute game save writes per user per minute (2026-11-18)
  * @property {number} leaderboardPerIpPerMinute public leaderboard reads per IP per minute
  * @property {number} maxConcurrentHashes password hashes allowed to run at once
- * @property {string} trustedProxyHost host name of the reverse proxy (nginx) whose
+ * @property {string} trustedProxyHost host name of the reverse proxy (the website's Vite proxy) whose
  *   X-Forwarded-For is trusted; any other caller's header is ignored
  * @property {string[]} trustedProxyAddresses extra trusted proxy addresses (tests use loopback)
  */

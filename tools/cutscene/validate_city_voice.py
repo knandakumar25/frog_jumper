@@ -1,4 +1,4 @@
-"""Validate The City Finds Its Voice raster geometry, alpha, every atlas cell and decoded audio peaks in Docker."""
+"""Validate The City Finds Its Voice raster geometry, alpha, every atlas cell and decoded audio peaks with local FFmpeg."""
 import array
 import json
 import subprocess

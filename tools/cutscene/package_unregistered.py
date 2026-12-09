@@ -1,4 +1,4 @@
-"""Package cached ElevenLabs speech and original synthesized atmosphere in Docker.
+"""Package cached ElevenLabs speech and original synthesized atmosphere with local FFmpeg.
 
 Never calls a paid API. Requires ten cached cue1.mp3 through cue10.mp3 files under .validation/unregistered/speech.
 Cues are normalized and fitted inside their shot windows without truncating words.

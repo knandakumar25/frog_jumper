@@ -1,4 +1,4 @@
-"""Package cached ElevenLabs MCP speech and original synthesized atmosphere in Docker.
+"""Package cached ElevenLabs MCP speech and original synthesized atmosphere with local FFmpeg.
 
 Never calls a paid API. Requires seven cached tts_*.mp3 files under .validation/wildfire/speech.
 Cues are normalized and fitted inside their shot windows without truncating words.

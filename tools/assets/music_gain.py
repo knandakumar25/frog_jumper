@@ -1,8 +1,8 @@
 """Measure every mission music track and write the playback gain table.
 
-Run inside the cutscene container, which has ffmpeg:
+Run with ffmpeg on PATH:
 
-    docker compose --profile cutscene run --rm --entrypoint python3 cutscene tools/assets/music_gain.py
+    python tools/assets/music_gain.py
 
 Mission music used to play at +24 dB on Master (``CodeLevel.BuildAudioAndPause``): about 18 LU
 over speech for the atmosphere tracks and about 33 LU for the default track, which was driven

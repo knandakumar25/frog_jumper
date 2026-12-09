@@ -132,7 +132,7 @@ namespace AxiomForce
 
         /// <summary>
         /// The configured accounts API (see <see cref="ServiceEndpoints"/>): environment variable, release endpoints
-        /// file, or the local Docker API in Editor and development builds only. Empty when a release build has none.
+        /// file, or the local API in Editor and development builds only. Empty when a release build has none.
         /// </summary>
         private static string ConfiguredApi() => ServiceEndpoints.Api;
 

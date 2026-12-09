@@ -1,4 +1,4 @@
-"""Package cached Mission 5 speech and synthesized ambience with Docker FFmpeg."""
+"""Package cached Mission 5 speech and synthesized ambience with local FFmpeg."""
 import array
 import json
 import math

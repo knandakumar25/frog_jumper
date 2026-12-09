@@ -1,4 +1,4 @@
-"""Validate Act II layered raster, cached request integrity, timing, cast and decoded mix in Docker."""
+"""Validate Act II layered raster, cached request integrity, timing, cast and decoded mix with local FFmpeg."""
 import array
 import hashlib
 import json

@@ -1,9 +1,8 @@
 """Measure loudness, peaks, clipping and silence for every project audio file.
 
-Run inside the cutscene container, which has ffmpeg:
+Run with ffmpeg on PATH:
 
-    docker compose --profile cutscene run --rm --entrypoint python3 cutscene \
-        tools/assets/audit_audio.py --out .validation/asset_quality/audio.json
+    python tools/assets/audit_audio.py --out .validation/asset_quality/audio.json
 
 Inputs: WAV/OGG/MP3 files under ``assets/``. Nothing is modified. Per file it records
 duration, integrated loudness (LUFS, EBU R128), true peak (dBTP), sample peak (dBFS),

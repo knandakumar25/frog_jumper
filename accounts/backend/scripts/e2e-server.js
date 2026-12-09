@@ -1,12 +1,12 @@
 /**
  * Throwaway API server for the Playwright browser sign-in test (tools/playwright/README.md).
  *
- * Replaces Django's `tools/playwright/backend_server.py`. Run it inside the backend container:
+ * Replaces Django's `tools/playwright/backend_server.py`. Run it from accounts/backend/:
  *
- *   docker compose exec -T backend node scripts/e2e-server.js
+ *   node scripts/e2e-server.js
  *
  * It recreates its own database, `test_browser_handoff` (never `accounts_db`), applies the
- * migrations, keeps every outgoing email in memory, and serves the real API on container port
+ * migrations, keeps every outgoing email in memory, and serves the real API on port
  * 8002 with test-only routes that the normal server never has:
  *
  *   GET  /__test__/ready  {ready: true}

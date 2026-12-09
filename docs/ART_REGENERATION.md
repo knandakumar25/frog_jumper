@@ -114,7 +114,7 @@ SpriteCook returns its own sizes: it trims margins (`smart_crop_mode`), may add 
 1. `dotnet test tests/AxiomForce.Tests/AxiomForce.Tests.csproj`: `ArtRegenerationSpecTests` checks sizes.
 2. `uv run --system-certs --no-project --with pillow --with numpy python tools/assets/audit_images.py --out .validation/asset_quality/images.json`: checks transparency share, edge softness and padding.
 3. Compare against the old images restored from git: `uv run --system-certs --no-project --with pillow --with numpy python tools/assets/compare_images.py --before <scratch with old PNGs> --after <folder with new PNGs> --out .validation/compare/<group>.png`. It pairs files by name and fails on a size change.
-4. Cutscene validators: `docker compose --profile cutscene run --rm cutscene tools/cutscene/validate_<name>.py`.
+4. Cutscene validators: `python tools/cutscene/validate_<name>.py`.
    - They check size, alpha, pose cells and margins, and print `SKIPPED` for images not done yet.
    - Every layer except a base needs some fully transparent and some fully opaque pixels (alpha 0 and 255).
    - Script for each cutscene:
@@ -1063,7 +1063,7 @@ messages. See HANDOFF and MEMORY for verification details and remaining work.
   - **Collisions:** all ten `BuildCoverCollisions` points land on drawn props (lanterns 0–3, cherry trees 4–6, archive shelves 7–9), so no prop had to be pasted in.
   - **Code:** `IsometricMission.cs` now draws the map with nearest filtering (owner choice).
 - **Titles (30):** one 4K word-free plate, keyed and snapped to the 480x147 working grid; `tools/art/render_titles.py` set each language's text and wrote the 17 game titles and 17 website copies.
-  - The Windows host's Pillow has no libraqm, so `tools/cutscene/Dockerfile` now installs `libraqm0` and Pillow 13.0.0, and the script runs in that image (owner choice).
+  - The Windows host's Pillow has no libraqm, so the script needs a Pillow build that includes libraqm (the earlier container image that supplied it has been removed).
   - The script now fits any keyed plate (it used a crop box fitted to the deleted 2026-11-12 plate) and stops if a character would draw as a missing-glyph box.
   - Orbitron lacks the Vietnamese letters Ư, Ự and Đ, so Vietnamese now uses Noto Sans.
   - **Still to check:** a reader of Arabic, Hebrew, Thai, Japanese, Korean and Chinese (acceptance check 8).

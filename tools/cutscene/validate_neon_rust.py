@@ -1,4 +1,4 @@
-"""Validate Silent Freight raster geometry, alpha, every atlas cell and decoded audio peaks in Docker."""
+"""Validate Silent Freight raster geometry, alpha, every atlas cell and decoded audio peaks with local FFmpeg."""
 import array
 import json
 import subprocess

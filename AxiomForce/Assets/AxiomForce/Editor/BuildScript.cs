@@ -8,7 +8,7 @@ using UnityEngine;
 namespace AxiomForce.Editor
 {
     /// <summary>
-    /// Player build entry point for the opt-in Docker export (unity-export/export.sh), invoked with
+    /// Player build entry point for the opt-in local export (unity-export/export.ps1), invoked with
     /// <c>-executeMethod AxiomForce.Editor.BuildScript.PerformBuild -buildTarget X -buildOutput path</c>.
     /// Adapted from Drift Circuit's BuildScript. It builds every enabled Build Settings scene for
     /// the active build target and throws (so the batch-mode Editor exits non-zero) when the build

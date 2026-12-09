@@ -14,7 +14,7 @@ namespace AxiomForce
     /// <item>the environment variable (<c>AXIOM_API_BASE_URL</c>, <c>AXIOM_WEBSITE_URL</c>), for local and test runs;</item>
     /// <item><c>Resources/ServiceEndpoints.json</c> (<c>{"api": "...", "website": "..."}</c>), filled in with the live
     /// production addresses before a release export;</item>
-    /// <item>the local Docker services, only in the Editor and in development builds.</item>
+    /// <item>the local development services (API and website), only in the Editor and in development builds.</item>
     /// </list>
     /// <para>A release build with nothing configured gets empty addresses. Sign-in then fails as a connection error
     /// and the deletion button reports that the website could not be opened. A store build therefore never ships
@@ -23,7 +23,7 @@ namespace AxiomForce
     public static class ServiceEndpoints
     {
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
-        // Compiled only into Editor and development builds: the Docker `backend` and website services.
+        // Compiled only into Editor and development builds: the local API and website servers.
         private const string DevelopmentApi = "http://localhost:8000/api";
         private const string DevelopmentWebsite = "http://localhost:5173";
 #else

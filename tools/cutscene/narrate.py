@@ -1,7 +1,7 @@
 """Generate cached ElevenLabs cues and assemble the deployment voice track.
 
 Run with host Python from the project root. Reads the gitignored .env without
-printing secrets; uses Docker's media tools. Existing cues are never regenerated
+printing secrets; uses the local ffmpeg and ffprobe tools. Existing cues are never regenerated
 automatically, preventing duplicate charges on reruns. API failures stop the run.
 """
 import json
@@ -31,12 +31,8 @@ def api_key():
 
 
 def media(tool, *arguments):
-    """Run media tools in the opt-in container without forwarding any secrets."""
-    docker = os.environ.get('DEPLOYMENT_DOCKER', 'docker')
-    return subprocess.check_output([
-        docker, 'compose', '--profile', 'cutscene', 'run', '--rm', '-T',
-        '--entrypoint', tool, 'cutscene', *arguments,
-    ], cwd=ROOT, text=True)
+    """Run a media tool (ffmpeg, ffprobe) found on PATH, without forwarding any secrets."""
+    return subprocess.check_output([tool, *arguments], cwd=ROOT, text=True)
 
 
 def main():

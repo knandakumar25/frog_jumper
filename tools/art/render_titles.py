@@ -1,8 +1,8 @@
 """Typeset every supported locale's title onto the shared SpriteCook title plate (game and web).
 
-Usage (inside the cutscene image, which has Pillow with libraqm):
+Usage (needs a Pillow build with libraqm):
 
-    docker compose --profile cutscene run --rm cutscene tools/art/render_titles.py PLATE.png
+    python tools/art/render_titles.py PLATE.png
 
 ``PLATE.png`` is the word-free title plate already keyed to transparency, for example the Phase 7
 plate snapped to the 480x147 working grid with ``snap_pixels.py --key magenta``. Any size works:
@@ -25,7 +25,7 @@ For each language in ``scripts/managers/LocaleCatalog.cs`` the script:
 
 No generation or network requests occur. Complex scripts (Arabic letter joining, right-to-left
 order, Thai vowel marks) need Pillow's libraqm, so the script stops if it is missing; the Windows
-host Pillow lacks it, which is why ``tools/cutscene/Dockerfile`` installs ``libraqm0``.
+host Pillow may lack it, so install a Pillow build that includes libraqm.
 """
 from __future__ import annotations
 

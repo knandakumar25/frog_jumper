@@ -1,8 +1,8 @@
 """Measure every played voice line and write the per-line playback gain table.
 
-Run inside the cutscene container, which has ffmpeg:
+Run with ffmpeg on PATH:
 
-    docker compose --profile cutscene run --rm --entrypoint python3 cutscene tools/assets/voice_gain.py
+    python tools/assets/voice_gain.py
 
 Voice files are never re-encoded: tests, transcripts and the owner's listening sign-off record
 their hashes. Instead each line gets a gain in dB that ``Scripts/Core/VoiceGain.cs`` (and

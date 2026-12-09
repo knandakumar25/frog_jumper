@@ -1,4 +1,4 @@
-"""Validate The Wall That Faces Inward raster geometry, alpha, every atlas cell and decoded audio peaks in Docker."""
+"""Validate The Wall That Faces Inward raster geometry, alpha, every atlas cell and decoded audio peaks with local FFmpeg."""
 import array
 import json
 import subprocess

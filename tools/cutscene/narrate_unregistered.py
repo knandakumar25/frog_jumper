@@ -1,6 +1,6 @@
 """Generate the ten authorized ElevenLabs cues once, using the exact production manifest.
 
-Host standard-library HTTPS keeps the local key out of Docker and logs. Cached
+Host standard-library HTTPS keeps the local key out of logs. Cached
 MP3s are reused only with matching request hashes. HTTP failures are not retried.
 """
 import hashlib
