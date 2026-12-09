@@ -7,6 +7,6 @@
 | `AxiomForce/Assets/AxiomForce/Resources/assets/` | Art, audio, fonts and translations |
 | `AxiomForce/Assets/AxiomForce/Scenes/` | `Boot`, `Gameplay/level1` to `level12`, `Cutscenes/`, `UI/`, `World/` |
 | `AxiomForce/Assets/AxiomForce/Tests/` | `EditMode/`, `PlayMode/`, recorded data in `Fixtures/` |
-| `accounts/` | Express backend, PostgreSQL Compose file, database scripts |
+| `accounts/` | Django backend, database scripts |
 | `shared/PixelSpace/` | Coordinate converter |
 | `tools/`, `unity-export/`, `docs/` | Scripts, exporter, notes |

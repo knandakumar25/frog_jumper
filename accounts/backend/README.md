@@ -1,31 +1,63 @@
-# Accounts API Blueprint
+# Accounts API
 
-## System Overview
+## System overview
 
-Express 5 on Node 26 serves password sign-in, Clerk browser sign-in, onboarding, profiles and emailed security codes. It replaces Django while retaining `/api/auth/` paths, public JSON shapes, `accounts_*` tables and PBKDF2 password hashes. Old Django-signed JWTs are rejected (`src/lib/tokens.js`).
+Django 6 and Django REST Framework serve password sign-in, Clerk browser sign-in, onboarding,
+profiles, emailed security codes and per-account game saves. It replaces the Express (Node) API
+and keeps its `/api/auth/` and `/api/game/` paths, JSON shapes, `accounts_*` and `game_*` table
+names and PBKDF2 password hashes. Tokens are signed with `JWT_SIGNING_KEY`; tokens from the old
+Django backend (signed with its source-code key) are rejected.
 
-## Interface
+## Setup and commands
 
-- [Runtime](./src/README.md): app composition, environment settings, pool, startup and migration runner.
-- [Migrations](./migrations/README.md): ordered account schema changes.
-- [Tests](./test/README.md): HTTP assertions and isolated PostgreSQL fixtures.
-- [Browser test tools](./scripts/README.md): disposable API and restricted proxy.
-- [package.json](./package.json) declares `start`, `migrate` and `test`.
+Run from this folder, in PowerShell. Requires Python 3.12 or newer and a local PostgreSQL.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt
+# environment (see ..\.env.example): DB_PASSWORD, JWT_SIGNING_KEY (32+ characters), ...
+.\.venv\Scripts\python manage.py serve          # migrate, then serve on PORT (default 8000)
+.\.venv\Scripts\python manage.py test           # needs CREATEDB; uses its own test_accounts_db
+.\.venv\Scripts\python manage.py cleanup        # one expired-data cleanup pass
+```
+
+The database (`DB_NAME`, default `accounts_db`) must exist; create it once with
+`createdb accounts_db`. `serve` applies migrations with `--fake-initial`, so a database first made
+by the Express or older Django version is adopted in place instead of recreated.
+
+## Other repositories
+
+This backend runs on its own. Two other repositories relate to it: the racing game's backend
+(`axiom_force_racing/backend`) holds a copy of `accounts/` and checks it with `tools/sync_shared.py`, so a
+change here should be synced there; and the website repository's `start.ps1` expects this folder beside it
+(override with `-GameRoot`). Built website files are served from `WEBSITE_DIST` (default
+`../../../axiom_force_website/dist`, optional).
+
+## Layout
+
+- `config/`: settings (all from environment variables), URLs, WSGI, and `e2e_*` for the browser test.
+- `accounts/`: users, tokens (`tokens.py`), 2FA (`twofactor.py`), Clerk (`clerk.py`), mail (`mail.py`,
+  `emails.py`), rate limits (`throttles.py`), authentication (`auth.py`), views (`views.py`,
+  `browser.py`, `onboarding.py`), account deletion, and the `serve`, `cleanup`, `e2e_server` commands.
+- `game/`: save slots, retry-safe commits, account documents and the leaderboard.
+- `scripts/`: the browser-test proxy ([README](./scripts/README.md)).
 
 ## Invariants
 
-- `loadConfig` requires `JWT_SIGNING_KEY` of at least 32 characters for normal startup (`src/config.js`).
-- `server.js` waits for PostgreSQL and completes migration before listening. Migration preserves existing account tables and checks required columns.
-- Refresh rotation and browser redemption use PostgreSQL transactions. Revoking refresh tokens leaves issued access tokens valid until expiry (`src/lib/tokens.js`).
-- `createApp` uses Bearer authentication and allows any CORS origin without credentials. Required, optional and absent authentication differ; see [libraries](./src/lib/README.md).
+- `JWT_SIGNING_KEY` of 32+ characters is required; settings refuse to load without it (tests use a throwaway key).
+- Refresh tokens are single use; replaying one revokes its whole sign-in family. Account rows are locked
+  (`SELECT ... FOR UPDATE`) before token, code or deletion work, in that order.
+- Only the newest 2FA code counts and allows five guesses; codes per user and purpose are capped.
+- Error bodies keep DRF's shapes: `{detail}`, `{error}` and `{field: [messages]}`.
+- `X-Forwarded-For` is trusted only from `TRUSTED_PROXY_HOST` / `TRUSTED_PROXY_ADDRESSES`.
+- Rate-limit counts live in process memory; a restart clears them.
 
-## Side Effects
+## Side effects
 
-- Account operations read/write PostgreSQL. Startup applies pending migrations. The server purges eligible expired tokens, codes and browser sessions at startup and hourly (`src/server.js:cleanUp`).
-- Clerk calls and Resend delivery can make external HTTP requests. Without `RESEND_API_KEY`, mail is printed to stdout (`src/lib/mail.js:mailerFor`).
-- Startup opens an HTTP listener (default port 8000), timers and a database pool. Signal handlers close the listener and pool (`src/server.js:shutdown`).
+- `serve` opens a listener, applies migrations, and runs an hourly thread that purges expired rows and retries queued Clerk deletions.
+- Clerk and Resend calls are outgoing HTTP. Without `RESEND_API_KEY` mail is printed to the console.
+- When `axiom_force_website/dist` exists, non-API paths serve the built website (`WEBSITE_DIST` overrides).
 
 ## Verification
 
-- From `backend/`: `npm test` runs Node tests serially and requires PostgreSQL with create/drop permission for `accounts_test`.
-- Documentation-only edits do not require tests; listed commands do not imply a completed test run.
+`manage.py test` runs 69 tests against PostgreSQL. A passing run proves the API behaves as the tests describe; it does not exercise real Clerk or Resend.

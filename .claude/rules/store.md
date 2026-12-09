@@ -4,7 +4,7 @@ paths:
   - "AxiomForce/Assets/AxiomForce/Editor/ProjectSetup.cs"
   - "unity-export/**/*"
   - "compose.yaml"
-  - "accounts/backend/src/**/*"
+  - "accounts/backend/**/*.py"
   - "AxiomForce/Assets/AxiomForce/Scripts/Runtime/*Auth*.cs"
   - "AxiomForce/Assets/AxiomForce/Scripts/Runtime/Touch*.cs"
 ---

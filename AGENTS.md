@@ -1,6 +1,6 @@
 # Axiom Force (game)
 
-A 2D cyber-action platformer in Unity with an Express accounts API. Project facts are in `docs/agents/`; open work is in `docs/OPEN_ITEMS.md`.
+A 2D cyber-action platformer in Unity with a Django accounts API. Project facts are in `docs/agents/`; open work is in `docs/OPEN_ITEMS.md`.
 
 ## Skills (mandatory before every edit)
 
@@ -36,5 +36,5 @@ The files in `docs/agents/` are plain Markdown and are the single source of proj
 - Read `product.md`, `tech.md` and `structure.md` there before starting work.
 - `docs/agents/accounts.md` before changing `accounts/**/*`
 - `docs/agents/art.md` before changing `AxiomForce/Assets/AxiomForce/Resources/assets/**/*.png`, `docs/ART_REGENERATION.md`, `docs/art_regeneration.json`, `spritecook-assets.json`, `tools/art/**/*`
-- `docs/agents/store.md` before changing `AxiomForce/ProjectSettings/**/*`, `AxiomForce/Assets/AxiomForce/Editor/ProjectSetup.cs`, `unity-export/**/*`, `compose.yaml`, `accounts/backend/src/**/*`, `AxiomForce/Assets/AxiomForce/Scripts/Runtime/*Auth*.cs`, `AxiomForce/Assets/AxiomForce/Scripts/Runtime/Touch*.cs`
+- `docs/agents/store.md` before changing `AxiomForce/ProjectSettings/**/*`, `AxiomForce/Assets/AxiomForce/Editor/ProjectSetup.cs`, `unity-export/**/*`, `accounts/backend/**/*.py`, `AxiomForce/Assets/AxiomForce/Scripts/Runtime/*Auth*.cs`, `AxiomForce/Assets/AxiomForce/Scripts/Runtime/Touch*.cs`
 - `docs/agents/unity.md` before changing `AxiomForce/**/*.cs`, `AxiomForce/**/*.shader`, `shared/**/*.cs`
