@@ -3,8 +3,8 @@
 - **Nobody has played the game by hand.** Open-world combat and quests are the least checked part.
 - **Screens have not all been compared** with `reference/screenshots/`; the open world is known to look different.
   Use `tools/screenshots/compare_frames.py` or compare by eye.
-- **No export has been run.** The export image tag in `compose.yaml` is for Editor 6000.6.11f1, while the project
-  is on 6000.6.12f1.
+- **No export has been run**, including none since the project moved to Unity 6000.7.0f1 (2026-12-10).
+- **The move to 6000.7.0f1 raised the minimum systems** to Android 8.0 and iOS 16.
 - **Store readiness is blocked:** the iOS privacy manifest (`PrivacyInfo.xcprivacy`) and an in-game privacy-policy
   link are missing.
 - **Android package name, iOS bundle identifier and signing** are not set (deferred by the owner).
