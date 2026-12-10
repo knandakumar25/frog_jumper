@@ -136,6 +136,33 @@ public sealed class InMemorySaveStore : ISaveStore
 
     private void ThrowIfOffline() { if (Offline) throw new SaveStoreException("The save service could not be reached."); }
     private static string Now() => DateTime.UtcNow.ToString("O");
+
+    /// <summary>Everything one slot holds, so a persisting store can write it out and put it back.</summary>
+    internal sealed record SlotState(SaveSlot Row, Dictionary<string, SlotDoc> Docs,
+        Dictionary<string, (string Kind, string Json)> Receipts);
+
+    /// <summary>The number the next new slot gets.</summary>
+    internal int NextId { get { lock (_slots) return _nextId; } set { lock (_slots) _nextId = value; } }
+
+    /// <summary>The ids of every slot held.</summary>
+    internal int[] SlotIds { get { lock (_slots) return _slots.Keys.ToArray(); } }
+
+    /// <summary>A copy of a slot's contents, or null when there is no such slot.</summary>
+    internal SlotState? Capture(int slotId)
+    {
+        lock (_slots)
+            return _slots.TryGetValue(slotId, out var s) ? new SlotState(s.Row, new(s.Docs), new(s.Receipts)) : null;
+    }
+
+    /// <summary>Puts a slot back as it was captured; null removes it.</summary>
+    internal void Restore(int slotId, SlotState? state)
+    {
+        lock (_slots)
+        {
+            if (state == null) _slots.Remove(slotId);
+            else _slots[slotId] = new Slot { Row = state.Row, Docs = new(state.Docs), Receipts = new(state.Receipts) };
+        }
+    }
     private static SlotSnapshot Snap(Slot s) => new(s.Row, new Dictionary<string, SlotDoc>(s.Docs));
 
     /// <inheritdoc/>

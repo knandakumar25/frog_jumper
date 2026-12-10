@@ -55,3 +55,12 @@ reference/
 /unity-license/
 shared/**/bin/
 shared/**/obj/
+
+# Epic Online Services plugin (local only) and its settings, which hold client credentials
+/AxiomForce/Packages/com.playeveryware.eos/
+/AxiomForce/Assets/StreamingAssets/EOS/
+/AxiomForce/Assets/StreamingAssets/EOS.meta
+/AxiomForce/Assets/StreamingAssets.meta
+/AxiomForce/Assets/Resources/eosPluginVersion.asset*
+/AxiomForce/Assets/Resources.meta
+/AxiomForce/etc/
