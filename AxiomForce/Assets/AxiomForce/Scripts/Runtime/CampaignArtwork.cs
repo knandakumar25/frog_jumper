@@ -43,8 +43,10 @@ public static class CampaignArtwork
     }
 
     /// <summary>Draws the base, architecture and emissive plates over 1920 x 1080 in the canvas's current transform; the lights pulse.</summary>
-    public static void DrawEnvironment(AxCanvas canvas, string family, float seconds, bool aftermath = false, bool drawBase = true)
+    public static void DrawEnvironment(AxCanvas canvas, string family, float seconds, bool aftermath = false, bool drawBase = true, Rect? area = null)
     {
+        // Cutscene stages draw at the base 1920 x 1080; a mission passes the rectangle that covers its view.
+        var target = area ?? new Rect(0f, 0f, 1920f, 1080f);
         string prefix = aftermath ? "aftermath" : "environment";
         foreach (string layer in new[] { "base", "structure", "lights" })
         {
@@ -52,7 +54,7 @@ public static class CampaignArtwork
             var texture = Texture(FamilyPath(family) + prefix + "_" + layer + ".png", out _);
             if (texture == null) continue;
             float alpha = layer == "lights" ? .86f + MathF.Sin(seconds * 1.4f) * .12f : 1;
-            canvas.DrawTextureRect(texture, 0, 0, 1920, 1080, CanvasColor.FromFloat(1f, 1f, 1f, alpha));
+            canvas.DrawTextureRect(texture, target.x, target.y, target.width, target.height, CanvasColor.FromFloat(1f, 1f, 1f, alpha));
         }
     }
 

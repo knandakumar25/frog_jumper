@@ -127,5 +127,24 @@ namespace AxiomForce
             "EvacuationGantry" => Progress.Has("boss_phase:3"),
             _ => false
         });
+
+        /// <summary>The objective box's line for the step the mission is on.</summary>
+        protected override string ComputeObjective() => Progress.Current switch
+        {
+            "ingress_breach" => "Breach volcanic rift perimeter",
+            "coolant_douse" => "Douse superheated steam jet with Oceanus",
+            "valve_shatter" => "Shatter heavy pressure valve with Titan",
+            "turbines_overloaded" => "Overload cryo-coolant turbine loops",
+            "arc_phase" => "Phase through magnetic arc with Mirage",
+            "resonance_disable" => "Bypass ultrasonic frequency lock with Aura",
+            "conduits_severed" => "Sever high-voltage induction conduits",
+            "radiation_bulwark" => "Cross radiation bridge under Surya Bulwark",
+            "core_overlook_breach" => "Breach primary reactor containment overlook",
+            "boss_phase:1" => "Defeat IGNIS-COLOSSUS mortar artillery",
+            "boss_phase:2" => "Shatter IGNIS-COLOSSUS magnetic armor",
+            "boss_phase:3" => "Destroy IGNIS-COLOSSUS core to collapse sky-shields",
+            "extract" => "Sprint to evacuation gantry // ACT II FINALE",
+            _ => "Mission complete"
+        };
     }
 }

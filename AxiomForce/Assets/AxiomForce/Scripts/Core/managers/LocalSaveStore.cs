@@ -229,16 +229,23 @@ public sealed class LocalSaveStore : ISaveStore
         lock (account)
             foreach (var (key, json) in account)
                 docs[key] = json;
-        Write(AccountPath, new JsonObject { ["version"] = FileVersion, ["nextId"] = rules.NextId, ["docs"] = docs });
+        Write(AccountPath, new JsonObject
+        {
+            ["version"] = FileVersion, ["nextId"] = rules.NextId,
+            // CloudSaveSync keeps the later of two diverged account files.
+            ["saved"] = DateTime.UtcNow.ToString("O"), ["docs"] = docs,
+        });
     }
 
+    private static void Write(string path, JsonObject content) => WriteText(path, content.ToJsonString());
+
     /// <summary>Writes beside the file, then swaps it in, so a crash cannot leave half a save.</summary>
-    private static void Write(string path, JsonObject content)
+    internal static void WriteText(string path, string content)
     {
         try
         {
             string temporary = path + ".tmp";
-            File.WriteAllText(temporary, content.ToJsonString());
+            File.WriteAllText(temporary, content);
             if (File.Exists(path)) File.Replace(temporary, path, path + ".bak");
             else File.Move(temporary, path);
         }

@@ -52,6 +52,9 @@ namespace AxiomForce
         {
             var layer = new GameObject("BackdropLayer");
             layer.transform.SetParent(transform, false);
+            // Behind the world and fixed to the screen, as the painted and skyline backdrops are; without the layer the
+            // scenery sits at the level's first screen and slides out of view as the operative walks.
+            layer.AddComponent<AxCanvasLayer>().Layer = -10;
             _environment = layer.AddComponent<LaterEnvironmentView>();
             _environment.Family = EnvironmentFamily;
         }
@@ -95,7 +98,7 @@ namespace AxiomForce
             lblGo.transform.SetParent(gate.transform, false);
             lblGo.transform.localPosition = Phase11Helper.ToUnity(0f, -180f);
             var target = lblGo.AddComponent<TextMeshPro>();
-            target.fontSize = 18f;
+            SetUpWorldLabel(target);
             target.alignment = TextAlignmentOptions.Center;
             target.color = new Color(0.467f, 0.937f, 1f);
             target.text = kind switch

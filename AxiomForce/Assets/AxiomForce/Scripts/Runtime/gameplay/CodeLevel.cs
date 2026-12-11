@@ -77,6 +77,7 @@ namespace AxiomForce
         private PaintedBackdrop? _painted;
         private AxAudioStreamPlayer? _musicPlayer;
         private TMP_Text? _objectiveLabel;
+        private string? _laidOutObjective;
         private TMP_Text? _fragmentLabel;
         private TMP_Text? _dialogueLabel;
         private GameObject? _dialoguePanel;
@@ -206,14 +207,14 @@ namespace AxiomForce
             UpdateMission();
             string objective = WildfireText.Translate(ComputeObjective());
             CurrentObjective = InputGlyphText.ToPlain(objective);
-            if (_objectiveLabel != null)
-                Phase11Helper.SetText(_objectiveLabel, WildfireText.Format("HUD_OBJECTIVE", "OBJECTIVE / {objective}", ("objective", objective)));
+            ShowObjective(WildfireText.Format("HUD_OBJECTIVE", "OBJECTIVE / {objective}", ("objective", objective)));
             if (_player.GlobalPosition.y > WorldBounds.yMax + KillMargin)
                 RecoverFromFall();
         }
 
         protected virtual void OnDestroy()
         {
+            EndEpilogueFreeze();
             Speech?.Cancel();
             if (_hintRoster != null) _hintRoster.OperativeUnlocked -= OnOperativeUnlocked;
         }
@@ -238,8 +239,7 @@ namespace AxiomForce
             ArrivalActive = true;
             _arrivalTimeScale = Time.timeScale;
             Time.timeScale = 0f;
-            _arrivalHud = transform.Find("MissionHUD")?.gameObject;
-            if (_arrivalHud != null) _arrivalHud.SetActive(false);
+            SetMissionHudsVisible(false);
             if (_musicPlayer != null) _musicPlayer.StreamPaused = true;
             overlayGo.transform.SetParent(transform, false);
             if (overlayGo.TryGetComponent<IMissionOverlay>(out var overlay))
@@ -249,7 +249,17 @@ namespace AxiomForce
         }
 
         private float _arrivalTimeScale = 1f;
-        private GameObject? _arrivalHud;
+
+        /// <summary>
+        /// Shows or hides both in-mission displays around a story scene. The combat HUD only stops drawing, so its
+        /// script stays alive for the missions that look it up to bind a boss.
+        /// </summary>
+        private void SetMissionHudsVisible(bool visible)
+        {
+            transform.Find("MissionHUD")?.gameObject.SetActive(visible);
+            if (transform.Find("CyberCombatHud") is { } combatHud && combatHud.TryGetComponent<Canvas>(out var canvas))
+                canvas.enabled = visible;
+        }
 
         private void RestoreArrivalState()
         {
@@ -257,7 +267,7 @@ namespace AxiomForce
             ArrivalActive = false;
             // Only undo the freeze this presentation made; a pause that began meanwhile keeps its own value.
             if (Time.timeScale == 0f) Time.timeScale = _arrivalTimeScale;
-            if (_arrivalHud != null) _arrivalHud.SetActive(true);
+            SetMissionHudsVisible(true);
             if (_musicPlayer != null) _musicPlayer.StreamPaused = false;
             ShowSpeechSubtitle(IntroLine(), 11f);
         }
@@ -330,6 +340,19 @@ namespace AxiomForce
             sentry.SetSpawnPosition(position);
             sentry.Defeated += () => _gameManager.AddPoint();
             return sentry;
+        }
+
+        /// <summary>
+        /// Font size of an instruction label placed in the world. A world <c>TextMeshPro</c> counts 10 game pixels per font
+        /// size unit, so this is 18-pixel text; writing 18 here draws letters 180 pixels tall.
+        /// </summary>
+        public const float WorldLabelFontSize = 1.8f;
+
+        /// <summary>Sizes a world label and draws it over the gate or device it names, as a child draws over its parent.</summary>
+        public static void SetUpWorldLabel(TextMeshPro label)
+        {
+            label.fontSize = WorldLabelFontSize;
+            label.sortingOrder = 1;
         }
 
         // ─── Backdrop ────────────────────────────────────────────────────────────
@@ -498,7 +521,7 @@ namespace AxiomForce
             Speech?.Cancel();
             _player.StopMovement();
             CurrentObjective = "Mission complete";
-            if (_objectiveLabel != null) Phase11Helper.SetText(_objectiveLabel, CompletionLine);
+            ShowObjective(CompletionLine);
             if (_dialoguePanel != null) _dialoguePanel.SetActive(true);
 
             int finalScore = _gameManager.Points;
@@ -509,19 +532,101 @@ namespace AxiomForce
             _scorecard?.ConfigureCompletion(MissionNumber, finalScore, Guid.NewGuid().ToString(),
                 SessionManager.Instance?.CurrentSessionId ?? -1);
 
-            if (MissionNumber == 4)
-                _scorecard?.ShowActScorecard(finalScore, peakCombo, operative);
-            else if (MissionNumber == 7)
-                _scorecard?.ShowActIIScorecard(finalScore, peakCombo, operative);
-            else if (MissionNumber == 12)
-                _scorecard?.ShowCampaignCompleteScorecard(finalScore, peakCombo, operative);
-            else if (MissionNumber < 12)
-                _scorecard?.ShowMissionScorecard(finalScore, peakCombo, operative, MissionNumber + 1);
-            else
-                _scorecard?.ShowScorecard(finalScore, peakCombo, operative);
+            // The save above has already started, so leaving during the epilogue loses nothing.
+            ShowResultsAfterEpilogue(() =>
+            {
+                if (MissionNumber == 4)
+                    _scorecard?.ShowActScorecard(finalScore, peakCombo, operative);
+                else if (MissionNumber == 7)
+                    _scorecard?.ShowActIIScorecard(finalScore, peakCombo, operative);
+                else if (MissionNumber == 12)
+                    _scorecard?.ShowCampaignCompleteScorecard(finalScore, peakCombo, operative);
+                else if (MissionNumber < 12)
+                    _scorecard?.ShowMissionScorecard(finalScore, peakCombo, operative, MissionNumber + 1);
+                else
+                    _scorecard?.ShowScorecard(finalScore, peakCombo, operative);
+            });
+        }
+
+        /// <summary>The scene a mission plays between extraction and its results. Mission 4 ends an act and has none.</summary>
+        private Type? EpilogueType => MissionNumber switch
+        {
+            1 => typeof(TokyoRemembers),
+            2 => typeof(WildfireAftermath),
+            3 => typeof(NeonRustAftermath),
+            5 => typeof(NamesWithoutNumbersAftermath),
+            6 => typeof(CyberGraveAftermath),
+            7 => typeof(FoundryForgeAftermath),
+            8 => typeof(StratosDocksAftermath),
+            9 => typeof(SpireOuterHullAftermath),
+            10 => typeof(CyberNexusAftermath),
+            11 => typeof(ApexBastionAftermath),
+            12 => typeof(JudgmentDayAftermath),
+            _ => null
+        };
+
+        /// <summary>
+        /// Plays the mission's epilogue over the frozen mission, then runs <paramref name="showResults"/>. Game time stops,
+        /// both HUDs hide while the scene plays, the mission panels and music stay off behind the results, and the scene
+        /// is skippable.
+        /// </summary>
+        private void ShowResultsAfterEpilogue(Action showResults)
+        {
+            var type = EpilogueType;
+            if (type == null)
+            {
+                showResults();
+                return;
+            }
+            var go = new GameObject(type.Name);
+            go.transform.SetParent(transform, false);
+            var epilogue = (CutsceneOverlayBase)go.AddComponent(type);
+            _epilogueTimeScale = Time.timeScale;
+            Time.timeScale = 0f;
+            SetMissionHudsVisible(false);
+            if (_musicPlayer != null) _musicPlayer.StreamPaused = true;
+            epilogue.Finished += () =>
+            {
+                if (this == null) return;
+                EndEpilogueFreeze();
+                // The results are drawn over the combat HUD as before; the mission's own panels stay off.
+                if (transform.Find("CyberCombatHud") is { } hud && hud.TryGetComponent<Canvas>(out var canvas))
+                    canvas.enabled = true;
+                showResults();
+            };
+        }
+
+        /// <summary>Game time before the epilogue stopped it, or null when no epilogue is holding it.</summary>
+        private float? _epilogueTimeScale;
+
+        /// <summary>Gives game time back once; also run when the mission is destroyed during its epilogue.</summary>
+        private void EndEpilogueFreeze()
+        {
+            if (_epilogueTimeScale is not float scale) return;
+            _epilogueTimeScale = null;
+            if (Time.timeScale == 0f) Time.timeScale = scale;
         }
 
         // ─── User interface ──────────────────────────────────────────────────────
+
+        /// <summary>
+        /// Writes the objective box and moves the memory fragment line below it. An objective of two or more lines makes
+        /// the box taller instead of printing over that line.
+        /// </summary>
+        private void ShowObjective(string text)
+        {
+            if (_objectiveLabel == null) return;
+            Phase11Helper.SetText(_objectiveLabel, text);
+            if (_fragmentLabel == null || _objectiveLabel.text == _laidOutObjective) return;
+            _laidOutObjective = _objectiveLabel.text;
+            var panel = (RectTransform)_objectiveLabel.transform.parent;
+            // The labels are inset 14 pixels from each side and 10 from the top and bottom (CreateText).
+            float width = panel.offsetMax.x - panel.offsetMin.x - 28f;
+            float below = Mathf.Max(38f, 14f + _objectiveLabel.GetPreferredValues(_laidOutObjective, width, 0f).y);
+            _fragmentLabel.rectTransform.offsetMin = new Vector2(14f, 0f);
+            _fragmentLabel.rectTransform.offsetMax = new Vector2(-14f, -below);
+            panel.offsetMin = new Vector2(panel.offsetMin.x, panel.offsetMax.y - Mathf.Max(84f, below + 28f));
+        }
 
         private void BuildUserInterface()
         {
@@ -538,6 +643,7 @@ namespace AxiomForce
             _objectiveLabel = CreateText(objPanel.transform, "ObjectiveLabel", 15, new Color(0.467f, 0.937f, 1f));
             _fragmentLabel = CreateText(objPanel.transform, "FragmentLabel", 13, new Color(1f, 0.812f, 0.541f));
             _fragmentLabel.rectTransform.anchoredPosition = new Vector2(0f, -28f);
+            _laidOutObjective = null;
             UpdateFragmentLabel();
 
             var ctrlGo = new GameObject("ControlsLabel");

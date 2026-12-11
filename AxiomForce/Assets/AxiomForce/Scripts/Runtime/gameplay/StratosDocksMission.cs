@@ -122,5 +122,24 @@ namespace AxiomForce
             "VtolLaunchPad" => Progress.Has("aero_guardian_phase:3"),
             _ => false
         });
+
+        /// <summary>The objective box's line for the step the mission is on.</summary>
+        protected override string ComputeObjective() => Progress.Current switch
+        {
+            "perimeter_ingress" => "Infiltrate perimeter gantry catwalks",
+            "cryo_fuel_douse" => "Douse cryogenic hydrogen fuel leak with Oceanus",
+            "titan_clamp_shatter" => "Shatter magnetic titan-clamp with Titan Slam",
+            "fuel_conduits_secured" => "Secure fuel gantry defense corridor",
+            "scanner_grid_phase" => "Phase through radar scanner grid with Mirage",
+            "radar_resonance_disable" => "Bypass acoustic radar lock with Aura Resonate",
+            "scanner_array_cleared" => "Clear flight deck scanner defense array",
+            "flak_bulwark_breach" => "Cross flak artillery corridor under Surya Bulwark",
+            "hangar_overlook_breach" => "Breach Flight Deck Bay 4 outer defense perimeter",
+            "aero_guardian_phase:1" => "Neutralize Aero-Centurion plasma repeaters",
+            "aero_guardian_phase:2" => "Survive Aero-Centurion overdrive missile salvos",
+            "aero_guardian_phase:3" => "Neutralize Aero-Centurion flight-deck mechanoid",
+            "extract" => "Board Bay 4 heavy VTOL gunship // COMMENCE CITADEL ASSAULT",
+            _ => "Mission complete"
+        };
     }
 }

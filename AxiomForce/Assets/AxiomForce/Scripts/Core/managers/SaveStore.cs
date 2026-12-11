@@ -78,8 +78,16 @@ public interface ISaveStore
 public static class SaveStore
 {
     private static ISaveStore? _current;
-    /// <summary>The active store; the HTTPS store unless a test installed another.</summary>
-    public static ISaveStore Current { get => _current ??= new HttpSaveStore(); set => _current = value; }
+    private static HttpSaveStore? _http;
+    /// <summary>The Epic player's store while one is signed in; set by <c>SessionManager</c>.</summary>
+    public static ISaveStore? SignedIn { get; set; }
+    /// <summary>The active store: a test's, else the signed-in player's, else the HTTPS store.</summary>
+    public static ISaveStore Current
+    {
+        // A test that puts the earlier HTTPS store back must not hide the signed-in player's store.
+        get => _current is null or HttpSaveStore && SignedIn != null ? SignedIn : _current ?? (_http ??= new HttpSaveStore());
+        set => _current = value;
+    }
 }
 
 /// <summary>

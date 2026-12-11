@@ -10,7 +10,7 @@ namespace AxiomForce
     /// <summary>Owns the menu's browser status, account profile, save history and confirmation dialogs.</summary>
     public sealed class FrontEndMenuAccount : MonoBehaviour
     {
-        private enum Operation { Continue, DeleteOne, DeleteAll }
+        private enum Operation { Continue, DeleteOne, DeleteAll, DeleteData }
         private sealed record Pending(long Generation, string Panel);
         private const string NewGame = "NewGamePopup";
         private const string History = "ContinuePopup";
@@ -66,9 +66,9 @@ namespace AxiomForce
         /// <remarks>
         /// The profile frame mirrors <c>MenuAuthUI.Initialize</c> node for node: a GoHUD panel (content margins 14 and
         /// 10) holding a 6-pixel VBox of the header row, the signed-in row and the guest rows. The frame sits at the
-        /// ProfileContainer's top-left and, like a Control under a plain Control, takes its minimum size, growing right
-        /// and down. The original's CyberButton sets its own 240 x 68 minimum in <c>_Ready</c>, so the signed-in row is
-        /// wider than the container and runs past the right edge of a 1920-pixel screen, as in the reference.
+        /// ProfileContainer's top-right and takes its minimum size, growing left and down. The original's CyberButton
+        /// sets its own 240 x 68 minimum in <c>_Ready</c>, so the signed-in row is wider than the container; unlike
+        /// the reference, which let it run off a 1920-pixel screen, it extends leftward.
         /// </remarks>
         private void BuildProfile()
         {
@@ -79,9 +79,11 @@ namespace AxiomForce
             var frameBox = Container(parent, "ProfileFrame", AxControlContainer.Kind.Margin, 0);
             frameBox.padding = new RectOffset(14, 14, 10, 10);
             var frame = _profileFrame = (RectTransform)frameBox.transform;
-            Place(frame, 0, 0, 0, 0);
+            // Pinned by its right edge: the signed-in row is wider than the container and would leave the screen.
+            Place(frame, 320, 0, 0, 0);
             var frameLayout = Sized(frame, 320, 78, 3, 4);
             frameLayout.Anchored = true;
+            frameLayout.Grow = new Vector2Int(0, 1);
             frameLayout.OriginalMinOffset = frame.offsetMin;
             frameLayout.OriginalMaxOffset = frame.offsetMax;
             var background = frame.gameObject.AddComponent<GoHudGraphic>();
@@ -128,7 +130,7 @@ namespace AxiomForce
             _logout = CyberButton(cyberSource, _profile, "Logout", "LOGOUT", "00", "// TERMINATE SESSION",
                 _auth == null ? () => { } : _auth.Logout);
             _deleteAccount = CyberButton(cyberSource, _profile, "DeleteAccountButton", "DELETE ACCOUNT", "01", "// OPENS WEBSITE",
-                OpenDeletionPage);
+                DeleteAccount);
 
             var guest = Container(root, "Guest", AxControlContainer.Kind.Vertical, 2);
             _guest = (RectTransform)guest.transform;
@@ -241,17 +243,31 @@ namespace AxiomForce
         internal void RefreshLocale()
         {
             _header.text = Translate("// USER IDENTIFIED");
-            _online.text = " " + Translate("ONLINE");
-            Caption(_login, Translate("AUTH_LOGIN"));
-            Caption(_signup, Translate("AUTH_SIGNUP"));
+            _online.text = OnlineText();
+            Caption(_login, Translate(Epic ? "AUTH_EPIC" : "AUTH_LOGIN"));
+            Caption(_signup, Translate(Epic ? "AUTH_GUEST" : "AUTH_SIGNUP"));
             Caption(_reopen, Translate("AUTH_REOPEN"));
             Caption(_cancel, Translate("AUTH_CANCEL"));
             Caption(_logout, CyberTitle("LOGOUT"));
             Caption(_deleteAccount, CyberTitle("DELETE ACCOUNT"));
             SetSubtitle(_logout, "// TERMINATE SESSION");
-            SetSubtitle(_deleteAccount, "// OPENS WEBSITE");
+            SetSubtitle(_deleteAccount, DeleteSubtitle);
             Caption(_retry, Translate("Retry"));
             RefreshRetry();
+        }
+
+        /// <summary>True when sign-in goes through Epic instead of the website's browser flow.</summary>
+        private bool Epic => _auth?.UsesPlatform == true;
+
+        private string DeleteSubtitle => Epic ? "// ERASES YOUR SAVES" : "// OPENS WEBSITE";
+
+        private string OnlineText() => " " + Translate(_auth?.IsOffline == true ? "OFFLINE" : "ONLINE");
+
+        /// <summary>Asks before erasing an Epic player's saves; website accounts are deleted on the website.</summary>
+        private void DeleteAccount()
+        {
+            if (Epic) OpenConfirmation(Operation.DeleteData, 0, null);
+            else OpenDeletionPage();
         }
 
         /// <summary>Updates identity display, browser control availability and existing avatar image.</summary>
@@ -262,9 +278,14 @@ namespace AxiomForce
             // The frame resizes itself to its visible rows (AxControlLayout growth), as the original PanelContainer does.
             _profile.gameObject.SetActive(user != null);
             _guest.gameObject.SetActive(user == null);
-            _waitingActions.gameObject.SetActive(waiting && user == null);
+            _waitingActions.gameObject.SetActive(waiting && user == null && _auth?.IsResuming != true);
             _browserActions.gameObject.SetActive(user == null);
             _login.interactable = _signup.interactable = _auth != null && !waiting;
+            // There is no browser page to reopen for Epic's own sign-in window.
+            _reopen.gameObject.SetActive(!Epic);
+            _online.text = OnlineText();
+            // Cloud data can only be erased while Epic is reachable.
+            _deleteAccount.interactable = _auth?.IsOffline != true;
             _username.text = user?.Username ?? "";
             SetAvatar(user?.ProfilePicture);
             RefreshRetry();
@@ -313,7 +334,9 @@ namespace AxiomForce
             if (_auth == null || _auth.IsWaiting || _auth.CurrentUser != null) return;
             int version = ++_browserAttempt;
             _ownsBrowserAttempt = true;
-            var attempt = _auth.StartBrowserLoginAsync(intent, LocaleService.Instance?.Language.Iso ?? "en");
+            var attempt = Epic
+                ? _auth.SignInAsync(intent == "login" ? PlatformSignIn.Epic : PlatformSignIn.Guest)
+                : _auth.StartBrowserLoginAsync(intent, LocaleService.Instance?.Language.Iso ?? "en");
             RefreshProfile();
             if (_auth.IsWaiting) _menu.Focus(_cancel);
             bool completed = await attempt;
@@ -527,7 +550,8 @@ namespace AxiomForce
             if (ActionBusy || !FrontEndMainMenu.AccountReady) return;
             _selection = selection;
             _slot = slot;
-            _confirmationCopy = copy ?? Translate(selection == Operation.DeleteAll ? "Delete ALL saved games?" : "Delete this saved game?")
+            _confirmationCopy = copy ?? Translate(selection == Operation.DeleteData ? "Delete your saves and cloud data?"
+                    : selection == Operation.DeleteAll ? "Delete ALL saved games?" : "Delete this saved game?")
                 + "\n" + Translate("This cannot be undone.");
             if (_message != null) _message.text = _confirmationCopy;
             _menu.Open(Confirm, Actions + (selection == Operation.Continue ? "YesButton" : "NoButton"), animate: true);
@@ -537,6 +561,7 @@ namespace AxiomForce
         internal void CancelConfirmation()
         {
             if (ActionBusy) return;
+            if (_selection == Operation.DeleteData) { _menu.Close(); return; }
             _menu.Open(History, Box + "ScrollContainer/SessionsContainer/PurgeActions/PurgeAll");
         }
 
@@ -551,6 +576,8 @@ namespace AxiomForce
             {
                 switch (_selection)
                 {
+                    // Success signs out, which closes this panel and drops the operation.
+                    case Operation.DeleteData: succeeded = await _auth.DeleteDataAsync(); break;
                     case Operation.DeleteAll: succeeded = await _sessions.DeleteAllSessionsAsync(); break;
                     case Operation.DeleteOne: succeeded = await _sessions.DeleteSessionAsync(_slot); break;
                     default:

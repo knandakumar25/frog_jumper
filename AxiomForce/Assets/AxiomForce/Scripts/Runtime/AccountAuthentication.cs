@@ -16,6 +16,8 @@ namespace AxiomForce
     {
         /// <summary>Stable accounts API identifier.</summary>
         public int Id { get; set; }
+        /// <summary>Epic's player id; null for an accounts API profile.</summary>
+        [JsonIgnore] public string? PlatformId { get; set; }
         /// <summary>Public account handle displayed in game.</summary>
         public string? Username { get; set; }
         /// <summary>Verified email returned by the account service.</summary>

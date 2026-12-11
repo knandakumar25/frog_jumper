@@ -123,5 +123,24 @@ namespace AxiomForce
             "NexusAirlock" => Progress.Has("spire_sentinel_phase:3"),
             _ => false
         });
+
+        /// <summary>The objective box's line for the step the mission is on.</summary>
+        protected override string ComputeObjective() => Progress.Current switch
+        {
+            "gantry_ingress" => "Infiltrate exterior gantry catwalks",
+            "coolant_shaft_douse" => "Douse cryogenic coolant vent with Oceanus",
+            "clamp_brace_shatter" => "Shatter heavy hull clamp brace with Titan Slam",
+            "exhaust_conduits_cleared" => "Clear cryogenic exhaust conduit sector",
+            "laser_grid_phase" => "Phase through flak laser grid with Mirage",
+            "flak_barrier_deflect" => "Deflect flak barrage corridor under Surya Bulwark",
+            "battery_deck_cleared" => "Clear flak battery mounting deck",
+            "relay_resonance_disable" => "Bypass drone acoustic relay with Aura Resonate",
+            "elevator_ascent_breach" => "Breach summit cargo elevator shaft",
+            "spire_sentinel_phase:1" => "Engage Spire Sentinel aerial mechanoid",
+            "spire_sentinel_phase:2" => "Survive Spire Sentinel overdrive plasma barrages",
+            "spire_sentinel_phase:3" => "Destroy Spire Sentinel aerial mechanoid",
+            "extract" => "Breach central Cyber-Nexus airlock // ENTER THE CITADEL CORE",
+            _ => "Mission complete"
+        };
     }
 }

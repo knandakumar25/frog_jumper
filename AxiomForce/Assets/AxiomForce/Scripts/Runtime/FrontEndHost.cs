@@ -220,6 +220,8 @@ namespace AxiomForce
             var image = new GameObject("Menu", typeof(RectTransform), typeof(RawImage));
             image.transform.SetParent(output.transform, false);
             var rect = (RectTransform)image.transform;
+            // Both corners: a new RectTransform is anchored at the centre, which filled only a quarter.
+            rect.anchorMin = Vector2.zero;
             rect.anchorMax = Vector2.one;
             rect.offsetMin = Vector2.zero;
             rect.offsetMax = Vector2.zero;

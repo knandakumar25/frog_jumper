@@ -27,7 +27,12 @@ namespace AxiomForce
 
         private void DrawCanvas(AxCanvas canvas)
         {
-            CampaignArtwork.DrawEnvironment(canvas, Family, _seconds);
+            // The 16:9 picture covers the whole view, centred: a wider or taller window crops it instead of leaving a bar.
+            var view = AxViewport.Main.VisibleSize;
+            float scale = Mathf.Max(view.X / AxCanvasLayer.BaseWidth, view.Y / AxCanvasLayer.BaseHeight);
+            var size = new Vector2(AxCanvasLayer.BaseWidth, AxCanvasLayer.BaseHeight) * scale;
+            var area = new Rect((view.X - size.x) * .5f, (view.Y - size.y) * .5f, size.x, size.y);
+            CampaignArtwork.DrawEnvironment(canvas, Family, _seconds, area: area);
         }
     }
 }

@@ -71,7 +71,7 @@ namespace AxiomForce
             go.transform.localPosition = Phase11Helper.ToUnity(0f, -150f);
             var tmp = go.AddComponent<TextMeshPro>();
             tmp.text = WildfireText.Get(key, fallback);
-            tmp.fontSize = 18f;
+            CodeLevel.SetUpWorldLabel(tmp);
             tmp.alignment = TextAlignmentOptions.Center;
             tmp.color = new Color(1f, 0.812f, 0.541f);
             return tmp;

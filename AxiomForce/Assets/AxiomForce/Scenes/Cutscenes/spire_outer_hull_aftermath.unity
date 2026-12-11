@@ -202,21 +202,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!115 &1442200024
-MonoScript:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  serializedVersion: 7
-  m_DefaultReferences: {}
-  m_Icon: {fileID: 0}
-  m_Type: 0
-  m_ExecutionOrder: 0
-  m_ClassName: SpireOuterHullAftermath
-  m_Namespace: AxiomForce
-  m_AssemblyName: AxiomForce.Runtime
 --- !u!1 &1892981284
 GameObject:
   m_ObjectHideFlags: 0
@@ -243,7 +228,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1892981284}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 1442200024}
+  m_Script: {fileID: 11500000, guid: 331cd8756cb71d3429c21c92db9e936a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.SpireOuterHullAftermath
 --- !u!4 &1892981286

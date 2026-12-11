@@ -1,7 +1,10 @@
 #nullable enable
 using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
+using System.IO;
+using System.Linq;
 using System.Net.Http;
 using System.Reflection;
 using System.Threading;
@@ -18,17 +21,33 @@ namespace AxiomForce
         private AccountAuthentication? _account;
         private SynchronizationContext? _mainContext;
         private bool _rememberedSignInStarted;
+        // Epic sign-in. When a platform exists it replaces the accounts API sign-in above.
+        private IPlatformServices? _platform;
+        private UserProfile? _player;
+        private SyncedSaveStore? _saves;
+        private long _playerGeneration;
+        private int _attempt;
+        private bool _signingIn;
+        private bool _resuming;
 
         /// <summary>Manager installed by the current Boot root.</summary>
         public static AuthManager? Instance { get; private set; }
         /// <summary>The installed accounts API base address, including its /api suffix.</summary>
         public string ApiBaseUrl => _account?.ApiBaseUrl ?? ConfiguredApi();
         /// <summary>The verified user, or null before sign-in and after logout.</summary>
-        public UserProfile? CurrentUser => _account?.CurrentUser;
+        public UserProfile? CurrentUser => _platform != null ? _player : _account?.CurrentUser;
+        /// <summary>True when sign-in, saves and the leaderboard go through Epic.</summary>
+        public bool UsesPlatform => _platform != null;
+        /// <summary>True when the player is playing from this computer's saves because Epic did not answer.</summary>
+        public bool IsOffline => _player != null && _platform?.Player == null;
+        /// <summary>True while the earlier Epic player is being signed back in, which cannot be cancelled.</summary>
+        public bool IsResuming => _signingIn && _resuming;
+        /// <summary>The folder under which each Epic player's saves are kept.</summary>
+        internal string SavesRoot { get; set; } = "";
         /// <summary>Account identity stamp used to discard requests and results from a previous sign-in.</summary>
-        public long AccountGeneration => _account?.AccountGeneration ?? -1;
+        public long AccountGeneration => _platform != null ? _playerGeneration : _account?.AccountGeneration ?? -1;
         /// <summary>Whether the active browser request is still awaiting approval.</summary>
-        public bool IsWaiting => _account?.IsWaiting ?? false;
+        public bool IsWaiting => _platform != null ? _signingIn : _account?.IsWaiting ?? false;
         /// <summary>Raised on Unity's thread when the visible account changes.</summary>
         public event Action? OnProfileUpdated;
         /// <summary>Raised with a localized key when the browser sign-in state changes.</summary>
@@ -41,8 +60,10 @@ namespace AxiomForce
             if (Instance != null && Instance != this) return;
 
             var api = ConfiguredApi();
+            // Tests and headless runs must never reach Epic.
+            var platform = CanUseRememberedSignIn() ? PlatformServices.Factory?.Invoke() : null;
             IRememberedSignIn? remembered = null;
-            if (CanUseRememberedSignIn() &&
+            if (platform == null && CanUseRememberedSignIn() &&
                 Application.platform is RuntimePlatform.WindowsEditor or RuntimePlatform.WindowsPlayer)
                 remembered = new WindowsRememberedSignIn(Application.persistentDataPath, api);
 
@@ -51,16 +72,18 @@ namespace AxiomForce
             {
                 Timeout = TimeSpan.FromSeconds(10)
             };
-            Initialize(new AccountAuthentication(api, client, remembered, OpenBrowser));
+            Initialize(new AccountAuthentication(api, client, remembered, OpenBrowser), platform);
         }
 
         /// <summary>Registers an isolated transport when a fixture supplies the HTTP and storage dependencies.</summary>
-        internal void Initialize(AccountAuthentication account)
+        internal void Initialize(AccountAuthentication account, IPlatformServices? platform = null)
         {
             if (_account != null || (Instance != null && Instance != this))
                 throw new InvalidOperationException("An authentication manager is already registered.");
             _mainContext = SynchronizationContext.Current;
             _account = account;
+            _platform = platform;
+            SavesRoot = Path.Combine(Application.persistentDataPath, "saves");
             _account.ProfileUpdated += NotifyProfileUpdated;
             _account.BrowserStatus += NotifyBrowserStatus;
             Instance = this;
@@ -75,8 +98,81 @@ namespace AxiomForce
             _ = TryResumeAsync();
         }
 
-        /// <summary>Exchanges the current Windows user's protected refresh token for a verified profile.</summary>
-        public Task<bool> TryResumeAsync() => _account?.TryResumeAsync() ?? Task.FromResult(false);
+        /// <summary>Signs the earlier player back in, from Epic or from the protected refresh token.</summary>
+        public Task<bool> TryResumeAsync() => _platform != null
+            ? SignInAsync(PlatformSignIn.Remembered)
+            : _account?.TryResumeAsync() ?? Task.FromResult(false);
+
+        /// <summary>
+        /// Signs in through Epic. A remembered player whom Epic does not answer is let in offline, with
+        /// the saves on this computer; nobody gets in who has never signed in here.
+        /// </summary>
+        internal async Task<bool> SignInAsync(PlatformSignIn how)
+        {
+            if (_platform == null || _signingIn || _player != null) return false;
+            int attempt = ++_attempt;
+            _signingIn = true;
+            _resuming = how == PlatformSignIn.Remembered;
+            NotifyBrowserStatus("");
+            bool signedIn = await _platform.SignInAsync(how);
+            if (this == null) return false;
+            if (attempt != _attempt)
+            {
+                // Cancelled while Epic was still working: do not stay signed in behind the player's back.
+                if (signedIn && !_signingIn && _player == null) await _platform.SignOutAsync();
+                return false;
+            }
+            _signingIn = false;
+            var player = signedIn ? _platform.Player : how == PlatformSignIn.Remembered ? _platform.Remembered : null;
+            if (player == null)
+            {
+                NotifyBrowserStatus(how == PlatformSignIn.Remembered ? "" : "AUTH_ERROR");
+                return false;
+            }
+            _player = new UserProfile { PlatformId = player.Id, Username = player.Name };
+            _playerGeneration++;
+            NotifyBrowserStatus("");
+            OnProfileUpdated?.Invoke();
+            return true;
+        }
+
+        /// <summary>The signed-in Epic player's saves, with the cloud when Epic answered the sign-in.</summary>
+        internal ISaveStore CreatePlatformStore()
+        {
+            if (_platform == null || _player?.PlatformId == null)
+                throw new InvalidOperationException("No Epic player is signed in.");
+            var platform = _platform;
+            bool online = platform.Player != null;
+            return _saves = new SyncedSaveStore(SaveFolder(_player.PlatformId), online ? platform : null,
+                online ? platform.SubmitScoreAsync : (Func<long, Task<bool>>?)null);
+        }
+
+        /// <summary>Deletes the player's saves here and in the cloud, then signs out. Needs a connection.</summary>
+        internal async Task<bool> DeleteDataAsync()
+        {
+            if (_platform?.Player == null || _player?.PlatformId == null) return false;
+            string folder = SaveFolder(_player.PlatformId);
+            if (_saves != null) await _saves.Settled;
+            if (!await _platform.DeleteDataAsync()) return false;
+            try
+            {
+                if (Directory.Exists(folder)) Directory.Delete(folder, true);
+            }
+            catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+            {
+                UnityEngine.Debug.LogWarning("Saves on this computer could not be removed: " + error.Message);
+            }
+            Logout();
+            return true;
+        }
+
+        /// <summary>The campaign score leaderboard, or null when it cannot be read.</summary>
+        internal Task<IReadOnlyList<FrontEndLeaderboard.Entry>?> QueryBoardAsync() => _platform?.Player != null
+            ? _platform.QueryBoardAsync()
+            : Task.FromResult<IReadOnlyList<FrontEndLeaderboard.Entry>?>(null);
+
+        /// <summary>One folder per player. The id comes from Epic; only letters and digits are used.</summary>
+        private string SaveFolder(string id) => Path.Combine(SavesRoot, new string(id.Where(char.IsLetterOrDigit).ToArray()));
 
         /// <summary>Starts cancellable Clerk browser sign-in or sign-up through the existing accounts API.</summary>
         public Task<bool> StartBrowserLoginAsync(string intent = "login", string locale = "en-US") =>
@@ -86,13 +182,39 @@ namespace AxiomForce
         public void OpenBrowserAgain() => _account?.OpenBrowserAgain();
 
         /// <summary>Abandons the active browser request so late approval cannot sign the game in.</summary>
-        public void CancelBrowserLogin() => _account?.CancelBrowserLogin();
+        public void CancelBrowserLogin()
+        {
+            if (_platform == null) _account?.CancelBrowserLogin();
+            // A resume at start-up is not the player's to cancel.
+            else if (_signingIn && !_resuming)
+            {
+                _attempt++;
+                _signingIn = false;
+                NotifyBrowserStatus("");
+            }
+        }
 
         /// <summary>Forgets the game session and its protected refresh token.</summary>
-        public void Logout() => _account?.Logout();
+        public void Logout()
+        {
+            if (_platform == null)
+            {
+                _account?.Logout();
+                return;
+            }
+            _attempt++;
+            _signingIn = false;
+            _player = null;
+            _saves = null;
+            _playerGeneration++;
+            OnProfileUpdated?.Invoke();
+            _ = _platform.SignOutAsync();
+        }
 
         /// <summary>Fetches the account profile with the current access credential.</summary>
-        public Task<UserProfile?> GetProfileAsync() => _account?.GetProfileAsync() ?? Task.FromResult<UserProfile?>(null);
+        public Task<UserProfile?> GetProfileAsync() => _platform != null
+            ? Task.FromResult(_player)
+            : _account?.GetProfileAsync() ?? Task.FromResult<UserProfile?>(null);
 
         /// <summary>Refreshes the session without changing the profile identity.</summary>
         public Task<bool> RefreshAsync() => _account?.RefreshAsync() ?? Task.FromResult(false);

@@ -129,5 +129,25 @@ namespace AxiomForce
             "LiberationBeacon" => Progress.Has("void_commander_phase:3"),
             _ => false
         });
+
+        /// <summary>The objective box's line for the step the mission is on.</summary>
+        protected override string ComputeObjective() => Progress.Current switch
+        {
+            "ingress_secured" => "Secure Singularity Ingress Gantry",
+            "siphon_coolant_doused" => "Douse power siphon coolant manifold with Oceanus",
+            "siphon_clamp_shattered" => "Shatter dark-matter siphon clamp with Titan Slam",
+            "siphon_grid_neutralized" => "Neutralize geothermal power siphon grid",
+            "laser_curtain_phased" => "Phase through void barrier laser curtain with Mirage",
+            "cosmic_vent_absorbed" => "Absorb cosmic radiation vent with Surya Bulwark",
+            "barrier_corridor_cleared" => "Clear Void Barrier Corridor",
+            "harmonic_lock_resonated" => "Resonate harmonic acoustic lock with Aura",
+            "cathedral_vault_scaled" => "Scale cathedral vaulted elevator to Grand Throne Dais",
+            "void_commander_phase:1" => "Engage The Void Commander",
+            "void_commander_phase:2" => "Survive Void Commander blink teleportation and crescent slashes",
+            "void_commander_phase:3" => "Defeat The Void Commander in Singularity Overdrive",
+            "core_containment_initiated" => "Initiate Singularity Core containment override",
+            "extract" => "Enter Liberation Threshold // CAMPAIGN COMPLETE",
+            _ => "Mission complete"
+        };
     }
 }

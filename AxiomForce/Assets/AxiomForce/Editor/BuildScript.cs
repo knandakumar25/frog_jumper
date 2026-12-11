@@ -70,7 +70,6 @@ namespace AxiomForce.Editor
         {
             BuildTarget.StandaloneLinux64 => "Builds/linux/AxiomForce.x86_64",
             BuildTarget.StandaloneWindows64 => "Builds/windows/AxiomForce.exe",
-            BuildTarget.WebGL => "Builds/web/site",
             BuildTarget.Android => "Builds/android/AxiomForce.aab",
             BuildTarget.StandaloneOSX => "Builds/macos/AxiomForce.app",
             BuildTarget.iOS => "Builds/ios/xcode-project",

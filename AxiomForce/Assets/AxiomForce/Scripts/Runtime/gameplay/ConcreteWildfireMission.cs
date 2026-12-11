@@ -149,7 +149,7 @@ namespace AxiomForce
             lblGo.transform.SetParent(go.transform, false);
             lblGo.transform.localPosition = Phase11Helper.ToUnity(0f, -195f);
             var marker = lblGo.AddComponent<TextMeshPro>();
-            marker.fontSize = 18f;
+            SetUpWorldLabel(marker);
             marker.alignment = TextAlignmentOptions.Center;
             marker.color = new Color(1f, 0.812f, 0.541f);
             _spireDefenses.Add((spire, "spire-" + id, marker));

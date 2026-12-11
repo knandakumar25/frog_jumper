@@ -97,7 +97,7 @@ namespace AxiomForce
             lblGo.transform.SetParent(gate.transform, false);
             lblGo.transform.localPosition = Phase11Helper.ToUnity(0f, -220f);
             var marker = lblGo.AddComponent<TextMeshPro>();
-            marker.fontSize = 18f;
+            SetUpWorldLabel(marker);
             marker.alignment = TextAlignmentOptions.Center;
             marker.color = new Color(0.467f, 0.937f, 1f);
             _targets.Add((gate, id, marker));

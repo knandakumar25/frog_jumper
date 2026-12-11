@@ -163,10 +163,10 @@ namespace AxiomForce
 
         protected override void OnLevelReady()
         {
-            _lanternInstruction = CreateWorldText(transform, "LanternInstruction", Vector2.zero, 18f);
+            _lanternInstruction = CreateWorldText(transform, "LanternInstruction", Vector2.zero);
             if (_lanternInstruction != null) _lanternInstruction.gameObject.SetActive(false);
-            _bladeStatus = CreateWorldText(_dataBlade.transform, "BladeStatus", new Vector2(0f, -210f), 18f);
-            _beaconStatus = CreateWorldText(_beacon.transform, "BeaconStatus", new Vector2(0f, -200f), 18f);
+            _bladeStatus = CreateWorldText(_dataBlade.transform, "BladeStatus", new Vector2(0f, -210f));
+            _beaconStatus = CreateWorldText(_beacon.transform, "BeaconStatus", new Vector2(0f, -200f));
 
             var beatGo = new GameObject("ParryLesson");
             beatGo.transform.SetParent(Actors, false);
@@ -181,13 +181,13 @@ namespace AxiomForce
             };
         }
 
-        private static TMP_Text CreateWorldText(Transform parent, string name, Vector2 pixelOffset, float size)
+        private static TMP_Text CreateWorldText(Transform parent, string name, Vector2 pixelOffset)
         {
             var go = new GameObject(name);
             go.transform.SetParent(parent, false);
             go.transform.localPosition = Phase11Helper.ToUnity(pixelOffset.x, pixelOffset.y);
             var tmp = go.AddComponent<TextMeshPro>();
-            tmp.fontSize = size;
+            SetUpWorldLabel(tmp);
             tmp.alignment = TextAlignmentOptions.Center;
             tmp.color = new Color(0.467f, 0.937f, 1f);
             return tmp;

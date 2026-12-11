@@ -145,7 +145,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 496628835}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 1891489359}
+  m_Script: {fileID: 11500000, guid: 53bdfc5d64ad8264aa47ce6d9b94fdb0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.StratosDocksAftermath
 --- !u!4 &496628837
@@ -246,21 +246,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!115 &1891489359
-MonoScript:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  serializedVersion: 7
-  m_DefaultReferences: {}
-  m_Icon: {fileID: 0}
-  m_Type: 0
-  m_ExecutionOrder: 0
-  m_ClassName: StratosDocksAftermath
-  m_Namespace: AxiomForce
-  m_AssemblyName: AxiomForce.Runtime
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

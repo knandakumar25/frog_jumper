@@ -85,6 +85,35 @@ namespace AxiomForce.Tests
             _opens = 0;
         }
 
+        /// <summary>The menu is drawn into a texture; that picture must cover the whole screen.</summary>
+        [UnityTest]
+        public IEnumerator MenuPictureFillsTheScreen()
+        {
+            if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null)
+                Assert.Ignore("No graphics device, so no menu picture.");
+            var picture = (RectTransform)GameObject.Find("FrontEndEnvironmentOutput").transform.GetChild(0);
+            Assert.That(picture.anchorMin, Is.EqualTo(Vector2.zero));
+            Assert.That(picture.anchorMax, Is.EqualTo(Vector2.one));
+            yield break;
+        }
+
+        /// <summary>The signed-in row is wider than the guest rows; its last button must stay on screen.</summary>
+        [UnityTest]
+        public IEnumerator SignedInAccountBoxStaysOnScreen()
+        {
+            Click(Profile + "BrowserSignInUI/AUTH_LOGIN");
+            _approve.SetResult(true);
+            yield return Until(() => _auth.CurrentUser != null && !_auth.IsWaiting);
+            yield return null;
+            Canvas.ForceUpdateCanvases();
+            var button = (RectTransform)FindButton(Profile + "ProfileFrame/VBox/UserProfile/DeleteAccountButton").transform;
+            var corners = new Vector3[4];
+            button.GetWorldCorners(corners);
+            float right = corners[2].x;
+            ((RectTransform)button.GetComponentInParent<Canvas>().rootCanvas.transform).GetWorldCorners(corners);
+            Assert.That(right, Is.LessThanOrEqualTo(corners[2].x));
+        }
+
         /// <summary>Checks guest gating, cancel and retry, loading failure feedback, and the save list.</summary>
         [UnityTest]
         public IEnumerator BrowserCancellationAndAccountLoadRetry()

@@ -80,6 +80,7 @@ namespace AxiomForce
             if (!ReferenceEquals(_auth, null)) _auth.OnProfileUpdated -= OnAuthChanged;
             if (!ReferenceEquals(Instance, this)) return;
             Instance = null;
+            SaveStore.SignedIn = null;
             AccountDocs.Clear();
         }
 
@@ -90,13 +91,18 @@ namespace AxiomForce
             if (_account != null && _account.Generation == generation && _auth.CurrentUser != null) return;
             bool hadAccount = _account != null;
             _account = null;
+            SaveStore.SignedIn = null;
             AccountDocs.Clear();
             ClearSelection();
             LastStorageError = "";
             if (hadAccount || _auth.CurrentUser == null) AccountLoaded?.Invoke(false);
             if (_auth.CurrentUser == null || _auth.AccountGeneration != generation) return;
             ISaveStore store = SaveStore.Current;
-            if (store is HttpSaveStore) store = new HttpSaveStore(_auth.ForAccount(generation));
+            if (store is HttpSaveStore)
+                store = _auth.UsesPlatform
+                    // World and campaign rules reach the store through SaveStore.Current.
+                    ? SaveStore.SignedIn = _auth.CreatePlatformStore()
+                    : new HttpSaveStore(_auth.ForAccount(generation));
             _account = new Account(generation, store);
             _ = LoadAccountAsync();
         }

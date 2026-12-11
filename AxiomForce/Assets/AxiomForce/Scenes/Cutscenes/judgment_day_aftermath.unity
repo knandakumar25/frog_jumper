@@ -119,21 +119,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!115 &44590681
-MonoScript:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  serializedVersion: 7
-  m_DefaultReferences: {}
-  m_Icon: {fileID: 0}
-  m_Type: 0
-  m_ExecutionOrder: 0
-  m_ClassName: JudgmentDayAftermath
-  m_Namespace: AxiomForce
-  m_AssemblyName: AxiomForce.Runtime
 --- !u!1 &637571478
 GameObject:
   m_ObjectHideFlags: 0
@@ -160,7 +145,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 637571478}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 44590681}
+  m_Script: {fileID: 11500000, guid: 96411e44e6ef1904db02540d5d2a7725, type: 3}
   m_Name: 
   m_EditorClassIdentifier: AxiomForce.Runtime::AxiomForce.JudgmentDayAftermath
 --- !u!4 &637571480

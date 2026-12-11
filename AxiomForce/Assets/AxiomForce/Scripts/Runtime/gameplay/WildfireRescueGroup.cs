@@ -71,7 +71,7 @@ namespace AxiomForce
             textGo.transform.SetParent(transform, false);
             textGo.transform.localPosition = Phase11Helper.ToUnity(0f, -180f);
             _instructions = textGo.AddComponent<TextMeshPro>();
-            _instructions.fontSize = 18f;
+            CodeLevel.SetUpWorldLabel((TextMeshPro)_instructions);
             _instructions.alignment = TextAlignmentOptions.Center;
             _instructions.color = new Color(0.467f, 0.937f, 1f);
 

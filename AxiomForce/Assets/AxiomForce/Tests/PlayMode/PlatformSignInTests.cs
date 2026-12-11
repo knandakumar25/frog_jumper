@@ -1,0 +1,205 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Net.Http;
+using System.Threading.Tasks;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+using Object = UnityEngine.Object;
+
+namespace AxiomForce.Tests
+{
+    /// <summary>Epic sign-in through the real managers, with a stand-in for Epic and a temporary save folder.</summary>
+    public sealed class PlatformSignInTests
+    {
+        /// <summary>Stands in for Epic. <see cref="Reachable"/> false makes every sign-in fail.</summary>
+        private sealed class FakeEpic : IPlatformServices
+        {
+            private static readonly PlatformPlayer Guest = new("abc123", "Guest", true);
+            public readonly Dictionary<string, string> Files = new();
+            public bool Reachable = true;
+
+            public PlatformPlayer Player { get; private set; }
+            public PlatformPlayer Remembered { get; private set; }
+
+            public Task<bool> SignInAsync(PlatformSignIn how)
+            {
+                if (!Reachable || (how == PlatformSignIn.Remembered && Remembered == null)) return Task.FromResult(false);
+                Player = Remembered = Guest;
+                return Task.FromResult(true);
+            }
+
+            /// <summary>The game closing: signed out of this run, still remembered.</summary>
+            public void Restart() => Player = null;
+
+            public Task SignOutAsync()
+            {
+                Player = Remembered = null;
+                return Task.CompletedTask;
+            }
+
+            public Task<bool> DeleteDataAsync()
+            {
+                Files.Clear();
+                Player = Remembered = null;
+                return Task.FromResult(true);
+            }
+
+            public Task<IReadOnlyList<string>> ListAsync() => Task.FromResult<IReadOnlyList<string>>(Files.Keys.ToArray());
+            public Task<(bool Ok, string Text)> ReadAsync(string name) => Task.FromResult((true, Files.GetValueOrDefault(name)));
+            public Task<bool> WriteAsync(string name, string text) { Files[name] = text; return Task.FromResult(true); }
+            public Task<bool> DeleteAsync(string name) { Files.Remove(name); return Task.FromResult(true); }
+            public Task<bool> SubmitScoreAsync(long score) => Task.FromResult(true);
+            public Task<IReadOnlyList<FrontEndLeaderboard.Entry>> QueryBoardAsync() =>
+                Task.FromResult<IReadOnlyList<FrontEndLeaderboard.Entry>>(Array.Empty<FrontEndLeaderboard.Entry>());
+        }
+
+        private readonly FakeEpic _epic = new();
+        private GameObject _fixture;
+        private ISaveStore _previousStore;
+        private AuthManager _auth;
+        private SessionManager _session;
+        private HttpClient _http;
+        private string _folder;
+
+        [UnitySetUp]
+        public IEnumerator SetUp()
+        {
+            _previousStore = SaveStore.Current;
+            if (ManagerRoot.Instance != null)
+            {
+                Object.Destroy(ManagerRoot.Instance.gameObject);
+                yield return null;
+            }
+            // NUnit reuses one fixture object, so the stand-in is reset for each test.
+            _epic.Files.Clear();
+            _epic.Reachable = true;
+            _ = _epic.SignOutAsync();
+            _folder = Path.Combine(Path.GetTempPath(), "axiom-epic-" + Guid.NewGuid());
+            Start();
+        }
+
+        [UnityTearDown]
+        public IEnumerator TearDown()
+        {
+            Object.Destroy(_fixture);
+            yield return null;
+            _http.Dispose();
+            SaveStore.Current = _previousStore;
+            if (Directory.Exists(_folder)) Directory.Delete(_folder, true);
+        }
+
+        /// <summary>Builds the managers as at game start.</summary>
+        private void Start()
+        {
+            _fixture = new GameObject("Epic test");
+            _session = _fixture.AddComponent<SessionManager>();
+            _auth = _fixture.AddComponent<AuthManager>();
+            _http = new HttpClient();
+            _session.Initialize();
+            _auth.Initialize(new AccountAuthentication("http://localhost/api", _http, null, _ => true,
+                (_, _) => Task.CompletedTask), _epic);
+            _auth.SavesRoot = _folder;
+            _session.Connect(_auth);
+        }
+
+        private IEnumerator Restart()
+        {
+            Object.Destroy(_fixture);
+            yield return null;
+            _http.Dispose();
+            _epic.Restart();
+            Start();
+        }
+
+        private static IEnumerator Await(Task task)
+        {
+            float until = Time.realtimeSinceStartup + 10f;
+            while (!task.IsCompleted && Time.realtimeSinceStartup < until) yield return null;
+            Assert.That(task.IsCompletedSuccessfully, Is.True, task.Exception?.ToString() ?? "Timed out.");
+        }
+
+        private IEnumerator SignInAsGuestAndCreateACampaign()
+        {
+            yield return Await(_auth.SignInAsync(PlatformSignIn.Guest));
+            yield return Await(_session.LoadAccountAsync());
+            Assert.That(_session.AccountReady, Is.True, _session.LastStorageError);
+            var create = _session.CreateNewSessionAsync("cyber_shogun");
+            yield return Await(create);
+            Assert.That(create.Result, Is.GreaterThan(0), _session.LastStorageError);
+        }
+
+        [UnityTest]
+        public IEnumerator AGuestSavesHereAndInTheCloud()
+        {
+            yield return SignInAsGuestAndCreateACampaign();
+
+            Assert.That(_auth.CurrentUser.Username, Is.EqualTo("Guest"));
+            Assert.That(_auth.IsOffline, Is.False);
+            Assert.That(File.Exists(Path.Combine(_folder, "abc123", "slot_1.json")), Is.True);
+            Assert.That(_epic.Files.Keys, Does.Contain("slot_1.json"));
+            Assert.That(SaveStore.SignedIn, Is.SameAs(_session.ActiveStore));
+        }
+
+        [UnityTest]
+        public IEnumerator ARememberedPlayerKeepsPlayingWhileEpicIsUnreachable()
+        {
+            yield return SignInAsGuestAndCreateACampaign();
+            _epic.Reachable = false;
+            yield return Restart();
+
+            var resume = _auth.TryResumeAsync();
+            yield return Await(resume);
+            yield return Await(_session.LoadAccountAsync());
+
+            Assert.That(resume.Result, Is.True);
+            Assert.That(_auth.IsOffline, Is.True);
+            Assert.That(_session.AccountReady, Is.True, _session.LastStorageError);
+            Assert.That(_session.HasSessions(), Is.True);
+        }
+
+        [UnityTest]
+        public IEnumerator SomeoneWhoNeverSignedInHereCannotPlayOffline()
+        {
+            _epic.Reachable = false;
+            var resume = _auth.TryResumeAsync();
+            yield return Await(resume);
+            var guest = _auth.SignInAsync(PlatformSignIn.Guest);
+            yield return Await(guest);
+
+            Assert.That(resume.Result || guest.Result, Is.False);
+            Assert.That(_auth.CurrentUser, Is.Null);
+            Assert.That(_session.AccountReady, Is.False);
+        }
+
+        [UnityTest]
+        public IEnumerator SigningOutEndsOfflinePlay()
+        {
+            yield return SignInAsGuestAndCreateACampaign();
+            _auth.Logout();
+            Assert.That(_auth.CurrentUser, Is.Null);
+            Assert.That(SaveStore.SignedIn, Is.Null);
+
+            _epic.Reachable = false;
+            var resume = _auth.TryResumeAsync();
+            yield return Await(resume);
+            Assert.That(resume.Result, Is.False);
+        }
+
+        [UnityTest]
+        public IEnumerator DeletingDataRemovesBothCopiesAndSignsOut()
+        {
+            yield return SignInAsGuestAndCreateACampaign();
+            var delete = _auth.DeleteDataAsync();
+            yield return Await(delete);
+
+            Assert.That(delete.Result, Is.True);
+            Assert.That(_epic.Files, Is.Empty);
+            Assert.That(Directory.Exists(Path.Combine(_folder, "abc123")), Is.False);
+            Assert.That(_auth.CurrentUser, Is.Null);
+        }
+    }
+}

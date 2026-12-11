@@ -157,5 +157,25 @@ namespace AxiomForce
             "BastionLift" => Progress.Has("nexus_overseer_phase:3"),
             _ => false
         });
+
+        /// <summary>The objective box's line for the step the mission is on.</summary>
+        protected override string ComputeObjective() => Progress.Current switch
+        {
+            "ingress_confirmed" => "Infiltrate Main Ingress Gantry",
+            "helium_manifold_doused" => "Douse liquid helium vent with Oceanus",
+            "server_bracket_shattered" => "Shatter reinforced server bracket with Titan Slam",
+            "cooling_vaults_secured" => "Secure Liquid Helium Cooling Vaults",
+            "laser_firewall_phased" => "Phase through optical firewall with Mirage",
+            "biometric_firewall_absorbed" => "Absorb biometric scanner firewall with Surya Bulwark",
+            "optical_conduits_secured" => "Clear Optical Data Stream Conduits",
+            "cipher_resonance_bypassed" => "Bypass neural cipher with Aura Resonate",
+            "neural_substation_breached" => "Breach Neural Matrix Sub-station",
+            "nexus_overseer_phase:1" => "Engage Nexus Overseer in Quantum Core",
+            "nexus_overseer_phase:2" => "Survive Nexus Overseer overdrive pulse barrages",
+            "nexus_overseer_phase:3" => "Destroy Nexus Overseer mechanoid",
+            "quantum_nodes_overridden" => "Override all 3 Quantum Processing Nodes (Alpha, Beta, Gamma)",
+            "extract" => "Board central express ascent lift // ASCEND TO THE APEX BASTION",
+            _ => "Mission complete"
+        };
     }
 }

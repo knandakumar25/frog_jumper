@@ -17,8 +17,19 @@ A 2D cyber-action platformer with a twelve-mission campaign and a top-down open 
 ## Run
 
 - Open with `unity open AxiomForce` or from Unity Hub, then run the `Boot` scene.
+- **With the Epic plugin and its settings** (`AxiomForce/Packages/com.playeveryware.eos/` and `AxiomForce/Assets/StreamingAssets/EOS/`, both local and kept out of Git), see "Sign-in and saves" below.
+- **Without them**, the game uses the accounts service, as follows.
 - The account service needs the accounts stack. Set `AXIOM_API_BASE_URL` (including `/api`) to use another endpoint.
 - Accounts stack: in `accounts/`, copy `.env.example` to `.env`, set its variables in the shell, start a local PostgreSQL, create the `accounts_db` database, then run `.\.venv\Scripts\python manage.py serve` in `backend/` (first time: `python -m venv .venv` and `pip install -r requirements.txt`; see `accounts/backend/README.md`).
+
+## Sign-in and saves (with Epic)
+
+- Sign in with an Epic account or play as a guest of this computer. Epic account sign-in does not work yet: Epic needs a verified domain first.
+- Play needs one successful sign-in. After that, if Epic cannot be reached, the same player continues offline.
+- Saves are files on this computer, copied to Epic's cloud after each change. The cloud is merged in at game start. If both copies changed, the one saved later wins and the other is kept beside it as `.conflict`. After an offline start, changes are sent at the next online start.
+- "Delete account" erases the saves here and in the cloud. It cannot remove the player's leaderboard score.
+- The leaderboard needs a stat and a leaderboard named `campaign_score` (highest value kept) in Epic's developer portal.
+- A guest's progress cannot yet be moved to an Epic account.
 
 ## Test
 

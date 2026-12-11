@@ -5,17 +5,18 @@ Exports run only after the owner names a target. They run locally through `expor
 ```powershell
 $env:UNITY_EDITOR = 'C:\Program Files\Unity\Hub\Editor\6000.7.0f1\Editor\Unity.exe'
 ./export.ps1               # prints usage and exits (inert)
-./export.ps1 linux         # one target: linux, windows, web, android, macos or ios
+./export.ps1 linux         # one target: linux, windows, android, macos or ios
 ```
 
 | Target | Output |
 |---|---|
 | `linux` | `Builds/linux/AxiomForce.x86_64` |
 | `windows` | `Builds/windows/AxiomForce.exe` |
-| `web` | `Builds/web/site` |
 | `android` | `Builds/android/AxiomForce.aab` |
 | `macos` | `Builds/macos/AxiomForce.app` (unsigned; sign and notarize on a Mac) |
 | `ios` | `Builds/ios/xcode-project` (Xcode project handoff, not an IPA) |
+
+There is no web target: the Epic plugin does not run in a browser.
 
 **Requirements:**
 - The Unity project is in `AxiomForce/`.

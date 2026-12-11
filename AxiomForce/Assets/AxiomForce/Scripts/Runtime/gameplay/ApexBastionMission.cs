@@ -125,5 +125,25 @@ namespace AxiomForce
             "ThroneThreshold" => Progress.Has("bastion_praetor_phase:3"),
             _ => false
         });
+
+        /// <summary>The objective box's line for the step the mission is on.</summary>
+        protected override string ComputeObjective() => Progress.Current switch
+        {
+            "staging_secured" => "Secure Stratospheric Summit Gantry",
+            "flak_coolant_doused" => "Douse flak battery coolant pipe with Oceanus",
+            "titan_clamp_shattered" => "Shatter magnetic mooring clamp with Titan Slam",
+            "flak_battery_neutralized" => "Neutralize perimeter flak batteries",
+            "laser_curtain_phased" => "Phase through redoubt laser curtain with Mirage",
+            "thermal_vent_absorbed" => "Absorb plasma thermal vents with Surya Bulwark",
+            "lower_redoubt_cleared" => "Clear Lower Fortress Redoubt",
+            "acoustic_lock_resonated" => "Resonate acoustic security lock with Aura",
+            "elevator_shaft_scaled" => "Scale hydraulic elevator shaft to Grand Redoubt",
+            "bastion_praetor_phase:1" => "Engage Bastion Praetor war mechanoid",
+            "bastion_praetor_phase:2" => "Survive Praetor twin-linked plasma flak bursts",
+            "bastion_praetor_phase:3" => "Destroy Bastion Praetor war mechanoid",
+            "citadel_blast_doors_breached" => "Breach Grand Citadel Throne Room blast doors",
+            "extract" => "Enter Citadel Throne Room // PREPARE FOR JUDGMENT DAY",
+            _ => "Mission complete"
+        };
     }
 }

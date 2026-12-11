@@ -33,6 +33,11 @@ namespace AxiomForce
             back.onClick.AddListener(() => screen.Back?.Invoke());
             screen.Focus(back);
             if (fixture != null) RenderResponse(fixture());
+            else if (AuthManager.Instance is { UsesPlatform: true } auth)
+            {
+                Render(Array.Empty<Entry>(), null);
+                _ = ReadBoard(auth);
+            }
             else if (AuthManager.Instance != null)
             {
                 Render(Array.Empty<Entry>(), null);
@@ -65,10 +70,21 @@ namespace AxiomForce
             RenderResponse(response);
         }
 
-        /// <summary>Interprets the valid empty, populated and unavailable cases without echoing untrusted text as markup.</summary>
-        private void RenderResponse(string? response)
+        /// <summary>Reads Epic's board, which needs a signed-in player, and ignores answers for a replaced view.</summary>
+        private async Task ReadBoard(AuthManager auth)
         {
-            var entries = Parse(response);
+            int generation = ++_generation;
+            var entries = await auth.QueryBoardAsync();
+            if (this == null || !isActiveAndEnabled || generation != _generation) return;
+            RenderEntries(entries);
+        }
+
+        /// <summary>Interprets the valid empty, populated and unavailable cases without echoing untrusted text as markup.</summary>
+        private void RenderResponse(string? response) => RenderEntries(Parse(response));
+
+        /// <summary>Shows the rows, "no scores yet", or unavailable for null.</summary>
+        private void RenderEntries(IReadOnlyList<Entry>? entries)
+        {
             if (entries == null)
                 Render(Array.Empty<Entry>(), ("Leaderboard unavailable", "-"));
             else
