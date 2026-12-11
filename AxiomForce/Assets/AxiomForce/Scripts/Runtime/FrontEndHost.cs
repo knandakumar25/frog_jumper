@@ -106,7 +106,10 @@ namespace AxiomForce
                     break;
             }
             if (screenId is "game_home" or "main_menu" or "level_selection" or "character_selection" or "leaderboard")
+            {
                 GameManager.Instance?.SetGameState(GameManager.State.MainMenu);
+                AuthManager.Instance?.SetPresence("main_menu");
+            }
         }
 
         /// <summary>Begins the deployment sequence for a successfully established campaign slot.</summary>

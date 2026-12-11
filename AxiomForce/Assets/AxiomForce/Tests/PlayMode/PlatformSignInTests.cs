@@ -24,6 +24,8 @@ namespace AxiomForce.Tests
 
             public PlatformPlayer Player { get; private set; }
             public PlatformPlayer Remembered { get; private set; }
+            public string LastPresenceTemplate { get; private set; }
+            public IReadOnlyDictionary<string, string> LastPresenceParameters { get; private set; }
 
             public Task<bool> SignInAsync(PlatformSignIn how)
             {
@@ -55,6 +57,11 @@ namespace AxiomForce.Tests
             public Task<bool> SubmitScoreAsync(long score) => Task.FromResult(true);
             public Task<IReadOnlyList<FrontEndLeaderboard.Entry>> QueryBoardAsync() =>
                 Task.FromResult<IReadOnlyList<FrontEndLeaderboard.Entry>>(Array.Empty<FrontEndLeaderboard.Entry>());
+            public void SetPresence(string templateId, IReadOnlyDictionary<string, string> parameters = null)
+            {
+                LastPresenceTemplate = templateId;
+                LastPresenceParameters = parameters;
+            }
         }
 
         private readonly FakeEpic _epic = new();
@@ -200,6 +207,20 @@ namespace AxiomForce.Tests
             Assert.That(_epic.Files, Is.Empty);
             Assert.That(Directory.Exists(Path.Combine(_folder, "abc123")), Is.False);
             Assert.That(_auth.CurrentUser, Is.Null);
+        }
+
+        [UnityTest]
+        public IEnumerator PresenceTemplateIsAppliedAndReplayedAfterSignIn()
+        {
+            _auth.SetPresence("main_menu");
+            Assert.That(_epic.LastPresenceTemplate, Is.Null);
+
+            yield return Await(_auth.SignInAsync(PlatformSignIn.Guest));
+            Assert.That(_epic.LastPresenceTemplate, Is.EqualTo("main_menu"));
+
+            _auth.SetPresence("campaign_mission", new Dictionary<string, string> { ["mission"] = "mission_1" });
+            Assert.That(_epic.LastPresenceTemplate, Is.EqualTo("campaign_mission"));
+            Assert.That(_epic.LastPresenceParameters["mission"], Is.EqualTo("mission_1"));
         }
     }
 }

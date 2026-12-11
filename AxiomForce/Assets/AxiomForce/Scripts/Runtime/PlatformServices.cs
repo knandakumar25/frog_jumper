@@ -31,6 +31,8 @@ namespace AxiomForce
         Task<bool> SubmitScoreAsync(long score);
         /// <summary>The top of the leaderboard, or null when it cannot be read.</summary>
         Task<IReadOnlyList<FrontEndLeaderboard.Entry>?> QueryBoardAsync();
+        /// <summary>Updates the player's localized rich presence template when signed in with an Epic account.</summary>
+        void SetPresence(string templateId, IReadOnlyDictionary<string, string>? parameters = null) { }
     }
 
     /// <summary>Where the Epic assembly registers itself.</summary>

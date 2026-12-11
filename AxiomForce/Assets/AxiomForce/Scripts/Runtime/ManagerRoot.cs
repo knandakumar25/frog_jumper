@@ -52,10 +52,24 @@ namespace AxiomForce
             SceneManager.sceneLoaded += OnSceneLoaded;
         }
 
-        /// <summary>Routes normal Boot to the title once the persistent managers have started.</summary>
+        /// <summary>Routes normal Boot to the title once the persistent managers have started, and updates rich presence.</summary>
         private static void OnSceneLoaded(Scene scene, LoadSceneMode _)
         {
-            if (scene.name == "Boot") FrontEndHost.Open("game_home");
+            if (scene.name == "Boot")
+            {
+                FrontEndHost.Open("game_home");
+                return;
+            }
+            if (scene.name.StartsWith("level", StringComparison.OrdinalIgnoreCase)
+                && int.TryParse(scene.name.Substring(5), out int levelNumber))
+            {
+                AuthManager.Instance?.SetPresence("campaign_mission",
+                    new Dictionary<string, string> { ["mission"] = $"mission_{levelNumber}" });
+            }
+            else if (scene.name.StartsWith("world_", StringComparison.OrdinalIgnoreCase))
+            {
+                AuthManager.Instance?.SetPresence("open_world");
+            }
         }
 
         /// <summary>Initializes one named autoload synchronously and records the order for parity tests.</summary>

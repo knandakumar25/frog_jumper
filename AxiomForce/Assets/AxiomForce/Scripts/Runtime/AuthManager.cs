@@ -29,6 +29,8 @@ namespace AxiomForce
         private int _attempt;
         private bool _signingIn;
         private bool _resuming;
+        private string? _presenceTemplate;
+        private IReadOnlyDictionary<string, string>? _presenceParameters;
 
         /// <summary>Manager installed by the current Boot root.</summary>
         public static AuthManager? Instance { get; private set; }
@@ -131,9 +133,21 @@ namespace AxiomForce
             }
             _player = new UserProfile { PlatformId = player.Id, Username = player.Name };
             _playerGeneration++;
+            if (_presenceTemplate != null && _platform.Player != null)
+                _platform.SetPresence(_presenceTemplate, _presenceParameters);
             NotifyBrowserStatus("");
             OnProfileUpdated?.Invoke();
             return true;
+        }
+
+        /// <summary>Updates the player's localized rich presence template on the active platform.</summary>
+        internal void SetPresence(string templateId, IReadOnlyDictionary<string, string>? parameters = null)
+        {
+            if (string.IsNullOrWhiteSpace(templateId)) return;
+            _presenceTemplate = templateId;
+            _presenceParameters = parameters != null ? new Dictionary<string, string>(parameters) : null;
+            if (_platform?.Player != null)
+                _platform.SetPresence(_presenceTemplate, _presenceParameters);
         }
 
         /// <summary>The signed-in Epic player's saves, with the cloud when Epic answered the sign-in.</summary>
