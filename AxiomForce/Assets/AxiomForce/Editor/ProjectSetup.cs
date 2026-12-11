@@ -54,8 +54,8 @@ namespace AxiomForce.Editor
         private static void ApplyPlayerSettings()
         {
             PlayerSettings.colorSpace = ColorSpace.Gamma;
-            PlayerSettings.companyName = "Axiom Force";
-            PlayerSettings.productName = "Axiom Force";
+            PlayerSettings.companyName = "Wardline";
+            PlayerSettings.productName = "Wardline 2157";
             PlayerSettings.defaultScreenWidth = 1920;
             PlayerSettings.defaultScreenHeight = 1080;
             PlayerSettings.fullScreenMode = FullScreenMode.Windowed;

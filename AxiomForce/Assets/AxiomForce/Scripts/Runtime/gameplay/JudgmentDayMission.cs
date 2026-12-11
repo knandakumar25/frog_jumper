@@ -14,7 +14,7 @@ namespace AxiomForce
         public override string MusicPath => "app://assets/cutscenes/judgment_day_intro/atmosphere.ogg";
         protected override string TitleCardTitle(string narrativeTitle) => "JUDGMENT DAY";
         protected override string IntroLine() => "SECTOR 12 // JUDGMENT DAY // CITADEL THRONE ROOM";
-        protected override string CompletionLine => "VOID-COMMANDER SHATTERED // AXIOM FORCE LIBERATION COMPLETE";
+        protected override string CompletionLine => "VOID-COMMANDER SHATTERED // WARDLINE 2157 LIBERATION COMPLETE";
 
         protected override string BossName => "VoidCommander";
         protected override Vector2 BossSpawnPosition => new Vector2(23000f, 450f);
