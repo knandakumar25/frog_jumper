@@ -433,6 +433,11 @@ namespace AxiomForce
 
         public async Task<bool> SubmitScoreAsync(long score)
         {
+            if (!ScoreGuard.IsPlausibleCampaignScore(score))
+            {
+                Debug.LogWarning($"Rejected implausible campaign score ({score}) before leaderboard submission.");
+                return false;
+            }
             ProductUserId user = userId;
             if (user == null)
                 return false;
@@ -482,9 +487,16 @@ namespace AxiomForce
                     records.Add(record.Value);
             }
             Dictionary<ProductUserId, string> names = await NamesAsync(user, records);
-            return records.ConvertAll(record => new FrontEndLeaderboard.Entry(record.Rank,
-                names.TryGetValue(record.UserId, out string name) ? name : record.UserDisplayName?.ToString() ?? "?",
-                record.Score));
+            var entries = new List<FrontEndLeaderboard.Entry>(records.Count);
+            foreach (LeaderboardRecord record in records)
+            {
+                if (!ScoreGuard.IsPlausibleCampaignScore(record.Score))
+                    continue;
+                entries.Add(new FrontEndLeaderboard.Entry((uint)(entries.Count + 1),
+                    names.TryGetValue(record.UserId, out string name) ? name : record.UserDisplayName?.ToString() ?? "?",
+                    record.Score));
+            }
+            return entries;
         }
 
         /// <summary>

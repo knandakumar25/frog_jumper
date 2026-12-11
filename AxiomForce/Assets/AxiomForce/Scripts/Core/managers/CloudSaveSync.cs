@@ -205,11 +205,20 @@ public sealed class CloudSaveSync
         int.TryParse(name.Substring(5, name.Length - 10), NumberStyles.None, CultureInfo.InvariantCulture, out int id)
             ? id : 0;
 
-    /// <summary>True when the text is a save file of any version.</summary>
+    /// <summary>True when the text is a readable, integrity-checked save file.</summary>
     private static bool IsSave(string text)
     {
-        try { return JsonNode.Parse(text) is JsonObject file && file["version"] != null; }
-        catch (JsonException) { return false; }
+        try
+        {
+            if (JsonNode.Parse(text) is not JsonObject file || file["version"] is not { } version)
+                return false;
+            int fileVersion = version.GetValue<int>();
+            return fileVersion < LocalSaveStore.SignedFileVersion || LocalSaveStore.HasValidSignature(file);
+        }
+        catch (Exception error) when (error is JsonException or InvalidOperationException or FormatException)
+        {
+            return false;
+        }
     }
 
     /// <summary>

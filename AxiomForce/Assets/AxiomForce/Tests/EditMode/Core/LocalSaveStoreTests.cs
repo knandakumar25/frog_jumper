@@ -113,4 +113,60 @@ public sealed class LocalSaveStoreTests
         Assert.That(again.DeleteAllSlotsAsync().Result, Is.EqualTo(1));
         Assert.That(Open().ListSlotsAsync().Result, Is.Empty);
     }
+
+    [Test]
+    public void ATamperedSaveFallsBackToTheBackup()
+    {
+        var store = Open();
+        var slot = store.CreateSlotAsync("cyber_shogun").Result;
+        Advance(store, slot.Id, 0, 2);
+        Advance(store, slot.Id, 1, 3);
+
+        string path = SlotFile(slot.Id);
+        string raw = File.ReadAllText(path);
+        File.WriteAllText(path, raw.Replace("\"score\":200", "\"score\":999999"));
+
+        var loaded = Open().GetSlotAsync(slot.Id).Result!;
+        Assert.That(loaded.Slot.TotalScore, Is.EqualTo(100));
+        Assert.That(loaded.Slot.CurrentLevel, Is.EqualTo(2));
+    }
+
+    [Test]
+    public void ASaveMissingHmacInVersion2IsRejected()
+    {
+        var store = Open();
+        var slot = store.CreateSlotAsync("cyber_shogun").Result;
+        Advance(store, slot.Id, 0, 2);
+        Advance(store, slot.Id, 1, 3);
+
+        string path = SlotFile(slot.Id);
+        var json = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(path))!.AsObject();
+        json.Remove("hmac");
+        File.WriteAllText(path, json.ToJsonString());
+
+        Assert.That(Open().GetSlotAsync(slot.Id).Result!.Slot.CurrentLevel, Is.EqualTo(2));
+    }
+
+    [Test]
+    public void ALegacyVersion1SaveStillLoads()
+    {
+        var store = Open();
+        var slot = store.CreateSlotAsync("cyber_shogun").Result;
+        File.WriteAllText(SlotFile(slot.Id),
+            "{\"version\":1,\"slot\":{\"character\":\"cyber_shogun\",\"level\":2,\"score\":100,\"collectables\":0,\"created\":\"2026-01-01T00:00:00Z\",\"played\":\"2026-01-01T00:00:00Z\",\"revision\":1},\"docs\":{},\"receipts\":{}}");
+
+        var loaded = Open().GetSlotAsync(slot.Id).Result!;
+        Assert.That(loaded.Slot.TotalScore, Is.EqualTo(100));
+        Assert.That(loaded.Slot.CurrentLevel, Is.EqualTo(2));
+    }
+
+    [Test]
+    public void ScoreGuardRejectsImplausibleScores()
+    {
+        Assert.That(ScoreGuard.IsPlausibleCampaignScore(0), Is.False);
+        Assert.That(ScoreGuard.IsPlausibleCampaignScore(-50), Is.False);
+        Assert.That(ScoreGuard.IsPlausibleCampaignScore(100), Is.True);
+        Assert.That(ScoreGuard.IsPlausibleCampaignScore(ScoreGuard.MaxCampaignScore), Is.True);
+        Assert.That(ScoreGuard.IsPlausibleCampaignScore(ScoreGuard.MaxCampaignScore + 1), Is.False);
+    }
 }

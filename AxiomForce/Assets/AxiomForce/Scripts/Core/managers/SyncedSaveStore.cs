@@ -137,7 +137,9 @@ public sealed class SyncedSaveStore : ISaveStore
             {
                 if (upload && sync != null) await sync.PushAsync();
                 long score = best;
-                if (submitScore != null && score > sentScore && await submitScore(score)) sentScore = score;
+                if (submitScore != null && ScoreGuard.IsPlausibleCampaignScore(score)
+                    && score > sentScore && await submitScore(score))
+                    sentScore = score;
             }
             catch (Exception error) when (error is IOException or UnauthorizedAccessException or InvalidOperationException
                 or SaveStoreException)

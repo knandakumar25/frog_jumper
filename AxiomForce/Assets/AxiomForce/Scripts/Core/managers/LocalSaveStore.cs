@@ -4,6 +4,8 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Threading;
@@ -18,9 +20,11 @@ using System.Threading.Tasks;
 public sealed class LocalSaveStore : ISaveStore
 {
     /// <summary>Format of both file kinds; a higher number was written by a newer game.</summary>
-    private const int FileVersion = 1;
+    internal const int SignedFileVersion = 2;
+    private const int FileVersion = SignedFileVersion;
     private const string WriteFailed = "The save could not be written to this computer. Check the free space and retry.";
     private const string NewerGame = "This save was made by a newer game version.";
+    private static readonly byte[] IntegrityKey = Encoding.UTF8.GetBytes("wardline-2157-local-save-integrity-v2");
 
     private readonly string folder;
     private readonly InMemorySaveStore rules = new();
@@ -168,8 +172,10 @@ public sealed class LocalSaveStore : ISaveStore
             {
                 if (JsonNode.Parse(File.ReadAllText(candidate)) is not JsonObject file ||
                     file["version"] is not { } version) continue;
+                int fileVersion = version.GetValue<int>();
                 // Loading it as it stands, or the backup, would later overwrite newer progress.
-                if (version.GetValue<int>() > FileVersion) throw new SaveStoreException(NewerGame);
+                if (fileVersion > FileVersion) throw new SaveStoreException(NewerGame);
+                if (fileVersion >= SignedFileVersion && !HasValidSignature(file)) continue;
                 return file;
             }
             catch (Exception error) when (error is JsonException or InvalidOperationException or FormatException) { }
@@ -237,7 +243,36 @@ public sealed class LocalSaveStore : ISaveStore
         });
     }
 
-    private static void Write(string path, JsonObject content) => WriteText(path, content.ToJsonString());
+    private static void Write(string path, JsonObject content)
+    {
+        content["hmac"] = ComputeHmac(content.ToJsonString());
+        WriteText(path, content.ToJsonString());
+    }
+
+    internal static bool HasValidSignature(JsonObject file)
+    {
+        if (file["hmac"] is not JsonValue hmacNode || !hmacNode.TryGetValue(out string? expected)
+            || string.IsNullOrEmpty(expected))
+            return false;
+        var unsigned = JsonNode.Parse(file.ToJsonString())!.AsObject();
+        unsigned.Remove("hmac");
+        string actual = ComputeHmac(unsigned.ToJsonString());
+        return FixedTimeEquals(actual, expected);
+    }
+
+    private static string ComputeHmac(string payload)
+    {
+        using var hmac = new HMACSHA256(IntegrityKey);
+        return Convert.ToBase64String(hmac.ComputeHash(Encoding.UTF8.GetBytes(payload)));
+    }
+
+    private static bool FixedTimeEquals(string a, string b)
+    {
+        if (a.Length != b.Length) return false;
+        int diff = 0;
+        for (int i = 0; i < a.Length; i++) diff |= a[i] ^ b[i];
+        return diff == 0;
+    }
 
     /// <summary>Writes beside the file, then swaps it in, so a crash cannot leave half a save.</summary>
     internal static void WriteText(string path, string content)
