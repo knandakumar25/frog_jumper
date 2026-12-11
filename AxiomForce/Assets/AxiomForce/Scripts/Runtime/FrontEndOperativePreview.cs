@@ -92,7 +92,7 @@ namespace AxiomForce
             float fps = _action == "Walk" ? 6 : _action == "Run" ? 12 : 8;
             int frame = (int)(_elapsed * fps);
             frame = _action is "Idle" or "Walk" or "Run" ? frame % frames.Count : Mathf.Min(frame, frames.Count - 1);
-            _sprite.sprite = frames[motion == "Kinetic Parry" ? 0 : frame].sprite;
+            _sprite.sprite = frames[motion == "Kinetic Parry" ? 0 : frame].sprite!;
 
             float width = _stage.rect.width;
             float side = Mathf.Min(width * .70f, Mathf.Min(410, _stage.rect.height * .85f));

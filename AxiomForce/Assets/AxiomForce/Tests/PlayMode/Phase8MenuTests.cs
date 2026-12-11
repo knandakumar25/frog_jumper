@@ -218,7 +218,7 @@ namespace AxiomForce.Tests
         [UnityTest]
         public IEnumerator DeleteAccountButtonLivesInTheSignedInRowAndGuestsNeverSeeIt()
         {
-            var button = Object.FindObjectsByType<Button>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+            var button = Object.FindObjectsByType<Button>(FindObjectsInactive.Include)
                 .FirstOrDefault(b => b.name == "DeleteAccountButton")?.gameObject;
             Assert.That(button, Is.Not.Null, "the Delete account button exists");
             Assert.That(_auth.CurrentUser, Is.Null);

@@ -321,7 +321,7 @@ namespace AxiomForce
             button.navigation = new Navigation
             {
                 mode = Navigation.Mode.Explicit,
-                selectOnLeft = left,
+                selectOnLeft = left!,
                 selectOnRight = right,
                 selectOnUp = up,
                 selectOnDown = down

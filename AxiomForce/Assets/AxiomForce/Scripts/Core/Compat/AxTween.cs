@@ -185,7 +185,6 @@ namespace AxiomForce.Compat
             private double[] _initial = Array.Empty<double>();
             private double[] _change = Array.Empty<double>();
             private double[]? _from;
-            private bool _fromCurrent;
             private bool _relative;
             private double _delay;
             private AxTrans? _trans;
@@ -207,7 +206,7 @@ namespace AxiomForce.Compat
             public PropertyTweener From(double[] value) { _from = value; return this; }
 
             /// <summary>Starts from the value the property has when the tweener is created (<c>from_current</c>).</summary>
-            public PropertyTweener FromCurrent() { _from = _get(); _fromCurrent = true; return this; }
+            public PropertyTweener FromCurrent() { _from = _get(); return this; }
 
             /// <summary>Treats the final value as an offset from the start value.</summary>
             public PropertyTweener AsRelative() { _relative = true; return this; }

@@ -36,7 +36,7 @@ namespace AxiomForce.Tests
             Assert.That(cam.targetTexture, Is.Not.Null, "the world is rendered to the glow texture");
             Assert.That(cam.GetComponent<FrontEndGlow>(), Is.Not.Null);
 
-            var mission = Object.FindFirstObjectByType<PalaceMission>();
+            var mission = Object.FindAnyObjectByType<PalaceMission>();
             Assert.That(mission, Is.Not.Null);
             // Camera x (Unity units, 100 px each) stays within one screen of the player: it follows rather than sitting at 0.
             float playerUnitsX = mission!.Player.GlobalPosition.x / 100f;

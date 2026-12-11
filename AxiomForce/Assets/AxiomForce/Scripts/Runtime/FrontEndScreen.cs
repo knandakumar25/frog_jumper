@@ -83,7 +83,7 @@ namespace AxiomForce
                 }
             }
             _modals.Push((modal, previous, blocked));
-            EventSystem.current?.SetSelectedGameObject(null);
+            EventSystem.current?.SetSelectedGameObject(null!);
             Focus(CanFocus(initial, modal) ? initial : First(modal));
         }
 

@@ -89,17 +89,20 @@ namespace AxiomForce
             if (_pointer != null)
             {
                 _pointerPosition = _pointer.rectTransform.anchoredPosition;
-                if (_pointer is RawImage raw) raw.texture = AssetPaths.Load<Texture2D>("app://assets/textures/cyber_speech_pointer.png");
+                if (_pointer is RawImage raw && AssetPaths.Load<Texture2D>("app://assets/textures/cyber_speech_pointer.png") is { } pointerTex)
+                    raw.texture = pointerTex;
             }
             var frame = _screen.Node(Bubble + "FrameBackground")?.GetComponent<Graphic>();
             const string framePath = "app://assets/textures/cyber_speech_frame.png";
             if (frame != null) frame.raycastTarget = true;
-            if (frame is Image image && image.sprite == null) image.sprite = AssetPaths.Load<Sprite>(framePath);
-            if (frame is RawImage rawFrame) rawFrame.texture = AssetPaths.Load<Texture2D>(framePath);
+            if (frame is Image image && image.sprite == null && AssetPaths.Load<Sprite>(framePath) is { } frameSprite)
+                image.sprite = frameSprite;
+            if (frame is RawImage rawFrame && AssetPaths.Load<Texture2D>(framePath) is { } rawFrameTex)
+                rawFrame.texture = rawFrameTex;
             if (frame is AxControlStyle patch)
             {
                 var skin = patch.Normal;
-                skin.Texture = AssetPaths.Load<Texture2D>(framePath);
+                skin.Texture = AssetPaths.Load<Texture2D>(framePath)!;
                 patch.Normal = skin;
                 if (skin.Texture != null && Resources.Load<Shader>("Shaders/CyberDialogueBubble") is { } shader)
                     patch.material = _frameMaterial = new Material(shader);

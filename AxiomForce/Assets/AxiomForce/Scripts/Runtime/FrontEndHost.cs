@@ -62,9 +62,9 @@ namespace AxiomForce
             var module = eventObject.AddComponent<InputSystemUIInputModule>();
             module.AssignDefaultActions();
             // GameActions owns remaps and overlap arbitration. The module still supplies pointer and touch events.
-            module.move = null;
-            module.submit = null;
-            module.cancel = null;
+            module.move = null!;
+            module.submit = null!;
+            module.cancel = null!;
         }
 
         /// <summary>
@@ -173,7 +173,7 @@ namespace AxiomForce
         private void Clear(bool preservePause = false)
         {
             if (_screen == null) return;
-            EventSystem.current?.SetSelectedGameObject(null);
+            EventSystem.current?.SetSelectedGameObject(null!);
             var previous = _screen.gameObject;
             _screen = null;
             CurrentScreenId = "";

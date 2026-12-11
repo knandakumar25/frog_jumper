@@ -101,7 +101,7 @@ namespace AxiomForce.Tests
             yield return SceneManager.LoadSceneAsync("Boot", LoadSceneMode.Single);
             yield return null; // The duplicate root is destroyed at the end of its first frame.
             Assert.That(ManagerRoot.Instance, Is.SameAs(root));
-            Assert.That(Object.FindObjectsByType<ManagerRoot>(FindObjectsSortMode.None).Length, Is.EqualTo(1));
+            Assert.That(Object.FindObjectsByType<ManagerRoot>().Length, Is.EqualTo(1));
             CollectionAssert.AreEqual(original, root.GetComponents<MonoBehaviour>());
         }
 
@@ -120,7 +120,7 @@ namespace AxiomForce.Tests
             yield return SceneManager.LoadSceneAsync("Boot", LoadSceneMode.Single);
             Assert.That(ManagerRoot.Instance, Is.Not.Null);
             Assert.That(ManagerRoot.Instance, Is.Not.SameAs(before));
-            Assert.That(Object.FindObjectsByType<ManagerRoot>(FindObjectsSortMode.None).Length, Is.EqualTo(1));
+            Assert.That(Object.FindObjectsByType<ManagerRoot>().Length, Is.EqualTo(1));
             Assert.That(AuthGateway.Sender, Is.SameAs(AuthManager.Instance));
         }
     }

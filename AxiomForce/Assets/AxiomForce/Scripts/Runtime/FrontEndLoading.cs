@@ -172,7 +172,8 @@ namespace AxiomForce
             const string logo = "app://assets/images/axiom_force_title_2d";
             var texture = key == "english" ? null : AssetPaths.Load<Texture2D>(logo + "_" + key + ".png");
             var banner = _screen.Node(Content + "TitleLogoBanner")?.GetComponent<RawImage>();
-            if (banner != null) banner.texture = texture ?? AssetPaths.Load<Texture2D>(logo + ".png");
+            if (banner != null && (texture ?? AssetPaths.Load<Texture2D>(logo + ".png")) is { } resolved)
+                banner.texture = resolved;
             if (_percent is > 0 and < 100) SetProgress(_percent);
         }
 

@@ -192,7 +192,8 @@ namespace AxiomForce
             rect.sizeDelta = bounds.size;
             Place(rect, bounds.position);
             var label = rect.gameObject.AddComponent<TextMeshProUGUI>();
-            label.font = AssetPaths.LoadTmpFont("app://assets/fonts/NotoSans-Regular.ttf");
+            if (AssetPaths.LoadTmpFont("app://assets/fonts/NotoSans-Regular.ttf") is { } font)
+                label.font = font;
             label.fontSize = size;
             label.text = text;
             label.color = tint;

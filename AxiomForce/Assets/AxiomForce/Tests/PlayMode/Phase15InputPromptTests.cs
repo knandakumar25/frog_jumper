@@ -80,9 +80,9 @@ namespace AxiomForce.Tests
             foreach ((ControllerGlyphStyle style, string folder) in expected)
             {
                 _prompts.SetStyle((int)style, false);
-                string path = _prompts.Tokens("ui_accept")[0].GlyphPath;
-                Assert.That(path, Does.Contain("/" + folder + "/"), style.ToString());
-                Assert.That(AssetPaths.Exists(path), Is.True, path);
+                string? path = _prompts.Tokens("ui_accept")[0].GlyphPath;
+                Assert.That(path, Is.Not.Null.And.Contain("/" + folder + "/"), style.ToString());
+                Assert.That(AssetPaths.Exists(path!), Is.True, path);
             }
         }
 
