@@ -24,6 +24,7 @@ A 2D cyber-action platformer with a twelve-mission campaign and a top-down open 
 
 ## Sign-in and saves (with Epic)
 
+- The [external EOS provider guide](docs/EOS_EXTERNAL_PROVIDERS.md) lists nine disabled providers for future integration and explains how to verify each in the development sandbox.
 - Sign in with an Epic account or play as a guest of this computer. Epic account sign-in does not work yet: Epic needs a verified domain first.
 - Play needs one successful sign-in. After that, if Epic cannot be reached, the same player continues offline.
 - Saves are files on this computer, copied to Epic's cloud after each change. The cloud is merged in at game start. If both copies changed, the one saved later wins and the other is kept beside it as `.conflict`. After an offline start, changes are sent at the next online start.
